@@ -29,6 +29,9 @@
   "appIcons": {},
   "tabIcons": {},
   "fileIcons": {
+    "UDobsidian/Bottins/Accompagnateur/Anna Victoria Gonzalez.md": {
+      "color": "yellow"
+    },
     "UDobsidian/Sciences sociales/Psychologie/Chartes des tâches selon l'Âge.md": {
       "color": "green"
     }

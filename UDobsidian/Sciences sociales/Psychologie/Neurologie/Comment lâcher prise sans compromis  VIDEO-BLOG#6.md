@@ -1,7 +1,3 @@
----
-feature: Jointes/Comment lâcher prise sans compromis  VIDEO-BLOG#6/image/9fb75d625903c44975fb1f6de0a90198ab7f573bee737eabb86ba3079298aa0d2ed814b1ea6a4a17115e3c9512945f8b128819c06328d66688eba60d955a6ae8.png
-thumbnail: thumbnails/resized/09c053903d79792d249dc135f1b900e7_86cf658e.webp
----
 # Comment lâcher prise sans compromis  VIDEO-BLOG6
 
 ![[9fb75d625903c44975fb1f6de0a90198ab7f573bee737eabb86ba3079298aa0d2ed814b1ea6a4a17115e3c9512945f8b128819c06328d66688eba60d955a6ae8.png]]

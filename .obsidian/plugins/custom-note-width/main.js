@@ -28,17 +28,18 @@ __export(main_exports, {
   default: () => CustomNoteWidth
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian7 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 
 // src/settings/settingsTab.ts
-var import_obsidian3 = require("obsidian");
+var import_obsidian4 = require("obsidian");
 
 // src/i18n/i18n.ts
 var localeOverride = null;
 var SUPPORTED_LOCALES = [
   { value: "auto", label: "Auto" },
   { value: "en", label: "English" },
-  { value: "de", label: "Deutsch" }
+  { value: "de", label: "Deutsch" },
+  { value: "ru", label: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439" }
 ];
 function setLocaleOverride(locale) {
   localeOverride = locale;
@@ -55,8 +56,20 @@ var en = {
   "command.change_all_width.name": "Change the width for all notes",
   "command.change_all_width.modal_title": "Enter the width for all notes",
   "command.apply_pill_preset.name": "Apply pill preset {{index}}",
+  "command.create_diagnostics.name": "Create diagnostics report",
   // Notices
   "notice.slider_too_large": "Slider too large!",
+  "notice.local_overrides_cleared": "Removed {{count}} local width override(s).",
+  "notice.local_overrides_empty": "No local width overrides to clear.",
+  "notice.yaml_key_forbidden": "This YAML key is not allowed.",
+  "notice.diagnostics_created": "Diagnostics report copied to the clipboard and saved to the plugin folder. Attach it to your GitHub issue.",
+  "notice.diagnostics_failed": "Could not write the diagnostics report. Check the developer console for details.",
+  "modal.reset_overrides.title": "Reset local width overrides",
+  "modal.reset_overrides.desc": "{{count}} note(s) have a locally stored width. Pick which ones to remove.",
+  "modal.reset_overrides.search_placeholder": "Filter by path\u2026",
+  "modal.reset_overrides.select_all": "Select all",
+  "modal.reset_overrides.empty_filter": "No matches.",
+  "modal.reset_overrides.remove": "Remove {{count}}",
   // Progress modals
   "progress.changing_keys": "Changing all YAML-Frontmatter keys...",
   "progress.changing_values": "Changing the value for all YAML-Frontmatter's...",
@@ -68,8 +81,13 @@ var en = {
   "settings.enable_slider.desc": "Toggle to enable/disable the slider.",
   "settings.slider_width.name": "Slider width",
   "settings.slider_width.desc": "Change the width of the slider.",
-  "settings.enable_text_field.name": "Enable text field",
-  "settings.enable_text_field.desc": "Enable to change the width via text field input.",
+  "settings.statusbar_value.name": "Value display in status bar",
+  "settings.statusbar_value.desc": "How the current width is shown next to the slider.",
+  "settings.statusbar_value.option.editable": "Editable (input field)",
+  "settings.statusbar_value.option.readonly": "Read-only (plain text)",
+  "settings.statusbar_value.option.hidden": "Hidden (slider only)",
+  "settings.enable_statusbar_unit_selector.name": "Show unit selector in status bar",
+  "settings.enable_statusbar_unit_selector.desc": "Show the unit dropdown (%, px, ch) next to the slider. Turn off to keep the unit fixed.",
   "settings.control_mode.name": "Control mode",
   "settings.control_mode.desc": "Choose between the classic slider or preset pills for quick width switching.",
   "settings.control_mode.slider": "Slider",
@@ -86,9 +104,17 @@ var en = {
   "settings.unit_range.desc": "Min and max for {{unit}} unit (absolute bounds: {{min}}\u2013{{max}}).",
   // Settings — Per-Note
   "settings.enable_per_note.name": "Enable per-note width",
-  "settings.enable_per_note.desc": "Enable to set individual widths per note via YAML frontmatter.",
+  "settings.enable_per_note.desc": "When on, notes can have their own width instead of using the global default.",
+  "settings.per_note_mode.name": "Where per-note width is stored",
+  "settings.per_note_mode.desc": "Choose where per-note widths live. 'Frontmatter' writes them into the note itself. 'Locally' saves them per note inside the plugin without touching the file. 'View only' keeps the change until the note is closed, then discards it.",
+  "settings.per_note_mode.option.frontmatter": "Frontmatter",
+  "settings.per_note_mode.option.local": "Locally",
+  "settings.per_note_mode.option.view_only": "View only",
+  "settings.reset_local_overrides.name": "Reset local width overrides",
+  "settings.reset_local_overrides.desc": "Remove every per-note width you have stored locally.",
+  "settings.reset_local_overrides.button": "Reset",
   "settings.yaml_key.name": "YAML front matter key",
-  "settings.yaml_key.desc": "Specify the YAML front matter key to use for setting the custom width of the editor.",
+  "settings.yaml_key.desc": "Frontmatter key used to store the per-note width.",
   // Settings — Code Block
   "settings.enable_code_block.name": "Enable code block width",
   "settings.enable_code_block.desc": "Control the width of code blocks independently from the editor width.",
@@ -102,6 +128,10 @@ var en = {
   "settings.source_mode.desc": "Apply code block width in source/edit mode.",
   "settings.live_preview.name": "Live preview mode",
   "settings.live_preview.desc": "Apply code block width in live preview mode.",
+  // Settings — Diagnostics
+  "settings.diagnostics.name": "Diagnostics",
+  "settings.diagnostics.desc": "Create an anonymised diagnostics report to attach to a bug report on GitHub. It never includes note contents, file names, or vault paths.",
+  "settings.diagnostics.button": "Create diagnostics report",
   // Plugin info
   "plugin.loaded": "{{name}} v{{version}} loaded!",
   "plugin.unloaded": "{{name}} v{{version}} unloaded!"
@@ -118,8 +148,20 @@ var de = {
   "command.change_all_width.name": "Breite f\xFCr alle Notizen \xE4ndern",
   "command.change_all_width.modal_title": "Breite f\xFCr alle Notizen eingeben",
   "command.apply_pill_preset.name": "Pill-Voreinstellung {{index}} anwenden",
+  "command.create_diagnostics.name": "Diagnosebericht erstellen",
   // Notices
   "notice.slider_too_large": "Schieberegler zu gro\xDF!",
+  "notice.local_overrides_cleared": "{{count}} lokale Breite(n) entfernt.",
+  "notice.local_overrides_empty": "Keine lokalen Breiten zum Zur\xFCcksetzen.",
+  "notice.yaml_key_forbidden": "Dieser YAML-Schl\xFCssel ist nicht erlaubt.",
+  "notice.diagnostics_created": "Diagnosebericht in die Zwischenablage kopiert und im Plugin-Ordner gespeichert. H\xE4nge ihn an dein GitHub-Issue an.",
+  "notice.diagnostics_failed": "Diagnosebericht konnte nicht geschrieben werden. Details stehen in der Entwicklerkonsole.",
+  "modal.reset_overrides.title": "Lokale Notizbreiten zur\xFCcksetzen",
+  "modal.reset_overrides.desc": "{{count}} Notiz(en) haben eine lokal gespeicherte Breite. W\xE4hle aus, welche entfernt werden sollen.",
+  "modal.reset_overrides.search_placeholder": "Nach Pfad filtern\u2026",
+  "modal.reset_overrides.select_all": "Alle ausw\xE4hlen",
+  "modal.reset_overrides.empty_filter": "Keine Treffer.",
+  "modal.reset_overrides.remove": "{{count}} entfernen",
   // Progress modals
   "progress.changing_keys": "YAML-Frontmatter-Schl\xFCssel werden ge\xE4ndert\u2026",
   "progress.changing_values": "YAML-Frontmatter-Werte werden ge\xE4ndert\u2026",
@@ -131,8 +173,13 @@ var de = {
   "settings.enable_slider.desc": "Schieberegler ein-/ausschalten.",
   "settings.slider_width.name": "Schieberegler-Breite",
   "settings.slider_width.desc": "Breite des Schiebereglers \xE4ndern.",
-  "settings.enable_text_field.name": "Textfeld aktivieren",
-  "settings.enable_text_field.desc": "Breite per Textfeld-Eingabe \xE4ndern.",
+  "settings.statusbar_value.name": "Wertanzeige in der Statusleiste",
+  "settings.statusbar_value.desc": "Wie die aktuelle Breite neben dem Schieberegler dargestellt wird.",
+  "settings.statusbar_value.option.editable": "Bearbeitbar (Eingabefeld)",
+  "settings.statusbar_value.option.readonly": "Nur lesen (einfacher Text)",
+  "settings.statusbar_value.option.hidden": "Ausgeblendet (nur Schieberegler)",
+  "settings.enable_statusbar_unit_selector.name": "Einheitenwahl in der Statusleiste anzeigen",
+  "settings.enable_statusbar_unit_selector.desc": "Zeigt die Einheitenauswahl (%, px, ch) neben dem Schieberegler. Ausschalten, um die Einheit fest zu lassen.",
   "settings.control_mode.name": "Bedienmodus",
   "settings.control_mode.desc": "Klassischen Schieberegler oder Voreinstellungs-Pills f\xFCr schnelles Umschalten w\xE4hlen.",
   "settings.control_mode.slider": "Schieberegler",
@@ -149,9 +196,17 @@ var de = {
   "settings.unit_range.desc": "Min und Max f\xFCr die Einheit {{unit}} (absolute Grenzen: {{min}}\u2013{{max}}).",
   // Settings — Per-Note
   "settings.enable_per_note.name": "Individuelle Notizbreite",
-  "settings.enable_per_note.desc": "Individuelle Breite pro Notiz per YAML-Frontmatter setzen.",
+  "settings.enable_per_note.desc": "Wenn aktiviert, k\xF6nnen Notizen eine eigene Breite statt der globalen Standardbreite haben.",
+  "settings.per_note_mode.name": "Wo die Notizbreite gespeichert wird",
+  "settings.per_note_mode.desc": "W\xE4hle, wo Notizbreiten liegen. 'Frontmatter' schreibt sie in die Notiz selbst. 'Lokal' speichert sie pro Notiz im Plugin, ohne die Datei anzufassen. 'Nur in der Ansicht' beh\xE4lt die \xC4nderung, bis die Notiz geschlossen wird, dann wird sie verworfen.",
+  "settings.per_note_mode.option.frontmatter": "Frontmatter",
+  "settings.per_note_mode.option.local": "Lokal",
+  "settings.per_note_mode.option.view_only": "Nur in der Ansicht",
+  "settings.reset_local_overrides.name": "Lokale Notizbreiten zur\xFCcksetzen",
+  "settings.reset_local_overrides.desc": "Entfernt alle lokal gespeicherten Breiten f\xFCr einzelne Notizen.",
+  "settings.reset_local_overrides.button": "Zur\xFCcksetzen",
   "settings.yaml_key.name": "YAML-Frontmatter-Schl\xFCssel",
-  "settings.yaml_key.desc": "YAML-Frontmatter-Schl\xFCssel f\xFCr die individuelle Breite festlegen.",
+  "settings.yaml_key.desc": "Frontmatter-Schl\xFCssel f\xFCr die Notizbreite.",
   // Settings — Code Block
   "settings.enable_code_block.name": "Codeblock-Breite aktivieren",
   "settings.enable_code_block.desc": "Breite von Codebl\xF6cken unabh\xE4ngig von der Editorbreite steuern.",
@@ -165,13 +220,110 @@ var de = {
   "settings.source_mode.desc": "Codeblock-Breite im Quell-/Bearbeitungsmodus anwenden.",
   "settings.live_preview.name": "Live-Vorschau",
   "settings.live_preview.desc": "Codeblock-Breite im Live-Vorschaumodus anwenden.",
+  // Settings — Diagnostics
+  "settings.diagnostics.name": "Diagnose",
+  "settings.diagnostics.desc": "Erstellt einen anonymisierten Diagnosebericht f\xFCr einen Fehlerbericht auf GitHub. Er enth\xE4lt nie Notizinhalte, Dateinamen oder Pfade.",
+  "settings.diagnostics.button": "Diagnosebericht erstellen",
   // Plugin info
   "plugin.loaded": "{{name}} v{{version}} geladen!",
   "plugin.unloaded": "{{name}} v{{version}} entladen!"
 };
+var ru = {
+  // Buttons
+  "button.cancel": "\u041E\u0442\u043C\u0435\u043D\u0430",
+  "button.apply": "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C",
+  // Commands
+  "command.change_note_width.name": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+  "command.change_note_width.modal_title": "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0448\u0438\u0440\u0438\u043D\u0443 \u0434\u043B\u044F \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+  "command.change_default_width.name": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+  "command.change_default_width.modal_title": "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0448\u0438\u0440\u0438\u043D\u0443 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+  "command.change_all_width.name": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u0434\u043B\u044F \u0432\u0441\u0435\u0445 \u0437\u0430\u043C\u0435\u0442\u043E\u043A",
+  "command.change_all_width.modal_title": "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0448\u0438\u0440\u0438\u043D\u0443 \u0434\u043B\u044F \u0432\u0441\u0435\u0445 \u0437\u0430\u043C\u0435\u0442\u043E\u043A",
+  "command.apply_pill_preset.name": "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u043D\u0430\u0431\u043E\u0440 \u043A\u043D\u043E\u043F\u043E\u043A {{index}}",
+  "command.create_diagnostics.name": "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0434\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043E\u0442\u0447\u0451\u0442",
+  // Notices
+  "notice.slider_too_large": "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u0430 \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435!",
+  "notice.local_overrides_cleared": "\u0423\u0434\u0430\u043B\u0435\u043D\u043E \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0445 \u0448\u0438\u0440\u0438\u043D: {{count}}.",
+  "notice.local_overrides_empty": "\u041D\u0435\u0442 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0445 \u0448\u0438\u0440\u0438\u043D \u0434\u043B\u044F \u0441\u0431\u0440\u043E\u0441\u0430.",
+  "notice.yaml_key_forbidden": "\u042D\u0442\u043E\u0442 YAML-\u043A\u043B\u044E\u0447 \u0437\u0430\u043F\u0440\u0435\u0449\u0451\u043D.",
+  "notice.diagnostics_created": "\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043E\u0442\u0447\u0451\u0442 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D \u0432 \u0431\u0443\u0444\u0435\u0440 \u043E\u0431\u043C\u0435\u043D\u0430 \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0432 \u043F\u0430\u043F\u043A\u0435 \u043F\u043B\u0430\u0433\u0438\u043D\u0430. \u041F\u0440\u0438\u043A\u0440\u0435\u043F\u0438\u0442\u0435 \u0435\u0433\u043E \u043A \u0441\u0432\u043E\u0435\u043C\u0443 issue \u043D\u0430 GitHub.",
+  "notice.diagnostics_failed": "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0434\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043E\u0442\u0447\u0451\u0442. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0432 \u043A\u043E\u043D\u0441\u043E\u043B\u0438 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430.",
+  "modal.reset_overrides.title": "\u0421\u0431\u0440\u043E\u0441 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0445 \u0448\u0438\u0440\u0438\u043D \u0437\u0430\u043C\u0435\u0442\u043E\u043A",
+  "modal.reset_overrides.desc": "\u0423 {{count}} \u0437\u0430\u043C\u0435\u0442\u043E\u043A(\u0438) \u0435\u0441\u0442\u044C \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u0430\u044F \u0448\u0438\u0440\u0438\u043D\u0430. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435, \u043A\u0430\u043A\u0438\u0435 \u0443\u0434\u0430\u043B\u0438\u0442\u044C.",
+  "modal.reset_overrides.search_placeholder": "\u0424\u0438\u043B\u044C\u0442\u0440 \u043F\u043E \u043F\u0443\u0442\u0438\u2026",
+  "modal.reset_overrides.select_all": "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0432\u0441\u0435",
+  "modal.reset_overrides.empty_filter": "\u041D\u0435\u0442 \u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0439.",
+  "modal.reset_overrides.remove": "\u0423\u0434\u0430\u043B\u0438\u0442\u044C: {{count}}",
+  // Progress modals
+  "progress.changing_keys": "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0432\u0441\u0435\u0445 \u043A\u043B\u044E\u0447\u0435\u0439 YAML \u0441\u0432\u043E\u0439\u0441\u0442\u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0438\u2026",
+  "progress.changing_values": "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0434\u043B\u044F \u0432\u0441\u0435\u0445 YAML \u0441\u0432\u043E\u0439\u0441\u0442\u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0438\u2026",
+  // Settings — Language
+  "settings.language.name": "\u042F\u0437\u044B\u043A",
+  "settings.language.desc": '\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u044F\u0437\u044B\u043A \u043F\u043B\u0430\u0433\u0438\u043D\u0430. "Auto" \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 \u044F\u0437\u044B\u043A Obsidian.',
+  // Settings — UI
+  "settings.enable_slider.name": "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043F\u043E\u043B\u0437\u0443\u043D\u043E\u043A",
+  "settings.enable_slider.desc": "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u043B\u0438 \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043F\u043E\u043B\u0437\u0443\u043D\u043E\u043A \u0440\u0435\u0433\u0443\u043B\u0438\u0440\u043E\u0432\u043A\u0438 \u0448\u0438\u0440\u0438\u043D\u044B.",
+  "settings.slider_width.name": "\u0428\u0438\u0440\u0438\u043D\u0430 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u0430",
+  "settings.slider_width.desc": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u0430.",
+  "settings.statusbar_value.name": "\u041E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F",
+  "settings.statusbar_value.desc": "\u041A\u0430\u043A \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0430\u0435\u0442\u0441\u044F \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u0448\u0438\u0440\u0438\u043D\u0430 \u0440\u044F\u0434\u043E\u043C \u0441 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u043E\u043C.",
+  "settings.statusbar_value.option.editable": "\u0420\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u0443\u0435\u043C\u043E\u0435 (\u043F\u043E\u043B\u0435 \u0432\u0432\u043E\u0434\u0430)",
+  "settings.statusbar_value.option.readonly": "\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435 (\u043E\u0431\u044B\u0447\u043D\u044B\u0439 \u0442\u0435\u043A\u0441\u0442)",
+  "settings.statusbar_value.option.hidden": "\u0421\u043A\u0440\u044B\u0442\u043E (\u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u043B\u0437\u0443\u043D\u043E\u043A)",
+  "settings.enable_statusbar_unit_selector.name": "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0432\u044B\u0431\u043E\u0440 \u0435\u0434\u0438\u043D\u0438\u0446\u044B \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F",
+  "settings.enable_statusbar_unit_selector.desc": "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0432\u044B\u0431\u043E\u0440 \u0435\u0434\u0438\u043D\u0438\u0446\u044B (%, px, ch) \u0440\u044F\u0434\u043E\u043C \u0441 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u043E\u043C. \u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u0437\u0430\u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0435\u0434\u0438\u043D\u0438\u0446\u0443.",
+  "settings.control_mode.name": "\u0420\u0435\u0436\u0438\u043C \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F",
+  "settings.control_mode.desc": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043C\u0435\u0436\u0434\u0443 \u043A\u043B\u0430\u0441\u0441\u0438\u0447\u0435\u0441\u043A\u0438\u043C \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u043E\u043C \u0438\u043B\u0438 \u043D\u0430\u0431\u043E\u0440\u043E\u043C \u043A\u043D\u043E\u043F\u043E\u043A \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u0448\u0438\u0440\u0438\u043D\u044B.",
+  "settings.control_mode.slider": "\u041F\u043E\u043B\u0437\u0443\u043D\u043E\u043A",
+  "settings.control_mode.pills": "\u041A\u043D\u043E\u043F\u043A\u0438",
+  "settings.pill_preset.name": "\u041A\u043D\u043E\u043F\u043A\u0430 {{index}}",
+  "settings.pill_preset.desc": "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0448\u0438\u0440\u0438\u043D\u044B \u0438 \u0435\u0434\u0438\u043D\u0438\u0446\u0430 \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F \u0434\u043B\u044F \u044D\u0442\u043E\u0439 \u043A\u043D\u043E\u043F\u043A\u0438.",
+  // Settings — Width
+  "settings.default_width_unit.name": "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0448\u0438\u0440\u0438\u043D\u044B \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+  "settings.default_width_unit.desc": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0435\u0434\u0438\u043D\u0438\u0446\u0443 \u0434\u043B\u044F \u0448\u0438\u0440\u0438\u043D\u044B \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E (%, px \u0438\u043B\u0438 ch).",
+  "settings.default_width.name": "\u0428\u0438\u0440\u0438\u043D\u0430 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+  "settings.default_width.desc": "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0448\u0438\u0440\u0438\u043D\u0443 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E ({{unit}}) \u0434\u043B\u044F \u0437\u0430\u043C\u0435\u0442\u043E\u043A \u0431\u0435\u0437 \u0438\u043D\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043B\u044C\u043D\u043E\u0439 \u0448\u0438\u0440\u0438\u043D\u044B. \u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D: {{min}}\u2013{{max}}",
+  // Settings — Range
+  "settings.unit_range.name": "\u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D {{unit}}",
+  "settings.unit_range.desc": "\u041C\u0438\u043D\u0438\u043C\u0443\u043C \u0438 \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0434\u043B\u044F \u0435\u0434\u0438\u043D\u0438\u0446\u044B {{unit}} (\u0430\u0431\u0441\u043E\u043B\u044E\u0442\u043D\u044B\u0435 \u0433\u0440\u0430\u043D\u0438\u0446\u044B: {{min}}\u2013{{max}}).",
+  // Settings — Per-Note
+  "settings.enable_per_note.name": "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u043D\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043B\u044C\u043D\u0443\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u0437\u0430\u043C\u0435\u0442\u043E\u043A",
+  "settings.enable_per_note.desc": "\u0415\u0441\u043B\u0438 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u043E, \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u043C\u043E\u0433\u0443\u0442 \u0438\u043C\u0435\u0442\u044C \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u0443\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u0432\u043C\u0435\u0441\u0442\u043E \u0433\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u043E\u0439 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E.",
+  "settings.per_note_mode.name": "\u0413\u0434\u0435 \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0448\u0438\u0440\u0438\u043D\u0430 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+  "settings.per_note_mode.desc": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435, \u0433\u0434\u0435 \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0448\u0438\u0440\u0438\u043D\u044B \u0437\u0430\u043C\u0435\u0442\u043E\u043A. 'Frontmatter' \u0437\u0430\u043F\u0438\u0441\u044B\u0432\u0430\u0435\u0442 \u0438\u0445 \u0432 \u0441\u0430\u043C\u0443 \u0437\u0430\u043C\u0435\u0442\u043A\u0443. '\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E' \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u0438\u0445 \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u0432 \u043F\u043B\u0430\u0433\u0438\u043D\u0435, \u043D\u0435 \u0442\u0440\u043E\u0433\u0430\u044F \u0444\u0430\u0439\u043B. '\u0422\u043E\u043B\u044C\u043A\u043E \u0432 \u0432\u0438\u0434\u0435' \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0434\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u0437\u0430\u043C\u0435\u0442\u043A\u0438, \u0437\u0430\u0442\u0435\u043C \u0441\u0431\u0440\u0430\u0441\u044B\u0432\u0430\u0435\u0442.",
+  "settings.per_note_mode.option.frontmatter": "Frontmatter",
+  "settings.per_note_mode.option.local": "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E",
+  "settings.per_note_mode.option.view_only": "\u0422\u043E\u043B\u044C\u043A\u043E \u0432 \u0432\u0438\u0434\u0435",
+  "settings.reset_local_overrides.name": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0435 \u0448\u0438\u0440\u0438\u043D\u044B",
+  "settings.reset_local_overrides.desc": "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0432\u0441\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u0448\u0438\u0440\u0438\u043D\u044B \u0434\u043B\u044F \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u0445 \u0437\u0430\u043C\u0435\u0442\u043E\u043A.",
+  "settings.reset_local_overrides.button": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C",
+  "settings.yaml_key.name": "\u041A\u043B\u044E\u0447 YAML \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+  "settings.yaml_key.desc": "\u041A\u043B\u044E\u0447 \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430 \u0434\u043B\u044F \u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0448\u0438\u0440\u0438\u043D\u044B \u0437\u0430\u043C\u0435\u0442\u043A\u0438.",
+  // Settings — Code Block
+  "settings.enable_code_block.name": "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0440\u0435\u0433\u0443\u043B\u0438\u0440\u043E\u0432\u043A\u0443 \u0448\u0438\u0440\u0438\u043D\u044B \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430",
+  "settings.enable_code_block.desc": "\u0423\u043F\u0440\u0430\u0432\u043B\u044F\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u043E\u0439 \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430 \u043D\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E \u043E\u0442 \u0448\u0438\u0440\u0438\u043D\u044B \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440\u0430.",
+  "settings.code_block_unit.name": "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0448\u0438\u0440\u0438\u043D\u044B \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430",
+  "settings.code_block_unit.desc": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0435\u0434\u0438\u043D\u0438\u0446\u0443 \u0434\u043B\u044F \u0448\u0438\u0440\u0438\u043D\u044B \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430 (%, px \u0438\u043B\u0438 ch).",
+  "settings.code_block_width.name": "\u0428\u0438\u0440\u0438\u043D\u0430 \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430",
+  "settings.code_block_width.desc": "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0448\u0438\u0440\u0438\u043D\u0443 ({{unit}}) \u0434\u043B\u044F \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430. \u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D: {{min}}\u2013{{max}}",
+  "settings.reading_mode.name": "\u0412 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430",
+  "settings.reading_mode.desc": "\u041F\u0440\u0438\u043C\u0435\u043D\u044F\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430 \u0432 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430.",
+  "settings.source_mode.name": "\u0412 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0433\u043E \u043A\u043E\u0434\u0430",
+  "settings.source_mode.desc": "\u041F\u0440\u0438\u043C\u0435\u043D\u044F\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430 \u0432 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0433\u043E \u043A\u043E\u0434\u0430.",
+  "settings.live_preview.name": "\u0412 \u0440\u0435\u0436\u0438\u043C\u0435 \u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430",
+  "settings.live_preview.desc": "\u041F\u0440\u0438\u043C\u0435\u043D\u044F\u0442\u044C \u0448\u0438\u0440\u0438\u043D\u0443 \u0431\u043B\u043E\u043A\u043E\u0432 \u043A\u043E\u0434\u0430 \u0432 \u0440\u0435\u0436\u0438\u043C\u0435 \u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430.",
+  // Settings — Diagnostics
+  "settings.diagnostics.name": "\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u043A\u0430",
+  "settings.diagnostics.desc": "\u0421\u043E\u0437\u0434\u0430\u0451\u0442 \u0430\u043D\u043E\u043D\u0438\u043C\u043D\u044B\u0439 \u0434\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043E\u0442\u0447\u0451\u0442 \u0434\u043B\u044F \u043E\u0442\u0447\u0451\u0442\u0430 \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435 \u043D\u0430 GitHub. \u041E\u043D \u043D\u0438\u043A\u043E\u0433\u0434\u0430 \u043D\u0435 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0437\u0430\u043C\u0435\u0442\u043E\u043A, \u0438\u043C\u0435\u043D\u0430 \u0444\u0430\u0439\u043B\u043E\u0432 \u0438\u043B\u0438 \u043F\u0443\u0442\u0438.",
+  "settings.diagnostics.button": "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0434\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043E\u0442\u0447\u0451\u0442",
+  // Plugin info
+  "plugin.loaded": "{{name}} v{{version}} \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043D!",
+  "plugin.unloaded": "{{name}} v{{version}} \u0432\u044B\u0433\u0440\u0443\u0436\u0435\u043D!"
+};
 var translations = {
   en,
   de,
+  ru,
   "en-gb": en
   // en-GB uses English translations
 };
@@ -186,8 +338,11 @@ function resolveLocale(locale) {
   }
   return "en";
 }
+function getWindowMoment() {
+  return window.moment;
+}
 function t(key, params) {
-  const rawLocale = localeOverride ?? window.moment?.locale?.() ?? "en";
+  const rawLocale = localeOverride ?? getWindowMoment()?.locale() ?? "en";
   const locale = resolveLocale(rawLocale);
   const dict = translations[locale];
   let text = dict[key] ?? en[key] ?? key;
@@ -205,8 +360,10 @@ var DONATION_LINK = "https://ko-fi.com/skater_";
 var COMMAND_IDS = {
   CHANGE_NOTE_WIDTH: "change-note-width",
   CHANGE_DEFAULT_NOTE_WIDTH: "change-default-note-width",
-  CHANGE_ALL_NOTE_WIDTH: "change-all-note-width"
+  CHANGE_ALL_NOTE_WIDTH: "change-all-note-width",
+  CREATE_DIAGNOSTICS_REPORT: "create-diagnostics-report"
 };
+var DIAGNOSTICS_FILE_NAME = "diagnostics.json";
 var DOM_IDENTIFIERS = {
   DUMMY: "dummy",
   SLIDER: "custom-note-width-slider",
@@ -255,12 +412,11 @@ var DonationButton = class {
    * @returns - The created donation button as an HTMLElement.
    */
   createDonateButtonElement(link, img) {
-    const a = document.createElement("a");
+    const a = createEl("a");
     a.setAttribute("href", link);
-    img.style.height = "auto";
-    img.style.width = "100%";
+    img.addClass("cnw-donation-image");
     a.appendChild(img);
-    const div = document.createElement("div");
+    const div = createDiv();
     div.appendChild(a);
     return div;
   }
@@ -270,7 +426,7 @@ var DonationButton = class {
    * @returns - The container element with the appended donation button.
    */
   createDonationButton(containerEl) {
-    const div = containerEl.createEl("div");
+    const div = containerEl.createDiv();
     div.id = DOM_IDENTIFIERS.DONATION_BUTTON;
     div.appendChild(this.createDonateButtonElement(DONATION_LINK, this.parser.parseFromString(KOFI_SVG, "text/xml").documentElement));
     return div;
@@ -291,6 +447,7 @@ var UNIT_ABSOLUTE_BOUNDS = {
   "px": { min: 1, max: 99999 },
   "ch": { min: 1, max: 9999 }
 };
+var VALID_STATUS_BAR_VALUE_DISPLAYS = ["editable", "readonly", "hidden"];
 var PILLS_PRESET_COUNT = 3;
 var DEFAULT_PILLS_PRESETS = [
   { value: 30, unit: "%" },
@@ -387,7 +544,7 @@ function getCharWidthSync() {
   }
   const editorFontFamily = window.getComputedStyle(editorDiv).fontFamily;
   const editorFontSize = window.getComputedStyle(editorDiv).fontSize;
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   const context = canvas.getContext("2d");
   if (!context) {
     console.error("Failed to get canvas context!", new Error().stack);
@@ -405,6 +562,21 @@ function validateWidth(width, unit = "%", unitConfig) {
 }
 function validateWidthValue(wv, unitConfig) {
   return { value: validateWidth(wv.value, wv.unit, unitConfig), unit: wv.unit };
+}
+function parsePxValue(value) {
+  if (!value) {
+    return null;
+  }
+  const match = value.trim().match(/^(-?\d+(?:\.\d+)?)px$/);
+  return match ? parseFloat(match[1]) : null;
+}
+function pixelsDiffer(a, b, tolerance = 1) {
+  const pa = parsePxValue(a);
+  const pb = parsePxValue(b);
+  if (pa === null || pb === null) {
+    return false;
+  }
+  return Math.abs(pa - pb) > tolerance;
 }
 
 // src/note/yamlFrontMatterProcessor.ts
@@ -464,10 +636,12 @@ var YamlFrontMatterProcessor = class {
   }
   /**
    * Sets a value for a given YAML key in the active note's front matter.
+   * `value` is `unknown` because YAML frontmatter accepts any serialisable
+   * shape (number, string, boolean, list, map); callers are responsible for
+   * passing a value Obsidian can serialise.
    * @param key - The key to set its value.
    * @param value - The value to set for the specified key.
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async setYamlValue(key, value) {
     const activeView = getActiveMarkdownView(this.app);
     if (!activeView || !activeView.file) return;
@@ -508,12 +682,15 @@ var DOMElementManager = class {
   }
   /**
    * Generates a cache key based on the selector and context.
+   * Uses a compact, stable identifier for the context: `doc` for the
+   * root document, otherwise the element's id (if any) plus its tag name.
    * @param selector - The CSS selector.
    * @param context - The context in which to perform the query.
    * @returns The generated cache key.
    */
   generateCacheKey(selector, context = document) {
-    return `${selector}-${context}`;
+    const contextKey = context === document ? "doc" : `${context.id || ""}#${context.tagName}`;
+    return `${selector}-${contextKey}`;
   }
 };
 var domElementManager = new DOMElementManager();
@@ -538,9 +715,7 @@ var ProgressBarModal = class extends import_obsidian2.Modal {
    * Adds a cancel button to the modal.
    */
   addCancelButton() {
-    const cancelButton = this.contentEl.createEl("button", { text: t("button.cancel") });
-    cancelButton.style.marginTop = "20px";
-    cancelButton.style.float = "right";
+    const cancelButton = this.contentEl.createEl("button", { text: t("button.cancel"), cls: "cnw-progress-cancel" });
     cancelButton.onclick = () => {
       this.isCancelled = true;
       this.close();
@@ -552,7 +727,7 @@ var ProgressBarModal = class extends import_obsidian2.Modal {
   updateProgress() {
     const innerDiv = this.contentEl.querySelector(classSelector(DOM_IDENTIFIERS.PROGRESS_INNER));
     if (innerDiv) {
-      innerDiv.style.width = `${this.progress}%`;
+      innerDiv.setCssStyles({ width: `${this.progress}%` });
     }
   }
   /**
@@ -616,8 +791,145 @@ var ProgressBarModal = class extends import_obsidian2.Modal {
   }
 };
 
+// src/modals/resetOverridesModal.ts
+var import_obsidian3 = require("obsidian");
+var ResetOverridesModal = class extends import_obsidian3.Modal {
+  /**
+   * Constructs a new ResetOverridesModal.
+   * @param app - The Obsidian application instance.
+   * @param overrides - Map of file paths to their stored WidthValue.
+   * @param onConfirm - Callback invoked with the paths the user chose to remove.
+   */
+  constructor(app, overrides, onConfirm) {
+    super(app);
+    this.overrides = overrides;
+    this.onConfirm = onConfirm;
+  }
+  rows = [];
+  selectAllBox = null;
+  selectAllLabel = null;
+  removeBtn = null;
+  emptyEl = null;
+  filter = "";
+  /** Opens the modal and builds its content. */
+  onOpen() {
+    const { contentEl, titleEl } = this;
+    titleEl.setText(t("modal.reset_overrides.title"));
+    const paths = Object.keys(this.overrides).sort();
+    contentEl.createEl("p", {
+      text: t("modal.reset_overrides.desc", { count: paths.length })
+    });
+    this.renderSearch(contentEl);
+    this.renderSelectAll(contentEl);
+    this.renderList(contentEl, paths);
+    this.renderButtons(contentEl);
+    this.applyFilter();
+  }
+  /** Search input; live-filters the list. */
+  renderSearch(container) {
+    const input = container.createEl("input", { type: "text", cls: "cnw-reset-search" });
+    input.placeholder = t("modal.reset_overrides.search_placeholder");
+    input.oninput = () => {
+      this.filter = input.value.trim().toLowerCase();
+      this.applyFilter();
+    };
+  }
+  /** Master "select all" checkbox row; operates on the currently visible rows. */
+  renderSelectAll(container) {
+    const row = container.createDiv({ cls: "cnw-reset-select-all" });
+    this.selectAllBox = row.createEl("input", { type: "checkbox" });
+    this.selectAllBox.checked = true;
+    this.selectAllBox.id = "cnw-select-all";
+    this.selectAllBox.onchange = () => {
+      const target = this.selectAllBox?.checked ?? false;
+      for (const r of this.visibleRows()) {
+        r.checkbox.checked = target;
+      }
+      this.syncSelectAll();
+      this.refreshRemoveButton();
+    };
+    this.selectAllLabel = row.createEl("label", { cls: "cnw-reset-select-all-label" });
+    this.selectAllLabel.htmlFor = "cnw-select-all";
+  }
+  /** Scrollable list; one row per override. */
+  renderList(container, paths) {
+    const listEl = container.createDiv({ cls: "cnw-reset-list" });
+    for (const path of paths) {
+      const wv = this.overrides[path];
+      const row = listEl.createDiv({ cls: "cnw-reset-row" });
+      const checkbox = row.createEl("input", { type: "checkbox" });
+      checkbox.checked = true;
+      checkbox.id = `cnw-reset-${this.rows.length}`;
+      checkbox.onchange = () => {
+        this.syncSelectAll();
+        this.refreshRemoveButton();
+      };
+      const label = row.createEl("label", { cls: "cnw-reset-row-label" });
+      label.htmlFor = checkbox.id;
+      label.setText(path);
+      label.title = path;
+      row.createSpan({ text: `${wv.value}${wv.unit}`, cls: "cnw-reset-value" });
+      this.rows.push({ path, container: row, checkbox });
+    }
+    this.emptyEl = listEl.createDiv({ text: t("modal.reset_overrides.empty_filter"), cls: "cnw-reset-empty" });
+  }
+  /** Cancel / Remove buttons. */
+  renderButtons(container) {
+    const buttonRow = container.createDiv({ cls: "cnw-reset-button-row" });
+    const cancelBtn = buttonRow.createEl("button", { text: t("button.cancel") });
+    cancelBtn.onclick = () => this.close();
+    this.removeBtn = buttonRow.createEl("button", { cls: "mod-warning" });
+    this.removeBtn.onclick = async () => {
+      const paths = this.rows.filter((r) => r.checkbox.checked).map((r) => r.path);
+      this.close();
+      await this.onConfirm(paths);
+    };
+  }
+  /** Show or hide each row based on the current filter. */
+  applyFilter() {
+    let visible = 0;
+    for (const r of this.rows) {
+      const match = this.filter === "" || r.path.toLowerCase().includes(this.filter);
+      r.container.toggleClass("cnw-hidden", !match);
+      if (match) visible++;
+    }
+    if (this.emptyEl) {
+      this.emptyEl.toggleClass("cnw-visible", visible === 0);
+    }
+    this.syncSelectAll();
+    this.refreshRemoveButton();
+  }
+  /** All rows currently passing the filter. */
+  visibleRows() {
+    return this.rows.filter((r) => !r.container.hasClass("cnw-hidden"));
+  }
+  /**
+   * Master checkbox reflects the state of the *visible* rows.
+   * Its label counts them, so the user always sees what the toggle will act on.
+   */
+  syncSelectAll() {
+    if (!this.selectAllBox || !this.selectAllLabel) return;
+    const visible = this.visibleRows();
+    const checkedVisible = visible.filter((r) => r.checkbox.checked).length;
+    this.selectAllBox.checked = visible.length > 0 && checkedVisible === visible.length;
+    this.selectAllBox.indeterminate = checkedVisible > 0 && checkedVisible < visible.length;
+    this.selectAllBox.disabled = visible.length === 0;
+    this.selectAllLabel.setText(`${t("modal.reset_overrides.select_all")} (${visible.length})`);
+  }
+  /**
+   * Remove button counts every selected entry, including hidden ones, so a
+   * search filter does not silently understate what the button will delete.
+   */
+  refreshRemoveButton() {
+    if (!this.removeBtn) return;
+    const count = this.rows.filter((r) => r.checkbox.checked).length;
+    this.removeBtn.setText(t("modal.reset_overrides.remove", { count }));
+    this.removeBtn.disabled = count === 0;
+  }
+};
+
 // src/settings/settingsTab.ts
-var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab {
+var CustomNoteWidthSettingTab = class extends import_obsidian4.PluginSettingTab {
   /**
    * Constructs a new CustomNoteWidthSettingTab instance.
    * @param app - The Obsidian application instance.
@@ -631,11 +943,47 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
   }
   donationButton;
   yamlProcessor;
+  /**
+   * Placeholder for Obsidian 1.13+ declarative settings search integration.
+   * Returns an empty list to preserve 2.4.1 behaviour (settings live inside
+   * `display()`); implementing the declarative API would be a functional
+   * change and is deliberately deferred to a follow-up.
+   * @returns Empty array; individual settings are registered by `display()`.
+   */
+  getSettingDefinitions() {
+    return [];
+  }
+  /**
+   * Re-renders the settings tab without losing the current scroll position.
+   * Obsidian rebuilds containerEl on display() and resets scroll to the top.
+   */
+  redrawKeepingScroll() {
+    const scroller = this.findScrollableAncestor();
+    const scroll = scroller?.scrollTop ?? 0;
+    this.display();
+    if (scroller && scroll > 0) {
+      window.requestAnimationFrame(() => {
+        scroller.scrollTop = scroll;
+      });
+    }
+  }
+  /** Finds the ancestor element that actually scrolls the settings tab. */
+  findScrollableAncestor() {
+    let el = this.containerEl;
+    while (el) {
+      const overflowY = window.getComputedStyle(el).overflowY;
+      if ((overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight) {
+        return el;
+      }
+      el = el.parentElement;
+    }
+    return null;
+  }
   display() {
     let updateTimeout;
     const { containerEl } = this;
     containerEl.empty();
-    new import_obsidian3.Setting(containerEl).setName(t("settings.language.name")).setDesc(t("settings.language.desc")).addDropdown((dropdown) => {
+    new import_obsidian4.Setting(containerEl).setName(t("settings.language.name")).setDesc(t("settings.language.desc")).addDropdown((dropdown) => {
       for (const loc of SUPPORTED_LOCALES) {
         dropdown.addOption(loc.value, loc.label);
       }
@@ -646,10 +994,10 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
           ...this.plugin.settingsManager.settings,
           language: value
         });
-        this.display();
+        this.redrawKeepingScroll();
       });
     });
-    new import_obsidian3.Setting(containerEl).setName(t("settings.enable_slider.name")).setDesc(t("settings.enable_slider.desc")).addToggle((cb) => {
+    new import_obsidian4.Setting(containerEl).setName(t("settings.enable_slider.name")).setDesc(t("settings.enable_slider.desc")).addToggle((cb) => {
       cb.setValue(this.plugin.settingsManager.getEnableSlider());
       cb.onChange(async (value) => {
         await this.plugin.settingsManager.saveSettings({
@@ -657,11 +1005,11 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
           enableSlider: value
         });
         this.plugin.uiManager.updateUI();
-        this.display();
+        this.redrawKeepingScroll();
       });
     });
     if (this.plugin.settingsManager.getEnableSlider()) {
-      new import_obsidian3.Setting(containerEl).setName(t("settings.control_mode.name")).setDesc(t("settings.control_mode.desc")).addDropdown((dropdown) => {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.control_mode.name")).setDesc(t("settings.control_mode.desc")).addDropdown((dropdown) => {
         dropdown.addOption("slider", t("settings.control_mode.slider"));
         dropdown.addOption("pills", t("settings.control_mode.pills"));
         dropdown.setValue(this.plugin.settingsManager.getControlMode());
@@ -671,14 +1019,14 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
             controlMode: value
           });
           this.plugin.uiManager.updateUI();
-          this.display();
+          this.redrawKeepingScroll();
         });
       });
     }
     if (this.plugin.settingsManager.getEnableSlider() && this.plugin.settingsManager.getControlMode() === "pills") {
       const presets = this.plugin.settingsManager.getPillsPresets();
       presets.forEach((preset, index) => {
-        new import_obsidian3.Setting(containerEl).setName(t("settings.pill_preset.name", { index: index + 1 })).setDesc(t("settings.pill_preset.desc")).addText((text) => {
+        new import_obsidian4.Setting(containerEl).setName(t("settings.pill_preset.name", { index: index + 1 })).setDesc(t("settings.pill_preset.desc")).addText((text) => {
           const config = this.plugin.settingsManager.getUnitConfig(preset.unit);
           text.setPlaceholder(config.defaultValue.toString()).setValue(preset.value.toString()).onChange(async (value) => {
             const parsed = parseInt(value);
@@ -714,13 +1062,13 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
               pillsPresets: currentPresets
             });
             this.plugin.uiManager.updateUI();
-            this.display();
+            this.redrawKeepingScroll();
           });
         });
       });
     }
     if (this.plugin.settingsManager.getEnableSlider() && this.plugin.settingsManager.getControlMode() === "slider") {
-      new import_obsidian3.Setting(containerEl).setName(t("settings.slider_width.name")).setDesc(t("settings.slider_width.desc")).addText(
+      new import_obsidian4.Setting(containerEl).setName(t("settings.slider_width.name")).setDesc(t("settings.slider_width.desc")).addText(
         (text) => text.setPlaceholder("85").setValue(this.plugin.settingsManager.getSliderWidth().toString()).onChange(async (value) => {
           const sliderWidth = parseInt(value);
           if (value === "") {
@@ -732,39 +1080,53 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
             });
             text.setValue(this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth.toString());
             const slider = this.plugin.uiManager.getSliderElement();
-            if (slider) slider.style.width = this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth + "px";
+            if (slider) slider.setCssStyles({ width: `${this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth}px` });
           } else if (sliderWidth / window.innerWidth > 0.9) {
-            new import_obsidian3.Notice(t("notice.slider_too_large"), 5e3);
+            new import_obsidian4.Notice(t("notice.slider_too_large"), 5e3);
             await this.plugin.settingsManager.saveSettings({
               ...this.plugin.settingsManager.settings,
               sliderWidth: this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth
             });
             text.setValue(this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth.toString());
             const slider = this.plugin.uiManager.getSliderElement();
-            if (slider) slider.style.width = this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth + "px";
+            if (slider) slider.setCssStyles({ width: `${this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth}px` });
           } else {
             await this.plugin.settingsManager.saveSettings({
               ...this.plugin.settingsManager.settings,
               sliderWidth
             });
             const slider = this.plugin.uiManager.getSliderElement();
-            if (slider) slider.style.width = sliderWidth + "px";
+            if (slider) slider.setCssStyles({ width: `${sliderWidth}px` });
           }
         })
       );
     }
-    new import_obsidian3.Setting(containerEl).setName(t("settings.enable_text_field.name")).setDesc(t("settings.enable_text_field.desc")).addToggle((cb) => {
-      cb.setValue(this.plugin.settingsManager.getEnableTextInput());
-      cb.onChange(async (value) => {
+    new import_obsidian4.Setting(containerEl).setName(t("settings.statusbar_value.name")).setDesc(t("settings.statusbar_value.desc")).addDropdown((dropdown) => {
+      for (const mode of VALID_STATUS_BAR_VALUE_DISPLAYS) {
+        dropdown.addOption(mode, t(`settings.statusbar_value.option.${mode}`));
+      }
+      dropdown.setValue(this.plugin.settingsManager.getStatusBarValueDisplay());
+      dropdown.onChange(async (value) => {
         await this.plugin.settingsManager.saveSettings({
           ...this.plugin.settingsManager.settings,
-          enableTextInput: value
+          statusBarValueDisplay: value
         });
         this.plugin.uiManager.updateUI();
-        this.display();
       });
     });
-    new import_obsidian3.Setting(containerEl).setName(t("settings.default_width_unit.name")).setDesc(t("settings.default_width_unit.desc")).addDropdown((dropdown) => {
+    if (this.plugin.settingsManager.getEnableSlider() && this.plugin.settingsManager.getControlMode() === "slider") {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.enable_statusbar_unit_selector.name")).setDesc(t("settings.enable_statusbar_unit_selector.desc")).addToggle((cb) => {
+        cb.setValue(this.plugin.settingsManager.getEnableStatusBarUnitSelector());
+        cb.onChange(async (value) => {
+          await this.plugin.settingsManager.saveSettings({
+            ...this.plugin.settingsManager.settings,
+            enableStatusBarUnitSelector: value
+          });
+          this.plugin.uiManager.updateUI();
+        });
+      });
+    }
+    new import_obsidian4.Setting(containerEl).setName(t("settings.default_width_unit.name")).setDesc(t("settings.default_width_unit.desc")).addDropdown((dropdown) => {
       for (const unit of VALID_UNITS) {
         dropdown.addOption(unit, unit);
       }
@@ -782,13 +1144,13 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
           defaultWidth: currentWidth
         });
         this.plugin.uiManager.updateUI();
-        this.display();
+        this.redrawKeepingScroll();
       });
     });
     {
       const unit = this.plugin.settingsManager.getDefaultWidthUnit();
       const config = this.plugin.settingsManager.getUnitConfig(unit);
-      new import_obsidian3.Setting(containerEl).setName(t("settings.default_width.name")).setDesc(t("settings.default_width.desc", { unit, min: config.min, max: config.max })).addText(
+      new import_obsidian4.Setting(containerEl).setName(t("settings.default_width.name")).setDesc(t("settings.default_width.desc", { unit, min: config.min, max: config.max })).addText(
         (text) => text.setPlaceholder(config.defaultValue.toString()).setValue(this.plugin.settingsManager.getDefaultWidth().toString()).onChange(async (value) => {
           const defaultWidth = parseInt(value);
           if (value === "" || value.trim() === "") {
@@ -823,7 +1185,7 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
     for (const rangeUnit of VALID_UNITS) {
       const bounds = UNIT_ABSOLUTE_BOUNDS[rangeUnit];
       const currentRanges = this.plugin.settingsManager.settings.unitRanges[rangeUnit];
-      new import_obsidian3.Setting(containerEl).setName(t("settings.unit_range.name", { unit: rangeUnit })).setDesc(t("settings.unit_range.desc", { unit: rangeUnit, min: bounds.min, max: bounds.max })).addText(
+      new import_obsidian4.Setting(containerEl).setName(t("settings.unit_range.name", { unit: rangeUnit })).setDesc(t("settings.unit_range.desc", { unit: rangeUnit, min: bounds.min, max: bounds.max })).addText(
         (text) => text.setPlaceholder(UNIT_CONFIGS[rangeUnit].min.toString()).setValue(currentRanges.min.toString()).onChange(async (value) => {
           let min = parseInt(value);
           if (value === "" || isNaN(min)) return;
@@ -853,40 +1215,85 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
         })
       );
     }
-    new import_obsidian3.Setting(containerEl).setName(t("settings.enable_per_note.name")).setDesc(t("settings.enable_per_note.desc")).addToggle((cb) => {
+    new import_obsidian4.Setting(containerEl).setName(t("settings.enable_per_note.name")).setDesc(t("settings.enable_per_note.desc")).addToggle((cb) => {
       cb.setValue(this.plugin.settingsManager.getEnablePerNoteWidth());
       cb.onChange(async (value) => {
         await this.plugin.settingsManager.saveSettings({
           ...this.plugin.settingsManager.settings,
           enablePerNoteWidth: value
         });
-        this.display();
+        this.plugin.noteWidthManager.clearAllViewOnlyWidths();
+        this.plugin.noteWidthManager.applyWidthForLeaf();
+        this.redrawKeepingScroll();
       });
     });
     if (this.plugin.settingsManager.getEnablePerNoteWidth()) {
-      new import_obsidian3.Setting(containerEl).setName(t("settings.yaml_key.name")).setDesc(t("settings.yaml_key.desc")).addText((text) => {
-        text.setPlaceholder("custom-width").setValue(this.plugin.settingsManager.getYAMLKey()).onChange(async (value) => {
-          if (updateTimeout) clearTimeout(updateTimeout);
-          updateTimeout = window.setTimeout(async () => {
-            const oldKey = this.plugin.settingsManager.getYAMLKey();
-            if (!value || value.trim() === "") {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.per_note_mode.name")).setDesc(t("settings.per_note_mode.desc")).addDropdown((dropdown) => {
+        dropdown.addOption("frontmatter", t("settings.per_note_mode.option.frontmatter"));
+        dropdown.addOption("local", t("settings.per_note_mode.option.local"));
+        dropdown.addOption("view-only", t("settings.per_note_mode.option.view_only"));
+        dropdown.setValue(this.plugin.settingsManager.getPerNoteMode());
+        dropdown.onChange(async (value) => {
+          await this.plugin.settingsManager.saveSettings({
+            ...this.plugin.settingsManager.settings,
+            perNoteMode: value
+          });
+          this.plugin.noteWidthManager.clearAllViewOnlyWidths();
+          this.plugin.noteWidthManager.applyWidthForLeaf();
+          this.redrawKeepingScroll();
+        });
+      });
+      if (this.plugin.settingsManager.getPerNoteMode() === "local") {
+        new import_obsidian4.Setting(containerEl).setName(t("settings.reset_local_overrides.name")).setDesc(t("settings.reset_local_overrides.desc")).addButton((btn) => {
+          btn.setButtonText(t("settings.reset_local_overrides.button"));
+          btn.setWarning();
+          btn.onClick(() => {
+            const overrides = this.plugin.settingsManager.getLocalOverrides();
+            if (Object.keys(overrides).length === 0) {
+              new import_obsidian4.Notice(t("notice.local_overrides_empty"));
               return;
             }
-            if (oldKey !== value) {
-              const progressBarModal = new ProgressBarModal(this.app, t("progress.changing_keys"));
-              progressBarModal.display();
-              await this.yamlProcessor.replaceYamlKeyInAllNotes(oldKey, value, progressBarModal);
-              progressBarModal.close();
-            }
-            await this.plugin.settingsManager.saveSettings({
-              ...this.plugin.settingsManager.settings,
-              yamlKey: value
-            });
+            new ResetOverridesModal(this.app, overrides, async (paths) => {
+              if (paths.length === 0) return;
+              for (const path of paths) {
+                await this.plugin.settingsManager.clearLocalOverride(path);
+              }
+              new import_obsidian4.Notice(t("notice.local_overrides_cleared", { count: paths.length }));
+              this.plugin.noteWidthManager.applyWidthForLeaf();
+            }).open();
+          });
+        });
+      }
+      new import_obsidian4.Setting(containerEl).setName(t("settings.yaml_key.name")).setDesc(t("settings.yaml_key.desc")).addText((text) => {
+        text.setPlaceholder(this.plugin.settingsManager.DEFAULT_SETTINGS.yamlKey).setValue(this.plugin.settingsManager.getYAMLKey()).onChange(async (value) => {
+          if (updateTimeout) window.clearTimeout(updateTimeout);
+          updateTimeout = window.setTimeout(() => {
+            void (async () => {
+              const oldKey = this.plugin.settingsManager.getYAMLKey();
+              if (!value || value.trim() === "") {
+                return;
+              }
+              if (["__proto__", "constructor", "prototype"].includes(value.trim())) {
+                new import_obsidian4.Notice(t("notice.yaml_key_forbidden"), 5e3);
+                text.setValue(oldKey);
+                return;
+              }
+              if (oldKey !== value) {
+                const progressBarModal = new ProgressBarModal(this.app, t("progress.changing_keys"));
+                progressBarModal.display();
+                await this.yamlProcessor.replaceYamlKeyInAllNotes(oldKey, value, progressBarModal);
+                progressBarModal.close();
+              }
+              await this.plugin.settingsManager.saveSettings({
+                ...this.plugin.settingsManager.settings,
+                yamlKey: value
+              });
+            })();
           }, 1500);
         });
       });
     }
-    new import_obsidian3.Setting(containerEl).setName(t("settings.enable_code_block.name")).setDesc(t("settings.enable_code_block.desc")).addToggle((cb) => {
+    new import_obsidian4.Setting(containerEl).setName(t("settings.enable_code_block.name")).setDesc(t("settings.enable_code_block.desc")).addToggle((cb) => {
       cb.setValue(this.plugin.settingsManager.getEnableCodeBlockWidth());
       cb.onChange(async (value) => {
         await this.plugin.settingsManager.saveSettings({
@@ -894,11 +1301,11 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
           enableCodeBlockWidth: value
         });
         this.plugin.noteWidthManager.applyWidthForLeaf();
-        this.display();
+        this.redrawKeepingScroll();
       });
     });
     if (this.plugin.settingsManager.getEnableCodeBlockWidth()) {
-      new import_obsidian3.Setting(containerEl).setName(t("settings.code_block_unit.name")).setDesc(t("settings.code_block_unit.desc")).addDropdown((dropdown) => {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.code_block_unit.name")).setDesc(t("settings.code_block_unit.desc")).addDropdown((dropdown) => {
         for (const unit of VALID_UNITS) {
           dropdown.addOption(unit, unit);
         }
@@ -916,13 +1323,13 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
             codeBlockWidth: currentWidth
           });
           this.plugin.noteWidthManager.applyWidthForLeaf();
-          this.display();
+          this.redrawKeepingScroll();
         });
       });
       {
         const unit = this.plugin.settingsManager.getCodeBlockWidthUnit();
         const config = this.plugin.settingsManager.getUnitConfig(unit);
-        new import_obsidian3.Setting(containerEl).setName(t("settings.code_block_width.name")).setDesc(t("settings.code_block_width.desc", { unit, min: config.min, max: config.max })).addText(
+        new import_obsidian4.Setting(containerEl).setName(t("settings.code_block_width.name")).setDesc(t("settings.code_block_width.desc", { unit, min: config.min, max: config.max })).addText(
           (text) => text.setPlaceholder(config.defaultValue.toString()).setValue(this.plugin.settingsManager.getCodeBlockWidth().toString()).onChange(async (value) => {
             let width = parseInt(value);
             if (value === "" || value.trim() === "") {
@@ -946,7 +1353,7 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
         );
       }
       const modes = this.plugin.settingsManager.getCodeBlockWidthModes();
-      new import_obsidian3.Setting(containerEl).setName(t("settings.reading_mode.name")).setDesc(t("settings.reading_mode.desc")).addToggle((cb) => {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.reading_mode.name")).setDesc(t("settings.reading_mode.desc")).addToggle((cb) => {
         cb.setValue(modes.reading);
         cb.onChange(async (value) => {
           const updated = { ...this.plugin.settingsManager.settings.codeBlockWidthModes, reading: value };
@@ -957,7 +1364,7 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
           this.plugin.noteWidthManager.applyWidthForLeaf();
         });
       });
-      new import_obsidian3.Setting(containerEl).setName(t("settings.source_mode.name")).setDesc(t("settings.source_mode.desc")).addToggle((cb) => {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.source_mode.name")).setDesc(t("settings.source_mode.desc")).addToggle((cb) => {
         cb.setValue(modes.source);
         cb.onChange(async (value) => {
           const updated = { ...this.plugin.settingsManager.settings.codeBlockWidthModes, source: value };
@@ -968,7 +1375,7 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
           this.plugin.noteWidthManager.applyWidthForLeaf();
         });
       });
-      new import_obsidian3.Setting(containerEl).setName(t("settings.live_preview.name")).setDesc(t("settings.live_preview.desc")).addToggle((cb) => {
+      new import_obsidian4.Setting(containerEl).setName(t("settings.live_preview.name")).setDesc(t("settings.live_preview.desc")).addToggle((cb) => {
         cb.setValue(modes.livePreview);
         cb.onChange(async (value) => {
           const updated = { ...this.plugin.settingsManager.settings.codeBlockWidthModes, livePreview: value };
@@ -980,19 +1387,21 @@ var CustomNoteWidthSettingTab = class extends import_obsidian3.PluginSettingTab 
         });
       });
     }
+    new import_obsidian4.Setting(containerEl).setName(t("settings.diagnostics.name")).setDesc(t("settings.diagnostics.desc")).addButton((btn) => {
+      btn.setButtonText(t("settings.diagnostics.button"));
+      btn.onClick(() => {
+        void this.plugin.diagnostics.createReportAndReveal();
+      });
+    });
     containerEl.appendChild(this.donationButton.createDonationButton(containerEl));
-    const versionEl = containerEl.createEl("div");
-    versionEl.style.textAlign = "center";
-    versionEl.style.marginTop = "20px";
-    versionEl.style.fontSize = "11px";
-    versionEl.style.color = "var(--text-muted)";
+    const versionEl = containerEl.createDiv({ cls: "cnw-version-info" });
     versionEl.setText(`${PLUGIN_NAME} v${this.plugin.manifest.version}`);
   }
 };
 
 // src/modals/noteWidthModal.ts
-var import_obsidian4 = require("obsidian");
-var NoteWidthModal = class extends import_obsidian4.Modal {
+var import_obsidian5 = require("obsidian");
+var NoteWidthModal = class extends import_obsidian5.Modal {
   /**
    * Constructs a new NoteWidthModal instance.
    * @param app - The Obsidian application instance.
@@ -1029,11 +1438,10 @@ var NoteWidthModal = class extends import_obsidian4.Modal {
     const inputContainer = this.contentEl.createDiv();
     inputContainer.id = DOM_IDENTIFIERS.NWM_INPUT_CONTAINER;
     const config = this.unitConfigs[this.currentUnit];
-    const inputEl = inputContainer.createEl("input", { type: "number" });
+    const inputEl = inputContainer.createEl("input", { type: "number", cls: "cnw-nwm-input" });
     inputEl.min = config.min.toString();
     inputEl.max = config.max.toString();
     inputEl.step = config.step.toString();
-    inputEl.style.flex = "1";
     inputEl.oninput = (ev) => {
       const unitConfig = this.unitConfigs[this.currentUnit];
       let number = parseFloat(ev.target.value);
@@ -1048,7 +1456,6 @@ var NoteWidthModal = class extends import_obsidian4.Modal {
     };
     const unitSelect = inputContainer.createEl("select");
     unitSelect.id = DOM_IDENTIFIERS.NWM_UNIT_SELECTOR;
-    unitSelect.style.marginLeft = "8px";
     for (const unit of VALID_UNITS) {
       const option = unitSelect.createEl("option", { text: unit, value: unit });
       if (unit === this.currentUnit) {
@@ -1202,6 +1609,21 @@ var CommandsManager = class {
     this.commands.push(new ChangeAllNoteWidthCommand(plugin));
     this.registerCommands();
     this.registerPillCommands();
+    this.registerDiagnosticsCommand();
+  }
+  /**
+   * Registers the "Create diagnostics report" command. It runs directly (no
+   * modal) and is always available, so users can generate a report even when
+   * no note is open.
+   */
+  registerDiagnosticsCommand() {
+    this.plugin.addCommand({
+      id: COMMAND_IDS.CREATE_DIAGNOSTICS_REPORT,
+      name: t("command.create_diagnostics.name"),
+      callback: () => {
+        void this.plugin.diagnostics.createReportAndReveal();
+      }
+    });
   }
   /**
    * Registers one command per pill preset slot. Commands are always listed
@@ -1295,8 +1717,11 @@ var SettingsManager = class {
     sliderWidth: 85,
     yamlKey: "custom-width",
     enableSlider: true,
-    enableTextInput: true,
+    statusBarValueDisplay: "editable",
+    enableStatusBarUnitSelector: true,
     enablePerNoteWidth: true,
+    perNoteMode: "frontmatter",
+    localOverrides: {},
     unitRanges: {
       "%": { min: 0, max: 100 },
       "px": { min: 100, max: 4e3 },
@@ -1342,12 +1767,13 @@ var SettingsManager = class {
   getYAMLKey() {
     return this.getSetting("yamlKey");
   }
-  /**
-   * Retrieves the enable text input setting.
-   * @returns - The enable text input setting value.
-   */
-  getEnableTextInput() {
-    return this.getSetting("enableTextInput");
+  /** Retrieves the status-bar value display mode. */
+  getStatusBarValueDisplay() {
+    return this.getSetting("statusBarValueDisplay");
+  }
+  /** Retrieves whether the status bar shows the unit selector. */
+  getEnableStatusBarUnitSelector() {
+    return this.getSetting("enableStatusBarUnitSelector");
   }
   /**
    * Retrieves the slider width setting.
@@ -1362,6 +1788,14 @@ var SettingsManager = class {
    */
   getEnablePerNoteWidth() {
     return this.getSetting("enablePerNoteWidth");
+  }
+  /** Retrieves the per-note storage mode. */
+  getPerNoteMode() {
+    return this.getSetting("perNoteMode");
+  }
+  /** Retrieves the local overrides map. */
+  getLocalOverrides() {
+    return this.getSetting("localOverrides");
   }
   /**
    * Retrieves the default width unit setting.
@@ -1442,8 +1876,18 @@ var SettingsManager = class {
    * Asynchronously loads the settings, migrating from old format if necessary.
    */
   async loadSettings() {
-    const loaded = await this.plugin.loadData();
-    if (loaded && ("widthPercentage" in loaded || "defaultNoteWidth" in loaded || "enableSaveWidthIndividually" in loaded)) {
+    const raw = await this.plugin.loadData();
+    if (!raw || typeof raw !== "object") {
+      this.settings = { ...this.DEFAULT_SETTINGS };
+      setLocaleOverride(null);
+      return;
+    }
+    const rawObj = raw;
+    delete rawObj["__proto__"];
+    delete rawObj["constructor"];
+    delete rawObj["prototype"];
+    const loaded = rawObj;
+    if ("widthPercentage" in loaded || "defaultNoteWidth" in loaded || "enableSaveWidthIndividually" in loaded) {
       loaded.defaultWidth = loaded.defaultNoteWidth ?? loaded.widthPercentage ?? 100;
       loaded.enablePerNoteWidth = (loaded.enableSaveWidthIndividually || loaded.enableYAMLWidth) ?? true;
       loaded.defaultWidthUnit = "%";
@@ -1454,28 +1898,57 @@ var SettingsManager = class {
       delete loaded.enableChangeDefaultNoteWidth;
       delete loaded.priorityList;
     }
-    if (loaded && !("defaultWidthUnit" in loaded)) {
+    if (!("defaultWidthUnit" in loaded)) {
       loaded.defaultWidthUnit = "%";
     }
-    if (loaded && !("unitRanges" in loaded)) {
+    if (!("unitRanges" in loaded)) {
       loaded.unitRanges = {
         "%": { min: 0, max: 100 },
         "px": { min: 100, max: 4e3 },
         "ch": { min: 10, max: 200 }
       };
     }
-    if (loaded && !("enableCodeBlockWidth" in loaded)) {
+    if (!("enableCodeBlockWidth" in loaded)) {
       loaded.enableCodeBlockWidth = false;
       loaded.codeBlockWidth = 800;
       loaded.codeBlockWidthUnit = "px";
     }
-    if (loaded && !("codeBlockWidthModes" in loaded)) {
+    if (!("codeBlockWidthModes" in loaded)) {
       loaded.codeBlockWidthModes = { reading: true, source: true, livePreview: true };
     }
-    if (loaded && !("controlMode" in loaded)) {
+    if (!("controlMode" in loaded)) {
       loaded.controlMode = "slider";
     }
-    if (loaded && (!("pillsPresets" in loaded) || !Array.isArray(loaded.pillsPresets) || loaded.pillsPresets.length !== PILLS_PRESET_COUNT)) {
+    if (!("perNoteMode" in loaded)) {
+      loaded.perNoteMode = loaded.autoSaveYaml === false ? "view-only" : "frontmatter";
+    }
+    if ("autoSaveYaml" in loaded) {
+      delete loaded.autoSaveYaml;
+    }
+    if (!("localOverrides" in loaded)) {
+      loaded.localOverrides = {};
+    }
+    if (!("statusBarValueDisplay" in loaded)) {
+      if (loaded.enableStatusBarValue === false) {
+        loaded.statusBarValueDisplay = "hidden";
+      } else if (loaded.enableSlider === false && loaded.enableTextInput === false) {
+        loaded.statusBarValueDisplay = "hidden";
+      } else if (loaded.enableTextInput === false) {
+        loaded.statusBarValueDisplay = "readonly";
+      } else {
+        loaded.statusBarValueDisplay = "editable";
+      }
+    }
+    if ("enableTextInput" in loaded) {
+      delete loaded.enableTextInput;
+    }
+    if ("enableStatusBarValue" in loaded) {
+      delete loaded.enableStatusBarValue;
+    }
+    if (!("enableStatusBarUnitSelector" in loaded)) {
+      loaded.enableStatusBarUnitSelector = true;
+    }
+    if (!("pillsPresets" in loaded) || !Array.isArray(loaded.pillsPresets) || loaded.pillsPresets.length !== PILLS_PRESET_COUNT) {
       loaded.pillsPresets = [...DEFAULT_PILLS_PRESETS];
     }
     this.settings = Object.assign({}, this.DEFAULT_SETTINGS, loaded);
@@ -1489,10 +1962,38 @@ var SettingsManager = class {
     this.settings = settings;
     await this.plugin.saveData(settings);
   }
+  /** Stores a per-note width in the local overrides map and persists it. */
+  async setLocalOverride(path, wv) {
+    const updated = { ...this.settings.localOverrides, [path]: wv };
+    await this.saveSettings({ ...this.settings, localOverrides: updated });
+  }
+  /** Removes a per-note width from the local overrides map. */
+  async clearLocalOverride(path) {
+    if (!(path in this.settings.localOverrides)) return;
+    const updated = { ...this.settings.localOverrides };
+    delete updated[path];
+    await this.saveSettings({ ...this.settings, localOverrides: updated });
+  }
+  /** Moves a local override to a new path (used on rename). */
+  async renameLocalOverride(oldPath, newPath) {
+    if (!(oldPath in this.settings.localOverrides)) return;
+    const updated = { ...this.settings.localOverrides };
+    updated[newPath] = updated[oldPath];
+    delete updated[oldPath];
+    await this.saveSettings({ ...this.settings, localOverrides: updated });
+  }
+  /** Clears every local override. Returns the number that were removed. */
+  async clearAllLocalOverrides() {
+    const count = Object.keys(this.settings.localOverrides).length;
+    if (count === 0) return 0;
+    await this.saveSettings({ ...this.settings, localOverrides: {} });
+    return count;
+  }
 };
 
 // src/note/noteWidthManager.ts
-var import_obsidian5 = require("obsidian");
+var import_obsidian6 = require("obsidian");
+var VIEW_SELECTORS = [".markdown-source-view", ".markdown-preview-view"];
 var NoteWidthManager = class {
   /**
    * Constructs a new NoteWidthManager instance.
@@ -1502,18 +2003,17 @@ var NoteWidthManager = class {
   constructor(app, plugin) {
     this.app = app;
     this.plugin = plugin;
-    this.styleElement = document.createElement("style");
-    this.styleElement.id = "custom-note-width-rules";
-    document.head.appendChild(this.styleElement);
+    this.applyCodeBlockModes();
   }
-  /** Persistent <style> element in <head> for per-leaf width rules. */
-  styleElement;
-  /** Maps leaf data-cnw-id to CSS value (e.g., "500px"). */
-  leafRules = /* @__PURE__ */ new Map();
-  /** Maps leaf data-cnw-id to code block CSS value. */
-  leafCodeBlockRules = /* @__PURE__ */ new Map();
   /** Counter for generating unique leaf IDs. */
   leafIdCounter = 0;
+  /** Session-only widths (per-note mode 'view-only'), dropped when the note is closed. */
+  viewOnlyWidths = /* @__PURE__ */ new Map();
+  /** Every containerEl the plugin has tagged with `data-cnw-id`, so cleanup
+   *  can find them without a global DOM query. */
+  taggedLeaves = /* @__PURE__ */ new Set();
+  /** Pending rAF handle for the debounced consistency check (0 = none). */
+  consistencyRaf = 0;
   /**
    * Ensures a view's container element has a data-cnw-id attribute and returns it.
    * @param view - The MarkdownView to get/assign an ID for.
@@ -1525,39 +2025,9 @@ var NoteWidthManager = class {
     if (!id) {
       id = `cnw-${this.leafIdCounter++}`;
       el.setAttribute("data-cnw-id", id);
+      this.taggedLeaves.add(el);
     }
     return id;
-  }
-  /**
-   * Rebuilds the <style> element content from all active leaf rules.
-   */
-  rebuildStylesheet() {
-    const rules = [];
-    const codeBlockEnabled = this.plugin.settingsManager.getEnableCodeBlockWidth();
-    this.leafRules.forEach((cssValue, leafId) => {
-      const codeBlockCss = codeBlockEnabled ? this.leafCodeBlockRules.get(leafId) : null;
-      let rule = `.workspace-leaf-content[data-cnw-id="${leafId}"] { --file-line-width: ${cssValue} !important;`;
-      if (codeBlockCss) {
-        rule += ` --cnw-code-block-width: ${codeBlockCss};`;
-      }
-      rule += ` }`;
-      rules.push(rule);
-    });
-    if (codeBlockEnabled && this.leafCodeBlockRules.size > 0) {
-      const modes = this.plugin.settingsManager.getCodeBlockWidthModes();
-      const cbProps = ` width: var(--cnw-code-block-width) !important; max-width: var(--cnw-code-block-width) !important; box-sizing: border-box !important;`;
-      if (modes.reading) {
-        rules.push(`.workspace-leaf-content[data-cnw-id] .markdown-preview-view pre {${cbProps} }`);
-      }
-      if (modes.source && modes.livePreview) {
-        rules.push(`.workspace-leaf-content[data-cnw-id] .cm-line.HyperMD-codeblock {${cbProps} }`);
-      } else if (modes.source) {
-        rules.push(`.workspace-leaf-content[data-cnw-id] .markdown-source-view:not(.is-live-preview) .cm-line.HyperMD-codeblock {${cbProps} }`);
-      } else if (modes.livePreview) {
-        rules.push(`.workspace-leaf-content[data-cnw-id] .markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock {${cbProps} }`);
-      }
-    }
-    this.styleElement.textContent = rules.join("\n");
   }
   /**
    * Synchronously resolves the correct WidthValue for a given file
@@ -1573,6 +2043,20 @@ var NoteWidthManager = class {
     if (!this.plugin.settingsManager.getEnablePerNoteWidth()) {
       return defaultWv;
     }
+    const mode = this.plugin.settingsManager.getPerNoteMode();
+    if (mode === "local") {
+      const override = this.plugin.settingsManager.getLocalOverrides()[file.path];
+      if (override) {
+        const unitConfig = this.plugin.settingsManager.getUnitConfig(override.unit);
+        return validateWidthValue(override, unitConfig);
+      }
+    } else if (mode === "view-only") {
+      const view = this.viewOnlyWidths.get(file.path);
+      if (view) {
+        const unitConfig = this.plugin.settingsManager.getUnitConfig(view.unit);
+        return validateWidthValue(view, unitConfig);
+      }
+    }
     const yamlKey = this.plugin.settingsManager.getYAMLKey();
     const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
     if (!frontmatter) {
@@ -1587,6 +2071,30 @@ var NoteWidthManager = class {
     return defaultWv;
   }
   /**
+   * Reports which store supplied the effective width for a file, mirroring the
+   * precedence in {@link resolveWidthForFile}. Used only by the diagnostics report.
+   * @param file - The file to inspect.
+   * @returns The origin of the width that {@link resolveWidthForFile} would return.
+   */
+  getWidthSource(file) {
+    if (!this.plugin.settingsManager.getEnablePerNoteWidth()) {
+      return "default";
+    }
+    const mode = this.plugin.settingsManager.getPerNoteMode();
+    if (mode === "local" && this.plugin.settingsManager.getLocalOverrides()[file.path]) {
+      return "local";
+    }
+    if (mode === "view-only" && this.viewOnlyWidths.get(file.path)) {
+      return "view-only";
+    }
+    const yamlKey = this.plugin.settingsManager.getYAMLKey();
+    const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
+    if (frontmatter && parseWidthValue(frontmatter[yamlKey], this.plugin.settingsManager.getDefaultWidthUnit())) {
+      return "frontmatter";
+    }
+    return "default";
+  }
+  /**
    * Synchronously applies the correct width for a leaf by resolving
    * the width from metadata and calculating the CSS value.
    * Used on tab switch, resize, and layout change events.
@@ -1594,92 +2102,249 @@ var NoteWidthManager = class {
    * @param leaf - The workspace leaf to apply width for (defaults to active leaf).
    */
   applyWidthForLeaf(leaf) {
-    const view = leaf?.view instanceof import_obsidian5.MarkdownView ? leaf.view : getActiveMarkdownView(this.app);
-    if (!view || !view.file) return;
+    const view = leaf?.view instanceof import_obsidian6.MarkdownView ? leaf.view : getActiveMarkdownView(this.app);
+    if (!view || !view.file) {
+      this.recordApply(false, "no-view");
+      return;
+    }
     const wv = this.resolveWidthForFile(view.file);
     const editorMode = view.getMode();
     const editorDiv = getEditorDivForView(view, editorMode);
-    if (!editorDiv) return;
+    if (!editorDiv) {
+      this.recordApply(false, "no-editor-element");
+      return;
+    }
     const cssValue = widthValueToCss(wv, editorDiv);
-    if (!cssValue) return;
-    const leafId = this.getLeafId(view);
-    view.containerEl.style.setProperty("--file-line-width", cssValue, "important");
-    this.leafRules.set(leafId, cssValue);
-    this.applyCodeBlockWidth(view, editorDiv, leafId);
-    this.rebuildStylesheet();
+    if (!cssValue) {
+      this.recordApply(false, "no-char-width");
+      return;
+    }
+    this.applyWidthToLeaf(view, cssValue, this.computeCodeBlockCss(editorDiv));
+    this.recordApply(true, null);
+    this.scheduleConsistencyCheck(view);
     this.plugin.uiManager.setSliderAndTextField(wv.value);
     this.plugin.uiManager.updateSliderRange(wv.unit);
     this.plugin.uiManager.setUnitSelector(wv.unit);
     this.plugin.uiManager.updatePillsActiveState(wv);
   }
-  /**
-   * Removes all custom width styles from all views and clears leaf rules.
-   */
-  removeNoteWidthEditorStyle() {
-    this.leafRules.clear();
-    this.leafCodeBlockRules.clear();
-    this.styleElement.textContent = "";
+  /** Stores a view-only width for a file. */
+  setViewOnlyWidth(path, wv) {
+    this.viewOnlyWidths.set(path, wv);
+  }
+  /** Removes the view-only width for a file. */
+  clearViewOnlyWidth(path) {
+    this.viewOnlyWidths.delete(path);
+  }
+  /** Moves a view-only entry to a new path (used on rename). */
+  renameViewOnlyWidth(oldPath, newPath) {
+    const wv = this.viewOnlyWidths.get(oldPath);
+    if (!wv) return;
+    this.viewOnlyWidths.delete(oldPath);
+    this.viewOnlyWidths.set(newPath, wv);
+  }
+  /** Drops view-only entries for files that no longer have any open leaf. */
+  cleanupViewOnlyWidths() {
+    if (this.viewOnlyWidths.size === 0) return;
+    const openPaths = /* @__PURE__ */ new Set();
     this.app.workspace.iterateAllLeaves((leaf) => {
-      if (leaf.view instanceof import_obsidian5.MarkdownView) {
-        leaf.view.containerEl.removeAttribute("data-cnw-id");
-        leaf.view.containerEl.style.removeProperty("--file-line-width");
-        leaf.view.containerEl.style.removeProperty("--cnw-code-block-width");
+      if (leaf.view instanceof import_obsidian6.MarkdownView && leaf.view.file) {
+        openPaths.add(leaf.view.file.path);
       }
     });
+    for (const path of this.viewOnlyWidths.keys()) {
+      if (!openPaths.has(path)) {
+        this.viewOnlyWidths.delete(path);
+      }
+    }
+  }
+  /** Removes every view-only entry. Returns the number that were removed. */
+  clearAllViewOnlyWidths() {
+    const count = this.viewOnlyWidths.size;
+    this.viewOnlyWidths.clear();
+    return count;
   }
   /**
-   * Removes the <style> element from the DOM. Call on plugin unload.
+   * Removes all custom width styles from every tagged leaf: clears the inline
+   * `--file-line-width` on its editor views, the reference variables on the
+   * container, and drops the `data-cnw-id` attribute so the code-block rules
+   * stop matching.
+   */
+  removeNoteWidthEditorStyle() {
+    for (const el of this.taggedLeaves) {
+      el.removeAttribute("data-cnw-id");
+      el.setCssProps({
+        "--cnw-note-width": "",
+        "--cnw-code-block-width": ""
+      });
+      this.setFileLineWidthOnViews(el, "");
+    }
+    this.taggedLeaves.clear();
+  }
+  /**
+   * Removes plugin state from the DOM. Call on plugin unload.
    */
   destroy() {
+    if (this.consistencyRaf) {
+      window.cancelAnimationFrame(this.consistencyRaf);
+      this.consistencyRaf = 0;
+    }
     this.removeNoteWidthEditorStyle();
-    this.styleElement.remove();
+    this.viewOnlyWidths.clear();
+    document.body.removeClass("cnw-cb-reading");
+    document.body.removeClass("cnw-cb-source");
+    document.body.removeClass("cnw-cb-livepreview");
   }
   /**
-   * Applies the code block width CSS variable for a given leaf.
-   * When enabled, computes and sets --cnw-code-block-width.
-   * When disabled, removes the variable.
-   * @param view - The MarkdownView to apply code block width for.
-   * @param editorDiv - The editor DOM element for width calculations.
-   * @param leafId - The unique leaf identifier.
+   * Applies the current code block mode flags to the shared body element.
+   * Because the flags are global settings, one call is enough to affect
+   * every open leaf. `toggleClass` is idempotent so the extra calls that
+   * happen during frequent `applyWidthForLeaf` runs are cheap.
    */
-  applyCodeBlockWidth(view, editorDiv, leafId) {
-    if (!this.plugin.settingsManager.getEnableCodeBlockWidth()) {
-      view.containerEl.style.removeProperty("--cnw-code-block-width");
-      this.leafCodeBlockRules.delete(leafId);
-      return;
-    }
+  applyCodeBlockModes() {
+    const enabled = this.plugin.settingsManager.getEnableCodeBlockWidth();
+    const modes = this.plugin.settingsManager.getCodeBlockWidthModes();
+    document.body.toggleClass("cnw-cb-reading", enabled && modes.reading);
+    document.body.toggleClass("cnw-cb-source", enabled && modes.source);
+    document.body.toggleClass("cnw-cb-livepreview", enabled && modes.livePreview);
+  }
+  /**
+   * Computes the CSS value for the code block width, or null when the
+   * feature is disabled.
+   * @param editorDiv - The editor DOM element for width calculations.
+   * @returns The CSS value string, or null when the feature is off.
+   */
+  computeCodeBlockCss(editorDiv) {
+    if (!this.plugin.settingsManager.getEnableCodeBlockWidth()) return null;
     const cbWv = {
       value: this.plugin.settingsManager.getCodeBlockWidth(),
       unit: this.plugin.settingsManager.getCodeBlockWidthUnit()
     };
-    const cbCssValue = widthValueToCss(cbWv, editorDiv);
-    if (cbCssValue) {
-      view.containerEl.style.setProperty("--cnw-code-block-width", cbCssValue);
-      this.leafCodeBlockRules.set(leafId, cbCssValue);
+    return widthValueToCss(cbWv, editorDiv);
+  }
+  /**
+   * Applies a resolved width to a leaf: tags it, writes the reference variables
+   * on the container, writes `--file-line-width` inline onto its editor views,
+   * and keeps the body-scoped code-block mode classes in sync.
+   * @param view - The markdown view whose leaf receives the width.
+   * @param noteWidthCss - The CSS width value (e.g. "700px" or "80ch").
+   * @param codeBlockCss - The value for `--cnw-code-block-width`, or null to unset.
+   */
+  applyWidthToLeaf(view, noteWidthCss, codeBlockCss) {
+    this.getLeafId(view);
+    this.setLeafWidthVars(view.containerEl, noteWidthCss, codeBlockCss);
+    this.setFileLineWidthOnViews(view.containerEl, noteWidthCss);
+    this.applyCodeBlockModes();
+  }
+  /**
+   * Writes both reference CSS variables in one call. Passing `null` for the
+   * code block value unsets it so a leaf does not keep a stale width after
+   * the feature is turned off.
+   * @param el - The container element that owns the variables.
+   * @param noteWidthCss - The value for `--cnw-note-width`.
+   * @param codeBlockCss - The value for `--cnw-code-block-width`, or null to unset.
+   */
+  setLeafWidthVars(el, noteWidthCss, codeBlockCss) {
+    el.setCssProps({
+      "--cnw-note-width": noteWidthCss,
+      "--cnw-code-block-width": codeBlockCss ?? ""
+    });
+  }
+  /**
+   * Writes `--file-line-width` inline onto the leaf's editor view elements
+   * (source and preview), with priority `important`, or clears it when the
+   * value is empty. This is the declaration that drives the visible width.
+   *
+   * The `important` priority restores the 2.4.1 behaviour: an inline
+   * `!important` declaration beats even a theme or snippet that marks
+   * `--file-line-width` `!important` on a selector (inline wins over selectors
+   * in the cascade). `setCssProps` cannot set a priority, so this goes through
+   * `style.setProperty` directly with a dynamic value (not a static literal,
+   * so the `no-static-styles-assignment` rule does not apply).
+   * @param container - The leaf's container element.
+   * @param cssValue - The width value, or "" to clear it.
+   */
+  setFileLineWidthOnViews(container, cssValue) {
+    for (const selector of VIEW_SELECTORS) {
+      const el = container.querySelector(selector);
+      if (!el) {
+        continue;
+      }
+      if (cssValue === "") {
+        el.style.removeProperty("--file-line-width");
+      } else {
+        el.style.setProperty("--file-line-width", cssValue, "important");
+      }
     }
+  }
+  /** Records the outcome of a width apply in the diagnostics log. */
+  recordApply(completed, abortReason) {
+    this.plugin.diagnosticsLog.recordApply({ completed, abortReason });
+  }
+  /**
+   * Schedules a debounced consistency check on the next animation frame. The
+   * check only reads computed styles (never re-applies), so it cannot loop.
+   *
+   * A single shared frame handle is intentional: the sync apply and its rAF
+   * re-apply (and rapid successive applies) all target the same leaf, so the
+   * previous pending check is cancelled and only one check runs per frame,
+   * against the final applied state. That is the state worth verifying.
+   * @param view - The view to check after the browser has laid it out.
+   */
+  scheduleConsistencyCheck(view) {
+    if (this.consistencyRaf) {
+      window.cancelAnimationFrame(this.consistencyRaf);
+    }
+    this.consistencyRaf = window.requestAnimationFrame(() => {
+      this.consistencyRaf = 0;
+      this.checkConsistency(view);
+    });
+  }
+  /**
+   * Compares the `--file-line-width` the plugin set with the `max-width` that
+   * actually computed on the sizer. A divergence (beyond ~1px) means a theme or
+   * snippet is overriding the width; it is logged to the ring buffer for the
+   * diagnostics report. No Notice is shown.
+   * @param view - The view to check.
+   */
+  checkConsistency(view) {
+    const mode = view.getMode();
+    const container = view.containerEl;
+    const viewEl = mode === "preview" ? container.querySelector(".markdown-preview-view") : container.querySelector(".markdown-source-view");
+    const sizer = mode === "preview" ? container.querySelector(".markdown-preview-sizer") : container.querySelector(".cm-sizer");
+    if (!viewEl || !sizer) {
+      return;
+    }
+    const setWidth = window.getComputedStyle(viewEl).getPropertyValue("--file-line-width").trim();
+    const actualWidth = window.getComputedStyle(sizer).maxWidth.trim();
+    const mismatch = pixelsDiffer(setWidth, actualWidth);
+    this.plugin.diagnosticsLog.recordConsistency(mismatch, setWidth || "(unset)", actualWidth || "(unset)");
   }
   /**
    * Updates the custom editor style with a new WidthValue on the active view.
-   * Sets both an inline style and a stylesheet rule for the leaf.
    * Used for user-driven width changes (slider, commands).
    * @param wv - The WidthValue to be applied.
    */
   updateNoteWidthEditorStyle(wv) {
     const view = getActiveMarkdownView(this.app);
-    if (!view) return;
+    if (!view) {
+      this.recordApply(false, "no-view");
+      return;
+    }
     const editorMode = view.getMode();
     const editorDiv = getActiveEditorDiv(this.app, editorMode);
-    if (!editorDiv) return;
+    if (!editorDiv) {
+      this.recordApply(false, "no-editor-element");
+      return;
+    }
     const cssValue = widthValueToCss(wv, editorDiv);
     if (!cssValue) {
       console.error("Something went wrong while changing the note width!", new Error().stack);
+      this.recordApply(false, "no-char-width");
       return;
     }
-    const leafId = this.getLeafId(view);
-    view.containerEl.style.setProperty("--file-line-width", cssValue, "important");
-    this.leafRules.set(leafId, cssValue);
-    this.applyCodeBlockWidth(view, editorDiv, leafId);
-    this.rebuildStylesheet();
+    this.applyWidthToLeaf(view, cssValue, this.computeCodeBlockCss(editorDiv));
+    this.recordApply(true, null);
+    this.scheduleConsistencyCheck(view);
   }
   /**
    * Changes the width of all notes via YAML frontmatter.
@@ -1733,7 +2398,7 @@ var NoteWidthManager = class {
 };
 
 // src/event/eventHandler.ts
-var import_obsidian6 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 var EventHandler = class {
   /**
    * Constructs a new EventHandler instance.
@@ -1748,32 +2413,29 @@ var EventHandler = class {
   layoutChangeSuppressed = false;
   /**
    * Register event handlers related to the plugin.
+   * Handlers registered via `plugin.registerEvent()` are automatically
+   * removed by Obsidian on plugin unload; no manual deregistration needed.
    */
   registerEventHandlers() {
     this.plugin.registerEvent(this.app.workspace.on("resize", this.handleResize));
     this.plugin.registerEvent(this.app.workspace.on("active-leaf-change", this.handleActiveLeafChange));
     this.plugin.registerEvent(this.app.workspace.on("layout-change", this.handleLayoutChange));
-  }
-  /**
-   * Deregister event handlers related to the plugin.
-   */
-  deregisterEventHandlers() {
-    this.app.workspace.off("resize", this.handleResize);
-    this.app.workspace.off("active-leaf-change", this.handleActiveLeafChange);
-    this.app.workspace.off("layout-change", this.handleLayoutChange);
+    this.plugin.registerEvent(this.app.vault.on("rename", this.handleFileRename));
+    this.plugin.registerEvent(this.app.vault.on("delete", this.handleFileDelete));
   }
   /**
    * Handles the resize event of the workspace.
    */
   handleResize = async () => {
+    this.plugin.diagnosticsLog.recordEvent("resize");
     if (this.plugin.settingsManager.getSliderWidth() / window.innerWidth > CONFIG.SLIDER_HIDE_THRESHOLD) {
-      new import_obsidian6.Notice(t("notice.slider_too_large"), 5e3);
+      new import_obsidian7.Notice(t("notice.slider_too_large"), 5e3);
       const slider = this.plugin.uiManager.getSliderElement();
       await this.plugin.settingsManager.saveSettings({
         ...this.plugin.settingsManager.settings,
         sliderWidth: this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth
       });
-      if (slider) slider.style.width = this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth + "px";
+      if (slider) slider.setCssStyles({ width: `${this.plugin.settingsManager.DEFAULT_SETTINGS.sliderWidth}px` });
     }
     this.plugin.noteWidthManager.applyWidthForLeaf();
   };
@@ -1781,7 +2443,8 @@ var EventHandler = class {
    * Handles the active leaf change event.
    */
   handleActiveLeafChange = async (leaf) => {
-    if (this.updateTimeout) clearTimeout(this.updateTimeout);
+    this.plugin.diagnosticsLog.recordEvent("activeLeafChange");
+    if (this.updateTimeout) window.clearTimeout(this.updateTimeout);
     if (isActiveLeafMarkdown(this.app)) {
       this.plugin.statusBarManager.showStatusBarItem();
     } else {
@@ -1789,35 +2452,63 @@ var EventHandler = class {
     }
     if (!leaf) return;
     this.plugin.noteWidthManager.applyWidthForLeaf(leaf);
-    requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
       this.plugin.noteWidthManager.applyWidthForLeaf(leaf);
     });
   };
   /**
-   * Handles the layout-change event.
-   * Suppressed briefly after YAML writes to avoid stale metadataCache reads.
+   * Handles the layout-change event: drops view-only widths for files that are no
+   * longer open in any leaf, then re-applies width for the active leaf (unless a
+   * recent YAML write asked to suppress this cycle to avoid a stale metadataCache read).
    */
   handleLayoutChange = () => {
+    this.plugin.diagnosticsLog.recordEvent("layoutChange");
+    this.plugin.noteWidthManager.cleanupViewOnlyWidths();
     if (this.layoutChangeSuppressed) return;
     this.plugin.noteWidthManager.applyWidthForLeaf();
+    window.requestAnimationFrame(() => {
+      this.plugin.noteWidthManager.applyWidthForLeaf();
+    });
+  };
+  /** Moves per-note storage to the new path so a later note at the old path cannot inherit it. */
+  handleFileRename = async (file, oldPath) => {
+    if (!(file instanceof import_obsidian7.TFile)) return;
+    await this.plugin.settingsManager.renameLocalOverride(oldPath, file.path);
+    this.plugin.noteWidthManager.renameViewOnlyWidth(oldPath, file.path);
+  };
+  /** Drops per-note storage for a deleted file so its path cannot be inherited. */
+  handleFileDelete = async (file) => {
+    if (!(file instanceof import_obsidian7.TFile)) return;
+    await this.plugin.settingsManager.clearLocalOverride(file.path);
+    this.plugin.noteWidthManager.clearViewOnlyWidth(file.path);
   };
   /**
-   * Saves the width value based on the current per-note setting.
-   * If per-note width is enabled, debounces a YAML write.
-   * If disabled, saves as the default width.
+   * Persists a width change from the status bar, according to the current per-note mode.
+   * With per-note width disabled the value becomes the global default.
    * @param wv - The WidthValue to save.
    */
   saveWidth(wv) {
     if (this.plugin.settingsManager.getEnablePerNoteWidth()) {
-      if (this.updateTimeout) clearTimeout(this.updateTimeout);
-      this.updateTimeout = window.setTimeout(async () => {
+      const mode = this.plugin.settingsManager.getPerNoteMode();
+      const file = getActiveMarkdownView(this.app)?.file ?? null;
+      if (mode === "local") {
+        if (file) void this.plugin.settingsManager.setLocalOverride(file.path, wv);
+        return;
+      }
+      if (mode === "view-only") {
+        if (file) this.plugin.noteWidthManager.setViewOnlyWidth(file.path, wv);
+        return;
+      }
+      if (this.updateTimeout) window.clearTimeout(this.updateTimeout);
+      this.updateTimeout = window.setTimeout(() => {
         this.layoutChangeSuppressed = true;
         const yamlKey = this.plugin.settingsManager.getYAMLKey();
         const yamlValue = formatWidthForYaml(wv);
-        await this.plugin.yamlFrontMatterProcessor.setYamlValue(yamlKey, yamlValue);
-        window.setTimeout(() => {
-          this.layoutChangeSuppressed = false;
-        }, 500);
+        void this.plugin.yamlFrontMatterProcessor.setYamlValue(yamlKey, yamlValue).then(() => {
+          window.setTimeout(() => {
+            this.layoutChangeSuppressed = false;
+          }, 500);
+        });
       }, 250);
     } else {
       void this.plugin.settingsManager.saveSettings({
@@ -1828,9 +2519,32 @@ var EventHandler = class {
     }
   }
   /**
-   * Configures the events for the slider element with text input.
+   * Registers the slider's own input listener: applies the width, persists it,
+   * and syncs the optional text display. Independent of the value-display mode,
+   * so the slider works even when the value is hidden.
    * @param slider - The slider HTML element.
-   * @param sliderValueText - The text display associated with the slider.
+   * @param sliderValueText - Optional companion text element (input or span) to keep in sync.
+   */
+  handleSliderInputEvent(slider, sliderValueText) {
+    slider.addEventListener("input", () => {
+      const unit = this.plugin.uiManager.getCurrentUnit();
+      const value = parseInt(slider.value);
+      const wv = { value, unit };
+      this.plugin.noteWidthManager.updateNoteWidthEditorStyle(wv);
+      this.saveWidth(wv);
+      if (sliderValueText?.instanceOf(HTMLInputElement)) {
+        sliderValueText.value = value.toString();
+      } else if (sliderValueText?.instanceOf(HTMLSpanElement)) {
+        sliderValueText.textContent = value.toString();
+      }
+    });
+  }
+  /**
+   * Registers listeners on the editable text input field (clamp on blur/enter,
+   * live-apply on typing). The slider's own input listener is handled by
+   * `handleSliderInputEvent`.
+   * @param slider - The slider HTML element.
+   * @param sliderValueText - The editable text input associated with the slider.
    */
   handleTextInputEvent(slider, sliderValueText) {
     sliderValueText.addEventListener("change", () => {
@@ -1843,7 +2557,7 @@ var EventHandler = class {
         sliderValueText.value = config.max.toString();
       }
     });
-    sliderValueText.addEventListener("input", async () => {
+    sliderValueText.addEventListener("input", () => {
       const unit = this.plugin.uiManager.getCurrentUnit();
       const config = this.plugin.settingsManager.getUnitConfig(unit);
       let enteredValue = parseInt(sliderValueText.value);
@@ -1858,33 +2572,6 @@ var EventHandler = class {
       this.plugin.noteWidthManager.updateNoteWidthEditorStyle(wv);
       this.saveWidth(wv);
       sliderValueText.value = sliderValueText.value.substring(0, config.maxInputLength);
-    });
-    slider.addEventListener("input", async () => {
-      const unit = this.plugin.uiManager.getCurrentUnit();
-      const value = parseInt(slider.value);
-      const wv = { value, unit };
-      this.plugin.noteWidthManager.updateNoteWidthEditorStyle(wv);
-      this.saveWidth(wv);
-      if (sliderValueText instanceof HTMLInputElement) {
-        sliderValueText.value = value.toString();
-      } else if (sliderValueText instanceof HTMLSpanElement) {
-        sliderValueText.textContent = value.toString();
-      }
-    });
-  }
-  /**
-   * Configures the events for text span.
-   * @param slider - The slider HTML element.
-   * @param sliderValueText - The text display associated with the slider.
-   */
-  handleTextSpanEvent(slider, sliderValueText) {
-    slider.addEventListener("input", async () => {
-      const unit = this.plugin.uiManager.getCurrentUnit();
-      const value = parseInt(slider.value);
-      const wv = { value, unit };
-      this.plugin.noteWidthManager.updateNoteWidthEditorStyle(wv);
-      this.saveWidth(wv);
-      sliderValueText.textContent = value.toString();
     });
   }
   /**
@@ -1958,13 +2645,13 @@ var StatusBarManager = class {
    * Appends the wrapper to the status bar.
    */
   appendToStatusBar() {
-    if (!this.wrapper || !this.plugin.settingsManager.getEnableSlider() && !this.plugin.settingsManager.getEnableTextInput()) {
+    if (!this.wrapper || !this.plugin.settingsManager.getEnableSlider() && this.plugin.settingsManager.getStatusBarValueDisplay() === "hidden") {
       this.wrapper = null;
       return;
     }
     this.statusBarItemEl = this.plugin.addStatusBarItem();
     this.statusBarItemEl.appendChild(this.wrapper);
-    this.statusBarItemEl.style.paddingLeft = "0px";
+    this.statusBarItemEl.addClass("cnw-statusbar-item");
     const statusBar = domElementManager.querySelector(classSelector(DOM_IDENTIFIERS.STATUSBAR));
     statusBar?.insertBefore(this.statusBarItemEl, statusBar.firstChild);
   }
@@ -1987,17 +2674,13 @@ var StatusBarManager = class {
    * Displays the status bar item.
    */
   showStatusBarItem() {
-    if (!this.statusBarItemEl)
-      return;
-    this.statusBarItemEl.style.display = "flex";
+    this.statusBarItemEl?.removeClass("cnw-hidden");
   }
   /**
    * Hides the status bar item.
    */
   hideStatusBarItem() {
-    if (!this.statusBarItemEl)
-      return;
-    this.statusBarItemEl.style.display = "none";
+    this.statusBarItemEl?.addClass("cnw-hidden");
   }
 };
 
@@ -2015,7 +2698,7 @@ var WrapperManager = class {
    * Creates a wrapper div to hold all elements added to the status bar.
    */
   createWrapper() {
-    this.wrapper = document.createElement("div");
+    this.wrapper = createDiv();
     this.wrapper.id = DOM_IDENTIFIERS.WRAPPER;
   }
   /**
@@ -2063,21 +2746,21 @@ var UIElementCreator = class {
    */
   createSliderElement() {
     if (!this.plugin.settingsManager.getEnableSlider()) {
-      const slider2 = document.createElement("input");
+      const slider2 = createEl("input");
       slider2.id = DOM_IDENTIFIERS.DUMMY;
       return slider2;
     }
     const unit = this.plugin.settingsManager.getDefaultWidthUnit();
     const unitConfig = this.plugin.settingsManager.getUnitConfig(unit);
     const defaultWidth = this.plugin.settingsManager.getDefaultWidth();
-    const slider = document.createElement("input");
+    const slider = createEl("input");
     slider.id = DOM_IDENTIFIERS.SLIDER;
     slider.type = "range";
     slider.min = unitConfig.min.toString();
     slider.max = unitConfig.max.toString();
     slider.step = unitConfig.step.toString();
     slider.value = defaultWidth.toString();
-    slider.style.width = this.plugin.settingsManager.getSliderWidth() + "px";
+    slider.setCssStyles({ width: `${this.plugin.settingsManager.getSliderWidth()}px` });
     return slider;
   }
   /**
@@ -2085,11 +2768,11 @@ var UIElementCreator = class {
    * @returns The created container element.
    */
   createPillsElement() {
-    const container = document.createElement("div");
+    const container = createDiv();
     container.id = DOM_IDENTIFIERS.PILLS_CONTAINER;
     const presets = this.plugin.settingsManager.getPillsPresets();
     presets.forEach((preset, index) => {
-      const pill = document.createElement("button");
+      const pill = createEl("button");
       pill.id = DOM_IDENTIFIERS.PILL_PREFIX + index;
       pill.type = "button";
       pill.classList.add("custom-note-width-pill");
@@ -2105,10 +2788,10 @@ var UIElementCreator = class {
    * @returns The created select element.
    */
   createUnitSelector() {
-    const select = document.createElement("select");
+    const select = createEl("select");
     select.id = DOM_IDENTIFIERS.UNIT_SELECTOR;
     for (const unit of VALID_UNITS) {
-      const option = document.createElement("option");
+      const option = createEl("option");
       option.value = unit;
       option.textContent = unit;
       select.appendChild(option);
@@ -2128,19 +2811,13 @@ var UIElementCreator = class {
       if (isInput) {
         const unit = this.plugin.settingsManager.getDefaultWidthUnit();
         const unitConfig = this.plugin.settingsManager.getUnitConfig(unit);
-        text = document.createElement("input");
-        text.type = "number";
+        text = createEl("input", { type: "number", cls: "cnw-slider-text-input" });
         text.value = slider.value;
         text.min = unitConfig.min.toString();
         text.max = unitConfig.max.toString();
-        text.style.height = "160%";
-        text.style.width = "50px";
-        text.style.fontSize = "108%";
       } else {
-        text = document.createElement("span");
+        text = createSpan({ cls: "cnw-slider-text-span" });
         text.textContent = slider.value;
-        text.style.fontSize = "102.5%";
-        text.style.marginBottom = "-0.5px";
       }
       text.id = DOM_IDENTIFIERS.SLIDER_VALUE;
     }
@@ -2153,19 +2830,19 @@ var UIElementCreator = class {
    * @returns The created HTMLElement or null.
    */
   createAndConfigureText(slider, widthValue) {
+    const display = this.plugin.settingsManager.getStatusBarValueDisplay();
+    const editable = display === "editable";
     let sliderValueText = null;
-    if (slider && this.plugin.settingsManager.getEnableTextInput()) {
-      sliderValueText = this.createTextInput(slider, this.plugin.settingsManager.getEnableTextInput());
-      if (sliderValueText) {
+    if (slider) {
+      if (display !== "hidden") {
+        sliderValueText = this.createTextInput(slider, editable);
+      }
+      this.plugin.eventHandler.handleSliderInputEvent(slider, sliderValueText);
+      if (sliderValueText && editable) {
         this.plugin.eventHandler.handleTextInputEvent(slider, sliderValueText);
       }
-    } else if (slider) {
-      sliderValueText = this.createTextInput(slider, this.plugin.settingsManager.getEnableTextInput());
-      if (sliderValueText) {
-        this.plugin.eventHandler.handleTextSpanEvent(slider, sliderValueText);
-      }
-    } else if (this.plugin.settingsManager.getEnableTextInput()) {
-      sliderValueText = this.createTextInput(null, this.plugin.settingsManager.getEnableTextInput());
+    } else if (editable) {
+      sliderValueText = this.createTextInput(null, true);
       if (sliderValueText && widthValue) {
         sliderValueText.value = widthValue;
       }
@@ -2190,16 +2867,17 @@ var UIElementCreator = class {
     } else if (usePills) {
       pills = this.createPillsElement();
     }
-    if (this.plugin.settingsManager.getEnableTextInput() && !slider && !usePills) {
+    if (!slider && !usePills && this.plugin.settingsManager.getStatusBarValueDisplay() === "editable") {
       const textUnit = this.plugin.settingsManager.getDefaultWidthUnit();
       const textUnitConfig = this.plugin.settingsManager.getUnitConfig(textUnit);
-      const dummySlider = document.createElement("input");
+      const dummySlider = createEl("input");
       dummySlider.value = this.plugin.settingsManager.getDefaultWidth().toString();
       dummySlider.min = textUnitConfig.min.toString();
       dummySlider.max = textUnitConfig.max.toString();
       sliderValueText = this.createAndConfigureText(dummySlider);
     }
-    const unitSelector = usePills ? null : this.createUnitSelector();
+    const showUnitSelector = !usePills && this.plugin.settingsManager.getEnableStatusBarUnitSelector();
+    const unitSelector = showUnitSelector ? this.createUnitSelector() : null;
     if (unitSelector) {
       this.plugin.eventHandler.handleUnitSelectorEvent(unitSelector);
     }
@@ -2367,11 +3045,585 @@ var UIManager = class {
       unit: defaultUnit
     }, unitConfig);
     this.plugin.noteWidthManager.updateNoteWidthEditorStyle(defaultWv);
+    this.plugin.noteWidthManager.applyWidthForLeaf();
+  }
+};
+
+// src/diagnostics/diagnosticsLog.ts
+var MAX_MESSAGE_LENGTH = 160;
+function sanitizeText(text) {
+  let out = text;
+  out = out.replace(/(?:app|file|https?):\/\/\S+/gi, "<path>");
+  out = out.replace(/\\\\[^\s"'<>]+/g, "<path>");
+  out = out.replace(/[A-Za-z]:[\\/][^\s"'<>]*/g, "<path>");
+  out = out.replace(/"[^"]*"/g, "<path>").replace(/'[^']*'/g, "<path>");
+  out = out.replace(/\S*\/\S*/g, "<path>");
+  out = out.replace(/[\w-]+\.[A-Za-z][A-Za-z0-9]{1,7}(?![\w])/g, "<path>");
+  if (out.length > MAX_MESSAGE_LENGTH) {
+    out = out.slice(0, MAX_MESSAGE_LENGTH);
+  }
+  return out;
+}
+var DiagnosticsLog = class _DiagnosticsLog {
+  /** Keep the last N messages; older ones are dropped. */
+  static MAX_ENTRIES = 50;
+  entries = [];
+  counters = {
+    events: { activeLeafChange: 0, layoutChange: 0, resize: 0 },
+    applyCalls: 0,
+    lastApply: null,
+    consistencyChecks: 0,
+    consistencyMismatches: 0
+  };
+  /** Signature of the last logged consistency mismatch, to avoid flooding the buffer. */
+  lastMismatchSignature = null;
+  /**
+   * Appends a message to the ring buffer, trimming the oldest entries once
+   * the cap is reached.
+   * @param level - Severity of the message.
+   * @param message - Human-readable, path-free message.
+   */
+  log(level, message) {
+    this.entries.push({ time: (/* @__PURE__ */ new Date()).toISOString(), level, message: sanitizeText(message) });
+    if (this.entries.length > _DiagnosticsLog.MAX_ENTRIES) {
+      this.entries.splice(0, this.entries.length - _DiagnosticsLog.MAX_ENTRIES);
+    }
+  }
+  /** Increments the counter for a workspace event. */
+  recordEvent(kind) {
+    this.counters.events[kind]++;
+  }
+  /**
+   * Records the outcome of a width apply. Successful applies only bump the
+   * counter; aborts additionally get a debug entry so the reason survives in
+   * the report without flooding the buffer on every event.
+   * @param result - The apply outcome.
+   */
+  recordApply(result) {
+    this.counters.applyCalls++;
+    this.counters.lastApply = result;
+    if (!result.completed && result.abortReason) {
+      this.log("debug", `width apply aborted: ${result.abortReason}`);
+    }
+  }
+  /**
+   * Records a consistency check between the width the plugin set and the width
+   * actually computed on the sizer. A new mismatch is logged once (as warn);
+   * repeated identical mismatches only bump the counter.
+   * @param mismatch - Whether the computed width diverged from the set value.
+   * @param setWidth - The width the plugin applied (computed --file-line-width).
+   * @param actualWidth - The width actually in effect (computed max-width).
+   */
+  recordConsistency(mismatch, setWidth, actualWidth) {
+    this.counters.consistencyChecks++;
+    if (!mismatch) {
+      this.lastMismatchSignature = null;
+      return;
+    }
+    this.counters.consistencyMismatches++;
+    const signature = `${setWidth}|${actualWidth}`;
+    if (signature !== this.lastMismatchSignature) {
+      this.lastMismatchSignature = signature;
+      this.log("warn", `width mismatch: set ${setWidth}, computed max-width ${actualWidth} (a theme or snippet is likely overriding it)`);
+    }
+  }
+  /** Returns a copy of the current ring-buffer entries. */
+  getEntries() {
+    return [...this.entries];
+  }
+  /** Returns a deep copy of the current runtime counters. */
+  getCounters() {
+    return {
+      events: { ...this.counters.events },
+      applyCalls: this.counters.applyCalls,
+      lastApply: this.counters.lastApply ? { ...this.counters.lastApply } : null,
+      consistencyChecks: this.counters.consistencyChecks,
+      consistencyMismatches: this.counters.consistencyMismatches
+    };
+  }
+};
+
+// src/diagnostics/diagnosticsManager.ts
+var import_obsidian8 = require("obsidian");
+var CONFLICT_HINT = /width|readable|line.?length/i;
+var MAX_WINNING_RULES = 30;
+var DiagnosticsManager = class {
+  /**
+   * @param app - The Obsidian application instance.
+   * @param plugin - Reference to the CustomNoteWidth plugin.
+   * @param log - Shared ring-buffer log and runtime counters.
+   */
+  constructor(app, plugin, log) {
+    this.app = app;
+    this.plugin = plugin;
+    this.log = log;
+  }
+  /**
+   * Creates the report, writes it, copies it to the clipboard, reveals it and
+   * notifies the user. Any failure surfaces as a Notice plus a console error;
+   * nothing here throws to the caller.
+   */
+  async createReportAndReveal() {
+    try {
+      const dir = this.plugin.manifest.dir;
+      if (!dir) {
+        throw new Error("plugin manifest.dir is not set");
+      }
+      const report = await this.buildReport();
+      const json = JSON.stringify(report, null, 2);
+      const relPath = (0, import_obsidian8.normalizePath)(`${dir}/${DIAGNOSTICS_FILE_NAME}`);
+      await this.app.vault.adapter.write(relPath, json);
+      await this.copyToClipboard(json);
+      this.revealReport(relPath);
+      new import_obsidian8.Notice(t("notice.diagnostics_created"), 1e4);
+    } catch (error) {
+      console.error("Custom Note Width: failed to create diagnostics report", error);
+      new import_obsidian8.Notice(t("notice.diagnostics_failed"), 1e4);
+    }
+  }
+  /**
+   * Gathers the full report. Async because the plugin-file hashes are read
+   * and digested from disk.
+   * @returns The report object, ready to be serialised.
+   */
+  async buildReport() {
+    const environment = this.collectEnvironment();
+    const obsidianSettings = this.collectObsidianSettings();
+    const appearance = this.collectAppearance();
+    const otherPlugins = this.collectOtherPlugins();
+    const pluginSettings = this.collectPluginSettings();
+    const pluginFiles = await this.collectPluginFiles();
+    const styles = this.collectStyles();
+    const activeNote = this.collectActiveNote();
+    const winningCssRules = this.collectWinningRules();
+    const runtime = this.collectRuntime();
+    const log = this.log.getEntries();
+    return {
+      schema: { reportVersion: 3, generatedAt: (/* @__PURE__ */ new Date()).toISOString() },
+      environment,
+      obsidianSettings,
+      appearance,
+      otherPlugins,
+      pluginSettings,
+      pluginFiles,
+      styles,
+      activeNote,
+      winningCssRules,
+      runtime,
+      log
+    };
+  }
+  /** Environment: versions, platform, viewport metrics. No OS detection via navigator. */
+  collectEnvironment() {
+    const proc = this.readProcessInfo();
+    return {
+      pluginVersion: this.plugin.manifest.version,
+      obsidianVersion: import_obsidian8.apiVersion,
+      electronVersion: proc.electron,
+      chromeVersion: proc.chrome,
+      nodeVersion: proc.node,
+      platform: this.platformName(),
+      osVersion: proc.osVersion,
+      uiLanguage: this.readUiLanguage(),
+      devicePixelRatio: window.devicePixelRatio,
+      windowInnerWidth: window.innerWidth,
+      editorWidth: this.activeEditorWidth()
+    };
+  }
+  /** Obsidian editor settings that decide whether the width can apply at all. */
+  collectObsidianSettings() {
+    const vault = this.app.vault;
+    const getConfig = (key) => {
+      try {
+        return vault.getConfig?.(key);
+      } catch {
+        return null;
+      }
+    };
+    return {
+      readableLineLength: getConfig("readableLineLength") ?? null,
+      defaultViewMode: getConfig("defaultViewMode") ?? null,
+      livePreview: getConfig("livePreview") ?? null,
+      baseFontSize: getConfig("baseFontSize") ?? null
+    };
+  }
+  /** Active theme (name + version) and the names of enabled CSS snippets. */
+  collectAppearance() {
+    const customCss = this.app.customCss;
+    const themeName = customCss?.theme ?? "";
+    return {
+      theme: themeName === "" ? "default" : themeName,
+      themeVersion: themeName ? customCss?.themes?.[themeName]?.version ?? null : null,
+      enabledSnippets: customCss?.enabledSnippets ? [...customCss.enabledSnippets] : []
+    };
+  }
+  /**
+   * Other enabled community plugins (id + version), with a flag for those whose
+   * id/name suggests they also control line width. Also reports loaded vs
+   * enabled counts, which together indicate whether community plugins are in
+   * restricted mode (a report can only be generated while this plugin runs, so
+   * that is effectively never the case here).
+   */
+  collectOtherPlugins() {
+    const plugins = this.app.plugins;
+    const manifests = plugins?.manifests ?? {};
+    const enabled = plugins?.enabledPlugins ?? /* @__PURE__ */ new Set();
+    const loadedCount = plugins?.plugins ? Object.keys(plugins.plugins).length : 0;
+    const active = [];
+    for (const id of enabled) {
+      if (id === this.plugin.manifest.id) {
+        continue;
+      }
+      const manifest = manifests[id];
+      const name = manifest?.name ?? id;
+      active.push({
+        id,
+        version: manifest?.version ?? null,
+        conflictCandidate: CONFLICT_HINT.test(`${id} ${name}`)
+      });
+    }
+    return {
+      enabledCount: enabled.size,
+      loadedCount,
+      active
+    };
+  }
+  /** The plugin's own settings, with local overrides reduced to a count (keys are paths). */
+  collectPluginSettings() {
+    const settings = this.plugin.settingsManager.settings;
+    const localOverridesCount = Object.keys(settings.localOverrides ?? {}).length;
+    const { localOverrides: _localOverrides, ...rest } = settings;
+    return { ...rest, localOverridesCount };
+  }
+  /** Size and SHA-256 of the shipped plugin files, to catch stale or missing deployments. */
+  async collectPluginFiles() {
+    const dir = this.plugin.manifest.dir;
+    const names = ["main.js", "manifest.json", "styles.css"];
+    const out = [];
+    if (!dir) {
+      return out;
+    }
+    for (const name of names) {
+      const path = (0, import_obsidian8.normalizePath)(`${dir}/${name}`);
+      try {
+        if (!await this.app.vault.adapter.exists(path)) {
+          out.push({ name, present: false, bytes: null, sha256: null });
+          continue;
+        }
+        const buffer = await this.app.vault.adapter.readBinary(path);
+        out.push({ name, present: true, bytes: buffer.byteLength, sha256: await this.sha256(buffer) });
+      } catch {
+        out.push({ name, present: false, bytes: null, sha256: null });
+      }
+    }
+    return out;
+  }
+  /**
+   * Whether styles.css is loaded (via its `--cnw-styles-loaded` sentinel) and
+   * which version it reports (`--cnw-styles-version`), so a stale copy (an old
+   * styles.css shipped next to a newer main.js) can be detected.
+   */
+  collectStyles() {
+    const computed = window.getComputedStyle(document.body);
+    const loaded = computed.getPropertyValue("--cnw-styles-loaded").trim() === "1";
+    const version = computed.getPropertyValue("--cnw-styles-version").trim().replace(/^["']|["']$/g, "") || null;
+    return { loaded, version, versionMatches: version !== null && version === this.plugin.manifest.version };
+  }
+  /**
+   * State of the active note (never its name): resolved width and its source,
+   * the inline variables the plugin set, and the width actually in effect.
+   */
+  collectActiveNote() {
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView);
+    if (!view || !view.file) {
+      return null;
+    }
+    const mode = view.getMode();
+    const container = view.containerEl;
+    const viewEl = mode === "preview" ? container.querySelector(".markdown-preview-view") : container.querySelector(".markdown-source-view");
+    const sizer = mode === "preview" ? container.querySelector(".markdown-preview-sizer") : container.querySelector(".cm-sizer");
+    const editorDiv = mode === "preview" ? container.querySelector(".markdown-preview-view") : container.querySelector(".cm-scroller");
+    const wv = this.plugin.noteWidthManager.resolveWidthForFile(view.file);
+    const desiredCss = editorDiv ? widthValueToCss(wv, editorDiv) : null;
+    const computedFileLineWidth = viewEl ? window.getComputedStyle(viewEl).getPropertyValue("--file-line-width").trim() : null;
+    const sizerMaxWidth = sizer ? window.getComputedStyle(sizer).maxWidth : null;
+    return {
+      viewMode: mode,
+      widthSource: this.plugin.noteWidthManager.getWidthSource(view.file),
+      desiredValue: wv.value,
+      desiredUnit: wv.unit,
+      desiredCss,
+      // The note's own raw width value (only the width, never other frontmatter).
+      rawFrontmatterWidth: this.readRawFrontmatterWidth(view.file),
+      dataCnwIdPresent: container.hasAttribute("data-cnw-id"),
+      cnwNoteWidthInline: container.style.getPropertyValue("--cnw-note-width") || null,
+      fileLineWidthInline: viewEl?.style.getPropertyValue("--file-line-width") || null,
+      fileLineWidthInlineImportant: viewEl ? viewEl.style.getPropertyPriority("--file-line-width") === "important" : false,
+      computedFileLineWidth: computedFileLineWidth || null,
+      computedSizerMaxWidth: sizerMaxWidth,
+      mismatch: pixelsDiffer(computedFileLineWidth, sizerMaxWidth)
+    };
+  }
+  /**
+   * The note's raw width value from frontmatter, but only when it actually looks
+   * like a width (a number, optionally with px/%/ch). Any other string is
+   * replaced with a fixed marker so arbitrary frontmatter text can never be
+   * echoed into the report. Absent value returns null.
+   */
+  readRawFrontmatterWidth(file) {
+    const yamlKey = this.plugin.settingsManager.getYAMLKey();
+    const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
+    const raw = frontmatter?.[yamlKey];
+    if (raw === void 0 || raw === null) {
+      return null;
+    }
+    if (typeof raw === "number") {
+      return raw;
+    }
+    if (typeof raw === "string" && /^\s*-?\d+(?:\.\d+)?\s*(?:px|%|ch)?\s*$/.test(raw)) {
+      return raw.trim();
+    }
+    return "<invalid-width-value>";
+  }
+  /**
+   * CSS rules from every readable stylesheet that set `max-width` on the active
+   * sizer or `--file-line-width` on the active view, with `!important` flags and
+   * their source element. This is the key signal for issue #14: it shows which
+   * rule (app, theme, snippet or another plugin) is actually winning.
+   */
+  collectWinningRules() {
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView);
+    if (!view) {
+      return [];
+    }
+    const mode = view.getMode();
+    const container = view.containerEl;
+    const viewEl = mode === "preview" ? container.querySelector(".markdown-preview-view") : container.querySelector(".markdown-source-view");
+    const sizer = mode === "preview" ? container.querySelector(".markdown-preview-sizer") : container.querySelector(".cm-sizer");
+    const results = [];
+    for (const sheet of Array.from(document.styleSheets)) {
+      let rules = null;
+      try {
+        rules = sheet.cssRules;
+      } catch {
+        continue;
+      }
+      if (!rules) {
+        continue;
+      }
+      this.walkRules(rules, sheet, sizer, viewEl, results);
+      if (results.length >= MAX_WINNING_RULES) {
+        break;
+      }
+    }
+    return results;
+  }
+  /** Recursively walks a rule list (following @media/@supports) collecting matches. */
+  walkRules(rules, sheet, sizer, viewEl, out) {
+    for (const rule of Array.from(rules)) {
+      if (out.length >= MAX_WINNING_RULES) {
+        return;
+      }
+      if (rule instanceof CSSStyleRule) {
+        this.matchStyleRule(rule, sheet, sizer, viewEl, out);
+      } else if (rule instanceof CSSMediaRule || rule instanceof CSSSupportsRule) {
+        this.walkRules(rule.cssRules, sheet, sizer, viewEl, out);
+      }
+    }
+  }
+  /** Records a match when a style rule sets max-width on the sizer or --file-line-width on the view. */
+  matchStyleRule(rule, sheet, sizer, viewEl, out) {
+    const maxWidth = rule.style.getPropertyValue("max-width");
+    const fileLineWidth = rule.style.getPropertyValue("--file-line-width");
+    if (maxWidth === "" && fileLineWidth === "") {
+      return;
+    }
+    const origin = this.classifyOrigin(sheet);
+    try {
+      if (maxWidth !== "" && sizer && sizer.matches(rule.selectorText)) {
+        out.push({
+          target: "sizer-max-width",
+          selector: rule.selectorText,
+          property: "max-width",
+          value: maxWidth,
+          important: rule.style.getPropertyPriority("max-width") === "important",
+          origin
+        });
+      }
+      if (fileLineWidth !== "" && viewEl && viewEl.matches(rule.selectorText)) {
+        out.push({
+          target: "view-file-line-width",
+          selector: rule.selectorText,
+          property: "--file-line-width",
+          value: fileLineWidth,
+          important: rule.style.getPropertyPriority("--file-line-width") === "important",
+          origin
+        });
+      }
+    } catch {
+    }
+  }
+  /**
+   * Classifies where a stylesheet comes from, without ever exposing a raw path
+   * (which could contain the vault location). Derived from the stylesheet href
+   * or its owning element.
+   * @param sheet - The stylesheet to classify.
+   * @returns A safe origin label such as 'app', 'theme', 'snippet' or 'plugin:<id>'.
+   */
+  classifyOrigin(sheet) {
+    const href = sheet.href;
+    if (href) {
+      const pluginMatch = href.match(/\/plugins\/([^/?]+)/);
+      if (pluginMatch) return `plugin:${this.safeName(pluginMatch[1])}`;
+      const snippetMatch = href.match(/\/snippets\/([^/?]+)/);
+      if (snippetMatch) return `snippet:${this.safeName(snippetMatch[1])}`;
+      const themeMatch = href.match(/\/themes\/([^/?]+)/);
+      if (themeMatch) return `theme:${this.safeName(themeMatch[1])}`;
+      if (href.includes("app.css") || href.includes("obsidian.md")) return "app";
+      return "external";
+    }
+    const el = sheet.ownerNode instanceof HTMLElement ? sheet.ownerNode : null;
+    if (!el) {
+      return "unknown";
+    }
+    if (el.id) {
+      return `style#${el.id}`;
+    }
+    return "theme-or-snippet";
+  }
+  /** Reduces a path or name to a safe base name (no directory components, no query). */
+  safeName(value) {
+    let name = value;
+    try {
+      name = decodeURIComponent(name);
+    } catch {
+    }
+    name = name.split("?")[0].replace(/\\/g, "/");
+    return name.split("/").pop() || name;
+  }
+  /** Runtime counters plus open-leaf and popout-window counts. */
+  collectRuntime() {
+    return {
+      ...this.log.getCounters(),
+      openMarkdownLeaves: this.app.workspace.getLeavesOfType("markdown").length,
+      popoutWindows: this.countPopoutWindows()
+    };
+  }
+  /**
+   * Records an uncaught error or promise rejection whose stack points at this
+   * plugin. Only the error type and a message are stored, and the ring buffer
+   * sanitises every message before keeping it, so no path or note name survives.
+   * The stack is used solely to decide relevance and is never stored.
+   * @param kind - Which global event produced this.
+   * @param errorName - The error class/type (e.g. "TypeError").
+   * @param message - The error message (sanitised on store).
+   * @param stack - The stack trace, used only to test plugin relevance.
+   * @param filename - Optional source file, also used only for the relevance test.
+   */
+  captureError(kind, errorName, message, stack, filename) {
+    const haystack = `${stack ?? ""} ${filename ?? ""} ${message}`;
+    if (!haystack.includes("custom-note-width")) {
+      return;
+    }
+    this.log.log("error", `uncaught ${kind} [${errorName}]: ${message}`);
+  }
+  /** Counts distinct popout windows by their owning document. */
+  countPopoutWindows() {
+    const docs = /* @__PURE__ */ new Set();
+    try {
+      this.app.workspace.iterateAllLeaves((leaf) => {
+        const el = leaf.view.containerEl;
+        const doc = el?.ownerDocument;
+        if (doc && doc !== document) {
+          docs.add(doc);
+        }
+      });
+    } catch {
+    }
+    return docs.size;
+  }
+  /** Copies text to the clipboard, tolerating environments where it is unavailable. */
+  async copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (error) {
+      console.warn("Custom Note Width: clipboard write failed", error);
+    }
+  }
+  /**
+   * Reveals the written report in the OS file manager. Prefers `showInFolder`
+   * (highlights the file in its folder); falls back to `openWithDefaultApp`.
+   * @param relPath - Vault-relative path to the report file.
+   */
+  revealReport(relPath) {
+    const internal = this.app;
+    if (typeof internal.showInFolder === "function") {
+      internal.showInFolder(relPath);
+      return;
+    }
+    if (typeof internal.openWithDefaultApp === "function") {
+      internal.openWithDefaultApp(relPath);
+    }
+  }
+  /** SHA-256 of a buffer as a lowercase hex string, via the Web Crypto API. */
+  async sha256(buffer) {
+    const digest = await crypto.subtle.digest("SHA-256", buffer);
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  /** 'windows' | 'macos' | 'linux' | 'unknown', via the Platform API (not navigator). */
+  platformName() {
+    if (import_obsidian8.Platform.isWin) return "windows";
+    if (import_obsidian8.Platform.isMacOS) return "macos";
+    if (import_obsidian8.Platform.isLinux) return "linux";
+    return "unknown";
+  }
+  /** Electron/Chrome/Node versions and OS version from the `process` global (desktop-only plugin). */
+  readProcessInfo() {
+    const empty = { electron: null, chrome: null, node: null, osVersion: null };
+    try {
+      if (typeof process === "undefined" || !process.versions) {
+        return empty;
+      }
+      const proc = process;
+      let osVersion = null;
+      try {
+        osVersion = proc.getSystemVersion?.() ?? proc.platform ?? null;
+      } catch {
+        osVersion = null;
+      }
+      return {
+        electron: process.versions.electron ?? null,
+        chrome: process.versions.chrome ?? null,
+        node: process.versions.node ?? null,
+        osVersion
+      };
+    } catch {
+      return empty;
+    }
+  }
+  /** Obsidian's UI language via the bundled moment locale (no localStorage access). */
+  readUiLanguage() {
+    try {
+      const moment = window.moment;
+      return moment?.locale?.() ?? null;
+    } catch {
+      return null;
+    }
+  }
+  /** Client width of the active editor element, for the width calculation context. */
+  activeEditorWidth() {
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView);
+    if (!view) {
+      return null;
+    }
+    const mode = view.getMode();
+    const el = mode === "preview" ? view.containerEl.querySelector(".markdown-preview-view") : view.containerEl.querySelector(".cm-scroller");
+    return el ? el.clientWidth : null;
   }
 };
 
 // src/main.ts
-var CustomNoteWidth = class extends import_obsidian7.Plugin {
+var CustomNoteWidth = class extends import_obsidian9.Plugin {
   settingsManager;
   noteWidthManager;
   eventHandler;
@@ -2382,6 +3634,12 @@ var CustomNoteWidth = class extends import_obsidian7.Plugin {
   settingsTab;
   uiManager;
   yamlFrontMatterProcessor;
+  diagnosticsLog;
+  diagnostics;
+  /** Pending startup re-apply frame, cancelled on unload (0 = none). */
+  startupRaf = 0;
+  /** Set in onunload so a late onLayoutReady/rAF callback cannot re-apply after destroy. */
+  unloaded = false;
   /**
    * This function is called when the plugin is loaded.
    * It initializes various managers, handlers, and UI elements.
@@ -2390,6 +3648,7 @@ var CustomNoteWidth = class extends import_obsidian7.Plugin {
   async onload() {
     this.settingsManager = new SettingsManager(this);
     await this.settingsManager.loadSettings();
+    this.diagnosticsLog = new DiagnosticsLog();
     this.settingsTab = new CustomNoteWidthSettingTab(this.app, this);
     this.addSettingTab(this.settingsTab);
     this.wrapperManager = new WrapperManager();
@@ -2399,25 +3658,54 @@ var CustomNoteWidth = class extends import_obsidian7.Plugin {
     this.eventHandler = new EventHandler(this.app, this);
     this.uiManager = new UIManager(this);
     this.uiElementCreator = new UIElementCreator(this);
+    this.diagnostics = new DiagnosticsManager(this.app, this, this.diagnosticsLog);
+    this.registerDomEvent(window, "error", (evt) => {
+      const errorName = evt.error instanceof Error ? evt.error.name : "Error";
+      const stack = evt.error instanceof Error ? evt.error.stack : void 0;
+      this.diagnostics.captureError("error", errorName, evt.message, stack, evt.filename);
+    });
+    this.registerDomEvent(window, "unhandledrejection", (evt) => {
+      const reason = evt.reason;
+      let errorName = "UnhandledRejection";
+      let message = "non-error rejection";
+      let stack;
+      if (reason instanceof Error) {
+        errorName = reason.name;
+        message = reason.message;
+        stack = reason.stack;
+      } else if (typeof reason === "string") {
+        message = reason;
+      }
+      this.diagnostics.captureError("unhandledrejection", errorName, message, stack);
+    });
     this.commandsManager = new CommandsManager(this);
     this.eventHandler.registerEventHandlers();
-    const defaultWv = {
-      value: this.settingsManager.getDefaultWidth(),
-      unit: this.settingsManager.getDefaultWidthUnit()
-    };
-    this.noteWidthManager.updateNoteWidthEditorStyle(defaultWv);
-    console.log(getLoadedMessage(this.manifest.version));
+    this.app.workspace.onLayoutReady(() => {
+      if (this.unloaded) return;
+      this.noteWidthManager.applyWidthForLeaf();
+      this.startupRaf = window.requestAnimationFrame(() => {
+        this.startupRaf = 0;
+        if (this.unloaded) return;
+        this.noteWidthManager.applyWidthForLeaf();
+      });
+    });
+    console.debug(getLoadedMessage(this.manifest.version));
   }
   /**
    * This function is called when the plugin is unloaded.
    * It handles the cleanup of various components.
-   * @returns {Promise<void>} A promise that resolves when the unloading process is completed.
+   * Event handlers registered via `plugin.registerEvent()` are removed
+   * automatically by Obsidian; no manual deregistration needed.
    */
-  async onunload() {
+  onunload() {
+    this.unloaded = true;
+    if (this.startupRaf) {
+      window.cancelAnimationFrame(this.startupRaf);
+      this.startupRaf = 0;
+    }
     this.wrapperManager.removeWrapper();
     this.noteWidthManager.destroy();
-    this.eventHandler.deregisterEventHandlers();
-    console.log(getUnloadedMessage(this.manifest.version));
+    console.debug(getUnloadedMessage(this.manifest.version));
   }
 };
 

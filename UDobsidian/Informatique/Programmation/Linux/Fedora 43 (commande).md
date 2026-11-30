@@ -1,6 +1,6 @@
 # Fedora 43 (commande)
 
-#terminal #commande #Linux #fedora
+#terminal #commande #linux #fedora
 
 Princpale commande de terminal de Fedora 43
 

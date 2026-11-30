@@ -1,0 +1,122 @@
+.sourcedown-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 16px 0;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.sourcedown-selector button {
+  width: 100%;
+  box-shadow: none;
+}
+
+.sourcedown-selector button[aria-pressed="true"] {
+  color: var(--text-normal);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+
+.sourcedown-panel {
+  padding: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.sourcedown-url {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.sourcedown-url input,
+.sourcedown-url button {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .sourcedown-url {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .sourcedown-url button {
+    width: auto;
+  }
+}
+
+.sourcedown-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sourcedown-field label {
+  font-weight: var(--font-semibold);
+}
+
+.sourcedown-field input,
+.sourcedown-name {
+  width: 100%;
+}
+
+.sourcedown-field input[type="file"] {
+  padding: 6px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.sourcedown-destination {
+  display: block;
+  margin: 12px 0;
+  color: var(--text-muted);
+}
+
+.sourcedown-error {
+  display: block;
+  min-height: 1.5em;
+  margin: 6px 0;
+  color: var(--text-error);
+}
+
+.sourcedown-status {
+  padding: 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.sourcedown-status.is-ready {
+  border-color: var(--color-green);
+}
+
+.sourcedown-status.needs-setup {
+  border-color: var(--color-orange);
+  background: color-mix(in srgb, var(--color-orange) 8%, transparent);
+}
+
+.sourcedown-install {
+  margin: 12px 0 20px;
+  padding: 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.sourcedown-install.has-changes {
+  border-color: var(--color-orange);
+}
+
+.sourcedown-advanced {
+  margin-top: 24px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.sourcedown-advanced summary {
+  padding: 16px 0;
+  color: var(--text-muted);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}

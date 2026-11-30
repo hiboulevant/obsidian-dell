@@ -498,6 +498,35 @@ You will need to update your Obsidian to use this plugin or contact the plugin d
 [[04-04-2026]] 14:22 Lmario Checking for beta theme updates COMPLETED
 [[04-04-2026]] 14:33 Lmario Checking for plugin updates STARTED
 [[04-04-2026]] 14:33 Lmario Checking for plugin updates COMPLETED
+[[22-04-2026]] 18:48 MOBILE Checking for beta theme updates STARTED
+[[22-04-2026]] 18:48 MOBILE Checking for beta theme updates COMPLETED
+[[30-04-2026]] 14:54 MOBILE Checking for beta theme updates STARTED
+[[30-04-2026]] 14:54 MOBILE Checking for beta theme updates COMPLETED
+[[21-05-2026]] 19:31 MOBILE Checking for plugin updates STARTED
+[[21-05-2026]] 19:32 MOBILE custom-sidebar-icons Plugin has been updated from version 2.0.2 to 2.0.5. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.0.5)
+[[21-05-2026]] 19:32 MOBILE Checking for plugin updates COMPLETED
+[[21-05-2026]] 19:32 MOBILE Checking for beta theme updates STARTED
+[[21-05-2026]] 19:32 MOBILE Checking for beta theme updates COMPLETED
+[[02-07-2026]] 22:17 MOBILE Checking for plugin updates STARTED
+[[02-07-2026]] 22:18 MOBILE Checking for beta theme updates STARTED
+[[02-07-2026]] 22:18 MOBILE Checking for beta theme updates COMPLETED
+[[02-07-2026]] 22:19 MOBILE custom-sidebar-icons Plugin has been updated from version 2.0.5 to 2.1.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.1.0)
+[[02-07-2026]] 22:19 MOBILE Checking for plugin updates COMPLETED
+[[03-07-2026]] 03:57 MOBILE Checking for plugin updates STARTED
+[[03-07-2026]] 03:58 MOBILE custom-sidebar-icons Plugin has been updated from version 2.0.5 to 2.1.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.1.0)
+[[03-07-2026]] 03:58 MOBILE Checking for plugin updates COMPLETED
+[[03-07-2026]] 03:58 MOBILE Checking for beta theme updates STARTED
+[[03-07-2026]] 03:58 MOBILE Checking for beta theme updates COMPLETED
+[[09-07-2026]] 09:17 MOBILE Checking for plugin updates STARTED
+[[09-07-2026]] 09:17 MOBILE Checking for plugin updates COMPLETED
+[[09-07-2026]] 09:18 MOBILE Checking for beta theme updates STARTED
+[[09-07-2026]] 09:18 MOBILE Checking for beta theme updates COMPLETED
+[[09-07-2026]] 10:28 MOBILE Checking for plugin updates STARTED
+[[09-07-2026]] 10:28 MOBILE Checking for plugin updates COMPLETED
+[[15-07-2026]] 21:24 MOBILE Checking for plugin updates STARTED
+[[15-07-2026]] 21:24 MOBILE Checking for plugin updates COMPLETED
+[[15-07-2026]] 21:25 MOBILE Checking for beta theme updates STARTED
+[[15-07-2026]] 21:25 MOBILE Checking for beta theme updates COMPLETED
 [[04-04-2026]] 14:34 Lmario Checking for beta theme updates STARTED
 [[04-04-2026]] 14:34 Lmario Checking for beta theme updates COMPLETED
 [[04-04-2026]] 14:41 Lmario Checking for plugin updates STARTED
@@ -664,3 +693,439 @@ You will need to update your Obsidian to use this plugin or contact the plugin d
 [[13-06-2026]] 20:12 mario-brisson-24-b109 Checking for plugin updates COMPLETED
 [[13-06-2026]] 20:13 mario-brisson-24-b109 Checking for beta theme updates STARTED
 [[13-06-2026]] 20:13 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[02-07-2026]] 21:56 Lmario Checking for plugin updates STARTED
+[[02-07-2026]] 21:57 Lmario Checking for beta theme updates STARTED
+[[02-07-2026]] 21:57 Lmario Checking for beta theme updates COMPLETED
+[[02-07-2026]] 21:57 Lmario custom-sidebar-icons Plugin has been updated from version 2.0.5 to 2.1.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.1.0)
+[[02-07-2026]] 21:57 Lmario Checking for plugin updates COMPLETED
+[[08-07-2026]] 13:34 Lmario Checking for plugin updates STARTED
+[[08-07-2026]] 13:34 Lmario Checking for plugin updates COMPLETED
+[[08-07-2026]] 13:35 Lmario Checking for beta theme updates STARTED
+[[08-07-2026]] 13:35 Lmario Checking for beta theme updates COMPLETED
+[[26-07-2026]] 08:40 Lmario Checking for plugin updates STARTED
+[[26-07-2026]] 08:41 Lmario Checking for beta theme updates STARTED
+[[26-07-2026]] 08:42 Lmario Checking for beta theme updates COMPLETED
+[[26-07-2026]] 08:42 Lmario Checking for plugin updates COMPLETED
+[[26-07-2026]] 08:54 Lmario Checking for plugin updates STARTED
+[[26-07-2026]] 08:54 Lmario Checking for plugin updates COMPLETED
+[[26-07-2026]] 08:56 Lmario Checking for beta theme updates STARTED
+[[26-07-2026]] 08:56 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 20:47 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 20:47 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 20:48 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 20:48 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 21:12 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 21:12 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 21:13 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 21:13 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 21:20 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 21:20 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 21:21 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 21:21 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 21:42 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 21:42 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 21:43 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 21:43 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 21:44 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 21:44 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 22:54 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 22:54 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 22:55 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 22:55 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 23:11 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 23:11 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 23:12 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 23:12 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 23:20 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 23:20 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 23:21 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 23:21 Lmario Checking for beta theme updates COMPLETED
+[[13-06-2026]] 23:30 Lmario Checking for plugin updates STARTED
+[[13-06-2026]] 23:30 Lmario Checking for plugin updates COMPLETED
+[[13-06-2026]] 23:31 Lmario Checking for beta theme updates STARTED
+[[13-06-2026]] 23:31 Lmario Checking for beta theme updates COMPLETED
+[[25-06-2026]] 23:22 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[25-06-2026]] 23:23 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[25-06-2026]] 23:23 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[25-06-2026]] 23:23 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[16-07-2026]] 18:58 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[16-07-2026]] 18:58 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[16-07-2026]] 18:59 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[16-07-2026]] 18:59 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[03-07-2026]] 12:12 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[03-07-2026]] 12:12 mario-brisson-24-b109 custom-sidebar-icons Plugin has been updated from version 2.0.5 to 2.1.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.1.0)
+[[03-07-2026]] 12:12 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[03-07-2026]] 12:13 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[03-07-2026]] 12:13 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[13-07-2026]] 16:52 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[13-07-2026]] 16:52 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[13-07-2026]] 16:53 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[13-07-2026]] 16:53 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[14-07-2026]] 12:01 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[14-07-2026]] 12:01 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[14-07-2026]] 12:02 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[14-07-2026]] 12:02 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[14-07-2026]] 18:55 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[14-07-2026]] 18:55 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[14-07-2026]] 18:56 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[14-07-2026]] 18:56 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[14-07-2026]] 19:19 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[14-07-2026]] 19:19 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[14-07-2026]] 19:20 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[14-07-2026]] 19:20 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[22-07-2026]] 17:31 MOBILE Checking for plugin updates STARTED
+[[22-07-2026]] 17:31 MOBILE Checking for plugin updates COMPLETED
+[[14-07-2026]] 22:32 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[14-07-2026]] 22:32 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[14-07-2026]] 22:32 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[14-07-2026]] 22:32 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[16-07-2026]] 19:02 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[16-07-2026]] 19:02 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[16-07-2026]] 19:03 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[16-07-2026]] 19:03 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[17-07-2026]] 14:49 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[17-07-2026]] 14:49 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[17-07-2026]] 14:50 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[17-07-2026]] 14:50 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[17-07-2026]] 14:57 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[17-07-2026]] 14:57 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[17-07-2026]] 14:58 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[17-07-2026]] 14:58 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[22-07-2026]] 17:32 MOBILE Checking for beta theme updates STARTED
+[[22-07-2026]] 17:32 MOBILE Checking for beta theme updates COMPLETED
+[[26-07-2026]] 00:05 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 00:05 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 00:06 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 00:06 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[26-07-2026]] 00:45 MOBILE Checking for plugin updates STARTED
+[[26-07-2026]] 00:45 MOBILE Checking for plugin updates COMPLETED
+[[26-07-2026]] 01:22 MOBILE Checking for beta theme updates STARTED
+[[26-07-2026]] 01:22 MOBILE Checking for beta theme updates COMPLETED
+[[26-07-2026]] 10:15 Lmario Checking for plugin updates STARTED
+[[26-07-2026]] 10:15 Lmario Checking for plugin updates COMPLETED
+[[26-07-2026]] 10:16 Lmario Checking for beta theme updates STARTED
+[[26-07-2026]] 10:16 Lmario Checking for beta theme updates COMPLETED
+[[26-07-2026]] 10:27 Lmario Checking for plugin updates STARTED
+[[26-07-2026]] 10:27 Lmario Checking for plugin updates COMPLETED
+[[26-07-2026]] 10:28 Lmario Checking for beta theme updates STARTED
+[[26-07-2026]] 10:28 Lmario Checking for beta theme updates COMPLETED
+[[26-07-2026]] 11:27 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 11:27 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 11:28 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 11:28 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[26-07-2026]] 11:55 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 11:56 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 11:56 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 11:56 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[26-07-2026]] 13:27 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 13:27 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 13:28 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 13:28 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[26-07-2026]] 15:27 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 15:27 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 15:28 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 15:28 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[26-07-2026]] 18:54 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 18:54 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 18:55 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 18:55 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[26-07-2026]] 20:16 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[26-07-2026]] 20:16 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[26-07-2026]] 20:17 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[26-07-2026]] 20:17 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[30-07-2026]] 19:02 Lmario Checking for plugin updates STARTED
+[[30-07-2026]] 19:02 Lmario Checking for plugin updates COMPLETED
+[[30-07-2026]] 19:03 Lmario Checking for beta theme updates STARTED
+[[30-07-2026]] 19:03 Lmario Checking for beta theme updates COMPLETED
+[[30-07-2026]] 23:47 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[30-07-2026]] 23:47 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[30-07-2026]] 23:48 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[30-07-2026]] 23:48 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[31-07-2026]] 12:02 Lmario Checking for plugin updates STARTED
+[[31-07-2026]] 12:02 Lmario Checking for plugin updates COMPLETED
+[[31-07-2026]] 12:03 Lmario Checking for beta theme updates STARTED
+[[31-07-2026]] 12:03 Lmario Checking for beta theme updates COMPLETED
+[[09-08-2026]] 22:32 MOBILE Checking for plugin updates STARTED
+[[09-08-2026]] 22:32 MOBILE Checking for plugin updates COMPLETED
+[[16-08-2026]] 18:56 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[16-08-2026]] 18:56 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[16-08-2026]] 18:57 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[16-08-2026]] 18:57 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[16-08-2026]] 19:54 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[16-08-2026]] 19:54 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[16-08-2026]] 19:54 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[16-08-2026]] 19:54 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[16-08-2026]] 20:47 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[16-08-2026]] 20:47 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[16-08-2026]] 20:48 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[16-08-2026]] 20:48 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[28-08-2026]] 20:51 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[28-08-2026]] 20:51 mario-brisson-24-b109 custom-sidebar-icons Plugin has been updated from version 2.1.0 to 2.8.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.8.0)
+[[28-08-2026]] 20:51 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[28-08-2026]] 20:52 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[28-08-2026]] 20:52 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[14-10-2026]] 23:22 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[14-10-2026]] 23:22 mario-brisson-24-b109 custom-sidebar-icons Plugin has been updated from version 2.8.0 to 2.10.1. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.10.1)
+[[14-10-2026]] 23:22 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[29-08-2026]] 10:10 Lmario Checking for plugin updates STARTED
+[[29-08-2026]] 10:10 Lmario custom-sidebar-icons Plugin has been updated from version 2.1.0 to 2.8.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.8.0)
+[[29-08-2026]] 10:10 Lmario Checking for plugin updates COMPLETED
+[[29-08-2026]] 10:11 Lmario Checking for beta theme updates STARTED
+[[29-08-2026]] 10:11 Lmario Checking for beta theme updates COMPLETED
+[[29-08-2026]] 14:35 Lmario Checking for plugin updates STARTED
+[[29-08-2026]] 14:35 Lmario Checking for plugin updates COMPLETED
+[[29-08-2026]] 14:36 Lmario Checking for beta theme updates STARTED
+[[29-08-2026]] 14:36 Lmario Checking for beta theme updates COMPLETED
+[[31-08-2026]] 16:50 Lmario Checking for plugin updates STARTED
+[[31-08-2026]] 16:50 Lmario Checking for plugin updates COMPLETED
+[[31-08-2026]] 16:51 Lmario Checking for beta theme updates STARTED
+[[31-08-2026]] 16:51 Lmario Checking for beta theme updates COMPLETED
+[[09-09-2026]] 16:44 Lmario Checking for plugin updates STARTED
+[[09-09-2026]] 16:44 Lmario Checking for plugin updates COMPLETED
+[[09-09-2026]] 16:45 Lmario Checking for beta theme updates STARTED
+[[09-09-2026]] 16:45 Lmario Checking for beta theme updates COMPLETED
+[[14-09-2026]] 20:46 Lmario Checking for plugin updates STARTED
+[[14-09-2026]] 20:46 Lmario Checking for plugin updates COMPLETED
+[[14-09-2026]] 20:47 Lmario Checking for beta theme updates STARTED
+[[14-09-2026]] 20:47 Lmario Checking for beta theme updates COMPLETED
+[[20-09-2026]] 20:36 Lmario Checking for plugin updates STARTED
+[[20-09-2026]] 20:36 Lmario Checking for plugin updates COMPLETED
+[[20-09-2026]] 20:37 Lmario Checking for beta theme updates STARTED
+[[20-09-2026]] 20:37 Lmario Checking for beta theme updates COMPLETED
+[[21-09-2026]] 09:19 Lmario Checking for plugin updates STARTED
+[[21-09-2026]] 09:19 Lmario Checking for plugin updates COMPLETED
+[[21-09-2026]] 09:20 Lmario Checking for beta theme updates STARTED
+[[21-09-2026]] 09:20 Lmario Checking for beta theme updates COMPLETED
+[[21-09-2026]] 09:44 MOBILE Checking for plugin updates STARTED
+[[21-09-2026]] 09:44 MOBILE Checking for plugin updates COMPLETED
+[[29-09-2026]] 21:05 Lmario Checking for plugin updates STARTED
+[[29-09-2026]] 21:05 Lmario custom-sidebar-icons Plugin has been updated from version 2.8.0 to 2.9.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.9.0)
+[[29-09-2026]] 21:05 Lmario Checking for plugin updates COMPLETED
+[[29-09-2026]] 21:06 Lmario Checking for beta theme updates STARTED
+[[29-09-2026]] 21:06 Lmario Checking for beta theme updates COMPLETED
+[[03-10-2026]] 09:37 Lmario Checking for plugin updates STARTED
+[[03-10-2026]] 09:37 Lmario Checking for plugin updates COMPLETED
+[[03-10-2026]] 09:38 Lmario Checking for beta theme updates STARTED
+[[03-10-2026]] 09:38 Lmario Checking for beta theme updates COMPLETED
+[[03-10-2026]] 09:50 Lmario Checking for plugin updates STARTED
+[[03-10-2026]] 09:50 Lmario Checking for plugin updates COMPLETED
+[[03-10-2026]] 09:51 Lmario Checking for beta theme updates STARTED
+[[03-10-2026]] 09:51 Lmario Checking for beta theme updates COMPLETED
+[[08-10-2026]] 10:31 Lmario Checking for plugin updates STARTED
+[[08-10-2026]] 10:31 Lmario custom-sidebar-icons Plugin has been updated from version 2.9.0 to 2.10.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.10.0)
+[[08-10-2026]] 10:31 Lmario Checking for plugin updates COMPLETED
+[[08-10-2026]] 10:32 Lmario Checking for beta theme updates STARTED
+[[08-10-2026]] 10:32 Lmario Checking for beta theme updates COMPLETED
+[[12-10-2026]] 09:37 Lmario Checking for plugin updates STARTED
+[[12-10-2026]] 09:38 Lmario custom-sidebar-icons Plugin has been updated from version 2.10.0 to 2.10.1. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.10.1)
+[[12-10-2026]] 09:38 Lmario Checking for plugin updates COMPLETED
+[[12-10-2026]] 09:38 Lmario Checking for beta theme updates STARTED
+[[12-10-2026]] 09:38 Lmario Checking for beta theme updates COMPLETED
+[[12-10-2026]] 11:49 Lmario Checking for plugin updates STARTED
+[[12-10-2026]] 11:49 Lmario Checking for plugin updates COMPLETED
+[[12-10-2026]] 11:50 Lmario Checking for beta theme updates STARTED
+[[12-10-2026]] 11:50 Lmario Checking for beta theme updates COMPLETED
+[[13-10-2026]] 16:10 MOBILE Checking for plugin updates STARTED
+[[13-10-2026]] 16:11 MOBILE Checking for plugin updates COMPLETED
+[[13-10-2026]] 16:11 MOBILE Checking for beta theme updates STARTED
+[[13-10-2026]] 16:11 MOBILE Checking for beta theme updates COMPLETED
+[[14-10-2026]] 23:23 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[14-10-2026]] 23:23 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[14-10-2026]] 23:28 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[14-10-2026]] 23:29 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[14-10-2026]] 23:30 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[14-10-2026]] 23:30 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[15-10-2026]] 11:16 Lmario Checking for plugin updates STARTED
+[[15-10-2026]] 11:16 Lmario Checking for plugin updates COMPLETED
+[[15-10-2026]] 11:17 Lmario Checking for beta theme updates STARTED
+[[15-10-2026]] 11:17 Lmario Checking for beta theme updates COMPLETED
+[[18-10-2026]] 10:36 Lmario Checking for plugin updates STARTED
+[[18-10-2026]] 10:36 Lmario Checking for plugin updates COMPLETED
+[[18-10-2026]] 10:37 Lmario Checking for beta theme updates STARTED
+[[18-10-2026]] 10:37 Lmario Checking for beta theme updates COMPLETED
+[[19-10-2026]] 15:20 mario-brisson-24-b109 Checking for plugin updates STARTED
+[[19-10-2026]] 15:20 mario-brisson-24-b109 Checking for plugin updates COMPLETED
+[[19-10-2026]] 15:21 mario-brisson-24-b109 Checking for beta theme updates STARTED
+[[19-10-2026]] 15:21 mario-brisson-24-b109 Checking for beta theme updates COMPLETED
+[[20-10-2026]] 13:41 Lmario Checking for plugin updates STARTED
+[[20-10-2026]] 13:41 Lmario Checking for plugin updates COMPLETED
+[[20-10-2026]] 13:42 Lmario Checking for beta theme updates STARTED
+[[20-10-2026]] 13:42 Lmario Checking for beta theme updates COMPLETED
+[[21-10-2026]] 08:56 Lmario Checking for plugin updates STARTED
+[[21-10-2026]] 08:56 Lmario Checking for plugin updates COMPLETED
+[[21-10-2026]] 08:57 Lmario Checking for beta theme updates STARTED
+[[21-10-2026]] 08:57 Lmario Checking for beta theme updates COMPLETED
+[[22-10-2026]] 13:55 Lmario Checking for plugin updates STARTED
+[[22-10-2026]] 13:56 Lmario Checking for plugin updates COMPLETED
+[[22-10-2026]] 13:56 Lmario Checking for beta theme updates STARTED
+[[22-10-2026]] 13:56 Lmario Checking for beta theme updates COMPLETED
+[[22-10-2026]] 14:27 Lmario Checking for plugin updates STARTED
+[[22-10-2026]] 14:27 Lmario Checking for plugin updates COMPLETED
+[[22-10-2026]] 14:28 Lmario Checking for beta theme updates STARTED
+[[22-10-2026]] 14:28 Lmario Checking for beta theme updates COMPLETED
+[[22-10-2026]] 22:42 Lmario Checking for plugin updates STARTED
+[[22-10-2026]] 22:42 Lmario Checking for plugin updates COMPLETED
+[[22-10-2026]] 22:43 Lmario Checking for beta theme updates STARTED
+[[22-10-2026]] 22:43 Lmario Checking for beta theme updates COMPLETED
+[[22-10-2026]] 22:51 Lmario Checking for plugin updates STARTED
+[[22-10-2026]] 22:51 Lmario Checking for plugin updates COMPLETED
+[[22-10-2026]] 22:52 Lmario Checking for beta theme updates STARTED
+[[22-10-2026]] 22:52 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 14:56 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 14:56 Lmario custom-sidebar-icons Plugin has been updated from version 2.10.1 to 2.12.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.12.0)
+[[29-11-2026]] 14:56 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 14:57 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 14:57 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 16:28 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 16:28 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 16:29 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 16:29 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 16:59 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 16:59 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:00 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:00 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:05 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:05 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:06 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:06 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 22:26 Dell-Mario Checking for plugin updates STARTED
+[[29-11-2026]] 22:26 Dell-Mario custom-sidebar-icons Plugin has been updated from version 2.10.1 to 2.12.0. [Release Info](https://github.com/RavenHogWarts/obsidian-custom-sidebar-icons/releases/tag/2.12.0)
+[[29-11-2026]] 22:26 Dell-Mario Checking for plugin updates COMPLETED
+[[29-11-2026]] 22:27 Dell-Mario Checking for beta theme updates STARTED
+[[29-11-2026]] 22:27 Dell-Mario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:15 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:15 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:16 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:16 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:18 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:18 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:19 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:20 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:21 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:21 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:22 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:22 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:26 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:26 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:27 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:27 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:31 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:31 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:32 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:32 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:33 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:33 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:35 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:35 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:46 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:46 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:47 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:47 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 17:57 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 17:57 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 17:58 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 17:58 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 18:07 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:07 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:11 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:11 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:13 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:13 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:14 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 18:14 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 18:26 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:26 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:30 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:30 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:31 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 18:31 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 18:33 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:33 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:34 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 18:34 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 18:36 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:36 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:37 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 18:37 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 18:40 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:40 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:44 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 18:44 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 18:45 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 18:45 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 19:05 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 19:05 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 19:06 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 19:06 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 19:14 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 19:14 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 19:15 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 19:15 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 19:19 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 19:19 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 19:20 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 19:20 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:03 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:03 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:04 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:04 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:06 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:06 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:07 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:07 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:18 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:18 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:19 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:19 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:22 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:22 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:23 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:23 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:35 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:35 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:36 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:36 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:40 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:40 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:41 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:41 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 20:46 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 20:46 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 20:47 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 20:47 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 21:14 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 21:14 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 21:16 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 21:16 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 21:17 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 21:17 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 21:41 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 21:41 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 21:48 Lmario Checking for plugin updates STARTED
+[[29-11-2026]] 21:48 Lmario Checking for plugin updates COMPLETED
+[[29-11-2026]] 21:49 Lmario Checking for beta theme updates STARTED
+[[29-11-2026]] 21:49 Lmario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 22:44 Dell-Mario Checking for plugin updates STARTED
+[[29-11-2026]] 22:44 Dell-Mario Checking for plugin updates COMPLETED
+[[29-11-2026]] 22:45 Dell-Mario Checking for beta theme updates STARTED
+[[29-11-2026]] 22:45 Dell-Mario Checking for beta theme updates COMPLETED
+[[29-11-2026]] 22:57 mario-brisson-PA-N5095 Checking for plugin updates STARTED
+[[29-11-2026]] 22:58 mario-brisson-PA-N5095 Checking for plugin updates COMPLETED
+[[29-11-2026]] 22:58 mario-brisson-PA-N5095 Checking for beta theme updates STARTED
+[[29-11-2026]] 22:58 mario-brisson-PA-N5095 Checking for beta theme updates COMPLETED
+[[29-11-2026]] 23:56 Dell-Mario Checking for plugin updates STARTED
+[[29-11-2026]] 23:56 Dell-Mario Checking for plugin updates COMPLETED
+[[29-11-2026]] 23:57 Dell-Mario Checking for beta theme updates STARTED
+[[29-11-2026]] 23:57 Dell-Mario Checking for beta theme updates COMPLETED
+[[30-11-2026]] 09:46 Dell-Mario Checking for plugin updates STARTED
+[[30-11-2026]] 09:46 Dell-Mario Checking for plugin updates COMPLETED
+[[30-11-2026]] 09:47 Dell-Mario Checking for beta theme updates STARTED
+[[30-11-2026]] 09:47 Dell-Mario Checking for beta theme updates COMPLETED
+[[30-11-2026]] 09:58 Dell-Mario Checking for plugin updates STARTED
+[[30-11-2026]] 09:58 Dell-Mario Checking for plugin updates COMPLETED
+[[30-11-2026]] 09:59 Dell-Mario Checking for beta theme updates STARTED
+[[30-11-2026]] 09:59 Dell-Mario Checking for beta theme updates COMPLETED
+[[30-11-2026]] 10:06 Dell-Mario Checking for plugin updates STARTED
+[[30-11-2026]] 10:06 Dell-Mario Checking for plugin updates COMPLETED
+[[30-11-2026]] 10:07 Dell-Mario Checking for beta theme updates STARTED
+[[30-11-2026]] 10:07 Dell-Mario Checking for beta theme updates COMPLETED

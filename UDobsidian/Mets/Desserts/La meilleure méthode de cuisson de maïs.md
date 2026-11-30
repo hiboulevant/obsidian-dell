@@ -1,7 +1,3 @@
----
-feature: Jointes/6c4dbb12c05d3dcd7147a5ad3df6d6b6cefb4f005d6225304d854f331fccc92b048421f925c1792e1a0461dbb6cc6e0bcafc4da0405423996644918920c92ab7.jpg
-thumbnail: thumbnails/resized/964f0c193dd56a359a7db687261d079f_86cf658e.webp
----
 # La meilleure méthode de cuisson de maïs
 
 ##  Vraiment le meilleur maïs que vous aurez mangé

@@ -5,6 +5,7 @@ copilot-command-context-menu-order: 1140
 copilot-command-model-key: ""
 copilot-command-last-used: 1772242621043
 ---
+# Clip Web Page
 Based on the web page content provided in the context (from Obsidian Web Clipper or Web Viewer), generate a complete Obsidian note.
 
 IMPORTANT: If no web page context is found, remind the user to:

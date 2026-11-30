@@ -1,0 +1,32 @@
+{
+  "clippers": [
+    {
+      "type": "daily",
+      "name": "Default Clipper",
+      "vaultName": "Obsidiandell",
+      "notePath": "",
+      "heading": "",
+      "headingLevel": 1,
+      "tags": "",
+      "timestampFormat": "HH:mm",
+      "dateFormat": "MM/DD/YY",
+      "openOnWrite": false,
+      "position": "append",
+      "entryTemplateLocation": "",
+      "markdownSettings": {
+        "h1": "##",
+        "h2": "##",
+        "h3": "###",
+        "h4": "####",
+        "h5": "#####",
+        "h6": "######"
+      },
+      "advancedStorage": false,
+      "advancedStorageFolder": "clippings",
+      "captureComments": false,
+      "clipperId": "1760acac-282f-47e0-8f15-2aac0b45cf60",
+      "createdAt": "2026-11-30T03:38:55.734Z"
+    }
+  ],
+  "version": 2
+}

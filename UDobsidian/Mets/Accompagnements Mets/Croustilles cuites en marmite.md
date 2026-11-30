@@ -2,8 +2,6 @@
 tags:
   - Croustilles
   - gâteries
-feature: Jointes/6de6836c139fd30998c0ebea76915686f3b6c151d4fe5983bf78bdc7b982482bf2621ab4c74dda3e4a4799e501aa0c75018558a70ee5049376672edc4209f1fc.png
-thumbnail: thumbnails/resized/e33ab243b552e0eeb36f8e739858452e_86cf658e.webp
 ---
 # Croustilles cuites en marmite
 ![](6de6836c139fd30998c0ebea76915686f3b6c151d4fe5983bf78bdc7b982482bf2621ab4c74dda3e4a4799e501aa0c75018558a70ee5049376672edc4209f1fc.png)

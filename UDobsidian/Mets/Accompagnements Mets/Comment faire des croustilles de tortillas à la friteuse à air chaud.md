@@ -1,7 +1,5 @@
 ---
 tags: Tortillas, Croustilles, Air_chaud
-feature: Jointes/921ee03e8e5b7d022af352c1df27b70aad0b37b4393f3d8f5ebe87cb6923567cb404728d3b112138020c4f806478a9fc53703014542cbad93f85f56530abac57.jpg
-thumbnail: thumbnails/resized/e51d0d2e44f3c58dea4702f1326fcda0_86cf658e.webp
 ---
 # Comment faire des croustilles de tortillas à la friteuse à air chaud
 

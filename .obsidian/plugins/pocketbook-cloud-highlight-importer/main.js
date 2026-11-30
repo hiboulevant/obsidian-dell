@@ -8,7 +8,11 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJS = (cb, mod) => function __require() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -50,8 +54,7 @@ var require_epub_cfi_resolver = __commonJS({
       var m;
       do {
         m = str.match(regExp);
-        if (!m)
-          break;
+        if (!m) break;
         matches.push(m.index + add);
         offset += m.index + m.length;
         str = str.slice(m.index + m.length);
@@ -114,24 +117,17 @@ var require_epub_cfi_resolver = __commonJS({
     function compareTemporal(a, b) {
       const isA = typeof a === "number";
       const isB = typeof b === "number";
-      if (!isA && !isB)
-        return 0;
-      if (!isA && isB)
-        return -1;
-      if (isA && !isB)
-        return 1;
+      if (!isA && !isB) return 0;
+      if (!isA && isB) return -1;
+      if (isA && !isB) return 1;
       return (a || 0) - (b || 0);
     }
     function compareSpatial(a, b) {
-      if (!a && !b)
-        return 0;
-      if (!a && b)
-        return -1;
-      if (a && !b)
-        return 1;
+      if (!a && !b) return 0;
+      if (!a && b) return -1;
+      if (a && !b) return 1;
       var diff = (a.y || 0) - (b.y || 0);
-      if (diff)
-        return diff;
+      if (diff) return diff;
       return (a.x || 0) - (b.x || 0);
     }
     var CFI2 = class {
@@ -148,10 +144,8 @@ var require_epub_cfi_resolver = __commonJS({
         const isCFI = new RegExp(/^epubcfi\((.*)\)$/);
         str = str.trim();
         var m = str.match(isCFI);
-        if (!m)
-          throw new Error("Not a valid CFI");
-        if (m.length < 2)
-          return;
+        if (!m) throw new Error("Not a valid CFI");
+        if (m.length < 2) return;
         str = m[1];
         this.parts = [];
         var parsed, offset, newDoc;
@@ -159,10 +153,8 @@ var require_epub_cfi_resolver = __commonJS({
         var sawComma = 0;
         while (str.length) {
           ({ parsed, offset, newDoc } = this.parse(str));
-          if (!parsed || offset === null)
-            throw new Error("Parsing failed");
-          if (sawComma && newDoc)
-            throw new Error("CFI is a range that spans multiple documents. This is not allowed");
+          if (!parsed || offset === null) throw new Error("Parsing failed");
+          if (sawComma && newDoc) throw new Error("CFI is a range that spans multiple documents. This is not allowed");
           subParts.push(parsed);
           if (newDoc || str.length - offset <= 0) {
             if (sawComma === 2) {
@@ -206,8 +198,7 @@ var require_epub_cfi_resolver = __commonJS({
         if (!parts) {
           if (this.from) {
             this.removeIllegalOpts(this.from);
-            if (!this.to)
-              return;
+            if (!this.to) return;
             parts = this.to;
           } else {
             parts = this.parts;
@@ -231,8 +222,7 @@ var require_epub_cfi_resolver = __commonJS({
         var isSpineElement = node.parentNode.nodeName === "spine" ? true : false;
         while (node.parentNode) {
           o = calcSiblingCount(node.parentNode.childNodes, node, offset);
-          if (!cfi && o.offset)
-            cfi = ":" + o.offset;
+          if (!cfi && o.offset) cfi = ":" + o.offset;
           cfi = "/" + o.count + (node.id ? "[" + cfiEscape(node.id) + "]" : "") + cfi;
           node = node.parentNode;
           if (isSpineElement && node.nodeName === "package") {
@@ -252,13 +242,11 @@ var require_epub_cfi_resolver = __commonJS({
         } else {
           cfi = this.generatePart(node, offset, extra);
         }
-        if (extra)
-          cfi += extra;
+        if (extra) cfi += extra;
         return "epubcfi(" + cfi + ")";
       }
       static toParsed(cfi) {
-        if (typeof cfi === "string")
-          cif = new this(cfi);
+        if (typeof cfi === "string") cif = new this(cfi);
         if (cfi.isRange) {
           return cfi.getFrom();
         } else {
@@ -272,13 +260,10 @@ var require_epub_cfi_resolver = __commonJS({
         for (i = 0; i < max; i++) {
           cA = a[i];
           cB = b[i];
-          if (!cA)
-            return -1;
-          if (!cB)
-            return 1;
+          if (!cA) return -1;
+          if (!cB) return 1;
           diff = this.compareParts(cA, cB);
-          if (diff)
-            return diff;
+          if (diff) return diff;
         }
         return 0;
       }
@@ -295,14 +280,11 @@ var require_epub_cfi_resolver = __commonJS({
         if (a.isRange || b.isRange) {
           if (a.isRange && b.isRange) {
             var diff = this.comparePath(oA.from, oB.from);
-            if (diff)
-              return diff;
+            if (diff) return diff;
             return this.comparePath(oA.to, oB.to);
           }
-          if (a.isRange)
-            oA = oA.from;
-          if (b.isRange)
-            oB = oB.from;
+          if (a.isRange) oA = oA.from;
+          if (b.isRange) oB = oB.from;
           return this.comparePath(oA, oB);
         } else {
           return this.comparePath(oA, oB);
@@ -315,29 +297,22 @@ var require_epub_cfi_resolver = __commonJS({
         for (i = 0; i < max; i++) {
           cA = a[i];
           cB = b[i];
-          if (!cA)
-            return -1;
-          if (!cB)
-            return 1;
+          if (!cA) return -1;
+          if (!cB) return 1;
           diff = cA.nodeIndex - cB.nodeIndex;
-          if (diff)
-            return diff;
+          if (diff) return diff;
           if (cA.nodeIndex === 0) {
             return 0;
           }
-          if (i < max - 1)
-            continue;
+          if (i < max - 1) continue;
           if (cA.nodeIndex % 2 === 0) {
             diff = compareTemporal(cA.temporal, cB.temporal);
-            if (diff)
-              return diff;
+            if (diff) return diff;
             diff = compareSpatial(cA.spatial, cB.spatial);
-            if (diff)
-              return diff;
+            if (diff) return diff;
           }
           diff = (cA.offset || 0) - (cB.offset || 0);
-          if (diff)
-            return diff;
+          if (diff) return diff;
         }
         return 0;
       }
@@ -355,8 +330,7 @@ var require_epub_cfi_resolver = __commonJS({
         return this.decodeEntities(dom, str).length;
       }
       getFrom() {
-        if (!this.isRange)
-          throw new Error("Trying to get beginning of non-range CFI");
+        if (!this.isRange) throw new Error("Trying to get beginning of non-range CFI");
         if (!this.from) {
           return this.deepClone(this.parts);
         }
@@ -365,8 +339,7 @@ var require_epub_cfi_resolver = __commonJS({
         return parts;
       }
       getTo() {
-        if (!this.isRange)
-          throw new Error("Trying to get end of non-range CFI");
+        if (!this.isRange) throw new Error("Trying to get end of non-range CFI");
         const parts = this.deepClone(this.parts);
         parts[parts.length - 1] = parts[parts.length - 1].concat(this.to);
         return parts;
@@ -382,8 +355,7 @@ var require_epub_cfi_resolver = __commonJS({
         return this.deepClone(this.parts);
       }
       parseSideBias(o, loc) {
-        if (!loc)
-          return;
+        if (!loc) return;
         const m = loc.trim().match(/^(.*);s=([ba])$/);
         if (!m || m.length < 3) {
           if (typeof o.textLocationAssertion === "object") {
@@ -407,11 +379,9 @@ var require_epub_cfi_resolver = __commonJS({
         }
       }
       parseSpatialRange(range) {
-        if (!range)
-          return void 0;
+        if (!range) return void 0;
         const m = range.trim().match(/^([\d\.]+):([\d\.]+)$/);
-        if (!m || m.length < 3)
-          return void 0;
+        if (!m || m.length < 3) return void 0;
         const o = {
           x: parseInt(m[1]),
           y: parseInt(m[2])
@@ -501,8 +471,7 @@ var require_epub_cfi_resolver = __commonJS({
             } else {
               prevState = state;
               state = null;
-              if (f && seenColon)
-                o.spatial = this.parseSpatialRange(f);
+              if (f && seenColon) o.spatial = this.parseSpatialRange(f);
               f = null;
             }
           }
@@ -612,8 +581,7 @@ var require_epub_cfi_resolver = __commonJS({
           }
           escape = false;
         }
-        if (!o.nodeIndex && o.nodeIndex !== 0)
-          throw new Error("Missing child node index in CFI");
+        if (!o.nodeIndex && o.nodeIndex !== 0) throw new Error("Missing child node index in CFI");
         return { parsed: o, offset: i, newDoc: state === "!" };
       }
       // The CFI counts child nodes differently from the DOM
@@ -621,8 +589,7 @@ var require_epub_cfi_resolver = __commonJS({
       // according to the CFI standard way of counting
       getChildNodeByCFIIndex(dom, parentNode, index, offset) {
         const children = parentNode.childNodes;
-        if (!children.length)
-          return { node: parentNode, offset: 0 };
+        if (!children.length) return { node: parentNode, offset: 0 };
         if (index <= 0) {
           return { node: children[0], relativeToNode: "before", offset: 0 };
         }
@@ -691,8 +658,7 @@ var require_epub_cfi_resolver = __commonJS({
         }
       }
       isTextNode(node) {
-        if (!node)
-          return false;
+        if (!node) return false;
         if (node.nodeType === TEXT_NODE || node.nodeType === CDATA_SECTION_NODE) {
           return true;
         }
@@ -723,15 +689,13 @@ var require_epub_cfi_resolver = __commonJS({
           str = this.decodeEntities(dom, curNode.textContent);
           nodeLengths[i] = str.length;
           txt += str;
-          if (!curNode.nextSibling)
-            break;
+          if (!curNode.nextSibling) break;
           curNode = curNode.nextSibling;
           i++;
         }
         const matchOffset = assertion.pre ? assertion.pre.length : 0;
         const m = matchAll(txt, new RegExp(matchStr), matchOffset);
-        if (!m.length)
-          return { node, offset };
+        if (!m.length) return { node, offset };
         var newOffset = closest(m, offset);
         if (curNode === node && newOffset === offset) {
           return { node, offset };
@@ -740,10 +704,8 @@ var require_epub_cfi_resolver = __commonJS({
         curNode = startNode;
         while (newOffset >= nodeLengths[i]) {
           newOffset -= nodeLengths[i];
-          if (newOffset < 0)
-            return { node, offset };
-          if (!curNode.nextSibling || i + 1 >= nodeOffsets.length)
-            return { node, offset };
+          if (newOffset < 0) return { node, offset };
+          if (!curNode.nextSibling || i + 1 >= nodeOffsets.length) return { node, offset };
           i++;
           curNode = curNode.nextSibling;
         }
@@ -751,8 +713,7 @@ var require_epub_cfi_resolver = __commonJS({
       }
       resolveNode(index, subparts, dom, opts) {
         opts = Object.assign({}, opts || {});
-        if (!dom)
-          throw new Error("Missing DOM argument");
+        if (!dom) throw new Error("Missing DOM argument");
         var startNode;
         if (index === 0) {
           startNode = dom.querySelector("package");
@@ -765,8 +726,7 @@ var require_epub_cfi_resolver = __commonJS({
             }
           }
         }
-        if (!startNode)
-          throw new Error("Document incompatible with CFIs");
+        if (!startNode) throw new Error("Document incompatible with CFIs");
         var node = startNode;
         var startFrom = 0;
         var i, subpart;
@@ -806,39 +766,32 @@ var require_epub_cfi_resolver = __commonJS({
           throw new Error("index is out of bounds");
         }
         const subparts = this.parts[index];
-        if (!subparts)
-          throw new Error("Missing CFI part for index: " + index);
+        if (!subparts) throw new Error("Missing CFI part for index: " + index);
         var o = this.resolveNode(index, subparts, dom, opts);
         var node = o.node;
         const tagName = node.tagName.toLowerCase();
         if (tagName === "itemref" && node.parentNode.tagName.toLowerCase() === "spine") {
           const idref = node.getAttribute("idref");
-          if (!idref)
-            throw new Error("Referenced node had not 'idref' attribute");
+          if (!idref) throw new Error("Referenced node had not 'idref' attribute");
           node = dom.getElementById(idref);
-          if (!node)
-            throw new Error("Specified node is missing from manifest");
+          if (!node) throw new Error("Specified node is missing from manifest");
           const href = node.getAttribute("href");
-          if (!href)
-            throw new Error("Manifest item is missing href attribute");
+          if (!href) throw new Error("Manifest item is missing href attribute");
           return href;
         }
         if (tagName === "iframe" || tagName === "embed") {
           const src = node.getAttribute("src");
-          if (!src)
-            throw new Error(tagName + " element is missing 'src' attribute");
+          if (!src) throw new Error(tagName + " element is missing 'src' attribute");
           return src;
         }
         if (tagName === "object") {
           const data = node.getAttribute("data");
-          if (!data)
-            throw new Error(tagName + " element is missing 'data' attribute");
+          if (!data) throw new Error(tagName + " element is missing 'data' attribute");
           return data;
         }
         if (tagName === "image" || tagName === "use") {
           const href = node.getAttribute("xlink:href");
-          if (!href)
-            throw new Error(tagName + " element is missing 'xlink:href' attribute");
+          if (!href) throw new Error(tagName + " element is missing 'xlink:href' attribute");
           return href;
         }
         throw new Error("No URI found");
@@ -849,13 +802,11 @@ var require_epub_cfi_resolver = __commonJS({
       resolveLocation(dom, parts) {
         const index = parts.length - 1;
         const subparts = parts[index];
-        if (!subparts)
-          throw new Error("Missing CFI part for index: " + index);
+        if (!subparts) throw new Error("Missing CFI part for index: " + index);
         var o = this.resolveNode(index, subparts, dom);
         var lastpart = this.deepClone(subparts[subparts.length - 1]);
         delete lastpart.nodeIndex;
-        if (!lastpart.offset)
-          delete o.offset;
+        if (!lastpart.offset) delete o.offset;
         Object.assign(lastpart, o);
         return lastpart;
       }
@@ -934,12 +885,10 @@ var require_epub_cfi_resolver = __commonJS({
         }
         var i, part, uri;
         for (i = 0; i < this.parts.length - 1; i++) {
-          if (uri)
-            doc = await fetchCB(uri);
+          if (uri) doc = await fetchCB(uri);
           uri = this.resolveURI(i, doc, opts);
         }
-        if (uri)
-          doc = await fetchCB(uri);
+        if (uri) doc = await fetchCB(uri);
         return this.resolveLast(doc, opts);
       }
     };
@@ -1070,15 +1019,23 @@ var PocketbookCloudLoginClient = class {
     if (!this.client_secret || this.client_secret.trim() === "") {
       new import_obsidian.Notice("\u274C Error: Client secret is required and cannot be empty");
     }
-    const shops = await fetch(
-      "https://cloud.pocketbook.digital/api/v1.0/auth/login?" + new URLSearchParams({
+    const shops = await (0, import_obsidian.requestUrl)({
+      url: "https://cloud.pocketbook.digital/api/v1.0/auth/login?" + new URLSearchParams({
         username: this.username,
         client_id: this.client_id,
         client_secret: this.client_secret
-      })
-    ).then((response) => response.json()).then((data) => {
-      return data;
-    }).then((data) => data.providers.filter((item) => item.name.includes(this.shop_name)));
+      }),
+      method: "GET",
+      headers: {
+        "Cache-Control": "no-cache"
+      }
+    }).then((response) => response.json).then((data) => {
+      var _a;
+      if (!data.providers) {
+        throw new Error("Could not fetch login providers from Pocketbook Cloud: " + ((_a = data.error_msg) != null ? _a : "unknown error"));
+      }
+      return data.providers.filter((item) => item.name.includes(this.shop_name));
+    });
     const login_responses = await Promise.all(
       shops.map(async (shop) => {
         let result;
@@ -1132,7 +1089,7 @@ var PocketbookCloudLoginClient = class {
     await this.plugin.saveSettings();
   }
   async getAccessToken() {
-    if (!this.access_token || this.access_token_valid_until < new Date()) {
+    if (!this.access_token || this.access_token_valid_until < /* @__PURE__ */ new Date()) {
       await this.login();
     }
     return this.access_token;
@@ -1167,7 +1124,7 @@ var PocketbookCloudHighlightsImporter = class {
     this.api_client = new PocketbookCloudApiClient(this.login_client);
   }
   async importHighlights() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
     new import_obsidian2.Notice("Importing highlights...");
     const books = await this.api_client.getBooks();
     for (const book of books) {
@@ -1187,7 +1144,7 @@ var PocketbookCloudHighlightsImporter = class {
           year: book.metadata.year,
           id: book.id,
           fast_hash: book.fast_hash,
-          collections: ((_a = book.collections) != null ? _a : "").split(","),
+          collections: Array.isArray(book.collections) ? book.collections : typeof book.collections === "string" ? book.collections.split(",") : [],
           uploaded_at: book.created_at,
           read_status: book.read_status,
           type: "book",
@@ -1229,14 +1186,14 @@ dv.list(result)
             id: highlight.uuid,
             book_id: book.id,
             book_fast_hash: book.fast_hash,
-            color: (_c = (_b = highlight.color) == null ? void 0 : _b.value) != null ? _c : "unknown",
-            note: (_e = (_d = highlight.note) == null ? void 0 : _d.text) != null ? _e : "",
-            text: (_g = (_f = highlight.quotation) == null ? void 0 : _f.text) != null ? _g : "",
+            color: (_b = (_a = highlight.color) == null ? void 0 : _a.value) != null ? _b : "unknown",
+            note: (_d = (_c = highlight.note) == null ? void 0 : _c.text) != null ? _d : "",
+            text: (_f = (_e = highlight.quotation) == null ? void 0 : _e.text) != null ? _f : "",
             pointer: {
-              begin: (_i = (_h = highlight.quotation) == null ? void 0 : _h.begin) != null ? _i : "",
-              end: (_k = (_j = highlight.quotation) == null ? void 0 : _j.end) != null ? _k : ""
+              begin: (_h = (_g = highlight.quotation) == null ? void 0 : _g.begin) != null ? _h : "",
+              end: (_j = (_i = highlight.quotation) == null ? void 0 : _i.end) != null ? _j : ""
             },
-            updated: (_l = highlight.quotation) == null ? void 0 : _l.updated,
+            updated: (_k = highlight.quotation) == null ? void 0 : _k.updated,
             type: "highlight",
             plugin: "pocketbook-cloud-highlights-importer",
             sort_order: i
@@ -1246,11 +1203,11 @@ dv.list(result)
             "---\n" + (0, import_obsidian2.stringifyYaml)(highlight_yaml_frontmatter) + `---
 
 > [!quote]
-> ${((_n = (_m = highlight.quotation) == null ? void 0 : _m.text) != null ? _n : "").replace(/\n/g, "\n> ")}
+> ${((_m = (_l = highlight.quotation) == null ? void 0 : _l.text) != null ? _m : "").replace(/\n/g, "\n> ")}
 
 ` + //
-            (((_o = highlight.note) == null ? void 0 : _o.text) ? `> [!note]
-> ${((_q = (_p = highlight.note) == null ? void 0 : _p.text) != null ? _q : "").replace(/\n/g, "\n> ")}
+            (((_n = highlight.note) == null ? void 0 : _n.text) ? `> [!note]
+> ${((_p = (_o = highlight.note) == null ? void 0 : _o.text) != null ? _p : "").replace(/\n/g, "\n> ")}
 ` : "")
           );
           await this.writeFile(file_name, content2);
@@ -1295,7 +1252,7 @@ var DEFAULT_SETTINGS = {
   username: "",
   shop_name: "",
   access_token: "",
-  access_token_valid_until: new Date(),
+  access_token_valid_until: /* @__PURE__ */ new Date(),
   refresh_token: "",
   import_folder: ""
 };
@@ -1325,7 +1282,7 @@ var PocketbookCloudHighlightsImporterSettingTab = class extends import_obsidian3
             this.plugin.settings.shop_name,
             null,
             null,
-            new Date()
+            /* @__PURE__ */ new Date()
           );
           try {
             await api_client.login();
@@ -1395,7 +1352,10 @@ var PocketbookCloudHighlightsImporterPlugin = class extends import_obsidian4.Plu
       id: "perform-import",
       name: "Import highlights & notes",
       callback: () => {
-        this.importer.importHighlights();
+        this.importer.importHighlights().catch((error) => {
+          console.error("Importing highlights failed", error);
+          new import_obsidian4.Notice("Importing highlights failed: " + (error instanceof Error ? error.message : String(error)));
+        });
       }
     });
     this.addSettingTab(new PocketbookCloudHighlightsImporterSettingTab(this.app, this));

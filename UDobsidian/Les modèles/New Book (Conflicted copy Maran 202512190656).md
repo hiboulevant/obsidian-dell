@@ -10,4 +10,5 @@ rating: 0
 pages: 0
 cover:
 ---
+# New Book (Conflicted copy Maran 202512190656)
 Add your review here!

@@ -2,14 +2,21 @@
   "dragSymbol": "💔",
   "dragSymbolSize": 18,
   "defaultFolder": "/Nouvelle note",
+  "createToSouceFileFolder": false,
+  "createToCanvasFolder": false,
   "columnWidth": 250,
   "rowHeight": 430,
   "autoLink": false,
   "arrowTo": "end",
+  "showDragSymbol": true,
+  "fitContentHeight": true,
+  "canvasNodeHeight": 500,
+  "canvasNodeWidth": 500,
   "query": "string",
   "useRegex": false,
   "matchCase": false,
   "showSearchDetail": false,
   "include": "",
-  "exclude": ""
+  "exclude": "",
+  "autoPreview": false
 }

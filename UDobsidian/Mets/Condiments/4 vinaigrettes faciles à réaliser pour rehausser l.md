@@ -4,19 +4,7 @@
 
 ##  Une sucrée, une vinaigrée, une granuleuse et une crémeuse... Tout y est !
 
-  Publié le  jeudi, 26 juillet 2018  par [Ma Fourchette](https://www.facebook.com/MaFourchette/) dans [Recettes](https://www.mafourchette.net/recettes)
-
-|     |
-| --- |
-|     |
-
-     ** Partager **   sur Facebook
-
- **2 981**  **3k** Partages
-
- ![cb1e12550a23e5d4c1d31552c4f77b1771204544369202cabaee53bec15d1cba98888b09c82ec0f90fef24e7b3acdebdb7deaf7f6fada680b29cc7e1c4bd5c96.jpg](cb1e12550a23e5d4c1d31552c4f77b1771204544369202cabaee53bec15d1cba98888b09c82ec0f90fef24e7b3acdebdb7deaf7f6fada680b29cc7e1c4bd5c96](15577ac9263c86878319125b3d9403d487558bb175e500c542d7d5c3cc78b91b9d129f928fbfbc6392bec18096a275fe35ffd7fe318e5787b35abc2472db7fc1.jpg)
-
-Vous aimez manger des salades variées, mais vous manquer d'inspiration quand vient le temps de faire la vinaigrette?
+ Vous aimez manger des salades variées, mais vous manquer d'inspiration quand vient le temps de faire la vinaigrette?
 
 Pourtant, faire une vinaigrette, ça n’a rien de sorcier, il faut juste avoir la bonne recette !
 
@@ -87,7 +75,7 @@ Dans la section commentaire, laissez-nous savoir quelle est votre vinaigrette pr
 
  **2 981**  **3k** Partages
 
- [ Imprimer](#)  [Sauvegarder sur**Pinterest**]()
+ [ Imprimer](#)  [Sauvegarder sur **Pinterest** ]()
 
 Source: [longbournfarm](https://longbournfarm.com/2017/01/19/4-easy-homemade-salad-dressing-recipes/)
 

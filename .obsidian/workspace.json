@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "53af64864672f2a8",
+        "id": "810ab56ade914be5",
         "type": "tabs",
         "children": [
           {
-            "id": "a2b35395d0eaee6e",
+            "id": "5221ec23908fb202",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -55,7 +55,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Explorateur de fichiers"
@@ -76,7 +78,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Carnet",
+                "query": "Suivi des dépa",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -101,7 +103,10 @@
             },
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Signets"
             }
@@ -123,25 +128,6 @@
               "state": {},
               "icon": "lucide-ghost",
               "title": "recent-files"
-            }
-          },
-          {
-            "id": "47e9e0ae369b1afd",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
-            "state": {
-              "type": "file-tree-view",
-              "state": {},
-              "icon": "sheets-in-box",
-              "title": "File Tree"
             }
           },
           {
@@ -202,7 +188,102 @@
             }
           },
           {
-            "id": "f72a499a27c9088f",
+            "id": "ab59abb92e10bb74",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "file-tree-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "file-tree-view"
+            }
+          },
+          {
+            "id": "1cb9efe8920e6a4c",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "file-tree-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "file-tree-view"
+            }
+          },
+          {
+            "id": "55496303d05b8cba",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "tagfolder-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagfolder-view"
+            }
+          },
+          {
+            "id": "8ad9e698fd792e6d",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "file-tree-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "file-tree-view"
+            }
+          },
+          {
+            "id": "c2fb4362f4f7edfa",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "tagfolder-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagfolder-view"
+            }
+          },
+          {
+            "id": "56802e4876fb27ed",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -221,17 +302,8 @@
             }
           },
           {
-            "id": "2ede21b21e5dfdac",
+            "id": "156359e553e8b5e3",
             "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
             "state": {
               "type": "tagfolder-view",
               "state": {},
@@ -240,11 +312,12 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 493.5
+    "width": 369.5,
+    "collapsed": true
   },
   "right": {
     "id": "885c50dca51d1f9c",
@@ -376,7 +449,26 @@
             }
           },
           {
-            "id": "ad79c126148cb8e7",
+            "id": "e8f3678246f2a7b3",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "file-properties",
+              "state": {},
+              "icon": "lucide-info",
+              "title": "Propriétés du fichier"
+            }
+          },
+          {
+            "id": "06f519e9091fcf75",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -395,7 +487,7 @@
             }
           },
           {
-            "id": "649361637b246eec",
+            "id": "9e829d2001ea09b5",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -414,7 +506,7 @@
             }
           },
           {
-            "id": "a68be7c1bd0e4a17",
+            "id": "8947012b9860f248",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -433,47 +525,7 @@
             }
           },
           {
-            "id": "e8f3678246f2a7b3",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
-            "state": {
-              "type": "file-properties",
-              "state": {
-                "file": "UDobsidian/Informatique/Linux/Unbuntu Pro/Magazine Unbuntu.md"
-              },
-              "icon": "lucide-info",
-              "title": "Propriétés du fichier pour Magazine Unbuntu"
-            }
-          },
-          {
-            "id": "06f519e9091fcf75",
-            "type": "leaf",
-            "pane-relief:history-v1": {
-              "pos": 0,
-              "stack": [
-                {
-                  "state": "{}",
-                  "eState": "{}"
-                }
-              ]
-            },
-            "state": {
-              "type": "todo",
-              "state": {},
-              "icon": "checkmark",
-              "title": "Todo List"
-            }
-          },
-          {
-            "id": "9e829d2001ea09b5",
+            "id": "291e19f961b77b80",
             "type": "leaf",
             "pane-relief:history-v1": {
               "pos": 0,
@@ -487,39 +539,106 @@
             "state": {
               "type": "pw.todo-list",
               "state": {},
+              "icon": "lucide-ghost",
+              "title": "pw.todo-list"
+            }
+          },
+          {
+            "id": "2a8142a606a78a87",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "copilot-agent-chat-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "copilot-agent-chat-view"
+            }
+          },
+          {
+            "id": "8ea2bc7b3797bbc6",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "pw.todo-list",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "pw.todo-list"
+            }
+          },
+          {
+            "id": "7d1bceb06bc3e985",
+            "type": "leaf",
+            "pane-relief:history-v1": {
+              "pos": 0,
+              "stack": [
+                {
+                  "state": "{}",
+                  "eState": "{}"
+                }
+              ]
+            },
+            "state": {
+              "type": "pw.todo-list",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "pw.todo-list"
+            }
+          },
+          {
+            "id": "57ee34f12001873d",
+            "type": "leaf",
+            "state": {
+              "type": "pw.todo-list",
+              "state": {},
               "icon": "check-small",
               "title": "Todo"
             }
           }
         ],
-        "currentTab": 9
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 433.5,
+    "width": 269.5,
     "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
+      "canvas:Créer un nouveau canvas": false,
+      "audio-recorder:Démarrer/Arrêter l'enregistrement": false,
+      "workspaces:Gérer les dispositions des espaces de travail": false,
       "bases:Créer une nouvelle base": false,
-      "markdown-importer:Ouvrir l'importateur Markdown": false,
       "zk-prefixer:Créer une nouvelle note unique": false,
       "random-note:Ouvre une note au hasard": false,
-      "audio-recorder:Démarrer / arrêter l'enregistrement": false,
-      "workspaces:Gérer les espaces de travail": false,
       "switcher:Ouvrir le sélecteur rapide": false,
       "graph:Ouvrir la vue graphique": false,
-      "canvas:Créer une nouvelle toile": false,
       "daily-notes:Ouvrir la note quotidienne": false,
       "templates:Insérer le modèle": false,
       "command-palette:Ouvrir la palette de commandes": false,
       "obsidian-audio-notes:Quick Audio Note with Transcription": false,
-      "obsidian-advanced-slides:Show Slide Preview": false,
       "obsidian-bible-reference:Bible Verse Lookup": false,
       "bookshelf:Open Bookshelf library": false,
       "bookshelf:Open Bookshelf statistics": false,
       "callout-manager:Insert Callout": false,
       "card-note:Search Notes": false,
+      "obsidian-checklist-plugin:Open Checklist": false,
+      "completed-task-display:Task Hider": false,
       "obsidian-contacts:Contacts": false,
       "css-editor:Open CSS editor quick switcher": false,
       "dashboard-navigator:Open dashboard navigator": false,
@@ -528,9 +647,9 @@
       "file-tree-alternative:File Tree Alternative Plugin": false,
       "obsidian-google-tasks:Google Tasks": false,
       "highlight-helper:Copy Marks": false,
-      "obsidian-importer:Open Importer": false,
+      "obsidian-importer:Importer des notes": false,
       "obsidian-kanban:Create new board": false,
-      "obsidian-markdown-formatting-assistant-plugin:Open Markdown Formatting Assistant": false,
+      "obsidian-markdown-formatting-assistant-plugin:Ouvrir Markdown Formatting Assistant": false,
       "markdown-table-editor:Open Markdown Table Editor": false,
       "obsidian-media-db-plugin:Add new Media DB entry": false,
       "media-extended:Open media library": false,
@@ -539,8 +658,8 @@
       "modalforms:Edit forms": false,
       "obisidian-note-linker:Note Linker": false,
       "omnisearch:Omnisearch": false,
-      "obsidian-extract-pdf-highlights:PDF Highlights": false,
-      "personal-assistant:Obsidian Assistant": false,
+      "periodic-notes:Open today": false,
+      "personal-assistant:Open PA Agent": false,
       "proletarian-wizard:Open planning": false,
       "quickadd:QuickAdd": false,
       "quote-share:Share": false,
@@ -560,73 +679,73 @@
       "obsidian-trash-explorer:Open trash explorer": false,
       "obsidian-shellcommands:Shell commands: Custom variables": false,
       "obsidian42-text-transporter:Text Transporter": false,
-      "pdf-plus:PDF++: Toggle auto-copy": false,
-      "pdf-plus:PDF++: Toggle auto-focus": false,
-      "pdf-plus:PDF++: Toggle auto-paste": false,
       "float-search:Search obsidian in modal view": false,
       "cards-view:Card view": false,
       "iconic:Ouvrir le livre de règles": false,
       "booksidian-plugin:Booksidian Sync": false,
-      "notebook-navigator:Navigateur de Carnets": false,
+      "notebook-navigator:Notebook Navigator": false,
       "taskrobin:TaskRobin": false,
       "obsidian42-brat:BRAT": false,
       "obsidian-book-search-plugin:Create new book note": false,
       "templater-obsidian:Templater": false,
-      "image-notes-photes-io:Generate notes": false,
+      "image-notes-photes-io:Generate Pixno note from image": false,
       "llm-docs:Create new LLM doc": false,
       "copilot:Open Copilot Chat": false,
       "obsidian-git:Open Git source control": false,
-      "completed-task-display:Task Hider": false,
-      "periodic-notes:Open today": false
+      "sourcedown:Open SourceDown": false,
+      "markitdown-importer:MarkItDown 导入": false,
+      "docx-importer:Import DOCX": false,
+      "docx-importer:Export note as DOCX": false
     }
   },
-  "active": "a2b35395d0eaee6e",
+  "active": "5221ec23908fb202",
   "lastOpenFiles": [
-    "thumbnails/external/a539d1b80cef38f58a1dabfcbcec90af.failed.png",
-    "UDobsidian/Religions/Christianisme/Papes/Pape François/Du coeur de Jésus.md",
-    "thumbnails/resized/e93f42214bb78417c8386fa3cd42047d_86cf658e.webp",
-    "thumbnails/resized/aad6049d3082167afe01f75446601dba977bd79116cf16921bb90e88ed8771c72001a76f00ae89753e5136e52ff0d6e0d11362e86fd9f78aab45679a6943e36a.webp",
-    "thumbnails/external/2049ae2f4ac589db229e5166a2727fbba5ac674bb179ed8fb2a4eeca0eb543a839f8ca2f7cdf3830e02b34ae6efbca232e6ba52c3e6c08c96d5dff717820b73a.png",
-    "thumbnails/external/20b3f30a3b22a1f39cfdf5b1815343136e077f46a225839ff0b7682c785b684429d1f6426edd208bc1acd08e0ce9ffdb0db0bc24aab4cbe77b90eb9b812f3a19.png",
-    "NotesQ/Acte de confiance.md",
-    "UDobsidian/Informatique/Programmation/Python/Méthode python pour vérifier les chaînes.md",
-    "UDobsidian/Religions/Christianisme/Prière/En attendant l'Esprit Saint.md",
-    "UDobsidian/Informatique/Programmation/Python/La fonction Range avec python.md",
-    "UDobsidian/Personnel/Vêtements/Trucs Vêtemements.md",
-    "UDobsidian/Bottins/BJésuites/Maison Bellarmin/Courriel Mémoire.md",
-    "UDobsidian/Mets/Desserts/Crème glaglacées sans lactose.md",
-    "UDobsidian/Informatique/GitBash/Créer un lanceur d'application dans terminal.md",
-    "thumbnails/resized/ed462fe6d39978d3913a42fa33158cbc_86cf658e.webp",
-    "thumbnails/resized/f88f3c8fe0b74a837958632e4e9b4f045045d3a07c63c07fc104486ac3b394b66b9265afeef253f60016653b5a0da9493cac4fed2f1976e21efb1d90ad864c05.webp",
-    "thumbnails/resized/da6d84377486575e51610aa169df627810da120d8014a7c0e86e27a6293d684d2e7c031ba2c791496d4750d9132c27c549bf4f1c87bc38df725b9e6d5e566ec3.webp",
-    "thumbnails/resized/5414f44301220e38ec3b3a99bf7ecccdaf1670fb67a51ecfe41d266695c1167f68eef81667464e9a87e93896f733fa2ef7d1694d63f4f720b2fe867fc3c0f8cf.webp",
-    "thumbnails/resized/c43c0fc0b3662748a943293f3595ada876246aba08fb3b719c9724afd35d656b5a53159cd525a43b1bb0cedc3d44088d27ecfbbbc41445c1bc4b3a7e42b726f2.webp",
-    "NotesQ/Liste IA.md",
-    "UDobsidian/Religions/Christianisme/Saints/Yvonne-Aimée Malestroi.md",
-    "NotesQ/Rick Van Lier.md",
-    "NotesQ/Rick.md",
-    "UDobsidian/Religions/Christianisme/Saints/Saint Jean-Bosco.md",
-    "UDobsidian/Religions/Christianisme/Saints",
-    "UDobsidian/Sciences sociales/Psychologie/Autogène de Shultz.md",
-    "UDobsidian/Santé/médecine/Remèdes.md",
-    "UDobsidian/Mets/Desserts/Carré chocolat banane.md",
-    "UDobsidian/Centre le Pèlerin/Calendrier 2026-27.md",
-    "UDobsidian/Informatique/Terminal.md",
-    "Jointes/Bloc nationaliste/image",
-    "Jointes/Bloc nationaliste",
-    "media-lib/index.base",
-    "media-lib",
-    "Clippings/Fatigue et sommeil.md",
-    "UDobsidian/Notes Q/National security.md",
-    "UDobsidian/Sciences sociales/Psychologie/Anxiété et émotion.md",
-    "UDobsidian/Mes Accompagnés/Laetitia Crevier emploi.md",
-    "UDobsidian/Mes Accompagnés",
-    "UDobsidian/Santé/médecine/Mes Médecins.md",
-    "UDobsidian/Santé/médecine/Carnet Santé.md",
-    "thumbnails/youtube",
-    "UDobsidian/Informatique/Disques Ubuntu",
-    "UDobsidian/Science pure/Astronomie",
-    "UDobsidian/Informatique/Programmation/Google",
+    "copilot/skills/json-canvas/SKILL.md",
+    "copilot/skills/json-canvas/LICENSE",
+    "copilot/skills/json-canvas/references/EXAMPLES.md",
+    "copilot/skills/json-canvas/references",
+    "copilot/skills/json-canvas",
+    "copilot/skills/obsidian-bases/SKILL.md",
+    "copilot/skills/obsidian-bases/LICENSE",
+    "copilot/skills/obsidian-bases/references/EXAMPLES.md",
+    "copilot/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md",
+    "copilot/skills/obsidian-bases/references",
+    "copilot/skills/obsidian-bases",
+    "copilot/skills/obsidian-markdown/SKILL.md",
+    "copilot/skills/obsidian-markdown/LICENSE",
+    "copilot/skills/obsidian-markdown/references/PROPERTIES.md",
+    "copilot/skills/obsidian-markdown/references/EMBEDS.md",
+    "copilot/skills/obsidian-markdown/references/CALLOUTS.md",
+    "copilot/skills/obsidian-markdown/references",
+    "copilot/skills/obsidian-markdown",
+    "Sans titre.canvas",
+    "UDobsidian/Santé/Exercices Physique/Bande élastique/Élastique exercices.md",
+    "UDobsidian/Santé/Exercices Physique/Bâton Yoga/Exercice Mouvement Diagram.md",
+    "Tags/#bâton",
+    "copilot/copilot-conversations/agent__Lorsque_je_démarre_Obsidian_il_m'indique_qu'il_me_manque,_une@20261129_200707.md",
+    "copilot/copilot-conversations/agent__Magnifique_pour_la_clé_c'est_réglé._J'ai_deux_plugins_qui@20261129_202702.md",
+    "copilot/copilot-conversations/attachments/Images/d1107469ecd9c380591850091124cd9fd64895bc6823792d782d57c1d91620f07950aada997e45c688e372ea17a9029ba955d15fcb8e3c9a4702d5142d11e4d8.png",
+    "thumbnails/resized/4b6d0f1f08ac215e4930504b70e15c72b162d61fb941f66a675ab466f90e0365096c197dea004038eb56cc0abb8ce6ae4d50eda4481231422899080f7ba7f7a8.webp",
+    "Pièces Jointes/Pièces Jointes/38c87915adbe369642739f072c13a6cf66cf8afa92be21b61d9d3492379b60fc9aea27d925bb4c86bcc5d7e5a8529bd9702efb31f0705462c87dd39161acb4e5.png",
+    "thumbnails/resized/e77e7c847e18779ddaa6c203c2a602481e31e7b6e81bbbe6f2db45eb886a9ac8bd868393ec7852f9f8d1b9ef34fa66ff6ec3de5b7cd408a4cb093dbd50d304d2.webp",
+    "thumbnails/resized/b2fdbbd13c24ac3ee9c01129212edf2d686462aa727d43f4650274705a973f32a13f8dcfe544eeb0a25c31ae471a174f046ff5d2173db6a32fe6f90954aca296.webp",
+    "NotesQ/Pape François - Démon.md",
+    "thumbnails/external/6316b1ba8fabed1ec3e520e85423cc59e9a3e658cbc717ba0656a32fdd7c989bf8401c99d20aed88f822a7f214d23fb2cac753eebd286a9aa59cf85ee33cc60c.jpg",
+    "UDobsidian/Religions/Christianisme/Papes/Pape François/Philippe Tarabon.md",
+    "NotesQ/27-11-2026.md",
+    "NotesQ/Programme Musculation.md",
+    "thumbnails/resized/7fe3202e4a123d2843f1486fdcdf36c791971328201ec75f2f57c92a41bf52e028a0b926cd470c099b7f900bc0bd5328edf5eba438a5abdf0be7ed8424bbc499.webp",
+    "UDobsidian/Santé/Exercices Physique/Stretching.md",
+    "NotesQ/26-11-2026.md",
+    "UDobsidian/Santé/Exercices Physique/Bâton Yoga/Bâton mobile.md",
+    "NotesQ/25-11-2026.md",
+    "NotesQ/24-11-2026.md",
+    "NotesQ/En attendant l'Esprit.md",
+    "UDobsidian/Loisirs/Chants profonds/Chant religieux.md",
+    "thumbnails/resized/ad6aca1a53a88a75f812e54d4e67e5b8ec9a0aa965b3992106648e166d1f593fe5723ae49f9764a5ae20d3441a1274ae2f1ff075fea2677b52d3a05cc6e240dd.webp",
+    "thumbnails/youtube/bdf313cee65fc777c5f77794eeded9aeba5c5d7dc38a7703257632811b22cd3e70ef9005b540087f39c423f66edbd94f749f1de45c6507d895d8adc9c86ecdb9.webp",
+    "NotesQ/Je réinvente ma vie.md",
+    "thumbnails/external/Images/200748d759f1af84b0338d081e8918df3e9aa1dfd390869153c1a80d6de9fabb3e3eb7702b379ba2cd159b0624f1c878daf41743ad4f2beb615346cc2af354aa.jpg",
     "UDobsidian/UDobsidian/Religions/Christianisme/Papes/Pape François/Relations fondamentales.canvas",
     "UDobsidian/Religions/Christianisme/Papes/Pape François/Relations fondamentales.canvas"
   ]

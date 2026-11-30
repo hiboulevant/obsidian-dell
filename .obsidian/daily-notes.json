@@ -1,6 +1,6 @@
 {
   "format": "DD-MM-YYYY",
   "folder": "UDobsidian/Notes Q",
-  "template": "Les modèles/Activités",
+  "template": "UDobsidian/textgenerator/prompts/default/getTags.md",
   "autorun": false
 }

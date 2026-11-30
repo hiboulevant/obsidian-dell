@@ -84,14 +84,14 @@ var require_lib = __commonJS({
     var PluginNotEnabledError = class extends Error {
     };
     exports.PluginNotEnabledError = PluginNotEnabledError;
-    function isPluginEnabled(app2) {
+    function isPluginEnabled(app) {
       var _a, _b, _c;
-      return (_c = (_b = (_a = app2 === null || app2 === void 0 ? void 0 : app2.plugins) === null || _a === void 0 ? void 0 : _a.enabledPlugins) === null || _b === void 0 ? void 0 : _b.has(exports.pluginId)) !== null && _c !== void 0 ? _c : false;
+      return (_c = (_b = (_a = app === null || app === void 0 ? void 0 : app.plugins) === null || _a === void 0 ? void 0 : _a.enabledPlugins) === null || _b === void 0 ? void 0 : _b.has(exports.pluginId)) !== null && _c !== void 0 ? _c : false;
     }
     exports.isPluginEnabled = isPluginEnabled;
-    function getDefer3(app2) {
+    function getDefer3(app) {
       var _a, _b, _c, _d;
-      const plugin = (_b = (_a = app2 === null || app2 === void 0 ? void 0 : app2.plugins) === null || _a === void 0 ? void 0 : _a.getPlugin(exports.pluginId)) !== null && _b !== void 0 ? _b : null;
+      const plugin = (_b = (_a = app === null || app === void 0 ? void 0 : app.plugins) === null || _a === void 0 ? void 0 : _a.getPlugin(exports.pluginId)) !== null && _b !== void 0 ? _b : null;
       const defer = (_d = (_c = plugin === null || plugin === void 0 ? void 0 : plugin.getDefer) === null || _c === void 0 ? void 0 : _c.call(plugin)) !== null && _d !== void 0 ? _d : null;
       if (defer === null) {
         throw new PluginNotEnabledError(`Plugin ${exports.pluginId} is not enabled or old version`);
@@ -99,14 +99,14 @@ var require_lib = __commonJS({
       return defer;
     }
     exports.getDefer = getDefer3;
-    function getApiSafe(app2) {
-      return new ApiWrapper(null, app2);
+    function getApiSafe(app) {
+      return new ApiWrapper(null, app);
     }
     exports.getApiSafe = getApiSafe;
     var ApiWrapper = class {
-      constructor(api, app2) {
+      constructor(api, app) {
         this.api = api;
-        this.app = app2;
+        this.app = app;
       }
       before() {
         if (this.api !== null) {
@@ -168,10 +168,10 @@ var import_obsidian40 = require("obsidian");
 // src/modals/ExistingNote.ts
 var import_obsidian = require("obsidian");
 var ExistingFolderNoteModal = class extends import_obsidian.Modal {
-  constructor(app2, plugin, file, folder, folderNote) {
-    super(app2);
+  constructor(app, plugin, file, folder, folderNote) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.file = file;
     this.folder = folder;
     this.folderNote = folderNote;
@@ -189,9 +189,9 @@ var ExistingFolderNoteModal = class extends import_obsidian.Modal {
         text: "Rename and don't ask again"
       });
       confirmButton.classList.add("mod-warning", "fn-confirmation-modal-button");
-      confirmButton.addEventListener("click", async () => {
+      confirmButton.addEventListener("click", () => {
         this.plugin.settings.showRenameConfirmation = false;
-        this.plugin.saveSettings();
+        void this.plugin.saveSettings();
         this.close();
         turnIntoFolderNote(this.plugin, this.file, this.folder, this.folderNote, true);
       });
@@ -212,14 +212,14 @@ var ExistingFolderNoteModal = class extends import_obsidian.Modal {
     }
     const button = buttonContainer.createEl("button", { text: "Rename" });
     button.classList.add("mod-warning", "fn-confirmation-modal-button");
-    button.addEventListener("click", async () => {
-      this.plugin.saveSettings();
+    button.addEventListener("click", () => {
+      void this.plugin.saveSettings();
       this.close();
       turnIntoFolderNote(this.plugin, this.file, this.folder, this.folderNote, true);
     });
     button.focus();
     const cancelButton = buttonContainer.createEl("button", { text: "Cancel" });
-    cancelButton.addEventListener("click", async () => {
+    cancelButton.addEventListener("click", () => {
       this.close();
     });
   }
@@ -247,7 +247,7 @@ async function applyTemplate(plugin, file, leaf, templatePath) {
         templaterPlugin
       } = getTemplatePlugins(plugin.app);
       const templateContent = await plugin.app.vault.read(templateFile);
-      if (templateContent.includes("==\u26A0  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. \u26A0==")) {
+      if (templateContent.includes("==\u26A0  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this activeDocument. \u26A0==")) {
         return;
       }
       if (templaterEnabled && templaterPlugin) {
@@ -264,9 +264,9 @@ async function applyTemplate(plugin, file, leaf, templatePath) {
     }
   }
 }
-function getTemplatePlugins(app2) {
+function getTemplatePlugins(app) {
   var _a, _b, _c;
-  const appAsUnknown = app2;
+  const appAsUnknown = app;
   const templatesPlugin = appAsUnknown.internalPlugins.plugins.templates;
   const templatesEnabled = (_a = templatesPlugin == null ? void 0 : templatesPlugin.enabled) != null ? _a : false;
   const templaterPlugin = appAsUnknown.plugins.plugins["templater-obsidian"];
@@ -284,15 +284,15 @@ function getTemplatePlugins(app2) {
 }
 
 // src/functions/folderNoteFunctions.ts
-var import_obsidian17 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 
 // src/modals/DeleteConfirmation.ts
 var import_obsidian3 = require("obsidian");
 var DeleteConfirmationModal = class extends import_obsidian3.Modal {
-  constructor(app2, plugin, file) {
-    super(app2);
+  constructor(app, plugin, file) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.file = file;
   }
   onOpen() {
@@ -364,6 +364,11 @@ var DeleteConfirmationModal = class extends import_obsidian3.Modal {
 
 // src/functions/utils.ts
 var import_obsidian4 = require("obsidian");
+function isFileExplorerWorkspaceLeaf(leaf) {
+  var _a;
+  const tabHeaderEl = leaf == null ? void 0 : leaf.tabHeaderEl;
+  return ((_a = tabHeaderEl == null ? void 0 : tabHeaderEl.dataset) == null ? void 0 : _a.type) === "file-explorer";
+}
 function getFileNameFromPathString(path) {
   return path.substring(path.lastIndexOf("/") >= 0 ? path.lastIndexOf("/") + 1 : 0);
 }
@@ -394,17 +399,16 @@ function getFileExplorer(plugin) {
   }
   if (((_c = (_b = (_a = leaf.containerEl) == null ? void 0 : _a.lastChild) == null ? void 0 : _b.dataset) == null ? void 0 : _c.type) === "mk-path-view") {
     plugin.app.workspace.iterateAllLeaves((x) => {
-      var _a2, _b2;
-      if (((_b2 = (_a2 = x.tabHeaderEl) == null ? void 0 : _a2.dataset) == null ? void 0 : _b2.type) === "file-explorer") {
+      if (isFileExplorerWorkspaceLeaf(x)) {
         leaf = x;
       }
     });
   }
-  return leaf;
+  return isFileExplorerWorkspaceLeaf(leaf) ? leaf : void 0;
 }
-function getFileExplorerActiveFolder() {
+function getFileExplorerActiveFolder(plugin) {
   var _a, _b, _c;
-  const view = this.app.workspace.getActiveViewOfType(import_obsidian4.View);
+  const view = plugin.app.workspace.getActiveViewOfType(import_obsidian4.View);
   if ((view == null ? void 0 : view.getViewType()) !== "file-explorer")
     return null;
   const fe = view;
@@ -413,15 +417,58 @@ function getFileExplorerActiveFolder() {
     return null;
   return activeFileOrFolder;
 }
+function getAttachmentFolderPath(plugin) {
+  const attachmentFolderPath = plugin.app.vault.getConfig("attachmentFolderPath");
+  const cleanAttachmentFolderPath = (attachmentFolderPath == null ? void 0 : attachmentFolderPath.replace("./", "")) || "";
+  return cleanAttachmentFolderPath;
+}
+function isFileInAttachmentFolder(plugin, file) {
+  const attachmentFolderPath = getAttachmentFolderPath(plugin);
+  if (!attachmentFolderPath)
+    return false;
+  return file.path.startsWith(attachmentFolderPath + "/") || file.path.includes("/" + attachmentFolderPath + "/");
+}
+
+// src/functions/generateId.ts
+function generateId() {
+  const cryptoApi = typeof crypto === "undefined" ? void 0 : crypto;
+  if (typeof (cryptoApi == null ? void 0 : cryptoApi.randomUUID) === "function") {
+    try {
+      return cryptoApi.randomUUID();
+    } catch (e) {
+    }
+  }
+  const bytes = new Uint8Array(16);
+  if (typeof (cryptoApi == null ? void 0 : cryptoApi.getRandomValues) === "function") {
+    cryptoApi.getRandomValues(bytes);
+  } else {
+    for (let index = 0; index < bytes.length; index++) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+  bytes[6] = bytes[6] & 15 | 64;
+  bytes[8] = bytes[8] & 63 | 128;
+  const hex = Array.from(bytes, (value) => value.toString(16).padStart(2, "0"));
+  return [
+    hex.slice(0, 4).join(""),
+    hex.slice(4, 6).join(""),
+    hex.slice(6, 8).join(""),
+    hex.slice(8, 10).join(""),
+    hex.slice(10, 16).join("")
+  ].join("-");
+}
 
 // src/ExcludeFolders/ExcludePattern.ts
 var ExcludePattern = class {
   constructor(pattern, position, id, plugin) {
+    this.detached = false;
+    var _a;
     this.type = "pattern";
-    this.id = id || crypto.randomUUID();
+    this.id = id || generateId();
     this.string = pattern;
     this.position = position;
     this.subFolders = plugin.settings.excludePatternDefaultSettings.subFolders;
+    this.includeSubfolders = (_a = plugin.settings.excludePatternDefaultSettings.includeSubfolders) != null ? _a : false;
     this.disableSync = plugin.settings.excludePatternDefaultSettings.disableSync;
     this.disableAutoCreate = plugin.settings.excludePatternDefaultSettings.disableAutoCreate;
     this.disableFolderNote = plugin.settings.excludePatternDefaultSettings.disableFolderNote;
@@ -434,1580 +481,17 @@ var ExcludePattern = class {
 };
 
 // src/ExcludeFolders/functions/folderFunctions.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 
 // src/suggesters/FolderSuggester.ts
-var import_obsidian6 = require("obsidian");
-
-// src/suggesters/Suggest.ts
 var import_obsidian5 = require("obsidian");
-
-// node_modules/@popperjs/core/lib/enums.js
-var top = "top";
-var bottom = "bottom";
-var right = "right";
-var left = "left";
-var auto = "auto";
-var basePlacements = [top, bottom, right, left];
-var start = "start";
-var end = "end";
-var clippingParents = "clippingParents";
-var viewport = "viewport";
-var popper = "popper";
-var reference = "reference";
-var variationPlacements = /* @__PURE__ */ basePlacements.reduce(function(acc, placement) {
-  return acc.concat([placement + "-" + start, placement + "-" + end]);
-}, []);
-var placements = /* @__PURE__ */ [].concat(basePlacements, [auto]).reduce(function(acc, placement) {
-  return acc.concat([placement, placement + "-" + start, placement + "-" + end]);
-}, []);
-var beforeRead = "beforeRead";
-var read = "read";
-var afterRead = "afterRead";
-var beforeMain = "beforeMain";
-var main = "main";
-var afterMain = "afterMain";
-var beforeWrite = "beforeWrite";
-var write = "write";
-var afterWrite = "afterWrite";
-var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
-
-// node_modules/@popperjs/core/lib/dom-utils/getNodeName.js
-function getNodeName(element) {
-  return element ? (element.nodeName || "").toLowerCase() : null;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getWindow.js
-function getWindow(node) {
-  if (node == null) {
-    return window;
-  }
-  if (node.toString() !== "[object Window]") {
-    var ownerDocument = node.ownerDocument;
-    return ownerDocument ? ownerDocument.defaultView || window : window;
-  }
-  return node;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/instanceOf.js
-function isElement(node) {
-  var OwnElement = getWindow(node).Element;
-  return node instanceof OwnElement || node instanceof Element;
-}
-function isHTMLElement(node) {
-  var OwnElement = getWindow(node).HTMLElement;
-  return node instanceof OwnElement || node instanceof HTMLElement;
-}
-function isShadowRoot(node) {
-  if (typeof ShadowRoot === "undefined") {
-    return false;
-  }
-  var OwnElement = getWindow(node).ShadowRoot;
-  return node instanceof OwnElement || node instanceof ShadowRoot;
-}
-
-// node_modules/@popperjs/core/lib/modifiers/applyStyles.js
-function applyStyles(_ref) {
-  var state = _ref.state;
-  Object.keys(state.elements).forEach(function(name) {
-    var style = state.styles[name] || {};
-    var attributes = state.attributes[name] || {};
-    var element = state.elements[name];
-    if (!isHTMLElement(element) || !getNodeName(element)) {
-      return;
-    }
-    Object.assign(element.style, style);
-    Object.keys(attributes).forEach(function(name2) {
-      var value = attributes[name2];
-      if (value === false) {
-        element.removeAttribute(name2);
-      } else {
-        element.setAttribute(name2, value === true ? "" : value);
-      }
-    });
-  });
-}
-function effect(_ref2) {
-  var state = _ref2.state;
-  var initialStyles = {
-    popper: {
-      position: state.options.strategy,
-      left: "0",
-      top: "0",
-      margin: "0"
-    },
-    arrow: {
-      position: "absolute"
-    },
-    reference: {}
-  };
-  Object.assign(state.elements.popper.style, initialStyles.popper);
-  state.styles = initialStyles;
-  if (state.elements.arrow) {
-    Object.assign(state.elements.arrow.style, initialStyles.arrow);
-  }
-  return function() {
-    Object.keys(state.elements).forEach(function(name) {
-      var element = state.elements[name];
-      var attributes = state.attributes[name] || {};
-      var styleProperties = Object.keys(state.styles.hasOwnProperty(name) ? state.styles[name] : initialStyles[name]);
-      var style = styleProperties.reduce(function(style2, property) {
-        style2[property] = "";
-        return style2;
-      }, {});
-      if (!isHTMLElement(element) || !getNodeName(element)) {
-        return;
-      }
-      Object.assign(element.style, style);
-      Object.keys(attributes).forEach(function(attribute) {
-        element.removeAttribute(attribute);
-      });
-    });
-  };
-}
-var applyStyles_default = {
-  name: "applyStyles",
-  enabled: true,
-  phase: "write",
-  fn: applyStyles,
-  effect,
-  requires: ["computeStyles"]
-};
-
-// node_modules/@popperjs/core/lib/utils/getBasePlacement.js
-function getBasePlacement(placement) {
-  return placement.split("-")[0];
-}
-
-// node_modules/@popperjs/core/lib/utils/math.js
-var max = Math.max;
-var min = Math.min;
-var round = Math.round;
-
-// node_modules/@popperjs/core/lib/utils/userAgent.js
-function getUAString() {
-  var uaData = navigator.userAgentData;
-  if (uaData != null && uaData.brands && Array.isArray(uaData.brands)) {
-    return uaData.brands.map(function(item) {
-      return item.brand + "/" + item.version;
-    }).join(" ");
-  }
-  return navigator.userAgent;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/isLayoutViewport.js
-function isLayoutViewport() {
-  return !/^((?!chrome|android).)*safari/i.test(getUAString());
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getBoundingClientRect.js
-function getBoundingClientRect(element, includeScale, isFixedStrategy) {
-  if (includeScale === void 0) {
-    includeScale = false;
-  }
-  if (isFixedStrategy === void 0) {
-    isFixedStrategy = false;
-  }
-  var clientRect = element.getBoundingClientRect();
-  var scaleX = 1;
-  var scaleY = 1;
-  if (includeScale && isHTMLElement(element)) {
-    scaleX = element.offsetWidth > 0 ? round(clientRect.width) / element.offsetWidth || 1 : 1;
-    scaleY = element.offsetHeight > 0 ? round(clientRect.height) / element.offsetHeight || 1 : 1;
-  }
-  var _ref = isElement(element) ? getWindow(element) : window, visualViewport = _ref.visualViewport;
-  var addVisualOffsets = !isLayoutViewport() && isFixedStrategy;
-  var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
-  var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
-  var width = clientRect.width / scaleX;
-  var height = clientRect.height / scaleY;
-  return {
-    width,
-    height,
-    top: y,
-    right: x + width,
-    bottom: y + height,
-    left: x,
-    x,
-    y
-  };
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getLayoutRect.js
-function getLayoutRect(element) {
-  var clientRect = getBoundingClientRect(element);
-  var width = element.offsetWidth;
-  var height = element.offsetHeight;
-  if (Math.abs(clientRect.width - width) <= 1) {
-    width = clientRect.width;
-  }
-  if (Math.abs(clientRect.height - height) <= 1) {
-    height = clientRect.height;
-  }
-  return {
-    x: element.offsetLeft,
-    y: element.offsetTop,
-    width,
-    height
-  };
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/contains.js
-function contains(parent, child) {
-  var rootNode = child.getRootNode && child.getRootNode();
-  if (parent.contains(child)) {
-    return true;
-  } else if (rootNode && isShadowRoot(rootNode)) {
-    var next = child;
-    do {
-      if (next && parent.isSameNode(next)) {
-        return true;
-      }
-      next = next.parentNode || next.host;
-    } while (next);
-  }
-  return false;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getComputedStyle.js
-function getComputedStyle(element) {
-  return getWindow(element).getComputedStyle(element);
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/isTableElement.js
-function isTableElement(element) {
-  return ["table", "td", "th"].indexOf(getNodeName(element)) >= 0;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getDocumentElement.js
-function getDocumentElement(element) {
-  return ((isElement(element) ? element.ownerDocument : element.document) || window.document).documentElement;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getParentNode.js
-function getParentNode(element) {
-  if (getNodeName(element) === "html") {
-    return element;
-  }
-  return element.assignedSlot || element.parentNode || (isShadowRoot(element) ? element.host : null) || getDocumentElement(element);
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getOffsetParent.js
-function getTrueOffsetParent(element) {
-  if (!isHTMLElement(element) || getComputedStyle(element).position === "fixed") {
-    return null;
-  }
-  return element.offsetParent;
-}
-function getContainingBlock(element) {
-  var isFirefox = /firefox/i.test(getUAString());
-  var isIE = /Trident/i.test(getUAString());
-  if (isIE && isHTMLElement(element)) {
-    var elementCss = getComputedStyle(element);
-    if (elementCss.position === "fixed") {
-      return null;
-    }
-  }
-  var currentNode = getParentNode(element);
-  if (isShadowRoot(currentNode)) {
-    currentNode = currentNode.host;
-  }
-  while (isHTMLElement(currentNode) && ["html", "body"].indexOf(getNodeName(currentNode)) < 0) {
-    var css = getComputedStyle(currentNode);
-    if (css.transform !== "none" || css.perspective !== "none" || css.contain === "paint" || ["transform", "perspective"].indexOf(css.willChange) !== -1 || isFirefox && css.willChange === "filter" || isFirefox && css.filter && css.filter !== "none") {
-      return currentNode;
-    } else {
-      currentNode = currentNode.parentNode;
-    }
-  }
-  return null;
-}
-function getOffsetParent(element) {
-  var window2 = getWindow(element);
-  var offsetParent = getTrueOffsetParent(element);
-  while (offsetParent && isTableElement(offsetParent) && getComputedStyle(offsetParent).position === "static") {
-    offsetParent = getTrueOffsetParent(offsetParent);
-  }
-  if (offsetParent && (getNodeName(offsetParent) === "html" || getNodeName(offsetParent) === "body" && getComputedStyle(offsetParent).position === "static")) {
-    return window2;
-  }
-  return offsetParent || getContainingBlock(element) || window2;
-}
-
-// node_modules/@popperjs/core/lib/utils/getMainAxisFromPlacement.js
-function getMainAxisFromPlacement(placement) {
-  return ["top", "bottom"].indexOf(placement) >= 0 ? "x" : "y";
-}
-
-// node_modules/@popperjs/core/lib/utils/within.js
-function within(min2, value, max2) {
-  return max(min2, min(value, max2));
-}
-function withinMaxClamp(min2, value, max2) {
-  var v = within(min2, value, max2);
-  return v > max2 ? max2 : v;
-}
-
-// node_modules/@popperjs/core/lib/utils/getFreshSideObject.js
-function getFreshSideObject() {
-  return {
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0
-  };
-}
-
-// node_modules/@popperjs/core/lib/utils/mergePaddingObject.js
-function mergePaddingObject(paddingObject) {
-  return Object.assign({}, getFreshSideObject(), paddingObject);
-}
-
-// node_modules/@popperjs/core/lib/utils/expandToHashMap.js
-function expandToHashMap(value, keys) {
-  return keys.reduce(function(hashMap, key) {
-    hashMap[key] = value;
-    return hashMap;
-  }, {});
-}
-
-// node_modules/@popperjs/core/lib/modifiers/arrow.js
-var toPaddingObject = function toPaddingObject2(padding, state) {
-  padding = typeof padding === "function" ? padding(Object.assign({}, state.rects, {
-    placement: state.placement
-  })) : padding;
-  return mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
-};
-function arrow(_ref) {
-  var _state$modifiersData$;
-  var state = _ref.state, name = _ref.name, options = _ref.options;
-  var arrowElement = state.elements.arrow;
-  var popperOffsets2 = state.modifiersData.popperOffsets;
-  var basePlacement = getBasePlacement(state.placement);
-  var axis = getMainAxisFromPlacement(basePlacement);
-  var isVertical = [left, right].indexOf(basePlacement) >= 0;
-  var len = isVertical ? "height" : "width";
-  if (!arrowElement || !popperOffsets2) {
-    return;
-  }
-  var paddingObject = toPaddingObject(options.padding, state);
-  var arrowRect = getLayoutRect(arrowElement);
-  var minProp = axis === "y" ? top : left;
-  var maxProp = axis === "y" ? bottom : right;
-  var endDiff = state.rects.reference[len] + state.rects.reference[axis] - popperOffsets2[axis] - state.rects.popper[len];
-  var startDiff = popperOffsets2[axis] - state.rects.reference[axis];
-  var arrowOffsetParent = getOffsetParent(arrowElement);
-  var clientSize = arrowOffsetParent ? axis === "y" ? arrowOffsetParent.clientHeight || 0 : arrowOffsetParent.clientWidth || 0 : 0;
-  var centerToReference = endDiff / 2 - startDiff / 2;
-  var min2 = paddingObject[minProp];
-  var max2 = clientSize - arrowRect[len] - paddingObject[maxProp];
-  var center = clientSize / 2 - arrowRect[len] / 2 + centerToReference;
-  var offset2 = within(min2, center, max2);
-  var axisProp = axis;
-  state.modifiersData[name] = (_state$modifiersData$ = {}, _state$modifiersData$[axisProp] = offset2, _state$modifiersData$.centerOffset = offset2 - center, _state$modifiersData$);
-}
-function effect2(_ref2) {
-  var state = _ref2.state, options = _ref2.options;
-  var _options$element = options.element, arrowElement = _options$element === void 0 ? "[data-popper-arrow]" : _options$element;
-  if (arrowElement == null) {
-    return;
-  }
-  if (typeof arrowElement === "string") {
-    arrowElement = state.elements.popper.querySelector(arrowElement);
-    if (!arrowElement) {
-      return;
-    }
-  }
-  if (!contains(state.elements.popper, arrowElement)) {
-    return;
-  }
-  state.elements.arrow = arrowElement;
-}
-var arrow_default = {
-  name: "arrow",
-  enabled: true,
-  phase: "main",
-  fn: arrow,
-  effect: effect2,
-  requires: ["popperOffsets"],
-  requiresIfExists: ["preventOverflow"]
-};
-
-// node_modules/@popperjs/core/lib/utils/getVariation.js
-function getVariation(placement) {
-  return placement.split("-")[1];
-}
-
-// node_modules/@popperjs/core/lib/modifiers/computeStyles.js
-var unsetSides = {
-  top: "auto",
-  right: "auto",
-  bottom: "auto",
-  left: "auto"
-};
-function roundOffsetsByDPR(_ref, win) {
-  var x = _ref.x, y = _ref.y;
-  var dpr = win.devicePixelRatio || 1;
-  return {
-    x: round(x * dpr) / dpr || 0,
-    y: round(y * dpr) / dpr || 0
-  };
-}
-function mapToStyles(_ref2) {
-  var _Object$assign2;
-  var popper2 = _ref2.popper, popperRect = _ref2.popperRect, placement = _ref2.placement, variation = _ref2.variation, offsets = _ref2.offsets, position = _ref2.position, gpuAcceleration = _ref2.gpuAcceleration, adaptive = _ref2.adaptive, roundOffsets = _ref2.roundOffsets, isFixed = _ref2.isFixed;
-  var _offsets$x = offsets.x, x = _offsets$x === void 0 ? 0 : _offsets$x, _offsets$y = offsets.y, y = _offsets$y === void 0 ? 0 : _offsets$y;
-  var _ref3 = typeof roundOffsets === "function" ? roundOffsets({
-    x,
-    y
-  }) : {
-    x,
-    y
-  };
-  x = _ref3.x;
-  y = _ref3.y;
-  var hasX = offsets.hasOwnProperty("x");
-  var hasY = offsets.hasOwnProperty("y");
-  var sideX = left;
-  var sideY = top;
-  var win = window;
-  if (adaptive) {
-    var offsetParent = getOffsetParent(popper2);
-    var heightProp = "clientHeight";
-    var widthProp = "clientWidth";
-    if (offsetParent === getWindow(popper2)) {
-      offsetParent = getDocumentElement(popper2);
-      if (getComputedStyle(offsetParent).position !== "static" && position === "absolute") {
-        heightProp = "scrollHeight";
-        widthProp = "scrollWidth";
-      }
-    }
-    offsetParent = offsetParent;
-    if (placement === top || (placement === left || placement === right) && variation === end) {
-      sideY = bottom;
-      var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height : offsetParent[heightProp];
-      y -= offsetY - popperRect.height;
-      y *= gpuAcceleration ? 1 : -1;
-    }
-    if (placement === left || (placement === top || placement === bottom) && variation === end) {
-      sideX = right;
-      var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width : offsetParent[widthProp];
-      x -= offsetX - popperRect.width;
-      x *= gpuAcceleration ? 1 : -1;
-    }
-  }
-  var commonStyles = Object.assign({
-    position
-  }, adaptive && unsetSides);
-  var _ref4 = roundOffsets === true ? roundOffsetsByDPR({
-    x,
-    y
-  }, getWindow(popper2)) : {
-    x,
-    y
-  };
-  x = _ref4.x;
-  y = _ref4.y;
-  if (gpuAcceleration) {
-    var _Object$assign;
-    return Object.assign({}, commonStyles, (_Object$assign = {}, _Object$assign[sideY] = hasY ? "0" : "", _Object$assign[sideX] = hasX ? "0" : "", _Object$assign.transform = (win.devicePixelRatio || 1) <= 1 ? "translate(" + x + "px, " + y + "px)" : "translate3d(" + x + "px, " + y + "px, 0)", _Object$assign));
-  }
-  return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : "", _Object$assign2[sideX] = hasX ? x + "px" : "", _Object$assign2.transform = "", _Object$assign2));
-}
-function computeStyles(_ref5) {
-  var state = _ref5.state, options = _ref5.options;
-  var _options$gpuAccelerat = options.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
-  var commonStyles = {
-    placement: getBasePlacement(state.placement),
-    variation: getVariation(state.placement),
-    popper: state.elements.popper,
-    popperRect: state.rects.popper,
-    gpuAcceleration,
-    isFixed: state.options.strategy === "fixed"
-  };
-  if (state.modifiersData.popperOffsets != null) {
-    state.styles.popper = Object.assign({}, state.styles.popper, mapToStyles(Object.assign({}, commonStyles, {
-      offsets: state.modifiersData.popperOffsets,
-      position: state.options.strategy,
-      adaptive,
-      roundOffsets
-    })));
-  }
-  if (state.modifiersData.arrow != null) {
-    state.styles.arrow = Object.assign({}, state.styles.arrow, mapToStyles(Object.assign({}, commonStyles, {
-      offsets: state.modifiersData.arrow,
-      position: "absolute",
-      adaptive: false,
-      roundOffsets
-    })));
-  }
-  state.attributes.popper = Object.assign({}, state.attributes.popper, {
-    "data-popper-placement": state.placement
-  });
-}
-var computeStyles_default = {
-  name: "computeStyles",
-  enabled: true,
-  phase: "beforeWrite",
-  fn: computeStyles,
-  data: {}
-};
-
-// node_modules/@popperjs/core/lib/modifiers/eventListeners.js
-var passive = {
-  passive: true
-};
-function effect3(_ref) {
-  var state = _ref.state, instance = _ref.instance, options = _ref.options;
-  var _options$scroll = options.scroll, scroll = _options$scroll === void 0 ? true : _options$scroll, _options$resize = options.resize, resize = _options$resize === void 0 ? true : _options$resize;
-  var window2 = getWindow(state.elements.popper);
-  var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
-  if (scroll) {
-    scrollParents.forEach(function(scrollParent) {
-      scrollParent.addEventListener("scroll", instance.update, passive);
-    });
-  }
-  if (resize) {
-    window2.addEventListener("resize", instance.update, passive);
-  }
-  return function() {
-    if (scroll) {
-      scrollParents.forEach(function(scrollParent) {
-        scrollParent.removeEventListener("scroll", instance.update, passive);
-      });
-    }
-    if (resize) {
-      window2.removeEventListener("resize", instance.update, passive);
-    }
-  };
-}
-var eventListeners_default = {
-  name: "eventListeners",
-  enabled: true,
-  phase: "write",
-  fn: function fn() {
-  },
-  effect: effect3,
-  data: {}
-};
-
-// node_modules/@popperjs/core/lib/utils/getOppositePlacement.js
-var hash = {
-  left: "right",
-  right: "left",
-  bottom: "top",
-  top: "bottom"
-};
-function getOppositePlacement(placement) {
-  return placement.replace(/left|right|bottom|top/g, function(matched) {
-    return hash[matched];
-  });
-}
-
-// node_modules/@popperjs/core/lib/utils/getOppositeVariationPlacement.js
-var hash2 = {
-  start: "end",
-  end: "start"
-};
-function getOppositeVariationPlacement(placement) {
-  return placement.replace(/start|end/g, function(matched) {
-    return hash2[matched];
-  });
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getWindowScroll.js
-function getWindowScroll(node) {
-  var win = getWindow(node);
-  var scrollLeft = win.pageXOffset;
-  var scrollTop = win.pageYOffset;
-  return {
-    scrollLeft,
-    scrollTop
-  };
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js
-function getWindowScrollBarX(element) {
-  return getBoundingClientRect(getDocumentElement(element)).left + getWindowScroll(element).scrollLeft;
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getViewportRect.js
-function getViewportRect(element, strategy) {
-  var win = getWindow(element);
-  var html = getDocumentElement(element);
-  var visualViewport = win.visualViewport;
-  var width = html.clientWidth;
-  var height = html.clientHeight;
-  var x = 0;
-  var y = 0;
-  if (visualViewport) {
-    width = visualViewport.width;
-    height = visualViewport.height;
-    var layoutViewport = isLayoutViewport();
-    if (layoutViewport || !layoutViewport && strategy === "fixed") {
-      x = visualViewport.offsetLeft;
-      y = visualViewport.offsetTop;
-    }
-  }
-  return {
-    width,
-    height,
-    x: x + getWindowScrollBarX(element),
-    y
-  };
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getDocumentRect.js
-function getDocumentRect(element) {
-  var _element$ownerDocumen;
-  var html = getDocumentElement(element);
-  var winScroll = getWindowScroll(element);
-  var body = (_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body;
-  var width = max(html.scrollWidth, html.clientWidth, body ? body.scrollWidth : 0, body ? body.clientWidth : 0);
-  var height = max(html.scrollHeight, html.clientHeight, body ? body.scrollHeight : 0, body ? body.clientHeight : 0);
-  var x = -winScroll.scrollLeft + getWindowScrollBarX(element);
-  var y = -winScroll.scrollTop;
-  if (getComputedStyle(body || html).direction === "rtl") {
-    x += max(html.clientWidth, body ? body.clientWidth : 0) - width;
-  }
-  return {
-    width,
-    height,
-    x,
-    y
-  };
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/isScrollParent.js
-function isScrollParent(element) {
-  var _getComputedStyle = getComputedStyle(element), overflow = _getComputedStyle.overflow, overflowX = _getComputedStyle.overflowX, overflowY = _getComputedStyle.overflowY;
-  return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getScrollParent.js
-function getScrollParent(node) {
-  if (["html", "body", "#document"].indexOf(getNodeName(node)) >= 0) {
-    return node.ownerDocument.body;
-  }
-  if (isHTMLElement(node) && isScrollParent(node)) {
-    return node;
-  }
-  return getScrollParent(getParentNode(node));
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/listScrollParents.js
-function listScrollParents(element, list) {
-  var _element$ownerDocumen;
-  if (list === void 0) {
-    list = [];
-  }
-  var scrollParent = getScrollParent(element);
-  var isBody = scrollParent === ((_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body);
-  var win = getWindow(scrollParent);
-  var target = isBody ? [win].concat(win.visualViewport || [], isScrollParent(scrollParent) ? scrollParent : []) : scrollParent;
-  var updatedList = list.concat(target);
-  return isBody ? updatedList : updatedList.concat(listScrollParents(getParentNode(target)));
-}
-
-// node_modules/@popperjs/core/lib/utils/rectToClientRect.js
-function rectToClientRect(rect) {
-  return Object.assign({}, rect, {
-    left: rect.x,
-    top: rect.y,
-    right: rect.x + rect.width,
-    bottom: rect.y + rect.height
-  });
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getClippingRect.js
-function getInnerBoundingClientRect(element, strategy) {
-  var rect = getBoundingClientRect(element, false, strategy === "fixed");
-  rect.top = rect.top + element.clientTop;
-  rect.left = rect.left + element.clientLeft;
-  rect.bottom = rect.top + element.clientHeight;
-  rect.right = rect.left + element.clientWidth;
-  rect.width = element.clientWidth;
-  rect.height = element.clientHeight;
-  rect.x = rect.left;
-  rect.y = rect.top;
-  return rect;
-}
-function getClientRectFromMixedType(element, clippingParent, strategy) {
-  return clippingParent === viewport ? rectToClientRect(getViewportRect(element, strategy)) : isElement(clippingParent) ? getInnerBoundingClientRect(clippingParent, strategy) : rectToClientRect(getDocumentRect(getDocumentElement(element)));
-}
-function getClippingParents(element) {
-  var clippingParents2 = listScrollParents(getParentNode(element));
-  var canEscapeClipping = ["absolute", "fixed"].indexOf(getComputedStyle(element).position) >= 0;
-  var clipperElement = canEscapeClipping && isHTMLElement(element) ? getOffsetParent(element) : element;
-  if (!isElement(clipperElement)) {
-    return [];
-  }
-  return clippingParents2.filter(function(clippingParent) {
-    return isElement(clippingParent) && contains(clippingParent, clipperElement) && getNodeName(clippingParent) !== "body";
-  });
-}
-function getClippingRect(element, boundary, rootBoundary, strategy) {
-  var mainClippingParents = boundary === "clippingParents" ? getClippingParents(element) : [].concat(boundary);
-  var clippingParents2 = [].concat(mainClippingParents, [rootBoundary]);
-  var firstClippingParent = clippingParents2[0];
-  var clippingRect = clippingParents2.reduce(function(accRect, clippingParent) {
-    var rect = getClientRectFromMixedType(element, clippingParent, strategy);
-    accRect.top = max(rect.top, accRect.top);
-    accRect.right = min(rect.right, accRect.right);
-    accRect.bottom = min(rect.bottom, accRect.bottom);
-    accRect.left = max(rect.left, accRect.left);
-    return accRect;
-  }, getClientRectFromMixedType(element, firstClippingParent, strategy));
-  clippingRect.width = clippingRect.right - clippingRect.left;
-  clippingRect.height = clippingRect.bottom - clippingRect.top;
-  clippingRect.x = clippingRect.left;
-  clippingRect.y = clippingRect.top;
-  return clippingRect;
-}
-
-// node_modules/@popperjs/core/lib/utils/computeOffsets.js
-function computeOffsets(_ref) {
-  var reference2 = _ref.reference, element = _ref.element, placement = _ref.placement;
-  var basePlacement = placement ? getBasePlacement(placement) : null;
-  var variation = placement ? getVariation(placement) : null;
-  var commonX = reference2.x + reference2.width / 2 - element.width / 2;
-  var commonY = reference2.y + reference2.height / 2 - element.height / 2;
-  var offsets;
-  switch (basePlacement) {
-    case top:
-      offsets = {
-        x: commonX,
-        y: reference2.y - element.height
-      };
-      break;
-    case bottom:
-      offsets = {
-        x: commonX,
-        y: reference2.y + reference2.height
-      };
-      break;
-    case right:
-      offsets = {
-        x: reference2.x + reference2.width,
-        y: commonY
-      };
-      break;
-    case left:
-      offsets = {
-        x: reference2.x - element.width,
-        y: commonY
-      };
-      break;
-    default:
-      offsets = {
-        x: reference2.x,
-        y: reference2.y
-      };
-  }
-  var mainAxis = basePlacement ? getMainAxisFromPlacement(basePlacement) : null;
-  if (mainAxis != null) {
-    var len = mainAxis === "y" ? "height" : "width";
-    switch (variation) {
-      case start:
-        offsets[mainAxis] = offsets[mainAxis] - (reference2[len] / 2 - element[len] / 2);
-        break;
-      case end:
-        offsets[mainAxis] = offsets[mainAxis] + (reference2[len] / 2 - element[len] / 2);
-        break;
-      default:
-    }
-  }
-  return offsets;
-}
-
-// node_modules/@popperjs/core/lib/utils/detectOverflow.js
-function detectOverflow(state, options) {
-  if (options === void 0) {
-    options = {};
-  }
-  var _options = options, _options$placement = _options.placement, placement = _options$placement === void 0 ? state.placement : _options$placement, _options$strategy = _options.strategy, strategy = _options$strategy === void 0 ? state.strategy : _options$strategy, _options$boundary = _options.boundary, boundary = _options$boundary === void 0 ? clippingParents : _options$boundary, _options$rootBoundary = _options.rootBoundary, rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary, _options$elementConte = _options.elementContext, elementContext = _options$elementConte === void 0 ? popper : _options$elementConte, _options$altBoundary = _options.altBoundary, altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary, _options$padding = _options.padding, padding = _options$padding === void 0 ? 0 : _options$padding;
-  var paddingObject = mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
-  var altContext = elementContext === popper ? reference : popper;
-  var popperRect = state.rects.popper;
-  var element = state.elements[altBoundary ? altContext : elementContext];
-  var clippingClientRect = getClippingRect(isElement(element) ? element : element.contextElement || getDocumentElement(state.elements.popper), boundary, rootBoundary, strategy);
-  var referenceClientRect = getBoundingClientRect(state.elements.reference);
-  var popperOffsets2 = computeOffsets({
-    reference: referenceClientRect,
-    element: popperRect,
-    strategy: "absolute",
-    placement
-  });
-  var popperClientRect = rectToClientRect(Object.assign({}, popperRect, popperOffsets2));
-  var elementClientRect = elementContext === popper ? popperClientRect : referenceClientRect;
-  var overflowOffsets = {
-    top: clippingClientRect.top - elementClientRect.top + paddingObject.top,
-    bottom: elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom,
-    left: clippingClientRect.left - elementClientRect.left + paddingObject.left,
-    right: elementClientRect.right - clippingClientRect.right + paddingObject.right
-  };
-  var offsetData = state.modifiersData.offset;
-  if (elementContext === popper && offsetData) {
-    var offset2 = offsetData[placement];
-    Object.keys(overflowOffsets).forEach(function(key) {
-      var multiply = [right, bottom].indexOf(key) >= 0 ? 1 : -1;
-      var axis = [top, bottom].indexOf(key) >= 0 ? "y" : "x";
-      overflowOffsets[key] += offset2[axis] * multiply;
-    });
-  }
-  return overflowOffsets;
-}
-
-// node_modules/@popperjs/core/lib/utils/computeAutoPlacement.js
-function computeAutoPlacement(state, options) {
-  if (options === void 0) {
-    options = {};
-  }
-  var _options = options, placement = _options.placement, boundary = _options.boundary, rootBoundary = _options.rootBoundary, padding = _options.padding, flipVariations = _options.flipVariations, _options$allowedAutoP = _options.allowedAutoPlacements, allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
-  var variation = getVariation(placement);
-  var placements2 = variation ? flipVariations ? variationPlacements : variationPlacements.filter(function(placement2) {
-    return getVariation(placement2) === variation;
-  }) : basePlacements;
-  var allowedPlacements = placements2.filter(function(placement2) {
-    return allowedAutoPlacements.indexOf(placement2) >= 0;
-  });
-  if (allowedPlacements.length === 0) {
-    allowedPlacements = placements2;
-  }
-  var overflows = allowedPlacements.reduce(function(acc, placement2) {
-    acc[placement2] = detectOverflow(state, {
-      placement: placement2,
-      boundary,
-      rootBoundary,
-      padding
-    })[getBasePlacement(placement2)];
-    return acc;
-  }, {});
-  return Object.keys(overflows).sort(function(a, b) {
-    return overflows[a] - overflows[b];
-  });
-}
-
-// node_modules/@popperjs/core/lib/modifiers/flip.js
-function getExpandedFallbackPlacements(placement) {
-  if (getBasePlacement(placement) === auto) {
-    return [];
-  }
-  var oppositePlacement = getOppositePlacement(placement);
-  return [getOppositeVariationPlacement(placement), oppositePlacement, getOppositeVariationPlacement(oppositePlacement)];
-}
-function flip(_ref) {
-  var state = _ref.state, options = _ref.options, name = _ref.name;
-  if (state.modifiersData[name]._skip) {
-    return;
-  }
-  var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis, specifiedFallbackPlacements = options.fallbackPlacements, padding = options.padding, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, _options$flipVariatio = options.flipVariations, flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio, allowedAutoPlacements = options.allowedAutoPlacements;
-  var preferredPlacement = state.options.placement;
-  var basePlacement = getBasePlacement(preferredPlacement);
-  var isBasePlacement = basePlacement === preferredPlacement;
-  var fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipVariations ? [getOppositePlacement(preferredPlacement)] : getExpandedFallbackPlacements(preferredPlacement));
-  var placements2 = [preferredPlacement].concat(fallbackPlacements).reduce(function(acc, placement2) {
-    return acc.concat(getBasePlacement(placement2) === auto ? computeAutoPlacement(state, {
-      placement: placement2,
-      boundary,
-      rootBoundary,
-      padding,
-      flipVariations,
-      allowedAutoPlacements
-    }) : placement2);
-  }, []);
-  var referenceRect = state.rects.reference;
-  var popperRect = state.rects.popper;
-  var checksMap = /* @__PURE__ */ new Map();
-  var makeFallbackChecks = true;
-  var firstFittingPlacement = placements2[0];
-  for (var i = 0; i < placements2.length; i++) {
-    var placement = placements2[i];
-    var _basePlacement = getBasePlacement(placement);
-    var isStartVariation = getVariation(placement) === start;
-    var isVertical = [top, bottom].indexOf(_basePlacement) >= 0;
-    var len = isVertical ? "width" : "height";
-    var overflow = detectOverflow(state, {
-      placement,
-      boundary,
-      rootBoundary,
-      altBoundary,
-      padding
-    });
-    var mainVariationSide = isVertical ? isStartVariation ? right : left : isStartVariation ? bottom : top;
-    if (referenceRect[len] > popperRect[len]) {
-      mainVariationSide = getOppositePlacement(mainVariationSide);
-    }
-    var altVariationSide = getOppositePlacement(mainVariationSide);
-    var checks = [];
-    if (checkMainAxis) {
-      checks.push(overflow[_basePlacement] <= 0);
-    }
-    if (checkAltAxis) {
-      checks.push(overflow[mainVariationSide] <= 0, overflow[altVariationSide] <= 0);
-    }
-    if (checks.every(function(check) {
-      return check;
-    })) {
-      firstFittingPlacement = placement;
-      makeFallbackChecks = false;
-      break;
-    }
-    checksMap.set(placement, checks);
-  }
-  if (makeFallbackChecks) {
-    var numberOfChecks = flipVariations ? 3 : 1;
-    var _loop = function _loop2(_i2) {
-      var fittingPlacement = placements2.find(function(placement2) {
-        var checks2 = checksMap.get(placement2);
-        if (checks2) {
-          return checks2.slice(0, _i2).every(function(check) {
-            return check;
-          });
-        }
-      });
-      if (fittingPlacement) {
-        firstFittingPlacement = fittingPlacement;
-        return "break";
-      }
-    };
-    for (var _i = numberOfChecks; _i > 0; _i--) {
-      var _ret = _loop(_i);
-      if (_ret === "break")
-        break;
-    }
-  }
-  if (state.placement !== firstFittingPlacement) {
-    state.modifiersData[name]._skip = true;
-    state.placement = firstFittingPlacement;
-    state.reset = true;
-  }
-}
-var flip_default = {
-  name: "flip",
-  enabled: true,
-  phase: "main",
-  fn: flip,
-  requiresIfExists: ["offset"],
-  data: {
-    _skip: false
-  }
-};
-
-// node_modules/@popperjs/core/lib/modifiers/hide.js
-function getSideOffsets(overflow, rect, preventedOffsets) {
-  if (preventedOffsets === void 0) {
-    preventedOffsets = {
-      x: 0,
-      y: 0
-    };
-  }
-  return {
-    top: overflow.top - rect.height - preventedOffsets.y,
-    right: overflow.right - rect.width + preventedOffsets.x,
-    bottom: overflow.bottom - rect.height + preventedOffsets.y,
-    left: overflow.left - rect.width - preventedOffsets.x
-  };
-}
-function isAnySideFullyClipped(overflow) {
-  return [top, right, bottom, left].some(function(side) {
-    return overflow[side] >= 0;
-  });
-}
-function hide(_ref) {
-  var state = _ref.state, name = _ref.name;
-  var referenceRect = state.rects.reference;
-  var popperRect = state.rects.popper;
-  var preventedOffsets = state.modifiersData.preventOverflow;
-  var referenceOverflow = detectOverflow(state, {
-    elementContext: "reference"
-  });
-  var popperAltOverflow = detectOverflow(state, {
-    altBoundary: true
-  });
-  var referenceClippingOffsets = getSideOffsets(referenceOverflow, referenceRect);
-  var popperEscapeOffsets = getSideOffsets(popperAltOverflow, popperRect, preventedOffsets);
-  var isReferenceHidden = isAnySideFullyClipped(referenceClippingOffsets);
-  var hasPopperEscaped = isAnySideFullyClipped(popperEscapeOffsets);
-  state.modifiersData[name] = {
-    referenceClippingOffsets,
-    popperEscapeOffsets,
-    isReferenceHidden,
-    hasPopperEscaped
-  };
-  state.attributes.popper = Object.assign({}, state.attributes.popper, {
-    "data-popper-reference-hidden": isReferenceHidden,
-    "data-popper-escaped": hasPopperEscaped
-  });
-}
-var hide_default = {
-  name: "hide",
-  enabled: true,
-  phase: "main",
-  requiresIfExists: ["preventOverflow"],
-  fn: hide
-};
-
-// node_modules/@popperjs/core/lib/modifiers/offset.js
-function distanceAndSkiddingToXY(placement, rects, offset2) {
-  var basePlacement = getBasePlacement(placement);
-  var invertDistance = [left, top].indexOf(basePlacement) >= 0 ? -1 : 1;
-  var _ref = typeof offset2 === "function" ? offset2(Object.assign({}, rects, {
-    placement
-  })) : offset2, skidding = _ref[0], distance = _ref[1];
-  skidding = skidding || 0;
-  distance = (distance || 0) * invertDistance;
-  return [left, right].indexOf(basePlacement) >= 0 ? {
-    x: distance,
-    y: skidding
-  } : {
-    x: skidding,
-    y: distance
-  };
-}
-function offset(_ref2) {
-  var state = _ref2.state, options = _ref2.options, name = _ref2.name;
-  var _options$offset = options.offset, offset2 = _options$offset === void 0 ? [0, 0] : _options$offset;
-  var data = placements.reduce(function(acc, placement) {
-    acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset2);
-    return acc;
-  }, {});
-  var _data$state$placement = data[state.placement], x = _data$state$placement.x, y = _data$state$placement.y;
-  if (state.modifiersData.popperOffsets != null) {
-    state.modifiersData.popperOffsets.x += x;
-    state.modifiersData.popperOffsets.y += y;
-  }
-  state.modifiersData[name] = data;
-}
-var offset_default = {
-  name: "offset",
-  enabled: true,
-  phase: "main",
-  requires: ["popperOffsets"],
-  fn: offset
-};
-
-// node_modules/@popperjs/core/lib/modifiers/popperOffsets.js
-function popperOffsets(_ref) {
-  var state = _ref.state, name = _ref.name;
-  state.modifiersData[name] = computeOffsets({
-    reference: state.rects.reference,
-    element: state.rects.popper,
-    strategy: "absolute",
-    placement: state.placement
-  });
-}
-var popperOffsets_default = {
-  name: "popperOffsets",
-  enabled: true,
-  phase: "read",
-  fn: popperOffsets,
-  data: {}
-};
-
-// node_modules/@popperjs/core/lib/utils/getAltAxis.js
-function getAltAxis(axis) {
-  return axis === "x" ? "y" : "x";
-}
-
-// node_modules/@popperjs/core/lib/modifiers/preventOverflow.js
-function preventOverflow(_ref) {
-  var state = _ref.state, options = _ref.options, name = _ref.name;
-  var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, padding = options.padding, _options$tether = options.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
-  var overflow = detectOverflow(state, {
-    boundary,
-    rootBoundary,
-    padding,
-    altBoundary
-  });
-  var basePlacement = getBasePlacement(state.placement);
-  var variation = getVariation(state.placement);
-  var isBasePlacement = !variation;
-  var mainAxis = getMainAxisFromPlacement(basePlacement);
-  var altAxis = getAltAxis(mainAxis);
-  var popperOffsets2 = state.modifiersData.popperOffsets;
-  var referenceRect = state.rects.reference;
-  var popperRect = state.rects.popper;
-  var tetherOffsetValue = typeof tetherOffset === "function" ? tetherOffset(Object.assign({}, state.rects, {
-    placement: state.placement
-  })) : tetherOffset;
-  var normalizedTetherOffsetValue = typeof tetherOffsetValue === "number" ? {
-    mainAxis: tetherOffsetValue,
-    altAxis: tetherOffsetValue
-  } : Object.assign({
-    mainAxis: 0,
-    altAxis: 0
-  }, tetherOffsetValue);
-  var offsetModifierState = state.modifiersData.offset ? state.modifiersData.offset[state.placement] : null;
-  var data = {
-    x: 0,
-    y: 0
-  };
-  if (!popperOffsets2) {
-    return;
-  }
-  if (checkMainAxis) {
-    var _offsetModifierState$;
-    var mainSide = mainAxis === "y" ? top : left;
-    var altSide = mainAxis === "y" ? bottom : right;
-    var len = mainAxis === "y" ? "height" : "width";
-    var offset2 = popperOffsets2[mainAxis];
-    var min2 = offset2 + overflow[mainSide];
-    var max2 = offset2 - overflow[altSide];
-    var additive = tether ? -popperRect[len] / 2 : 0;
-    var minLen = variation === start ? referenceRect[len] : popperRect[len];
-    var maxLen = variation === start ? -popperRect[len] : -referenceRect[len];
-    var arrowElement = state.elements.arrow;
-    var arrowRect = tether && arrowElement ? getLayoutRect(arrowElement) : {
-      width: 0,
-      height: 0
-    };
-    var arrowPaddingObject = state.modifiersData["arrow#persistent"] ? state.modifiersData["arrow#persistent"].padding : getFreshSideObject();
-    var arrowPaddingMin = arrowPaddingObject[mainSide];
-    var arrowPaddingMax = arrowPaddingObject[altSide];
-    var arrowLen = within(0, referenceRect[len], arrowRect[len]);
-    var minOffset = isBasePlacement ? referenceRect[len] / 2 - additive - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis : minLen - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis;
-    var maxOffset = isBasePlacement ? -referenceRect[len] / 2 + additive + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis : maxLen + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis;
-    var arrowOffsetParent = state.elements.arrow && getOffsetParent(state.elements.arrow);
-    var clientOffset = arrowOffsetParent ? mainAxis === "y" ? arrowOffsetParent.clientTop || 0 : arrowOffsetParent.clientLeft || 0 : 0;
-    var offsetModifierValue = (_offsetModifierState$ = offsetModifierState == null ? void 0 : offsetModifierState[mainAxis]) != null ? _offsetModifierState$ : 0;
-    var tetherMin = offset2 + minOffset - offsetModifierValue - clientOffset;
-    var tetherMax = offset2 + maxOffset - offsetModifierValue;
-    var preventedOffset = within(tether ? min(min2, tetherMin) : min2, offset2, tether ? max(max2, tetherMax) : max2);
-    popperOffsets2[mainAxis] = preventedOffset;
-    data[mainAxis] = preventedOffset - offset2;
-  }
-  if (checkAltAxis) {
-    var _offsetModifierState$2;
-    var _mainSide = mainAxis === "x" ? top : left;
-    var _altSide = mainAxis === "x" ? bottom : right;
-    var _offset = popperOffsets2[altAxis];
-    var _len = altAxis === "y" ? "height" : "width";
-    var _min = _offset + overflow[_mainSide];
-    var _max = _offset - overflow[_altSide];
-    var isOriginSide = [top, left].indexOf(basePlacement) !== -1;
-    var _offsetModifierValue = (_offsetModifierState$2 = offsetModifierState == null ? void 0 : offsetModifierState[altAxis]) != null ? _offsetModifierState$2 : 0;
-    var _tetherMin = isOriginSide ? _min : _offset - referenceRect[_len] - popperRect[_len] - _offsetModifierValue + normalizedTetherOffsetValue.altAxis;
-    var _tetherMax = isOriginSide ? _offset + referenceRect[_len] + popperRect[_len] - _offsetModifierValue - normalizedTetherOffsetValue.altAxis : _max;
-    var _preventedOffset = tether && isOriginSide ? withinMaxClamp(_tetherMin, _offset, _tetherMax) : within(tether ? _tetherMin : _min, _offset, tether ? _tetherMax : _max);
-    popperOffsets2[altAxis] = _preventedOffset;
-    data[altAxis] = _preventedOffset - _offset;
-  }
-  state.modifiersData[name] = data;
-}
-var preventOverflow_default = {
-  name: "preventOverflow",
-  enabled: true,
-  phase: "main",
-  fn: preventOverflow,
-  requiresIfExists: ["offset"]
-};
-
-// node_modules/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js
-function getHTMLElementScroll(element) {
-  return {
-    scrollLeft: element.scrollLeft,
-    scrollTop: element.scrollTop
-  };
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getNodeScroll.js
-function getNodeScroll(node) {
-  if (node === getWindow(node) || !isHTMLElement(node)) {
-    return getWindowScroll(node);
-  } else {
-    return getHTMLElementScroll(node);
-  }
-}
-
-// node_modules/@popperjs/core/lib/dom-utils/getCompositeRect.js
-function isElementScaled(element) {
-  var rect = element.getBoundingClientRect();
-  var scaleX = round(rect.width) / element.offsetWidth || 1;
-  var scaleY = round(rect.height) / element.offsetHeight || 1;
-  return scaleX !== 1 || scaleY !== 1;
-}
-function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
-  if (isFixed === void 0) {
-    isFixed = false;
-  }
-  var isOffsetParentAnElement = isHTMLElement(offsetParent);
-  var offsetParentIsScaled = isHTMLElement(offsetParent) && isElementScaled(offsetParent);
-  var documentElement = getDocumentElement(offsetParent);
-  var rect = getBoundingClientRect(elementOrVirtualElement, offsetParentIsScaled, isFixed);
-  var scroll = {
-    scrollLeft: 0,
-    scrollTop: 0
-  };
-  var offsets = {
-    x: 0,
-    y: 0
-  };
-  if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
-    if (getNodeName(offsetParent) !== "body" || isScrollParent(documentElement)) {
-      scroll = getNodeScroll(offsetParent);
-    }
-    if (isHTMLElement(offsetParent)) {
-      offsets = getBoundingClientRect(offsetParent, true);
-      offsets.x += offsetParent.clientLeft;
-      offsets.y += offsetParent.clientTop;
-    } else if (documentElement) {
-      offsets.x = getWindowScrollBarX(documentElement);
-    }
-  }
-  return {
-    x: rect.left + scroll.scrollLeft - offsets.x,
-    y: rect.top + scroll.scrollTop - offsets.y,
-    width: rect.width,
-    height: rect.height
-  };
-}
-
-// node_modules/@popperjs/core/lib/utils/orderModifiers.js
-function order(modifiers) {
-  var map = /* @__PURE__ */ new Map();
-  var visited = /* @__PURE__ */ new Set();
-  var result = [];
-  modifiers.forEach(function(modifier) {
-    map.set(modifier.name, modifier);
-  });
-  function sort(modifier) {
-    visited.add(modifier.name);
-    var requires = [].concat(modifier.requires || [], modifier.requiresIfExists || []);
-    requires.forEach(function(dep) {
-      if (!visited.has(dep)) {
-        var depModifier = map.get(dep);
-        if (depModifier) {
-          sort(depModifier);
-        }
-      }
-    });
-    result.push(modifier);
-  }
-  modifiers.forEach(function(modifier) {
-    if (!visited.has(modifier.name)) {
-      sort(modifier);
-    }
-  });
-  return result;
-}
-function orderModifiers(modifiers) {
-  var orderedModifiers = order(modifiers);
-  return modifierPhases.reduce(function(acc, phase) {
-    return acc.concat(orderedModifiers.filter(function(modifier) {
-      return modifier.phase === phase;
-    }));
-  }, []);
-}
-
-// node_modules/@popperjs/core/lib/utils/debounce.js
-function debounce(fn2) {
-  var pending;
-  return function() {
-    if (!pending) {
-      pending = new Promise(function(resolve) {
-        Promise.resolve().then(function() {
-          pending = void 0;
-          resolve(fn2());
-        });
-      });
-    }
-    return pending;
-  };
-}
-
-// node_modules/@popperjs/core/lib/utils/mergeByName.js
-function mergeByName(modifiers) {
-  var merged = modifiers.reduce(function(merged2, current) {
-    var existing = merged2[current.name];
-    merged2[current.name] = existing ? Object.assign({}, existing, current, {
-      options: Object.assign({}, existing.options, current.options),
-      data: Object.assign({}, existing.data, current.data)
-    }) : current;
-    return merged2;
-  }, {});
-  return Object.keys(merged).map(function(key) {
-    return merged[key];
-  });
-}
-
-// node_modules/@popperjs/core/lib/createPopper.js
-var DEFAULT_OPTIONS = {
-  placement: "bottom",
-  modifiers: [],
-  strategy: "absolute"
-};
-function areValidElements() {
-  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-    args[_key] = arguments[_key];
-  }
-  return !args.some(function(element) {
-    return !(element && typeof element.getBoundingClientRect === "function");
-  });
-}
-function popperGenerator(generatorOptions) {
-  if (generatorOptions === void 0) {
-    generatorOptions = {};
-  }
-  var _generatorOptions = generatorOptions, _generatorOptions$def = _generatorOptions.defaultModifiers, defaultModifiers2 = _generatorOptions$def === void 0 ? [] : _generatorOptions$def, _generatorOptions$def2 = _generatorOptions.defaultOptions, defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
-  return function createPopper2(reference2, popper2, options) {
-    if (options === void 0) {
-      options = defaultOptions;
-    }
-    var state = {
-      placement: "bottom",
-      orderedModifiers: [],
-      options: Object.assign({}, DEFAULT_OPTIONS, defaultOptions),
-      modifiersData: {},
-      elements: {
-        reference: reference2,
-        popper: popper2
-      },
-      attributes: {},
-      styles: {}
-    };
-    var effectCleanupFns = [];
-    var isDestroyed = false;
-    var instance = {
-      state,
-      setOptions: function setOptions(setOptionsAction) {
-        var options2 = typeof setOptionsAction === "function" ? setOptionsAction(state.options) : setOptionsAction;
-        cleanupModifierEffects();
-        state.options = Object.assign({}, defaultOptions, state.options, options2);
-        state.scrollParents = {
-          reference: isElement(reference2) ? listScrollParents(reference2) : reference2.contextElement ? listScrollParents(reference2.contextElement) : [],
-          popper: listScrollParents(popper2)
-        };
-        var orderedModifiers = orderModifiers(mergeByName([].concat(defaultModifiers2, state.options.modifiers)));
-        state.orderedModifiers = orderedModifiers.filter(function(m) {
-          return m.enabled;
-        });
-        runModifierEffects();
-        return instance.update();
-      },
-      forceUpdate: function forceUpdate() {
-        if (isDestroyed) {
-          return;
-        }
-        var _state$elements = state.elements, reference3 = _state$elements.reference, popper3 = _state$elements.popper;
-        if (!areValidElements(reference3, popper3)) {
-          return;
-        }
-        state.rects = {
-          reference: getCompositeRect(reference3, getOffsetParent(popper3), state.options.strategy === "fixed"),
-          popper: getLayoutRect(popper3)
-        };
-        state.reset = false;
-        state.placement = state.options.placement;
-        state.orderedModifiers.forEach(function(modifier) {
-          return state.modifiersData[modifier.name] = Object.assign({}, modifier.data);
-        });
-        for (var index = 0; index < state.orderedModifiers.length; index++) {
-          if (state.reset === true) {
-            state.reset = false;
-            index = -1;
-            continue;
-          }
-          var _state$orderedModifie = state.orderedModifiers[index], fn2 = _state$orderedModifie.fn, _state$orderedModifie2 = _state$orderedModifie.options, _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2, name = _state$orderedModifie.name;
-          if (typeof fn2 === "function") {
-            state = fn2({
-              state,
-              options: _options,
-              name,
-              instance
-            }) || state;
-          }
-        }
-      },
-      update: debounce(function() {
-        return new Promise(function(resolve) {
-          instance.forceUpdate();
-          resolve(state);
-        });
-      }),
-      destroy: function destroy() {
-        cleanupModifierEffects();
-        isDestroyed = true;
-      }
-    };
-    if (!areValidElements(reference2, popper2)) {
-      return instance;
-    }
-    instance.setOptions(options).then(function(state2) {
-      if (!isDestroyed && options.onFirstUpdate) {
-        options.onFirstUpdate(state2);
-      }
-    });
-    function runModifierEffects() {
-      state.orderedModifiers.forEach(function(_ref) {
-        var name = _ref.name, _ref$options = _ref.options, options2 = _ref$options === void 0 ? {} : _ref$options, effect4 = _ref.effect;
-        if (typeof effect4 === "function") {
-          var cleanupFn = effect4({
-            state,
-            name,
-            instance,
-            options: options2
-          });
-          var noopFn = function noopFn2() {
-          };
-          effectCleanupFns.push(cleanupFn || noopFn);
-        }
-      });
-    }
-    function cleanupModifierEffects() {
-      effectCleanupFns.forEach(function(fn2) {
-        return fn2();
-      });
-      effectCleanupFns = [];
-    }
-    return instance;
-  };
-}
-
-// node_modules/@popperjs/core/lib/popper.js
-var defaultModifiers = [eventListeners_default, popperOffsets_default, computeStyles_default, applyStyles_default, offset_default, flip_default, preventOverflow_default, arrow_default, hide_default];
-var createPopper = /* @__PURE__ */ popperGenerator({
-  defaultModifiers
-});
-
-// src/suggesters/Suggest.ts
-var wrapAround = (value, size) => {
-  return (value % size + size) % size;
-};
-var Suggest = class {
-  constructor(owner, containerEl, scope) {
-    this.owner = owner;
-    this.containerEl = containerEl;
-    containerEl.on("click", ".suggestion-item", this.onSuggestionClick.bind(this));
-    containerEl.on("mousemove", ".suggestion-item", this.onSuggestionMouseover.bind(this));
-    scope.register([], "ArrowUp", (event) => {
-      if (!event.isComposing) {
-        this.setSelectedItem(this.selectedItem - 1, true);
-        return false;
-      }
-    });
-    scope.register([], "ArrowDown", (event) => {
-      if (!event.isComposing) {
-        this.setSelectedItem(this.selectedItem + 1, true);
-        return false;
-      }
-    });
-    scope.register([], "Enter", (event) => {
-      if (!event.isComposing) {
-        this.useSelectedItem(event);
-        return false;
-      }
-    });
-  }
-  onSuggestionClick(event, el) {
-    event.preventDefault();
-    const item = this.suggestions.indexOf(el);
-    this.setSelectedItem(item, false);
-    this.useSelectedItem(event);
-  }
-  onSuggestionMouseover(_event, el) {
-    const item = this.suggestions.indexOf(el);
-    this.setSelectedItem(item, false);
-  }
-  setSuggestions(values) {
-    this.containerEl.empty();
-    const suggestionEls = [];
-    values.forEach((value) => {
-      const suggestionEl = this.containerEl.createDiv("suggestion-item");
-      this.owner.renderSuggestion(value, suggestionEl);
-      suggestionEls.push(suggestionEl);
-    });
-    this.values = values;
-    this.suggestions = suggestionEls;
-    this.setSelectedItem(0, false);
-  }
-  useSelectedItem(event) {
-    const currentValue = this.values[this.selectedItem];
-    if (currentValue) {
-      this.owner.selectSuggestion(currentValue, event);
-    }
-  }
-  setSelectedItem(selectedIndex, scrollIntoView) {
-    const normalizedIndex = wrapAround(selectedIndex, this.suggestions.length);
-    const prevSelectedSuggestion = this.suggestions[this.selectedItem];
-    const selectedSuggestion = this.suggestions[normalizedIndex];
-    prevSelectedSuggestion == null ? void 0 : prevSelectedSuggestion.removeClass("is-selected");
-    selectedSuggestion == null ? void 0 : selectedSuggestion.addClass("is-selected");
-    this.selectedItem = normalizedIndex;
-    if (scrollIntoView) {
-      selectedSuggestion.scrollIntoView(false);
-    }
-  }
-};
-var TextInputSuggest = class {
-  constructor(inputEl, plugin) {
-    this.inputEl = inputEl;
-    this.plugin = plugin;
-    this.scope = new import_obsidian5.Scope();
-    this.suggestEl = createDiv("suggestion-container");
-    const suggestion = this.suggestEl.createDiv("suggestion");
-    this.suggest = new Suggest(this, suggestion, this.scope);
-    this.scope.register([], "Escape", this.close.bind(this));
-    this.inputEl.addEventListener("input", this.onInputChanged.bind(this));
-    this.inputEl.addEventListener("focus", this.onInputChanged.bind(this));
-    this.inputEl.addEventListener("blur", this.close.bind(this));
-    this.suggestEl.on("mousedown", ".suggestion-container", (event) => {
-      event.preventDefault();
-    });
-  }
-  onInputChanged() {
-    const inputStr = this.inputEl.value;
-    const suggestions = this.getSuggestions(inputStr);
-    if (!suggestions) {
-      this.close();
-      return;
-    }
-    if (suggestions.length > 0) {
-      this.suggest.setSuggestions(suggestions);
-      this.open(app.dom.appContainerEl, this.inputEl);
-    } else {
-      this.close();
-    }
-  }
-  open(container, inputEl) {
-    this.plugin.app.keymap.pushScope(this.scope);
-    container.appendChild(this.suggestEl);
-    this.popper = createPopper(inputEl, this.suggestEl, {
-      placement: "bottom-start",
-      modifiers: [
-        {
-          name: "sameWidth",
-          enabled: true,
-          fn: ({ state, instance }) => {
-            const targetWidth = `${state.rects.reference.width}px`;
-            if (state.styles.popper.width === targetWidth) {
-              return;
-            }
-            state.styles.popper.width = targetWidth;
-            instance.update();
-          },
-          phase: "beforeWrite",
-          requires: ["computeStyles"]
-        }
-      ]
-    });
-  }
-  close() {
-    this.plugin.app.keymap.popScope(this.scope);
-    this.suggest.setSuggestions([]);
-    if (this.popper)
-      this.popper.destroy();
-    this.suggestEl.detach();
-  }
-};
-
-// src/suggesters/FolderSuggester.ts
-var FolderSuggest = class extends TextInputSuggest {
+var FolderSuggest = class extends import_obsidian5.AbstractInputSuggest {
   constructor(inputEl, plugin, whitelistSuggester, folder) {
-    super(inputEl, plugin);
+    super(plugin.app, inputEl);
     this.inputEl = inputEl;
     this.whitelistSuggester = whitelistSuggester;
     this.folder = folder;
+    this.plugin = plugin;
   }
   get_error_msg(mode) {
     switch (mode) {
@@ -2028,7 +512,7 @@ var FolderSuggest = class extends TextInputSuggest {
       files = this.plugin.app.vault.getAllLoadedFiles().slice(0, MAX_FILE_SUGGESTIONS);
     }
     files.forEach((folder) => {
-      if (folder instanceof import_obsidian6.TFolder && folder.path.toLowerCase().contains(lower_input_str) && (!this.plugin.settings.excludeFolders.find((f) => f.path === folder.path) || this.whitelistSuggester)) {
+      if (folder instanceof import_obsidian5.TFolder && folder.path.toLowerCase().contains(lower_input_str) && (!this.plugin.settings.excludeFolders.find((f) => f.path === folder.path) || this.whitelistSuggester)) {
         folders.push(folder);
       }
     });
@@ -2045,16 +529,17 @@ var FolderSuggest = class extends TextInputSuggest {
 };
 
 // src/ExcludeFolders/modals/ExcludeFolderSettings.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // src/functions/styleFunctions.ts
-var import_obsidian7 = require("obsidian");
+var import_obsidian6 = require("obsidian");
 
 // src/ExcludeFolders/ExcludeFolder.ts
 var ExcludedFolder = class {
   constructor(path, position, id, plugin) {
+    this.detached = false;
     this.type = "folder";
-    this.id = id || crypto.randomUUID();
+    this.id = id || generateId();
     this.path = path;
     this.subFolders = plugin.settings.excludeFolderDefaultSettings.subFolders;
     this.disableSync = plugin.settings.excludeFolderDefaultSettings.disableSync;
@@ -2080,14 +565,14 @@ function refreshAllFolderStyles(forceReload = false, plugin) {
   }
   plugin.activeFileExplorer = fileExplorer;
   plugin.app.vault.getAllLoadedFiles().forEach(async (file) => {
-    if (file instanceof import_obsidian7.TFolder) {
+    if (file instanceof import_obsidian6.TFolder) {
       await updateCSSClassesForFolder(file.path, plugin);
     }
   });
 }
 async function updateCSSClassesForFolder(folderPath, plugin) {
   const folder = plugin.app.vault.getAbstractFileByPath(folderPath);
-  if (!folder || !(folder instanceof import_obsidian7.TFolder)) {
+  if (!folder || !(folder instanceof import_obsidian6.TFolder)) {
     return;
   }
   const folderNote = getFolderNote(plugin, folder.path);
@@ -2123,11 +608,11 @@ async function updateCSSClassesForFolder(folderPath, plugin) {
 }
 async function updateCSSClassesForFolderNote(filePath, plugin) {
   const file = plugin.app.vault.getAbstractFileByPath(filePath);
-  if (!file || !(file instanceof import_obsidian7.TFile)) {
+  if (!file || !(file instanceof import_obsidian6.TFile)) {
     return;
   }
   const folder = getFolder(plugin, file);
-  if (!folder || !(folder instanceof import_obsidian7.TFolder)) {
+  if (!folder || !(folder instanceof import_obsidian6.TFolder)) {
     return;
   }
   updateCSSClassesForFolder(folder.path, plugin);
@@ -2160,7 +645,7 @@ async function addCSSClassToFileExplorerEl(path, cssClass, parent = false, plugi
   const RETRY_DELAY = 500;
   if (!fileExplorerItem) {
     if (waitForCreate && count < MAX_RETRIES) {
-      await new Promise((r) => setTimeout(r, RETRY_DELAY));
+      await new Promise((r) => window.setTimeout(r, RETRY_DELAY));
       addCSSClassToFileExplorerEl(path, cssClass, parent, plugin, waitForCreate, count + 1);
       return;
     }
@@ -2173,7 +658,7 @@ async function addCSSClassToFileExplorerEl(path, cssClass, parent = false, plugi
     }
   } else {
     fileExplorerItem.addClass(cssClass);
-    document.querySelectorAll(`[data-path='${CSS.escape(path)}']`).forEach((item) => {
+    activeDocument.querySelectorAll(`[data-path='${CSS.escape(path)}']`).forEach((item) => {
       item.addClass(cssClass);
     });
   }
@@ -2182,7 +667,7 @@ function removeCSSClassFromFileExplorerEL(path, cssClass, parent, plugin) {
   if (!path)
     return;
   const fileExplorerItem = getFileExplorerElement(path, plugin);
-  document.querySelectorAll(`[data-path='${CSS.escape(path)}']`).forEach((item) => {
+  activeDocument.querySelectorAll(`[data-path='${CSS.escape(path)}']`).forEach((item) => {
     item.removeClass(cssClass);
   });
   if (!fileExplorerItem) {
@@ -2243,11 +728,11 @@ function removeActiveFolder(plugin) {
 }
 
 // src/ExcludeFolders/modals/ExcludeFolderSettings.ts
-var ExcludedFolderSettings = class extends import_obsidian8.Modal {
-  constructor(app2, plugin, excludedFolder) {
-    super(app2);
+var ExcludedFolderSettings = class extends import_obsidian7.Modal {
+  constructor(app, plugin, excludedFolder) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.excludedFolder = excludedFolder;
   }
   onOpen() {
@@ -2257,35 +742,35 @@ var ExcludedFolderSettings = class extends import_obsidian8.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Excluded folder settings" });
-    new import_obsidian8.Setting(contentEl).setName("Include subfolders").setDesc("Choose if the subfolders of the folder should also be excluded").addToggle((toggle) => toggle.setValue(this.excludedFolder.subFolders).onChange(async (value) => {
+    new import_obsidian7.Setting(contentEl).setName("Include subfolders").setDesc("Choose if the subfolders of the folder should also be excluded").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.subFolders).onChange(async (value) => {
       this.excludedFolder.subFolders = value;
       await this.plugin.saveSettings(true);
     }));
-    new import_obsidian8.Setting(contentEl).setName("Disable folder name sync").setDesc("Choose if the folder note should be renamed when the folder name is changed").addToggle((toggle) => toggle.setValue(this.excludedFolder.disableSync).onChange(async (value) => {
+    new import_obsidian7.Setting(contentEl).setName("Disable folder name sync").setDesc("Choose if the folder note should be renamed when the folder name is changed").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.disableSync).onChange(async (value) => {
       this.excludedFolder.disableSync = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian8.Setting(contentEl).setName("Don't show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle) => toggle.setValue(this.excludedFolder.excludeFromFolderOverview).onChange(async (value) => {
+    new import_obsidian7.Setting(contentEl).setName("Don't show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.excludeFromFolderOverview).onChange(async (value) => {
       this.excludedFolder.excludeFromFolderOverview = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian8.Setting(contentEl).setName("Show folder note in the file explorer").setDesc("Choose if the folder note should be shown in the file explorer").addToggle((toggle) => toggle.setValue(this.excludedFolder.showFolderNote).onChange(async (value) => {
+    new import_obsidian7.Setting(contentEl).setName("Show folder note in the file explorer").setDesc("Choose if the folder note should be shown in the file explorer").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.showFolderNote).onChange(async (value) => {
       this.excludedFolder.showFolderNote = value;
       updateCSSClassesForFolder(this.excludedFolder.path, this.plugin);
       await this.plugin.saveSettings();
       this.display();
     }));
-    new import_obsidian8.Setting(contentEl).setName("Disable auto creation of folder notes in this folder").setDesc("Choose if a folder note should be created when a new folder is created").addToggle((toggle) => toggle.setValue(this.excludedFolder.disableAutoCreate).onChange(async (value) => {
+    new import_obsidian7.Setting(contentEl).setName("Disable auto creation of folder notes in this folder").setDesc("Choose if a folder note should be created when a new folder is created").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.disableAutoCreate).onChange(async (value) => {
       this.excludedFolder.disableAutoCreate = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian8.Setting(contentEl).setName("Disable open folder note").setDesc("Choose if the folder note should be opened when the folder is opened").addToggle((toggle) => toggle.setValue(this.excludedFolder.disableFolderNote).onChange(async (value) => {
+    new import_obsidian7.Setting(contentEl).setName("Disable open folder note").setDesc("Choose if the folder note should be opened when the folder is opened").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.disableFolderNote).onChange(async (value) => {
       this.excludedFolder.disableFolderNote = value;
       await this.plugin.saveSettings(true);
       this.display();
     }));
     if (!this.excludedFolder.disableFolderNote) {
-      new import_obsidian8.Setting(contentEl).setName("Collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle) => toggle.setValue(this.excludedFolder.enableCollapsing).onChange(async (value) => {
+      new import_obsidian7.Setting(contentEl).setName("Collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle3) => toggle3.setValue(this.excludedFolder.enableCollapsing).onChange(async (value) => {
         this.excludedFolder.enableCollapsing = value;
         await this.plugin.saveSettings();
       }));
@@ -2298,15 +783,15 @@ var ExcludedFolderSettings = class extends import_obsidian8.Modal {
 };
 
 // src/ExcludeFolders/functions/patternFunctions.ts
-var import_obsidian10 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 
 // src/ExcludeFolders/modals/PatternSettings.ts
-var import_obsidian9 = require("obsidian");
-var PatternSettings = class extends import_obsidian9.Modal {
-  constructor(app2, plugin, pattern) {
-    super(app2);
+var import_obsidian8 = require("obsidian");
+var PatternSettings = class extends import_obsidian8.Modal {
+  constructor(app, plugin, pattern) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.pattern = pattern;
   }
   onOpen() {
@@ -2316,31 +801,38 @@ var PatternSettings = class extends import_obsidian9.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Pattern settings" });
-    new import_obsidian9.Setting(contentEl).setName("Disable folder name sync").setDesc("Choose if the folder name should be renamed when the file name has been changed").addToggle((toggle) => toggle.setValue(this.pattern.disableSync).onChange(async (value) => {
+    new import_obsidian8.Setting(contentEl).setName("Include subfolders").setDesc("Choose if the subfolders of every folder that matches this pattern should also be excluded").addToggle((toggle3) => {
+      var _a;
+      return toggle3.setValue((_a = this.pattern.includeSubfolders) != null ? _a : false).onChange(async (value) => {
+        this.pattern.includeSubfolders = value;
+        await this.plugin.saveSettings(true);
+      });
+    });
+    new import_obsidian8.Setting(contentEl).setName("Disable folder name sync").setDesc("Choose if the folder name should be renamed when the file name has been changed").addToggle((toggle3) => toggle3.setValue(this.pattern.disableSync).onChange(async (value) => {
       this.pattern.disableSync = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian9.Setting(contentEl).setName("Disable auto creation of folder notes in this folder").setDesc("Choose if a folder note should be created when a new folder is created that matches this pattern").addToggle((toggle) => toggle.setValue(this.pattern.disableAutoCreate).onChange(async (value) => {
+    new import_obsidian8.Setting(contentEl).setName("Disable auto creation of folder notes in this folder").setDesc("Choose if a folder note should be created when a new folder is created that matches this pattern").addToggle((toggle3) => toggle3.setValue(this.pattern.disableAutoCreate).onChange(async (value) => {
       this.pattern.disableAutoCreate = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian9.Setting(contentEl).setName("Don't show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle) => toggle.setValue(this.pattern.excludeFromFolderOverview).onChange(async (value) => {
+    new import_obsidian8.Setting(contentEl).setName("Don't show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle3) => toggle3.setValue(this.pattern.excludeFromFolderOverview).onChange(async (value) => {
       this.pattern.excludeFromFolderOverview = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian9.Setting(contentEl).setName("Show folder note in the file explorer").setDesc("Choose if the folder note should be shown in the file explorer").addToggle((toggle) => toggle.setValue(this.pattern.showFolderNote).onChange(async (value) => {
+    new import_obsidian8.Setting(contentEl).setName("Show folder note in the file explorer").setDesc("Choose if the folder note should be shown in the file explorer").addToggle((toggle3) => toggle3.setValue(this.pattern.showFolderNote).onChange(async (value) => {
       this.pattern.showFolderNote = value;
       await this.plugin.saveSettings();
       refreshAllFolderStyles(true, this.plugin);
       this.display();
     }));
-    new import_obsidian9.Setting(contentEl).setName("Disable open folder note").setDesc("Choose if the folder note should be opened when the folder is opened").addToggle((toggle) => toggle.setValue(this.pattern.disableFolderNote).onChange(async (value) => {
+    new import_obsidian8.Setting(contentEl).setName("Disable open folder note").setDesc("Choose if the folder note should be opened when the folder is opened").addToggle((toggle3) => toggle3.setValue(this.pattern.disableFolderNote).onChange(async (value) => {
       this.pattern.disableFolderNote = value;
       await this.plugin.saveSettings(true);
       this.display();
     }));
     if (!this.pattern.disableFolderNote) {
-      new import_obsidian9.Setting(contentEl).setName("Collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle) => toggle.setValue(this.pattern.enableCollapsing).onChange(async (value) => {
+      new import_obsidian8.Setting(contentEl).setName("Collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle3) => toggle3.setValue(this.pattern.enableCollapsing).onChange(async (value) => {
         this.pattern.enableCollapsing = value;
         await this.plugin.saveSettings();
       }));
@@ -2403,9 +895,12 @@ async function deletePattern(plugin, pattern) {
 function getExcludedFoldersByPattern(plugin, folderName) {
   return plugin.settings.excludeFolders.filter((s) => s.type === "pattern").filter((pattern) => matchesPatternSpec(pattern.string, folderName));
 }
+function getExcludedFoldersByAncestorPattern(plugin, ancestorFolderNames) {
+  return plugin.settings.excludeFolders.filter((s) => s.type === "pattern").filter((pattern) => pattern.includeSubfolders).filter((pattern) => ancestorFolderNames.some((ancestorFolderName) => matchesPatternSpec(pattern.string, ancestorFolderName)));
+}
 function addExcludePatternListItem(settings, containerEl, pattern) {
   const { plugin } = settings;
-  const setting = new import_obsidian10.Setting(containerEl);
+  const setting = new import_obsidian9.Setting(containerEl);
   setting.setClass("fn-exclude-folder-list");
   setting.addSearch((cb) => {
     cb.containerEl.addClass("fn-exclude-folder-path");
@@ -2423,7 +918,7 @@ function addExcludePatternListItem(settings, containerEl, pattern) {
       new PatternSettings(plugin.app, plugin, pattern).open();
     });
   });
-  if (import_obsidian10.Platform.isDesktop || import_obsidian10.Platform.isTablet) {
+  if (import_obsidian9.Platform.isDesktop || import_obsidian9.Platform.isTablet) {
     setting.addButton((cb) => {
       cb.setIcon("up-chevron-glyph");
       cb.setTooltip("Move up");
@@ -2443,7 +938,7 @@ function addExcludePatternListItem(settings, containerEl, pattern) {
             updateExcludedFolder(plugin, oldPattern, oldPattern);
           }
         }
-        settings.display();
+        settings.refresh();
       });
     });
     setting.addButton((cb) => {
@@ -2465,7 +960,7 @@ function addExcludePatternListItem(settings, containerEl, pattern) {
             updateExcludedFolder(plugin, oldPattern, oldPattern);
           }
         }
-        settings.display();
+        settings.refresh();
       });
     });
   }
@@ -2483,8 +978,15 @@ function addExcludePatternListItem(settings, containerEl, pattern) {
 // src/ExcludeFolders/WhitelistPattern.ts
 var WhitelistedPattern = class {
   constructor(pattern, position, id, plugin) {
+    this.enableSync = false;
+    this.enableAutoCreate = false;
+    this.enableFolderNote = false;
+    this.disableCollapsing = false;
+    this.showInFolderOverview = false;
+    this.hideInFileExplorer = false;
+    this.hideInSettings = false;
     this.type = "pattern";
-    this.id = id || crypto.randomUUID();
+    this.id = id || generateId();
     this.subFolders = plugin.settings.excludePatternDefaultSettings.subFolders;
     this.position = position;
     this.string = pattern;
@@ -2493,15 +995,15 @@ var WhitelistedPattern = class {
 };
 
 // src/ExcludeFolders/functions/whitelistFolderFunctions.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 
 // src/ExcludeFolders/modals/WhitelistFolderSettings.ts
-var import_obsidian11 = require("obsidian");
-var WhitelistFolderSettings = class extends import_obsidian11.Modal {
-  constructor(app2, plugin, whitelistedFolder) {
-    super(app2);
+var import_obsidian10 = require("obsidian");
+var WhitelistFolderSettings = class extends import_obsidian10.Modal {
+  constructor(app, plugin, whitelistedFolder) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.whitelistedFolder = whitelistedFolder;
   }
   onOpen() {
@@ -2511,33 +1013,33 @@ var WhitelistFolderSettings = class extends import_obsidian11.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Whitelisted folder settings" });
-    new import_obsidian11.Setting(contentEl).setName("Include subfolders").setDesc("Choose if the subfolders of the folder should also be whitelisted").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.subFolders).onChange(async (value) => {
+    new import_obsidian10.Setting(contentEl).setName("Include subfolders").setDesc("Choose if the subfolders of the folder should also be whitelisted").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.subFolders).onChange(async (value) => {
       this.whitelistedFolder.subFolders = value;
       await this.plugin.saveSettings(true);
     }));
-    new import_obsidian11.Setting(contentEl).setName("Enable folder name sync").setDesc("Choose if the name of a folder note should be renamed when the folder name is changed").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.enableSync).onChange(async (value) => {
+    new import_obsidian10.Setting(contentEl).setName("Enable folder name sync").setDesc("Choose if the name of a folder note should be renamed when the folder name is changed").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.enableSync).onChange(async (value) => {
       this.whitelistedFolder.enableSync = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian11.Setting(contentEl).setName("Show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.showInFolderOverview).onChange(async (value) => {
+    new import_obsidian10.Setting(contentEl).setName("Show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.showInFolderOverview).onChange(async (value) => {
       this.whitelistedFolder.showInFolderOverview = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian11.Setting(contentEl).setName("Hide folder note in file explorer").setDesc("Choose if the folder note should be hidden in the file explorer").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.hideInFileExplorer).onChange(async (value) => {
+    new import_obsidian10.Setting(contentEl).setName("Hide folder note in file explorer").setDesc("Choose if the folder note should be hidden in the file explorer").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.hideInFileExplorer).onChange(async (value) => {
       this.whitelistedFolder.hideInFileExplorer = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian11.Setting(contentEl).setName("Allow auto creation of folder notes in this folder").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.enableAutoCreate).onChange(async (value) => {
+    new import_obsidian10.Setting(contentEl).setName("Allow auto creation of folder notes in this folder").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.enableAutoCreate).onChange(async (value) => {
       this.whitelistedFolder.enableAutoCreate = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian11.Setting(contentEl).setName("Open folder note when clicking on the folder").setDesc("Choose if the folder note should be opened when the folder is opened").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.enableFolderNote).onChange(async (value) => {
+    new import_obsidian10.Setting(contentEl).setName("Open folder note when clicking on the folder").setDesc("Choose if the folder note should be opened when the folder is opened").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.enableFolderNote).onChange(async (value) => {
       this.whitelistedFolder.enableFolderNote = value;
       await this.plugin.saveSettings(true);
       this.display();
     }));
     if (this.whitelistedFolder.enableFolderNote) {
-      new import_obsidian11.Setting(contentEl).setName("Don't collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle) => toggle.setValue(this.whitelistedFolder.disableCollapsing).onChange(async (value) => {
+      new import_obsidian10.Setting(contentEl).setName("Don't collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle3) => toggle3.setValue(this.whitelistedFolder.disableCollapsing).onChange(async (value) => {
         this.whitelistedFolder.disableCollapsing = value;
         await this.plugin.saveSettings();
       }));
@@ -2550,15 +1052,15 @@ var WhitelistFolderSettings = class extends import_obsidian11.Modal {
 };
 
 // src/ExcludeFolders/functions/whitelistPatternFunctions.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 
 // src/ExcludeFolders/modals/WhitelistPatternSettings.ts
-var import_obsidian12 = require("obsidian");
-var WhitelistPatternSettings = class extends import_obsidian12.Modal {
-  constructor(app2, plugin, pattern) {
-    super(app2);
+var import_obsidian11 = require("obsidian");
+var WhitelistPatternSettings = class extends import_obsidian11.Modal {
+  constructor(app, plugin, pattern) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.pattern = pattern;
   }
   onOpen() {
@@ -2568,25 +1070,25 @@ var WhitelistPatternSettings = class extends import_obsidian12.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Whitelisted pattern settings" });
-    new import_obsidian12.Setting(contentEl).setName("Enable folder name sync").setDesc("Choose if the name of a folder note should be renamed when the folder name is changed").addToggle((toggle) => toggle.setValue(this.pattern.enableSync).onChange(async (value) => {
+    new import_obsidian11.Setting(contentEl).setName("Enable folder name sync").setDesc("Choose if the name of a folder note should be renamed when the folder name is changed").addToggle((toggle3) => toggle3.setValue(this.pattern.enableSync).onChange(async (value) => {
       this.pattern.enableSync = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian12.Setting(contentEl).setName("Allow auto creation of folder notes in this folder").addToggle((toggle) => toggle.setValue(this.pattern.enableAutoCreate).onChange(async (value) => {
+    new import_obsidian11.Setting(contentEl).setName("Allow auto creation of folder notes in this folder").addToggle((toggle3) => toggle3.setValue(this.pattern.enableAutoCreate).onChange(async (value) => {
       this.pattern.enableAutoCreate = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian12.Setting(contentEl).setName("Show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle) => toggle.setValue(this.pattern.showInFolderOverview).onChange(async (value) => {
+    new import_obsidian11.Setting(contentEl).setName("Show folder in folder overview").setDesc("Choose if the folder should be shown in the folder overview").addToggle((toggle3) => toggle3.setValue(this.pattern.showInFolderOverview).onChange(async (value) => {
       this.pattern.showInFolderOverview = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian12.Setting(contentEl).setName("Open folder note when clicking on the folder").setDesc("Choose if the folder note should be opened when you click on the folder").addToggle((toggle) => toggle.setValue(this.pattern.enableFolderNote).onChange(async (value) => {
+    new import_obsidian11.Setting(contentEl).setName("Open folder note when clicking on the folder").setDesc("Choose if the folder note should be opened when you click on the folder").addToggle((toggle3) => toggle3.setValue(this.pattern.enableFolderNote).onChange(async (value) => {
       this.pattern.enableFolderNote = value;
       await this.plugin.saveSettings(true);
       this.display();
     }));
     if (this.pattern.enableFolderNote) {
-      new import_obsidian12.Setting(contentEl).setName("Don't collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle) => toggle.setValue(this.pattern.disableCollapsing).onChange(async (value) => {
+      new import_obsidian11.Setting(contentEl).setName("Don't collapse folder when opening folder note").setDesc("Choose if the folder should be collapsed when the folder note is opened").addToggle((toggle3) => toggle3.setValue(this.pattern.disableCollapsing).onChange(async (value) => {
         this.pattern.disableCollapsing = value;
         await this.plugin.saveSettings();
       }));
@@ -2650,7 +1152,7 @@ function getWhitelistedFoldersByPattern(plugin, folderName) {
 }
 function addWhitelistedPatternListItem(settings, containerEl, pattern) {
   const { plugin } = settings;
-  const setting = new import_obsidian13.Setting(containerEl);
+  const setting = new import_obsidian12.Setting(containerEl);
   setting.setClass("fn-exclude-folder-list");
   setting.addSearch((cb) => {
     cb.containerEl.addClass("fn-exclude-folder-path");
@@ -2690,7 +1192,7 @@ function addWhitelistedPatternListItem(settings, containerEl, pattern) {
           updateWhitelistedFolder(plugin, oldPattern, oldPattern);
         }
       }
-      settings.display();
+      settings.refresh();
     });
   });
   setting.addButton((cb) => {
@@ -2711,7 +1213,7 @@ function addWhitelistedPatternListItem(settings, containerEl, pattern) {
           updateWhitelistedFolder(plugin, oldPattern, oldPattern);
         }
       }
-      settings.display();
+      settings.refresh();
     });
   });
   setting.addButton((cb) => {
@@ -2788,12 +1290,12 @@ function resyncArray2(plugin) {
 }
 function addWhitelistFolderListItem(settings, containerEl, whitelistedFolder) {
   const { plugin } = settings;
-  const setting = new import_obsidian14.Setting(containerEl);
+  const setting = new import_obsidian13.Setting(containerEl);
   setting.setClass("fn-exclude-folder-list");
   const inputContainer = setting.settingEl.createDiv({
     cls: "fn-whitelist-folder-input-container"
   });
-  const SearchComponent = new import_obsidian14.Setting(inputContainer);
+  const SearchComponent = new import_obsidian13.Setting(inputContainer);
   SearchComponent.addSearch((cb) => {
     new FolderSuggest(cb.inputEl, plugin, true);
     cb.containerEl.addClass("fn-exclude-folder-path");
@@ -2815,10 +1317,10 @@ function addWhitelistFolderListItem(settings, containerEl, whitelistedFolder) {
     });
   });
   const buttonContainer = setting.settingEl.createDiv({ cls: "fn-whitelist-folder-buttons" });
-  new import_obsidian14.ButtonComponent(buttonContainer).setIcon("edit").setTooltip("Edit folder note").onClick(() => {
+  new import_obsidian13.ButtonComponent(buttonContainer).setIcon("edit").setTooltip("Edit folder note").onClick(() => {
     new WhitelistFolderSettings(plugin.app, plugin, whitelistedFolder).open();
   });
-  new import_obsidian14.ButtonComponent(buttonContainer).setIcon("up-chevron-glyph").setTooltip("Move up").onClick(() => {
+  new import_obsidian13.ButtonComponent(buttonContainer).setIcon("up-chevron-glyph").setTooltip("Move up").onClick(() => {
     if (whitelistedFolder.position === 0) {
       return;
     }
@@ -2833,9 +1335,9 @@ function addWhitelistFolderListItem(settings, containerEl, whitelistedFolder) {
         updateWhitelistedFolder(plugin, oldWhitelistedFolder, oldWhitelistedFolder);
       }
     }
-    settings.display();
+    settings.refresh();
   });
-  new import_obsidian14.ButtonComponent(buttonContainer).setIcon("down-chevron-glyph").setTooltip("Move down").onClick(() => {
+  new import_obsidian13.ButtonComponent(buttonContainer).setIcon("down-chevron-glyph").setTooltip("Move down").onClick(() => {
     if (whitelistedFolder.position === plugin.settings.whitelistFolders.length - 1) {
       return;
     }
@@ -2850,9 +1352,9 @@ function addWhitelistFolderListItem(settings, containerEl, whitelistedFolder) {
         updateWhitelistedFolder(plugin, oldWhitelistedFolder, oldWhitelistedFolder);
       }
     }
-    settings.display();
+    settings.refresh();
   });
-  new import_obsidian14.ButtonComponent(buttonContainer).setIcon("trash-2").setTooltip("Delete excluded folder").onClick(() => {
+  new import_obsidian13.ButtonComponent(buttonContainer).setIcon("trash-2").setTooltip("Delete excluded folder").onClick(() => {
     void deleteWhitelistedFolder(plugin, whitelistedFolder);
     setting.clear();
     setting.settingEl.remove();
@@ -2860,9 +1362,19 @@ function addWhitelistFolderListItem(settings, containerEl, whitelistedFolder) {
 }
 
 // src/ExcludeFolders/functions/folderFunctions.ts
+function getAncestorFolderNames(path) {
+  const segments = path.split("/");
+  segments.pop();
+  if (path.endsWith(".md") || path.endsWith(".canvas"))
+    segments.pop();
+  return segments.filter((segment) => segment !== "");
+}
 function combineExcluded(plugin, path, includeDetached, pathOnly) {
   const folderName = getFolderNameFromPathString(path);
-  const matchedPatterns = pathOnly ? [] : getExcludedFoldersByPattern(plugin, folderName);
+  const matchedPatterns = pathOnly ? [] : [
+    ...getExcludedFoldersByPattern(plugin, folderName),
+    ...getExcludedFoldersByAncestorPattern(plugin, getAncestorFolderNames(path))
+  ];
   const excludedByPath = getExcludedFoldersByPath(plugin, path);
   let combined = [...matchedPatterns, ...excludedByPath];
   if (!includeDetached)
@@ -2992,7 +1504,7 @@ function resyncArray(plugin) {
 }
 function addExcludeFolderListItem(settings, containerEl, excludedFolder) {
   const { plugin } = settings;
-  const setting = new import_obsidian15.Setting(containerEl);
+  const setting = new import_obsidian14.Setting(containerEl);
   setting.setClass("fn-exclude-folder-list");
   setting.addSearch((cb) => {
     new FolderSuggest(cb.inputEl, plugin, false);
@@ -3021,7 +1533,7 @@ function addExcludeFolderListItem(settings, containerEl, excludedFolder) {
       new ExcludedFolderSettings(plugin.app, plugin, excludedFolder).open();
     });
   });
-  if (import_obsidian15.Platform.isDesktop || import_obsidian15.Platform.isTablet) {
+  if (import_obsidian14.Platform.isDesktop || import_obsidian14.Platform.isTablet) {
     setting.addButton((cb) => {
       cb.setIcon("up-chevron-glyph");
       cb.setTooltip("Move up");
@@ -3040,7 +1552,7 @@ function addExcludeFolderListItem(settings, containerEl, excludedFolder) {
             updateExcludedFolder(plugin, oldExcludedFolder, oldExcludedFolder);
           }
         }
-        settings.display();
+        settings.refresh();
       });
     });
     setting.addButton((cb) => {
@@ -3061,7 +1573,7 @@ function addExcludeFolderListItem(settings, containerEl, excludedFolder) {
             updateExcludedFolder(plugin, oldExcludedFolder, oldExcludedFolder);
           }
         }
-        settings.display();
+        settings.refresh();
       });
     });
   }
@@ -3077,21 +1589,21 @@ function addExcludeFolderListItem(settings, containerEl, excludedFolder) {
 }
 
 // src/functions/excalidraw.ts
-async function openExcalidrawView(app2, file) {
-  const { excalidraw, excalidrawEnabled } = await getExcalidrawPlugin(app2);
+async function openExcalidrawView(app, file) {
+  const { excalidraw, excalidrawEnabled } = await getExcalidrawPlugin(app);
   if (excalidrawEnabled && excalidraw) {
     excalidraw.openDrawing(file);
   }
 }
-async function getDefaultTemplate(app2) {
-  const { excalidraw, excalidrawEnabled } = await getExcalidrawPlugin(app2);
+async function getDefaultTemplate(app) {
+  const { excalidraw, excalidrawEnabled } = await getExcalidrawPlugin(app);
   if (excalidrawEnabled && excalidraw) {
     return excalidraw.getBlankDrawing();
   }
   return "";
 }
-async function getExcalidrawPlugin(app2) {
-  const { plugins: pluginManager } = app2;
+async function getExcalidrawPlugin(app) {
+  const { plugins: pluginManager } = app;
   const excalidraw = pluginManager.plugins["obsidian-excalidraw-plugin"];
   const excalidrawEnabled = pluginManager.enabledPlugins.has("obsidian-excalidraw-plugin");
   return {
@@ -3101,8 +1613,8 @@ async function getExcalidrawPlugin(app2) {
 }
 
 // src/modals/AskForExtension.ts
-var import_obsidian16 = require("obsidian");
-var AskForExtensionModal = class extends import_obsidian16.FuzzySuggestModal {
+var import_obsidian15 = require("obsidian");
+var AskForExtensionModal = class extends import_obsidian15.FuzzySuggestModal {
   constructor(plugin, folderPath, openFile, extension, useModal, existingNote) {
     super(plugin.app);
     this.plugin = plugin;
@@ -3122,7 +1634,7 @@ var AskForExtensionModal = class extends import_obsidian16.FuzzySuggestModal {
   onChooseItem(item, _evt) {
     this.plugin.askModalCurrentlyOpen = false;
     this.extension = "." + item;
-    createFolderNote(this.plugin, this.folderPath, this.openFile, this.extension, this.useModal, this.existingNote);
+    void createFolderNote(this.plugin, this.folderPath, this.openFile, this.extension, this.useModal, this.existingNote);
     this.close();
   }
 };
@@ -3188,7 +1700,7 @@ async function createFolderNote(plugin, folderPath, openFile, extension, display
     applyTemplate(plugin, folderNote, leaf, plugin.settings.templatePath);
   }
   const folder = plugin.app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian17.TFolder))
+  if (!(folder instanceof import_obsidian16.TFolder))
     return;
   addCSSClassToFileExplorerEl(path, "is-folder-note", false, plugin, true);
   addCSSClassToFileExplorerEl(folder.path, "has-folder-note", false, plugin);
@@ -3218,10 +1730,10 @@ async function handleCreateFolderNote(plugin, folderNoteType, openFile, leaf, fo
   if (extension !== ".md" && extension) {
     if (plugin.settings.templatePath && folderNoteType.split(".").pop() === plugin.settings.templatePath.split(".").pop()) {
       const templateFile = plugin.app.vault.getAbstractFileByPath(plugin.settings.templatePath);
-      if (templateFile instanceof import_obsidian17.TFile) {
+      if (templateFile instanceof import_obsidian16.TFile) {
         if (["md", "canvas", "txt"].includes(templateFile.extension)) {
           content = await plugin.app.vault.read(templateFile);
-          if (extension === ".excalidraw" && !content.includes("==\u26A0  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. \u26A0==")) {
+          if (extension === ".excalidraw" && !content.includes("==\u26A0  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this activeDocument. \u26A0==")) {
             content = await getDefaultTemplate(plugin.app);
           }
         } else {
@@ -3247,6 +1759,8 @@ async function handleTurnNoteIntoFolderNote(plugin, folderNote, detachedFolder, 
   deleteExcludedFolder(plugin, detachedFolder);
   removeCSSClassFromFileExplorerEL(folderNote == null ? void 0 : folderNote.path, "is-folder-note", false, plugin);
   const folder = plugin.app.vault.getAbstractFileByPath(folderPath);
+  if (!(folder instanceof import_obsidian16.TFolder))
+    return;
   if (!folderNote || folderNote.basename !== fileName)
     return;
   let count = 1;
@@ -3318,11 +1832,13 @@ async function turnIntoFolderNote(plugin, file, folder, folderNote, skipConfirma
     }
   }
   if (detachedExcludedFolder) {
-    deleteExcludedFolder(plugin, detachedExcludedFolder);
+    void deleteExcludedFolder(plugin, detachedExcludedFolder);
   }
-  await plugin.app.fileManager.renameFile(file, path);
-  addCSSClassToFileExplorerEl(path, "is-folder-note", false, plugin, true);
-  addCSSClassToFileExplorerEl(folder.path, "has-folder-note", false, plugin);
+  if (file.path !== path) {
+    await plugin.app.fileManager.renameFile(file, path);
+  }
+  void addCSSClassToFileExplorerEl(path, "is-folder-note", false, plugin, true);
+  void addCSSClassToFileExplorerEl(folder.path, "has-folder-note", false, plugin);
   removeActiveFolder(plugin);
   setActiveFolder(folder.path, plugin);
 }
@@ -3347,11 +1863,11 @@ async function openFolderNote(plugin, file, evt) {
   const { path } = file;
   const focusExistingTab = plugin.settings.focusExistingTab && plugin.settings.openInNewTab;
   const activeFilePath = (_a = plugin.app.workspace.getActiveFile()) == null ? void 0 : _a.path;
-  if (activeFilePath === path && !(import_obsidian17.Keymap.isModEvent(evt) === "tab")) {
+  if (activeFilePath === path && !(import_obsidian16.Keymap.isModEvent(evt) === "tab")) {
     return;
   }
   let foundLeaf = null;
-  if (focusExistingTab && file instanceof import_obsidian17.TFile) {
+  if (focusExistingTab && file instanceof import_obsidian16.TFile) {
     plugin.app.workspace.iterateAllLeaves((leaf) => {
       var _a2;
       if (leaf.getViewState().type === "markdown" && ((_a2 = leaf.view.file) == null ? void 0 : _a2.path) === path) {
@@ -3362,9 +1878,9 @@ async function openFolderNote(plugin, file, evt) {
   if (foundLeaf) {
     plugin.app.workspace.setActiveLeaf(foundLeaf, { focus: true });
   } else {
-    const shouldOpenInNewTab = import_obsidian17.Keymap.isModEvent(evt) || plugin.settings.openInNewTab;
+    const shouldOpenInNewTab = import_obsidian16.Keymap.isModEvent(evt) || plugin.settings.openInNewTab;
     const leaf = plugin.app.workspace.getLeaf(shouldOpenInNewTab);
-    if (file instanceof import_obsidian17.TFile) {
+    if (file instanceof import_obsidian16.TFile) {
       await leaf.openFile(file);
     }
   }
@@ -3408,23 +1924,23 @@ function extractFolderName(template, changedFileName) {
 }
 function findFolderNoteFile(plugin, path, primaryType) {
   let folderNote = plugin.app.vault.getAbstractFileByPath(path + primaryType);
-  if (folderNote instanceof import_obsidian17.TFile && plugin.settings.supportedFileTypes.includes(primaryType.replace(".", ""))) {
+  if (folderNote instanceof import_obsidian16.TFile && plugin.settings.supportedFileTypes.includes(primaryType.replace(".", ""))) {
     return folderNote;
   }
   const supportedFileTypes = plugin.settings.supportedFileTypes.filter((type) => type !== primaryType.replace(".", ""));
-  for (let type of supportedFileTypes) {
-    if (type === "excalidraw" || type === ".excalidraw") {
-      type = ".md";
-    }
-    if (!type.startsWith(".")) {
-      type = "." + type;
-    }
-    folderNote = plugin.app.vault.getAbstractFileByPath(path + type);
-    if (folderNote instanceof import_obsidian17.TFile) {
-      return folderNote;
+  for (const type of supportedFileTypes) {
+    for (const extension of getLookupExtensions(type)) {
+      folderNote = plugin.app.vault.getAbstractFileByPath(path + extension);
+      if (folderNote instanceof import_obsidian16.TFile) {
+        return folderNote;
+      }
     }
   }
   return null;
+}
+function getLookupExtensions(type) {
+  const extension = type.startsWith(".") ? type : "." + type;
+  return extension === ".excalidraw" ? [".md", ".excalidraw"] : [extension];
 }
 function getFolderNote(plugin, folderPath, storageLocation, file, oldFolderNoteName) {
   const folder = getFolderInfo(folderPath);
@@ -3452,7 +1968,7 @@ function detachFolderNote(plugin, file) {
   excludedFolder.detached = true;
   excludedFolder.detachedFilePath = file.path;
   addExcludedFolder(plugin, excludedFolder);
-  updateCSSClassesForFolderNote(file.path, plugin);
+  void updateCSSClassesForFolderNote(file.path, plugin);
 }
 function getFolder(plugin, file, storageLocation) {
   var _a, _b;
@@ -3492,6 +2008,13 @@ function getFolderNoteFolder(plugin, folderNote, fileName) {
     filePath = folderNote.path;
   }
   const folderName = extractFolderName(plugin.settings.folderNoteName, fileName);
+  if (!plugin.settings.folderNoteName.includes("{{folder_name}}") && plugin.settings.storageLocation === "insideFolder") {
+    if (folderNote instanceof import_obsidian16.TFile) {
+      return folderNote.parent;
+    }
+    const file = plugin.app.vault.getAbstractFileByPath(filePath);
+    return file instanceof import_obsidian16.TFile ? file.parent : null;
+  }
   if (!folderName)
     return null;
   let folderPath = getFolderPathFromString(filePath);
@@ -3538,7 +2061,7 @@ function normalizeFolderNoteType(type) {
 }
 
 // src/settings/GeneralSettings.ts
-var import_obsidian24 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 
 // src/events/EventEmitter.ts
 var CustomEventEmitter = class {
@@ -3599,7 +2122,8 @@ var ListComponent = class {
   addElement(value) {
     this.listEl.createSpan("setting-hotkey", (span) => {
       if (value.toLocaleLowerCase() === "md") {
-        span.innerText = "markdown";
+        const markdown = "markdown";
+        span.innerText = markdown;
       } else {
         span.innerText = value;
       }
@@ -3607,7 +2131,12 @@ var ListComponent = class {
       const removeSpan = span.createEl("span", { cls: "ofn-list-item-remove setting-hotkey-icon" });
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       const svgElement = removeSpan.createEl("span", { cls: "ofn-list-item-remove-icon" });
-      svgElement.innerHTML = svg;
+      const parser = new DOMParser();
+      const svgDoc = parser.parseFromString(svg, "image/svg+xml");
+      const svgNode = svgDoc.documentElement;
+      if (svgNode) {
+        svgElement.appendChild(activeDocument.importNode(svgNode, true));
+      }
       removeSpan.onClickEvent(() => {
         this.removeValue(value);
         span.remove();
@@ -3623,7 +2152,13 @@ var ListComponent = class {
   addResetButton() {
     const resetButton = this.controlEl.createEl("span", { cls: "clickable-icon setting-restore-hotkey-button" });
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-rotate-ccw"><path d="M3 2v6h6"></path><path d="M3 13a9 9 0 1 0 3-7.7L3 8"></path></svg>';
-    resetButton.innerHTML = svg;
+    const svgElement = resetButton.createEl("span", { cls: "ofn-list-item-remove-icon" });
+    const parser = new DOMParser();
+    const svgDoc = parser.parseFromString(svg, "image/svg+xml");
+    const svgNode = svgDoc.documentElement;
+    if (svgNode) {
+      svgElement.appendChild(activeDocument.importNode(svgNode, true));
+    }
     resetButton.onClickEvent(() => {
       this.setValues(this.defaultValues);
     });
@@ -3638,12 +2173,12 @@ var ListComponent = class {
 };
 
 // src/modals/AddSupportedFileType.ts
-var import_obsidian18 = require("obsidian");
-var AddSupportedFileModal = class extends import_obsidian18.Modal {
-  constructor(app2, plugin, settingsTab, list) {
-    super(app2);
+var import_obsidian17 = require("obsidian");
+var AddSupportedFileModal = class extends import_obsidian17.Modal {
+  constructor(app, plugin, settingsTab, list) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.name = "";
     this.list = list;
     this.settingsTab = settingsTab;
@@ -3656,40 +2191,44 @@ var AddSupportedFileModal = class extends import_obsidian18.Modal {
       }
     });
     contentEl.createEl("h2", { text: "Extension name" });
-    new import_obsidian18.Setting(contentEl).setName('Enter the name of the extension (only the short form, e.g. "md")').addText((text) => text.setValue("").onChange(async (value) => {
+    new import_obsidian17.Setting(contentEl).setName('Enter the name of the extension (only the short form, e.g. "md")').addText((text) => text.setValue("").onChange(async (value) => {
       if (value.trim() !== "") {
         this.name = value.trim();
       }
     }));
   }
-  async onClose() {
+  onClose() {
     if (this.name.toLocaleLowerCase() === "markdown") {
       this.name = "md";
     }
     const { contentEl } = this;
     if (this.name === "") {
       contentEl.empty();
-      this.settingsTab.display();
+      this.settingsTab.refresh();
     } else if (this.plugin.settings.supportedFileTypes.includes(this.name.toLowerCase())) {
-      new import_obsidian18.Notice("This extension is already supported");
+      new import_obsidian17.Notice("This extension is already supported");
       return;
     } else {
-      await this.list.addValue(this.name.toLowerCase());
-      this.settingsTab.display();
-      this.plugin.saveSettings();
-      contentEl.empty();
+      void (async () => {
+        await this.list.addValue(this.name.toLowerCase());
+        this.settingsTab.refresh();
+        await this.plugin.saveSettings();
+        contentEl.empty();
+      })();
     }
   }
 };
 
 // src/events/FrontMatterTitle.ts
 var import_front_matter_plugin_api_provider = __toESM(require_lib());
-var import_obsidian19 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 var FrontMatterTitlePluginHandler = class {
   constructor(plugin) {
     this.api = null;
     this.deffer = null;
     this.modifiedFolders = /* @__PURE__ */ new Map();
+    this.eventRef = null;
+    this.dispatcher = null;
     this.plugin = plugin;
     this.app = plugin.app;
     (async () => {
@@ -3719,12 +2258,12 @@ var FrontMatterTitlePluginHandler = class {
         if (ref) {
           this.eventRef = ref;
         }
-        this.plugin.updateAllBreadcrumbs();
+        plugin.updateAllBreadcrumbs();
       }
     })();
   }
   deleteEvent() {
-    if (this.eventRef) {
+    if (this.eventRef && this.dispatcher) {
       this.dispatcher.removeListener(this.eventRef);
     }
   }
@@ -3733,13 +2272,13 @@ var FrontMatterTitlePluginHandler = class {
     const hasNestedData = "data" in data;
     const actualData = hasNestedData ? data.data : data;
     const file = this.app.vault.getAbstractFileByPath(actualData.path);
-    if (!(file instanceof import_obsidian19.TFile)) {
+    if (!(file instanceof import_obsidian18.TFile)) {
       return;
     }
     const resolver = (_b = (_a = this.api) == null ? void 0 : _a.getResolverFactory()) == null ? void 0 : _b.createResolver("#feature-id#");
     const newName = resolver == null ? void 0 : resolver.resolve((_c = file == null ? void 0 : file.path) != null ? _c : "");
     const folder = getFolder(this.plugin, file);
-    if (!(folder instanceof import_obsidian19.TFolder)) {
+    if (!(folder instanceof import_obsidian18.TFolder)) {
       return;
     }
     const folderNote = getFolderNote(this.plugin, folder.path);
@@ -3772,7 +2311,7 @@ var FrontMatterTitlePluginHandler = class {
     const hasNestedData = "data" in data;
     const actualData = hasNestedData ? data.data : data;
     const folder = this.app.vault.getAbstractFileByPath(actualData.path);
-    if (!(folder instanceof import_obsidian19.TFolder)) {
+    if (!(folder instanceof import_obsidian18.TFolder)) {
       return;
     }
     const folderNote = getFolderNote(this.plugin, folder.path);
@@ -3808,20 +2347,23 @@ var FrontMatterTitlePluginHandler = class {
     return (_d = resolver == null ? void 0 : resolver.resolve((_c = folderNote == null ? void 0 : folderNote.path) != null ? _c : "")) != null ? _d : null;
   }
   async getNewFileName(file) {
+    var _a;
+    return this.resolveTitle((_a = file == null ? void 0 : file.path) != null ? _a : "");
+  }
+  resolveTitle(path) {
     var _a, _b, _c;
     const resolver = (_b = (_a = this.api) == null ? void 0 : _a.getResolverFactory()) == null ? void 0 : _b.createResolver("#feature-id#");
-    const changedName = resolver == null ? void 0 : resolver.resolve((_c = file == null ? void 0 : file.path) != null ? _c : "");
-    return changedName != null ? changedName : null;
+    return (_c = resolver == null ? void 0 : resolver.resolve(path)) != null ? _c : null;
   }
 };
 
 // src/settings/modals/CreateFnForEveryFolder.ts
-var import_obsidian20 = require("obsidian");
-var ConfirmationModal = class extends import_obsidian20.Modal {
-  constructor(app2, plugin) {
-    super(app2);
+var import_obsidian19 = require("obsidian");
+var ConfirmationModal = class extends import_obsidian19.Modal {
+  constructor(app, plugin) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.extension = plugin.settings.folderNoteType;
   }
   onOpen() {
@@ -3839,13 +2381,13 @@ var ConfirmationModal = class extends import_obsidian20.Modal {
     }
     const { contentEl } = this;
     contentEl.createEl("h2", { text: "Create folder note for every folder" });
-    const setting = new import_obsidian20.Setting(contentEl);
-    setting.infoEl.createEl("p", { text: "Make sure to backup your vault before using this feature." }).style.color = "#fb464c";
+    const setting = new import_obsidian19.Setting(contentEl);
+    setting.infoEl.createEl("p", { text: "Make sure to backup your vault before using this feature." }).addClass("fn-warning-text");
     setting.infoEl.createEl("p", { text: "This feature will create a folder note for every folder in your vault." });
     setting.infoEl.createEl("p", { text: "Every folder that already has a folder note will be ignored." });
     setting.infoEl.createEl("p", { text: "Every excluded folder will be ignored." });
     if (!this.plugin.settings.templatePath || ((_c = this.plugin.settings.templatePath) == null ? void 0 : _c.trim()) === "") {
-      new import_obsidian20.Setting(contentEl).setName("Folder note file extension").setDesc("Choose the file extension for the folder notes.").addDropdown((cb) => {
+      new import_obsidian19.Setting(contentEl).setName("Folder note file extension").setDesc("Choose the file extension for the folder notes.").addDropdown((cb) => {
         this.plugin.settings.supportedFileTypes.forEach((extension) => {
           cb.addOption("." + extension, extension);
         });
@@ -3855,7 +2397,7 @@ var ConfirmationModal = class extends import_obsidian20.Modal {
         });
       });
     }
-    new import_obsidian20.Setting(contentEl).addButton((cb) => {
+    new import_obsidian19.Setting(contentEl).addButton((cb) => {
       cb.setButtonText("Create");
       cb.setCta();
       cb.buttonEl.focus();
@@ -3864,12 +2406,12 @@ var ConfirmationModal = class extends import_obsidian20.Modal {
           this.extension = "." + this.plugin.settings.templatePath.split(".").pop();
         }
         if (this.extension === ".ask") {
-          return new import_obsidian20.Notice("Please choose a file extension");
+          return new import_obsidian19.Notice("Please choose a file extension");
         }
         this.close();
-        const folders = this.app.vault.getAllLoadedFiles().filter((file) => file.parent instanceof import_obsidian20.TFolder);
+        const folders = this.app.vault.getAllLoadedFiles().filter((file) => file.parent instanceof import_obsidian19.TFolder);
         for (const folder of folders) {
-          if (folder instanceof import_obsidian20.TFolder) {
+          if (folder instanceof import_obsidian19.TFolder) {
             const excludedFolder = getExcludedFolder(this.plugin, folder.path, true);
             if (excludedFolder)
               continue;
@@ -3896,8 +2438,8 @@ var ConfirmationModal = class extends import_obsidian20.Modal {
 };
 
 // src/suggesters/TemplateSuggester.ts
-var import_obsidian21 = require("obsidian");
-var TemplateSuggest = class extends import_obsidian21.AbstractInputSuggest {
+var import_obsidian20 = require("obsidian");
+var TemplateSuggest = class extends import_obsidian20.AbstractInputSuggest {
   constructor(inputEl, plugin) {
     super(plugin.app, inputEl);
     this.inputEl = inputEl;
@@ -3922,7 +2464,7 @@ var TemplateSuggest = class extends import_obsidian21.AbstractInputSuggest {
       let folder = null;
       if (templaterPlugin) {
         folder = this.plugin.app.vault.getAbstractFileByPath((_b = (_a = templaterPlugin.plugin) == null ? void 0 : _a.settings) == null ? void 0 : _b.templates_folder);
-        if (!(folder instanceof import_obsidian21.TFolder)) {
+        if (!(folder instanceof import_obsidian20.TFolder)) {
           return [
             {
               path: "",
@@ -3933,11 +2475,11 @@ var TemplateSuggest = class extends import_obsidian21.AbstractInputSuggest {
       } else if (templateFolder) {
         folder = this.plugin.app.vault.getAbstractFileByPath(templateFolder);
       }
-      if (!(folder instanceof import_obsidian21.TFolder)) {
+      if (!(folder instanceof import_obsidian20.TFolder)) {
         return [];
       }
-      import_obsidian21.Vault.recurseChildren(folder, (file) => {
-        if (file instanceof import_obsidian21.TFile && file.path.toLowerCase().includes(lower_input_str)) {
+      import_obsidian20.Vault.recurseChildren(folder, (file) => {
+        if (file instanceof import_obsidian20.TFile && file.path.toLowerCase().includes(lower_input_str)) {
           files.push(file);
         }
       });
@@ -3957,15 +2499,15 @@ var TemplateSuggest = class extends import_obsidian21.AbstractInputSuggest {
     this.inputEl.value = file.name.replace(".md", "");
     this.inputEl.trigger("input");
     this.plugin.settings.templatePath = file.path;
-    this.plugin.saveSettings();
+    void this.plugin.saveSettings();
     this.close();
   }
 };
 
 // src/settings/modals/BackupWarning.ts
-var import_obsidian22 = require("obsidian");
-var BackupWarningModal = class extends import_obsidian22.Modal {
-  constructor(plugin, title, description, callback, args = []) {
+var import_obsidian21 = require("obsidian");
+var BackupWarningModal = class extends import_obsidian21.Modal {
+  constructor(plugin, title, description, callback, args) {
     super(plugin.app);
     this.plugin = plugin;
     this.title = title;
@@ -3978,14 +2520,14 @@ var BackupWarningModal = class extends import_obsidian22.Modal {
     const { contentEl } = this;
     contentEl.createEl("h2", { text: this.title });
     contentEl.createEl("p", { text: this.desc });
-    contentEl.createEl("p", { text: "Make sure to backup your vault before using this feature." }).style.color = "#fb464c";
+    contentEl.createEl("p", { text: "Make sure to backup your vault before using this feature." }).addClass("fn-warning-text");
     const buttonContainer = contentEl.createDiv({ cls: "fn-modal-button-container" });
-    const confirmButton = new import_obsidian22.ButtonComponent(buttonContainer);
+    const confirmButton = new import_obsidian21.ButtonComponent(buttonContainer);
     confirmButton.setButtonText("Confirm").setCta().onClick(() => {
       this.callback(...this.args);
       this.close();
     });
-    const cancelButton = new import_obsidian22.ButtonComponent(buttonContainer);
+    const cancelButton = new import_obsidian21.ButtonComponent(buttonContainer);
     cancelButton.setButtonText("Cancel").onClick(() => {
       this.close();
     });
@@ -3997,19 +2539,19 @@ var BackupWarningModal = class extends import_obsidian22.Modal {
 };
 
 // src/settings/modals/RenameFns.ts
-var import_obsidian23 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 var RenameFolderNotesModal = class extends BackupWarningModal {
-  constructor(plugin, title, description, callback, args = []) {
+  constructor(plugin, title, description, callback, args) {
     super(plugin, title, description, callback, args);
   }
   insertCustomHtml() {
     const { contentEl } = this;
-    new import_obsidian23.Setting(contentEl).setName("Old Folder Note Name").setDesc("Every folder note that matches this name will be renamed to the new folder note name.").addText((text) => text.setPlaceholder("Enter the old folder note name").setValue(this.plugin.settings.oldFolderNoteName || "").onChange(async (value) => {
+    new import_obsidian22.Setting(contentEl).setName("Old folder note name").setDesc("Every folder note that matches this name will be renamed to the new folder note name.").addText((text) => text.setPlaceholder("Enter the old folder note name").setValue(this.plugin.settings.oldFolderNoteName || "").onChange(async (value) => {
       this.plugin.settings.oldFolderNoteName = value;
     }));
-    new import_obsidian23.Setting(contentEl).setName("New Folder Note Name").setDesc("Every folder note that matches the old folder note name will be renamed to this name.").addText((text) => text.setPlaceholder("Enter the new folder note name").setValue(this.plugin.settings.folderNoteName || "").onChange(async (value) => {
+    new import_obsidian22.Setting(contentEl).setName("New folder note name").setDesc("Every folder note that matches the old folder note name will be renamed to this name.").addText((text) => text.setPlaceholder("Enter the new folder note name").setValue(this.plugin.settings.folderNoteName || "").onChange(async (value) => {
       this.plugin.settings.folderNoteName = value;
-      this.plugin.settingsTab.display();
+      this.plugin.settingsTab.refresh();
     }));
   }
 };
@@ -4018,34 +2560,35 @@ var RenameFolderNotesModal = class extends BackupWarningModal {
 var debounceTimer;
 async function renderGeneral(settingsTab) {
   const containerEl = settingsTab.settingsPage;
-  const nameSetting = new import_obsidian24.Setting(containerEl).setName("Folder note name template").setDesc("All folder notes will use this name. Use {{folder_name}} to insert the folder\u2019s name. Existing notes won\u2019t update automatically; click on the button to apply the new name.").addText((text) => text.setValue(settingsTab.plugin.settings.folderNoteName).onChange(async (value) => {
+  const nameSetting = new import_obsidian23.Setting(containerEl).setName("Folder note name template").setDesc("All folder notes will use this name. Use {{folder_name}} to insert the folder\u2019s name. Existing notes won\u2019t update automatically; click on the button to apply the new name.").addText((text) => text.setValue(settingsTab.plugin.settings.folderNoteName).onChange(async (value) => {
     if (value.trim() === "") {
       return;
     }
     settingsTab.plugin.settings.folderNoteName = value;
     await settingsTab.plugin.saveSettings();
-    clearTimeout(debounceTimer);
+    window.clearTimeout(debounceTimer);
     const FOLDER_NOTE_NAME_DEBOUNCE_MS = 2e3;
-    debounceTimer = setTimeout(() => {
+    debounceTimer = window.setTimeout(() => {
       if (!value.includes("{{folder_name}}")) {
         if (!settingsTab.showFolderNameInTabTitleSetting) {
-          settingsTab.display();
+          settingsTab.refresh();
           settingsTab.showFolderNameInTabTitleSetting = true;
         }
       } else {
         if (settingsTab.showFolderNameInTabTitleSetting) {
-          settingsTab.display();
+          settingsTab.refresh();
           settingsTab.showFolderNameInTabTitleSetting = false;
         }
       }
     }, FOLDER_NOTE_NAME_DEBOUNCE_MS);
   })).addButton((button) => button.setButtonText("Rename existing folder notes").setCta().onClick(async () => {
-    new RenameFolderNotesModal(settingsTab.plugin, "Rename all existing folder notes", 'When you click on "Confirm" all existing folder notes will be renamed to the new folder note name.', settingsTab.renameFolderNotes, []).open();
+    var _a;
+    new RenameFolderNotesModal(settingsTab.plugin, "Rename all existing folder notes", 'When you click on "Confirm" all existing folder notes will be renamed to the new folder note name.', settingsTab.renameFolderNotes, [(_a = settingsTab.plugin.settings.oldFolderNoteName) != null ? _a : "{{folder_name}}"]).open();
   }));
   nameSetting.infoEl.appendText("Requires a restart to take effect");
   nameSetting.infoEl.style.color = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
   if (!settingsTab.plugin.settings.folderNoteName.includes("{{folder_name}}")) {
-    new import_obsidian24.Setting(containerEl).setName("Display Folder Name in Tab Title").setDesc('Use the actual folder name in the tab title instead of the custom folder note name (e.g., "Folder Note").').addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.tabManagerEnabled).onChange(async (value) => {
+    new import_obsidian23.Setting(containerEl).setName("Display folder name in tab title").setDesc('Use the actual folder name in the tab title instead of the custom folder note name (e.g., "folder note").').addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.tabManagerEnabled).onChange(async (value) => {
       if (!value) {
         settingsTab.plugin.tabManager.resetTabs();
       } else {
@@ -4054,21 +2597,21 @@ async function renderGeneral(settingsTab) {
       }
       settingsTab.plugin.settings.tabManagerEnabled = value;
       await settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      settingsTab.refresh();
     }));
   }
-  new import_obsidian24.Setting(containerEl).setName("Default file type for new folder notes").setDesc("Choose the default file type (canvas, markdown, ...) used when creating new folder notes.").addDropdown((dropdown) => {
-    dropdown.addOption(".ask", "ask for file type");
+  new import_obsidian23.Setting(containerEl).setName("Default file type for new folder notes").setDesc("Choose the default file type (canvas, Markdown, ...) used when creating new folder notes.").addDropdown((dropdown) => {
+    dropdown.addOption(".ask", "Ask for file type");
     settingsTab.plugin.settings.supportedFileTypes.forEach((type) => {
       if (type === ".md" || type === "md") {
-        dropdown.addOption(".md", "markdown");
+        dropdown.addOption(".md", "Markdown");
       } else {
         dropdown.addOption("." + type, type);
       }
     });
     if (!settingsTab.plugin.settings.supportedFileTypes.includes(settingsTab.plugin.settings.folderNoteType.replace(".", "")) && settingsTab.plugin.settings.folderNoteType !== ".ask") {
       settingsTab.plugin.settings.folderNoteType = ".md";
-      settingsTab.plugin.saveSettings();
+      void settingsTab.plugin.saveSettings();
     }
     let defaultType = settingsTab.plugin.settings.folderNoteType.startsWith(".") ? settingsTab.plugin.settings.folderNoteType : "." + settingsTab.plugin.settings.folderNoteType;
     if (!settingsTab.plugin.settings.supportedFileTypes.includes(defaultType.replace(".", ""))) {
@@ -4077,20 +2620,20 @@ async function renderGeneral(settingsTab) {
     }
     dropdown.setValue(defaultType).onChange(async (value) => {
       settingsTab.plugin.settings.folderNoteType = value;
-      settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      void settingsTab.plugin.saveSettings();
+      settingsTab.refresh();
     });
   });
-  const setting0 = new import_obsidian24.Setting(containerEl);
+  const setting0 = new import_obsidian23.Setting(containerEl);
   setting0.setName("Supported file types");
   const desc0 = document.createDocumentFragment();
   desc0.append("Specify which file types are allowed as folder notes. Applies to both new and existing folders. Adding many types may affect performance.");
   setting0.setDesc(desc0);
   const list = new ListComponent(setting0.settingEl, settingsTab.plugin.settings.supportedFileTypes || [], ["md", "canvas"]);
-  list.on("update", async (values) => {
+  list.on("update", (values) => {
     settingsTab.plugin.settings.supportedFileTypes = values;
-    await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    void settingsTab.plugin.saveSettings();
+    settingsTab.refresh();
   });
   if (!settingsTab.plugin.settings.supportedFileTypes.includes("md") || !settingsTab.plugin.settings.supportedFileTypes.includes("canvas") || !settingsTab.plugin.settings.supportedFileTypes.includes("excalidraw")) {
     setting0.addDropdown((dropdown) => {
@@ -4114,8 +2657,8 @@ async function renderGeneral(settingsTab) {
           return new AddSupportedFileModal(settingsTab.app, settingsTab.plugin, settingsTab, list).open();
         }
         await list.addValue(value.toLowerCase());
-        settingsTab.display();
-        settingsTab.plugin.saveSettings();
+        settingsTab.refresh();
+        void settingsTab.plugin.saveSettings();
       });
     });
   } else {
@@ -4123,7 +2666,7 @@ async function renderGeneral(settingsTab) {
       new AddSupportedFileModal(settingsTab.app, settingsTab.plugin, settingsTab, list).open();
     }));
   }
-  const templateSetting = new import_obsidian24.Setting(containerEl).setDesc("Can be used with templater/templates plugin. If you add the location of the templates there.").setName("Template path").addSearch((cb) => {
+  const templateSetting = new import_obsidian23.Setting(containerEl).setDesc("Can be used with templater/templates plugin. If you add the location of the templates there.").setName("Template path").addSearch((cb) => {
     new TemplateSuggest(cb.inputEl, settingsTab.plugin);
     cb.setPlaceholder("Template path");
     const templateFile = settingsTab.plugin.app.vault.getAbstractFileByPath(settingsTab.plugin.settings.templatePath);
@@ -4133,17 +2676,20 @@ async function renderGeneral(settingsTab) {
       if (value.trim() === "") {
         settingsTab.plugin.settings.templatePath = "";
         await settingsTab.plugin.saveSettings();
-        settingsTab.display();
+        settingsTab.refresh();
         return;
       }
     });
   });
   templateSetting.infoEl.appendText("Requires a restart to take effect");
   templateSetting.infoEl.style.color = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
-  const storageLocation = new import_obsidian24.Setting(containerEl).setName("Storage location").setDesc("Choose where to store the folder notes").addDropdown((dropdown) => dropdown.addOption("insideFolder", "Inside the folder").addOption("parentFolder", "In the parent folder").setValue(settingsTab.plugin.settings.storageLocation).onChange(async (value) => {
+  const storageLocation = new import_obsidian23.Setting(containerEl).setName("Storage location").setDesc("Choose where to store the folder notes").addDropdown((dropdown) => dropdown.addOption("insideFolder", "Inside the folder").addOption("parentFolder", "In the parent folder").setValue(settingsTab.plugin.settings.storageLocation).onChange(async (value) => {
+    if (value !== "insideFolder" && value !== "parentFolder" && value !== "vaultFolder") {
+      return;
+    }
     settingsTab.plugin.settings.storageLocation = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
     refreshAllFolderStyles(void 0, settingsTab.plugin);
   })).addButton((button) => button.setButtonText("Switch").setCta().onClick(async () => {
     let oldStorageLocation = settingsTab.plugin.settings.storageLocation;
@@ -4157,19 +2703,19 @@ async function renderGeneral(settingsTab) {
   storageLocation.infoEl.appendText("Requires a restart to take effect");
   storageLocation.infoEl.style.color = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
   if (settingsTab.plugin.settings.storageLocation === "parentFolder") {
-    new import_obsidian24.Setting(containerEl).setName("Delete folder notes when deleting the folder").setDesc("Delete the folder note when deleting the folder").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.syncDelete).onChange(async (value) => {
+    new import_obsidian23.Setting(containerEl).setName("Delete folder notes when deleting the folder").setDesc("Delete the folder note when deleting the folder").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.syncDelete).onChange(async (value) => {
       settingsTab.plugin.settings.syncDelete = value;
       await settingsTab.plugin.saveSettings();
     }));
-    new import_obsidian24.Setting(containerEl).setName("Move folder notes when moving the folder").setDesc("Move the folder note file along with the folder when it is moved").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.syncMove).onChange(async (value) => {
+    new import_obsidian23.Setting(containerEl).setName("Move folder notes when moving the folder").setDesc("Move the folder note file along with the folder when it is moved").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.syncMove).onChange(async (value) => {
       settingsTab.plugin.settings.syncMove = value;
       await settingsTab.plugin.saveSettings();
     }));
   }
-  if (import_obsidian24.Platform.isDesktopApp) {
-    settingsTab.settingsPage.createEl("h3", { text: "Keyboard Shortcuts" });
-    new import_obsidian24.Setting(containerEl).setName("Key for creating folder note").setDesc("The key combination to create a folder note").addDropdown((dropdown) => {
-      if (!import_obsidian24.Platform.isMacOS) {
+  if (import_obsidian23.Platform.isDesktopApp) {
+    settingsTab.settingsPage.createEl("h3", { text: "Keyboard shortcuts" });
+    new import_obsidian23.Setting(containerEl).setName("Key for creating folder note").setDesc("The key combination to create a folder note").addDropdown((dropdown) => {
+      if (!import_obsidian23.Platform.isMacOS) {
         dropdown.addOption("ctrl", "Ctrl + Click");
         dropdown.addOption("alt", "Alt + Click");
       } else {
@@ -4181,12 +2727,12 @@ async function renderGeneral(settingsTab) {
         settingsTab.plugin.settings.ctrlKey = value === "ctrl";
         settingsTab.plugin.settings.altKey = value === "alt";
         await settingsTab.plugin.saveSettings();
-        settingsTab.display();
+        settingsTab.refresh();
       });
     });
-    new import_obsidian24.Setting(containerEl).setName("Key for opening folder note").setDesc("Select the combination to open a folder note").addDropdown((dropdown) => {
-      dropdown.addOption("click", "Mouse Click");
-      if (!import_obsidian24.Platform.isMacOS) {
+    new import_obsidian23.Setting(containerEl).setName("Key for opening folder note").setDesc("Select the combination to open a folder note").addDropdown((dropdown) => {
+      dropdown.addOption("click", "Mouse click");
+      if (!import_obsidian23.Platform.isMacOS) {
         dropdown.addOption("ctrl", "Ctrl + Click");
         dropdown.addOption("alt", "Alt + Click");
       } else {
@@ -4205,89 +2751,90 @@ async function renderGeneral(settingsTab) {
         settingsTab.plugin.settings.openWithCtrl = value === "ctrl";
         settingsTab.plugin.settings.openWithAlt = value === "alt";
         await settingsTab.plugin.saveSettings();
-        settingsTab.display();
+        settingsTab.refresh();
       });
     });
   }
   settingsTab.settingsPage.createEl("h3", { text: "Folder note behavior" });
-  new import_obsidian24.Setting(containerEl).setName("Confirm folder note deletion").setDesc("Ask for confirmation before deleting a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.showDeleteConfirmation).onChange(async (value) => {
+  new import_obsidian23.Setting(containerEl).setName("Confirm folder note deletion").setDesc("Ask for confirmation before deleting a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.showDeleteConfirmation).onChange(async (value) => {
     settingsTab.plugin.settings.showDeleteConfirmation = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
-  new import_obsidian24.Setting(containerEl).setName("Deleted folder notes").setDesc("What happens to the folder note after you delete it").addDropdown((dropdown) => {
+  new import_obsidian23.Setting(containerEl).setName("Deleted folder notes").setDesc("What happens to the folder note after you delete it").addDropdown((dropdown) => {
     dropdown.addOption("trash", "Move to system trash");
     dropdown.addOption("obsidianTrash", "Move to Obsidian trash (.trash folder)");
     dropdown.addOption("delete", "Delete permanently");
     dropdown.setValue(settingsTab.plugin.settings.deleteFilesAction);
     dropdown.onChange(async (value) => {
-      settingsTab.plugin.settings.deleteFilesAction = value;
+      const v = value;
+      settingsTab.plugin.settings.deleteFilesAction = v;
       await settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      settingsTab.refresh();
     });
   });
-  if (import_obsidian24.Platform.isDesktop) {
-    const setting3 = new import_obsidian24.Setting(containerEl);
+  if (import_obsidian23.Platform.isDesktop) {
+    const setting3 = new import_obsidian23.Setting(containerEl);
     setting3.setName("Open folder note in a new tab by default");
     setting3.setDesc("Always open folder notes in a new tab unless the note is already open in the current tab.");
-    setting3.addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.openInNewTab).onChange(async (value) => {
+    setting3.addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.openInNewTab).onChange(async (value) => {
       settingsTab.plugin.settings.openInNewTab = value;
       await settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      settingsTab.refresh();
     }));
     setting3.infoEl.appendText("Requires a restart to take effect");
     setting3.infoEl.style.color = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
   }
   if (settingsTab.plugin.settings.openInNewTab) {
-    new import_obsidian24.Setting(containerEl).setName("Focus existing tab instead of creating a new one").setDesc("If a folder note is already open in a tab, focus that tab instead of creating a new one.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.focusExistingTab).onChange(async (value) => {
+    new import_obsidian23.Setting(containerEl).setName("Focus existing tab instead of creating a new one").setDesc("If a folder note is already open in a tab, focus that tab instead of creating a new one.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.focusExistingTab).onChange(async (value) => {
       settingsTab.plugin.settings.focusExistingTab = value;
       await settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      settingsTab.refresh();
     }));
   }
-  new import_obsidian24.Setting(containerEl).setName("Sync folder name").setDesc("Automatically rename the folder note when the folder name is changed").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.syncFolderName).onChange(async (value) => {
+  new import_obsidian23.Setting(containerEl).setName("Sync folder name").setDesc("Automatically rename the folder note when the folder name is changed").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.syncFolderName).onChange(async (value) => {
     settingsTab.plugin.settings.syncFolderName = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
   settingsTab.settingsPage.createEl("h4", { text: "Automation settings" });
-  new import_obsidian24.Setting(containerEl).setName("Create folder notes for all folders").setDesc("Generate folder notes for every folder in the vault.").addButton((cb) => {
+  new import_obsidian23.Setting(containerEl).setName("Create folder notes for all folders").setDesc("Generate folder notes for every folder in the vault.").addButton((cb) => {
     cb.setIcon("plus");
     cb.setTooltip("Create folder notes");
     cb.onClick(async () => {
       new ConfirmationModal(settingsTab.app, settingsTab.plugin).open();
     });
   });
-  new import_obsidian24.Setting(containerEl).setName("Auto-create on folder creation").setDesc("Automatically create a folder note whenever a new folder is added.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.autoCreate).onChange(async (value) => {
+  new import_obsidian23.Setting(containerEl).setName("Auto-create on folder creation").setDesc("Automatically create a folder note whenever a new folder is added.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.autoCreate).onChange(async (value) => {
     settingsTab.plugin.settings.autoCreate = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
   if (settingsTab.plugin.settings.autoCreate) {
-    new import_obsidian24.Setting(containerEl).setName("Auto-open after creation").setDesc("Open the folder note immediately after it\u2019s created automatically.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.autoCreateFocusFiles).onChange(async (value) => {
+    new import_obsidian23.Setting(containerEl).setName("Auto-open after creation").setDesc("Open the folder note immediately after it\u2019s created automatically.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.autoCreateFocusFiles).onChange(async (value) => {
       settingsTab.plugin.settings.autoCreateFocusFiles = value;
       await settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      settingsTab.refresh();
     }));
-    new import_obsidian24.Setting(containerEl).setName("Auto-create for attachment folders").setDesc('Also automatically create folder notes for attachment folders (e.g., "Attachments", "Media", etc.).').addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.autoCreateForAttachmentFolder).onChange(async (value) => {
+    new import_obsidian23.Setting(containerEl).setName("Auto-create for attachment folders").setDesc('Also automatically create folder notes for attachment folders (e.g., "attachments", "media", etc.).').addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.autoCreateForAttachmentFolder).onChange(async (value) => {
       settingsTab.plugin.settings.autoCreateForAttachmentFolder = value;
       await settingsTab.plugin.saveSettings();
-      settingsTab.display();
+      settingsTab.refresh();
     }));
   }
-  new import_obsidian24.Setting(containerEl).setName("Auto-create when creating notes").setDesc("Automatically create a folder note when a regular note is created inside a folder. Works for supported file types only.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.autoCreateForFiles).onChange(async (value) => {
+  new import_obsidian23.Setting(containerEl).setName("Auto-create when creating notes").setDesc("Automatically create a folder note when a regular note is created inside a folder. Works for supported file types only.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.autoCreateForFiles).onChange(async (value) => {
     settingsTab.plugin.settings.autoCreateForFiles = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
-  settingsTab.settingsPage.createEl("h3", { text: "Integration & Compatibility" });
+  settingsTab.settingsPage.createEl("h3", { text: "Integration & compatibility" });
   const desc1 = document.createDocumentFragment();
-  const link = document.createElement("a");
+  const link = activeDocument.createElement("a");
   link.href = "https://github.com/snezhig/obsidian-front-matter-title";
-  link.textContent = "front matter title plugin";
+  link.textContent = "Front matter title plugin";
   link.target = "_blank";
   desc1.append("Allows you to use the ", link, " with folder notes. It allows you to set the folder name to some name you set in the front matter.");
-  const fmtpSetting = new import_obsidian24.Setting(containerEl).setName("Enable front matter title plugin integration").setDesc(desc1).addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.frontMatterTitle.enabled).onChange(async (value) => {
+  const fmtpSetting = new import_obsidian23.Setting(containerEl).setName("Enable front matter title plugin integration").setDesc(desc1).addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.frontMatterTitle.enabled).onChange(async (value) => {
     var _a;
     settingsTab.plugin.settings.frontMatterTitle.enabled = value;
     await settingsTab.plugin.saveSettings();
@@ -4299,80 +2846,81 @@ async function renderGeneral(settingsTab) {
       }
       settingsTab.plugin.app.vault.getFiles().forEach((file) => {
         var _a2;
-        (_a2 = settingsTab.plugin.fmtpHandler) == null ? void 0 : _a2.fmptUpdateFileName({
+        void ((_a2 = settingsTab.plugin.fmtpHandler) == null ? void 0 : _a2.fmptUpdateFileName({
           id: "",
           result: false,
           path: file.path,
           pathOnly: false
-        }, false);
+        }, false));
       });
       (_a = settingsTab.plugin.fmtpHandler) == null ? void 0 : _a.deleteEvent();
       settingsTab.plugin.fmtpHandler = new FrontMatterTitlePluginHandler(settingsTab.plugin);
     }
-    settingsTab.display();
+    settingsTab.refresh();
   }));
   fmtpSetting.infoEl.appendText("Requires a restart to take effect");
   fmtpSetting.infoEl.style.color = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
-  settingsTab.settingsPage.createEl("h3", { text: "Session & Persistence" });
-  new import_obsidian24.Setting(containerEl).setName("Persist tab after restart").setDesc("Restore the same settings tab after restarting Obsidian.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.persistentSettingsTab.afterRestart).onChange(async (value) => {
+  settingsTab.settingsPage.createEl("h3", { text: "Session & persistence" });
+  new import_obsidian23.Setting(containerEl).setName("Persist tab after restart").setDesc("Restore the same settings tab after restarting Obsidian.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.persistentSettingsTab.afterRestart).onChange(async (value) => {
     settingsTab.plugin.settings.persistentSettingsTab.afterRestart = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
-  new import_obsidian24.Setting(containerEl).setName("Persist tab during session only").setDesc("Keep the current settings tab open during the session, but reset it after a restart or reload.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.persistentSettingsTab.afterChangingTab).onChange(async (value) => {
+  new import_obsidian23.Setting(containerEl).setName("Persist tab during session only").setDesc("Keep the current settings tab open during the session, but reset it after a restart or reload.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.persistentSettingsTab.afterChangingTab).onChange(async (value) => {
     settingsTab.plugin.settings.persistentSettingsTab.afterChangingTab = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
 }
 
 // src/settings/FileExplorerSettings.ts
-var import_obsidian25 = require("obsidian");
+var import_obsidian24 = require("obsidian");
+var MAX_FILE_EXPLORER_REVEAL_MARGIN = 10;
 async function renderFileExplorer(settingsTab) {
   const containerEl = settingsTab.settingsPage;
-  new import_obsidian25.Setting(containerEl).setName("Hide folder note").setDesc("Hide the folder note file from appearing in the file explorer").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.hideFolderNote).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Hide folder note").setDesc("Hide the folder note file from appearing in the file explorer").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.hideFolderNote).onChange(async (value) => {
     settingsTab.plugin.settings.hideFolderNote = value;
     await settingsTab.plugin.saveSettings();
     if (value) {
-      document.body.classList.add("hide-folder-note");
+      activeDocument.body.classList.add("hide-folder-note");
     } else {
-      document.body.classList.remove("hide-folder-note");
+      activeDocument.body.classList.remove("hide-folder-note");
     }
-    settingsTab.display();
+    settingsTab.refresh();
   }));
-  const setting2 = new import_obsidian25.Setting(containerEl).setName("Disable click-to-open folder note on mobile").setDesc("Prevents folder notes from opening when tapping the folder name or surrounding area on mobile devices. They can now only be opened via the context menu or a command.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.disableOpenFolderNoteOnClick).onChange(async (value) => {
+  const setting2 = new import_obsidian24.Setting(containerEl).setName("Disable click-to-open folder note on mobile").setDesc("Prevents folder notes from opening when tapping the folder name or surrounding area on mobile devices. They can now only be opened via the context menu or a command.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.disableOpenFolderNoteOnClick).onChange(async (value) => {
     settingsTab.plugin.settings.disableOpenFolderNoteOnClick = value;
     await settingsTab.plugin.saveSettings();
   }));
   setting2.infoEl.appendText("Requires a restart to take effect");
   const setting2AccentColor = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
   setting2.infoEl.style.color = setting2AccentColor;
-  new import_obsidian25.Setting(containerEl).setName("Open folder notes by only clicking directly on the folder name").setDesc("Only allow folder notes to open when clicking directly on the folder name in the file explorer").addToggle((toggle) => toggle.setValue(!settingsTab.plugin.settings.stopWhitespaceCollapsing).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Open folder notes by only clicking directly on the folder name").setDesc("Only allow folder notes to open when clicking directly on the folder name in the file explorer").addToggle((toggle3) => toggle3.setValue(!settingsTab.plugin.settings.stopWhitespaceCollapsing).onChange(async (value) => {
     if (!value) {
-      document.body.classList.add("fn-whitespace-stop-collapsing");
+      activeDocument.body.classList.add("fn-whitespace-stop-collapsing");
     } else {
-      document.body.classList.remove("fn-whitespace-stop-collapsing");
+      activeDocument.body.classList.remove("fn-whitespace-stop-collapsing");
     }
     settingsTab.plugin.settings.stopWhitespaceCollapsing = !value;
     await settingsTab.plugin.saveSettings();
   }));
-  const disableSetting = new import_obsidian25.Setting(containerEl);
+  const disableSetting = new import_obsidian24.Setting(containerEl);
   disableSetting.setName("Disable folder collapsing");
   disableSetting.setDesc("When enabled, folders in the file explorer will only collapse when clicking the collapse icon next to the folder name, not when clicking near a folder name when it has a folder note.");
-  disableSetting.addToggle((toggle) => toggle.setValue(!settingsTab.plugin.settings.enableCollapsing).onChange(async (value) => {
+  disableSetting.addToggle((toggle3) => toggle3.setValue(!settingsTab.plugin.settings.enableCollapsing).onChange(async (value) => {
     settingsTab.plugin.settings.enableCollapsing = !value;
     await settingsTab.plugin.saveSettings();
   }));
   disableSetting.infoEl.appendText("Requires a restart to take effect");
   const accentColor = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
   disableSetting.infoEl.style.color = accentColor;
-  new import_obsidian25.Setting(containerEl).setName("Use submenus").setDesc("Use submenus for file/folder commands").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.useSubmenus).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Use submenus").setDesc("Use submenus for file/folder commands").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.useSubmenus).onChange(async (value) => {
     settingsTab.plugin.settings.useSubmenus = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
   if (settingsTab.plugin.settings.frontMatterTitle.enabled) {
-    new import_obsidian25.Setting(containerEl).setName("Auto update folder name in the file explorer (front matter title plugin only)").setDesc("Automatically update the folder name in the file explorer when the front matter title plugin is enabled and the title for a folder note is changed in the front matter. This will not change the file name, only the displayed name in the file explorer.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.frontMatterTitle.explorer).onChange(async (value) => {
+    new import_obsidian24.Setting(containerEl).setName("Auto update folder name in the file explorer (front matter title plugin only)").setDesc("Automatically update the folder name in the file explorer when the front matter title plugin is enabled and the title for a folder note is changed in the front matter. This will not change the file name, only the displayed name in the file explorer.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.frontMatterTitle.explorer).onChange(async (value) => {
       settingsTab.plugin.settings.frontMatterTitle.explorer = value;
       await settingsTab.plugin.saveSettings();
       settingsTab.plugin.app.vault.getFiles().forEach((file) => {
@@ -4387,96 +2935,104 @@ async function renderFileExplorer(settingsTab) {
     }));
   }
   settingsTab.settingsPage.createEl("h3", { text: "Style settings" });
-  new import_obsidian25.Setting(containerEl).setName("Highlight folder in the file explorer").setDesc("Highlight the folder in the file explorer when it has a folder note and the folder note is open in the editor").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.highlightFolder).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Highlight folder in the file explorer").setDesc("Highlight the folder in the file explorer when it has a folder note and the folder note is open in the editor").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.highlightFolder).onChange(async (value) => {
     settingsTab.plugin.settings.highlightFolder = value;
     if (!value) {
-      document.body.classList.add("disable-folder-highlight");
+      activeDocument.body.classList.add("disable-folder-highlight");
     } else {
-      document.body.classList.remove("disable-folder-highlight");
+      activeDocument.body.classList.remove("disable-folder-highlight");
     }
     await settingsTab.plugin.saveSettings();
   }));
-  new import_obsidian25.Setting(containerEl).setName("Hide collapse icon").setDesc("Hide the collapse icon in the file explorer next to the name of a folder when a folder only contains a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.hideCollapsingIcon).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Hide collapse icon").setDesc("Hide the collapse icon in the file explorer next to the name of a folder when a folder only contains a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.hideCollapsingIcon).onChange(async (value) => {
     settingsTab.plugin.settings.hideCollapsingIcon = value;
     if (value) {
-      document.body.classList.add("fn-hide-collapse-icon");
+      activeDocument.body.classList.add("fn-hide-collapse-icon");
     } else {
-      document.body.classList.remove("fn-hide-collapse-icon");
+      activeDocument.body.classList.remove("fn-hide-collapse-icon");
     }
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
-  new import_obsidian25.Setting(containerEl).setName("Hide collapse icon for every empty folder").setDesc("Hide the collapse icon in the file explorer next to the name of a folder when a folder is empty").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.hideCollapsingIconForEmptyFolders).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Hide collapse icon for every empty folder").setDesc("Hide the collapse icon in the file explorer next to the name of a folder when a folder is empty").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.hideCollapsingIconForEmptyFolders).onChange(async (value) => {
     settingsTab.plugin.settings.hideCollapsingIconForEmptyFolders = value;
     await settingsTab.plugin.saveSettings();
     if (value) {
-      document.body.classList.add("fn-hide-empty-collapse-icon");
+      activeDocument.body.classList.add("fn-hide-empty-collapse-icon");
     } else {
-      document.body.classList.remove("fn-hide-empty-collapse-icon");
+      activeDocument.body.classList.remove("fn-hide-empty-collapse-icon");
     }
-    settingsTab.display();
+    settingsTab.refresh();
   }));
   if (settingsTab.plugin.settings.hideCollapsingIcon) {
-    new import_obsidian25.Setting(containerEl).setName("Hide collapse icon also when only the attachment folder is in the same folder").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.ignoreAttachmentFolder).onChange(async (value) => {
+    new import_obsidian24.Setting(containerEl).setName("Hide collapse icon also when only the attachment folder is in the same folder").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.ignoreAttachmentFolder).onChange(async (value) => {
       if (value) {
-        document.body.classList.add("fn-ignore-attachment-folder");
+        activeDocument.body.classList.add("fn-ignore-attachment-folder");
       } else {
-        document.body.classList.remove("fn-ignore-attachment-folder");
+        activeDocument.body.classList.remove("fn-ignore-attachment-folder");
       }
       settingsTab.plugin.settings.ignoreAttachmentFolder = value;
       await settingsTab.plugin.saveSettings();
     }));
   }
-  new import_obsidian25.Setting(containerEl).setName("Underline the name of folder notes").setDesc("Add an underline to folders that have a folder note in the file explorer").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.underlineFolder).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Underline the name of folder notes").setDesc("Add an underline to folders that have a folder note in the file explorer").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.underlineFolder).onChange(async (value) => {
     settingsTab.plugin.settings.underlineFolder = value;
     if (value) {
-      document.body.classList.add("folder-note-underline");
+      activeDocument.body.classList.add("folder-note-underline");
     } else {
-      document.body.classList.remove("folder-note-underline");
+      activeDocument.body.classList.remove("folder-note-underline");
     }
     await settingsTab.plugin.saveSettings();
   }));
-  new import_obsidian25.Setting(containerEl).setName("Bold the name of folder notes").setDesc("Make the folder name bold in the file explorer when it has a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.boldName).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Bold the name of folder notes").setDesc("Make the folder name bold in the file explorer when it has a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.boldName).onChange(async (value) => {
     settingsTab.plugin.settings.boldName = value;
     if (value) {
-      document.body.classList.add("folder-note-bold");
+      activeDocument.body.classList.add("folder-note-bold");
     } else {
-      document.body.classList.remove("folder-note-bold");
+      activeDocument.body.classList.remove("folder-note-bold");
     }
     await settingsTab.plugin.saveSettings();
   }));
-  new import_obsidian25.Setting(containerEl).setName("Cursive the name of folder notes").setDesc("Make the folder name cursive in the file explorer when it has a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.cursiveName).onChange(async (value) => {
+  new import_obsidian24.Setting(containerEl).setName("Cursive the name of folder notes").setDesc("Make the folder name cursive in the file explorer when it has a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.cursiveName).onChange(async (value) => {
     settingsTab.plugin.settings.cursiveName = value;
     if (value) {
-      document.body.classList.add("folder-note-cursive");
+      activeDocument.body.classList.add("folder-note-cursive");
     } else {
-      document.body.classList.remove("folder-note-cursive");
+      activeDocument.body.classList.remove("folder-note-cursive");
     }
+    await settingsTab.plugin.saveSettings();
+  }));
+  const advancedSettings = containerEl.createEl("details", {
+    cls: "fn-advanced-settings"
+  });
+  advancedSettings.createEl("summary", { text: "Advanced" });
+  new import_obsidian24.Setting(advancedSettings).setName("File explorer reveal margin").setDesc("Controls the margin around a folder when revealing a hidden folder note in the file explorer. Increase this if the revealed folder is not shown correctly.").addSlider((slider) => slider.setLimits(0, MAX_FILE_EXPLORER_REVEAL_MARGIN, 1).setDynamicTooltip().setValue(settingsTab.plugin.settings.fileExplorerRevealMargin).onChange(async (value) => {
+    settingsTab.plugin.settings.fileExplorerRevealMargin = value;
     await settingsTab.plugin.saveSettings();
   }));
 }
 
 // src/settings/PathSettings.ts
-var import_obsidian26 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 async function renderPath(settingsTab) {
   const containerEl = settingsTab.settingsPage;
-  new import_obsidian26.Setting(containerEl).setName("Open folder note through path").setDesc("Open a folder note when clicking on a folder name in the path if it is a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.openFolderNoteOnClickInPath).onChange(async (value) => {
+  new import_obsidian25.Setting(containerEl).setName("Open folder note through path").setDesc("Open a folder note when clicking on a folder name in the path if it is a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.openFolderNoteOnClickInPath).onChange(async (value) => {
     settingsTab.plugin.settings.openFolderNoteOnClickInPath = value;
     await settingsTab.plugin.saveSettings();
-    settingsTab.display();
+    settingsTab.refresh();
   }));
   if (settingsTab.plugin.settings.openFolderNoteOnClickInPath) {
-    new import_obsidian26.Setting(containerEl).setName("Open sidebar when opening a folder note through path (Mobile only)").setDesc("Open the sidebar when opening a folder note through the path on mobile").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.openSidebar.mobile).onChange(async (value) => {
+    new import_obsidian25.Setting(containerEl).setName("Open sidebar when opening a folder note through path (mobile only)").setDesc("Open the sidebar when opening a folder note through the path on mobile").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.openSidebar.mobile).onChange(async (value) => {
       settingsTab.plugin.settings.openSidebar.mobile = value;
       await settingsTab.plugin.saveSettings();
     }));
-    new import_obsidian26.Setting(containerEl).setName("Open sidebar when opening a folder note through path (Desktop only)").setDesc("Open the sidebar when opening a folder note through the path on desktop").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.openSidebar.desktop).onChange(async (value) => {
+    new import_obsidian25.Setting(containerEl).setName("Open sidebar when opening a folder note through path (desktop only)").setDesc("Open the sidebar when opening a folder note through the path on desktop").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.openSidebar.desktop).onChange(async (value) => {
       settingsTab.plugin.settings.openSidebar.desktop = value;
       await settingsTab.plugin.saveSettings();
     }));
   }
   if (settingsTab.plugin.settings.frontMatterTitle.enabled) {
-    new import_obsidian26.Setting(containerEl).setName("Auto update folder name in the path (front matter title plugin only)").setDesc("Automatically update the folder name in the path when the front matter title plugin is enabled and the title for a folder note is changed in the front matter. This will not change the file name, only the displayed name in the path.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.frontMatterTitle.path).onChange(async (value) => {
+    new import_obsidian25.Setting(containerEl).setName("Auto update folder name in the path (front matter title plugin only)").setDesc("Automatically update the folder name in the path when the front matter title plugin is enabled and the title for a folder note is changed in the front matter. This will not change the file name, only the displayed name in the path.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.frontMatterTitle.path).onChange(async (value) => {
       settingsTab.plugin.settings.frontMatterTitle.path = value;
       await settingsTab.plugin.saveSettings();
       if (value) {
@@ -4487,54 +3043,54 @@ async function renderPath(settingsTab) {
     }));
   }
   settingsTab.settingsPage.createEl("h3", { text: "Style settings" });
-  new import_obsidian26.Setting(containerEl).setName("Underline folders in the path").setDesc("Add an underline to folders that have a folder note in the path above a note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.underlineFolderInPath).onChange(async (value) => {
+  new import_obsidian25.Setting(containerEl).setName("Underline folders in the path").setDesc("Add an underline to folders that have a folder note in the path above a note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.underlineFolderInPath).onChange(async (value) => {
     settingsTab.plugin.settings.underlineFolderInPath = value;
     if (value) {
-      document.body.classList.add("folder-note-underline-path");
+      activeDocument.body.classList.add("folder-note-underline-path");
     } else {
-      document.body.classList.remove("folder-note-underline-path");
+      activeDocument.body.classList.remove("folder-note-underline-path");
     }
     await settingsTab.plugin.saveSettings();
   }));
-  new import_obsidian26.Setting(containerEl).setName("Bold folders in the path").setDesc("Make the folder name bold in the path above a note when it has a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.boldNameInPath).onChange(async (value) => {
+  new import_obsidian25.Setting(containerEl).setName("Bold folders in the path").setDesc("Make the folder name bold in the path above a note when it has a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.boldNameInPath).onChange(async (value) => {
     settingsTab.plugin.settings.boldNameInPath = value;
     if (value) {
-      document.body.classList.add("folder-note-bold-path");
+      activeDocument.body.classList.add("folder-note-bold-path");
     } else {
-      document.body.classList.remove("folder-note-bold-path");
+      activeDocument.body.classList.remove("folder-note-bold-path");
     }
     await settingsTab.plugin.saveSettings();
   }));
-  new import_obsidian26.Setting(containerEl).setName("Cursive the name of folder notes in the path").setDesc("Make the folder name cursive in the path above a note when it has a folder note").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.cursiveNameInPath).onChange(async (value) => {
+  new import_obsidian25.Setting(containerEl).setName("Cursive the name of folder notes in the path").setDesc("Make the folder name cursive in the path above a note when it has a folder note").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.cursiveNameInPath).onChange(async (value) => {
     settingsTab.plugin.settings.cursiveNameInPath = value;
     if (value) {
-      document.body.classList.add("folder-note-cursive-path");
+      activeDocument.body.classList.add("folder-note-cursive-path");
     } else {
-      document.body.classList.remove("folder-note-cursive-path");
+      activeDocument.body.classList.remove("folder-note-cursive-path");
     }
     await settingsTab.plugin.saveSettings();
   }));
-  new import_obsidian26.Setting(containerEl).setName("Hide folder note name in the path").setDesc("Only show the folder name in the path and hide the folder note name.").addToggle((toggle) => toggle.setValue(settingsTab.plugin.settings.hideFolderNoteNameInPath).onChange(async (value) => {
-    document.body.classList.toggle("folder-note-hide-name-path", value);
+  new import_obsidian25.Setting(containerEl).setName("Hide folder note name in the path").setDesc("Only show the folder name in the path and hide the folder note name.").addToggle((toggle3) => toggle3.setValue(settingsTab.plugin.settings.hideFolderNoteNameInPath).onChange(async (value) => {
+    activeDocument.body.classList.toggle("folder-note-hide-name-path", value);
     settingsTab.plugin.settings.hideFolderNoteNameInPath = value;
     await settingsTab.plugin.saveSettings();
   }));
 }
 
 // src/settings/FolderOverviewSettings.ts
-var import_obsidian37 = require("obsidian");
-
-// src/obsidian-folder-overview/src/settings.ts
 var import_obsidian36 = require("obsidian");
 
+// src/obsidian-folder-overview/src/settings.ts
+var import_obsidian35 = require("obsidian");
+
 // src/obsidian-folder-overview/src/FolderOverview.ts
-var import_obsidian33 = require("obsidian");
+var import_obsidian32 = require("obsidian");
 
 // src/obsidian-folder-overview/src/modals/Settings.ts
-var import_obsidian29 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 
 // src/obsidian-folder-overview/src/utils/LinkList.ts
-var import_obsidian27 = require("obsidian");
+var import_obsidian26 = require("obsidian");
 function buildLinkListBlock(id, calloutFlag) {
   if (calloutFlag) {
     return '\n> <span class="fv-link-list-start" id="' + id + '"></span>\n> <span class="fv-link-list-end" id="' + id + '"></span>';
@@ -4572,9 +3128,9 @@ async function buildLinkList(items, plugin, yaml, pathBlacklist, sourceFile, ind
   const sorted = sortFiles(filtered, yaml, plugin);
   for (const item of sorted) {
     const indentStr = "	".repeat(indent);
-    if (item instanceof import_obsidian27.TFile) {
+    if (item instanceof import_obsidian26.TFile) {
       result.push(buildFileLinkListLine(item, yaml, indentStr));
-    } else if (item instanceof import_obsidian27.TFolder) {
+    } else if (item instanceof import_obsidian26.TFolder) {
       const folderLines = await buildFolderLinkListLines(item, plugin, yaml, pathBlacklist, sourceFile, indentStr, indent);
       result.push(...folderLines);
     }
@@ -4613,7 +3169,7 @@ async function buildFolderLinkListLines(item, plugin, yaml, pathBlacklist, sourc
     line += ' <span class="fv-link-list-item"></span>';
   }
   lines.push(line);
-  const children = item.children.filter((child) => !(child instanceof import_obsidian27.TFile && folderNote && child.path === folderNote.path));
+  const children = item.children.filter((child) => !(child instanceof import_obsidian26.TFile && folderNote && child.path === folderNote.path));
   if (children.length > 0) {
     const childLinks = await buildLinkList(children, plugin, yaml, pathBlacklist, sourceFile, indent + 1);
     lines.push(...childLinks);
@@ -4641,15 +3197,14 @@ function removeLinkList(plugin, sourceFile, yaml) {
 }
 
 // src/obsidian-folder-overview/src/utils/functions.ts
-var import_obsidian28 = require("obsidian");
+var import_obsidian27 = require("obsidian");
 function getFolderPathFromString2(path) {
   const subString = path.lastIndexOf("/") >= 0 ? path.lastIndexOf("/") : 0;
   const folderPath = path.substring(0, subString);
   if (folderPath === "") {
     return "/";
-  } else {
-    return folderPath;
   }
+  return folderPath;
 }
 var CODE_BLOCK_END_NOT_FOUND = -1;
 var MAX_CODE_BLOCK_SEARCH_COUNT = 50;
@@ -4672,51 +3227,31 @@ async function updateAllOverviews(plugin) {
   const filePaths = await plugin.fvIndexDB.getAllNotes();
   if (filePaths.length === 0)
     return;
+  const defaultSettings = plugin instanceof FolderNotesPlugin ? plugin.settings.defaultOverview : plugin.settings.defaultOverviewSettings;
   filePaths.forEach(async (filePath) => {
     const file = plugin.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian28.TFile)) {
+    if (!(file instanceof import_obsidian27.TFile)) {
       plugin.fvIndexDB.removeNote(filePath);
       return;
     }
-    if (!hasOverviewYaml(this, file)) {
+    if (!await hasOverviewYaml(plugin, file)) {
       plugin.fvIndexDB.removeNote(file.path);
       return;
     }
-    const overviews = await getOverviews(this, file);
+    const overviews = await getOverviews(plugin, file);
     overviews.forEach(async (overview) => {
-      if (!overview.useActualLinks)
+      const yaml = buildYamlConfig(overview, defaultSettings, { sourcePath: file.path }, overview.includeTypes || defaultSettings.includeTypes || ["folder", "markdown"]);
+      if (!yaml.useActualLinks)
         return;
-      let files = [];
-      let sourceFolderPath = overview.folderPath.trim();
-      if (!sourceFolderPath.includes("/")) {
-        sourceFolderPath = "/";
-      }
-      const sourceFolder = this.app.vault.getAbstractFileByPath(sourceFolderPath);
-      if (!(sourceFolder instanceof import_obsidian28.TFolder) && sourceFolderPath !== "/") {
+      const sourceFolder = resolveSourceFolder(plugin, yaml, file, file.path);
+      if (!sourceFolder)
         return;
+      let files = await filterFiles(getInitialFiles(plugin, sourceFolder), plugin, sourceFolder.path, yaml.depth, [], yaml, file);
+      if (!yaml.includeTypes.includes("folder")) {
+        files = getAllFiles(files, sourceFolder.path, yaml.depth);
       }
-      if ((sourceFolder == null ? void 0 : sourceFolder.path) === "/") {
-        const rootFiles = [];
-        plugin.app.vault.getAllLoadedFiles().filter((f) => {
-          var _a;
-          return ((_a = f.parent) == null ? void 0 : _a.path) === "/";
-        }).forEach((f) => {
-          if (!f.path.includes("/")) {
-            rootFiles.push(f);
-          }
-        });
-        files = rootFiles;
-      } else if (sourceFolder instanceof import_obsidian28.TFolder) {
-        files = sourceFolder.children;
-      }
-      files = getAllFiles(files, sourceFolderPath, overview.depth);
-      const filteredFiles = await filterFiles(files, this, sourceFolderPath, overview.depth, [], overview, file);
-      files = filteredFiles.filter((f) => f !== null);
-      if (!overview.includeTypes.includes("folder")) {
-        files = getAllFiles(files, sourceFolderPath, overview.depth);
-      }
-      files = sortFiles(files, overview, this);
-      updateLinkList(files, this, overview, [], file);
+      files = sortFiles(files, yaml, plugin);
+      updateLinkList(files, plugin, yaml, [], file);
     });
   });
 }
@@ -4757,11 +3292,11 @@ async function updateYamlById(plugin, overviewId, file, newYaml, addLinkList, is
       return text;
     for (const block of yamlBlocks) {
       const cleanedBlock = cleanYamlBlock(block, isCallout);
-      const yaml = (0, import_obsidian28.parseYaml)(cleanedBlock);
+      const yaml = (0, import_obsidian27.parseYaml)(cleanedBlock);
       if (!yaml)
         continue;
       if (yaml.id === overviewId) {
-        let stringYaml = (0, import_obsidian28.stringifyYaml)(newYaml);
+        let stringYaml = (0, import_obsidian27.stringifyYaml)(newYaml);
         if (stringYaml[stringYaml.length - 1] !== "\n") {
           stringYaml += "\n";
         }
@@ -4801,7 +3336,7 @@ function parseOverviewTitle(overview, plugin, sourceFolder, sourceFolderPath, so
     folderName: (sourceFolder == null ? void 0 : sourceFolder.path) === "/" || sourceFolderPath === "/" ? "Vault" : (_a = sourceFolder == null ? void 0 : sourceFolder.name) != null ? _a : "",
     folderPath: (_c = (_b = sourceFolder == null ? void 0 : sourceFolder.path) != null ? _b : sourceFolderPath) != null ? _c : "",
     filePath: sourceFile.path,
-    fileName: sourceFile instanceof import_obsidian28.TFile ? sourceFile.basename : ""
+    fileName: sourceFile instanceof import_obsidian27.TFile ? sourceFile.basename : ""
   };
   const fileCache = plugin.app.metadataCache.getFileCache(sourceFile);
   const frontmatter = (_d = fileCache == null ? void 0 : fileCache.frontmatter) != null ? _d : {};
@@ -4824,11 +3359,11 @@ function replaceVariablesInTitle(title, variables) {
 }
 
 // src/obsidian-folder-overview/src/modals/Settings.ts
-var FolderOverviewSettings = class extends import_obsidian29.Modal {
-  constructor(app2, plugin, yaml, ctx, el, defaultSettings) {
-    super(app2);
+var FolderOverviewSettings = class extends import_obsidian28.Modal {
+  constructor(app, plugin, yaml, ctx, el, defaultSettings) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.defaultSettings = defaultSettings;
     this.yaml = this.initializeYaml(yaml, ctx, defaultSettings);
     this.ctx = ctx != null ? ctx : void 0;
@@ -4902,7 +3437,7 @@ var FolderOverviewSettings = class extends import_obsidian29.Modal {
 };
 
 // src/obsidian-folder-overview/src/styles/FileExplorer.ts
-var import_obsidian30 = require("obsidian");
+var import_obsidian29 = require("obsidian");
 var FileExplorerOverview = class {
   constructor(plugin, ctx, root, yaml, pathBlacklist, folderOverview) {
     this.eventListeners = [];
@@ -4921,11 +3456,13 @@ var FileExplorerOverview = class {
   }
   async renderFileExplorer() {
     this.disconnectListeners();
-    const plugin = this.plugin;
-    const ctx = this.folderOverview.ctx;
-    const root = this.folderOverview.root;
-    const yaml = this.folderOverview.yaml;
-    const folderOverview = this.folderOverview;
+    const { plugin, ctx, root, yaml, folderOverview } = {
+      plugin: this.plugin,
+      ctx: this.folderOverview.ctx,
+      root: this.folderOverview.root,
+      yaml: this.folderOverview.yaml,
+      folderOverview: this.folderOverview
+    };
     let folder = null;
     if (plugin instanceof FolderNotesPlugin) {
       folder = getFileExplorerElement(yaml.folderPath, plugin);
@@ -4949,7 +3486,7 @@ var FileExplorerOverview = class {
       return;
     const sourceFolderPath = (tFolder == null ? void 0 : tFolder.path) || "";
     folderElement = document.querySelectorAll(".nav-files-container")[0];
-    if (!folderElement) {
+    if (!folderElement && root) {
       folderElement = root.createDiv({
         cls: "nav-files-container"
       });
@@ -4958,7 +3495,7 @@ var FileExplorerOverview = class {
     newFolderElement.querySelectorAll("div.nav-folder-title").forEach((el) => {
       var _a;
       const folderItem = plugin.app.vault.getAbstractFileByPath(el.getAttribute("data-path") || "");
-      if (!(folderItem instanceof import_obsidian30.TFolder))
+      if (!(folderItem instanceof import_obsidian29.TFolder))
         return;
       if (yaml.alwaysCollapse) {
         folderItem.collapsed = true;
@@ -4987,8 +3524,8 @@ var FileExplorerOverview = class {
         }
       }
     });
-    const DEBOUNCE_DELAY_MS = 300;
-    const debouncedRenderFileExplorer = (0, import_obsidian30.debounce)(() => this.renderFileExplorer(), DEBOUNCE_DELAY_MS);
+    const DEBOUNCE_DELAY_MS2 = 300;
+    const debouncedRenderFileExplorer = (0, import_obsidian29.debounce)(() => this.renderFileExplorer(), DEBOUNCE_DELAY_MS2);
     const handleVaultChange = () => {
       debouncedRenderFileExplorer();
     };
@@ -4996,7 +3533,7 @@ var FileExplorerOverview = class {
       folderOverview.off("vault-change", handleVaultChange);
     });
     folderOverview.on("vault-change", handleVaultChange);
-    if (tFolder instanceof import_obsidian30.TFolder) {
+    if (tFolder instanceof import_obsidian29.TFolder) {
       await this.addFiles(tFolder.children, overviewList, folderOverview, sourceFolderPath);
     }
     newFolderElement.querySelectorAll("div.tree-item-icon").forEach((el) => {
@@ -5016,15 +3553,15 @@ var FileExplorerOverview = class {
     const { plugin } = folderOverview;
     const allFiles = await filterFiles(files, plugin, sourceFolderPath, folderOverview.yaml.depth, folderOverview.pathBlacklist, folderOverview.yaml, folderOverview.sourceFile);
     const sortedFiles = sortFiles((allFiles != null ? allFiles : []).filter((file) => file !== null), folderOverview.yaml, folderOverview.plugin);
-    const folders = sortedFiles.filter((child) => child instanceof import_obsidian30.TFolder);
-    const otherFiles = sortedFiles.filter((child) => child instanceof import_obsidian30.TFile);
+    const folders = sortedFiles.filter((child) => child instanceof import_obsidian29.TFolder);
+    const otherFiles = sortedFiles.filter((child) => child instanceof import_obsidian29.TFile);
     for (const child of folders) {
-      if (!(child instanceof import_obsidian30.TFolder))
+      if (!(child instanceof import_obsidian29.TFolder))
         continue;
       await this.createFolderEL(plugin, child, folderOverview, childrenElement, sourceFolderPath);
     }
     for (const child of otherFiles) {
-      if (!(child instanceof import_obsidian30.TFile))
+      if (!(child instanceof import_obsidian29.TFile))
         continue;
       await this.createFileEL(plugin, child, folderOverview, childrenElement);
     }
@@ -5033,12 +3570,12 @@ var FileExplorerOverview = class {
     var _a, _b, _c, _d;
     el.classList.toggle("is-collapsed");
     if (el.classList.contains("is-collapsed")) {
-      if (!(folder instanceof import_obsidian30.TFolder))
+      if (!(folder instanceof import_obsidian29.TFolder))
         return;
       folder.collapsed = true;
       (_c = (_b = (_a = el.parentElement) == null ? void 0 : _a.parentElement) == null ? void 0 : _b.childNodes[1]) == null ? void 0 : _c.remove();
     } else {
-      if (!(folder instanceof import_obsidian30.TFolder))
+      if (!(folder instanceof import_obsidian29.TFolder))
         return;
       folder.collapsed = false;
       const folderElement = (_d = el.parentElement) == null ? void 0 : _d.parentElement;
@@ -5163,7 +3700,7 @@ var FileExplorerOverview = class {
       collapseIcon == null ? void 0 : collapseIcon.classList.add("is-collapsed");
     }
     if (collapseIcon) {
-      (0, import_obsidian30.setIcon)(collapseIcon, "chevron-down");
+      (0, import_obsidian29.setIcon)(collapseIcon, "chevron-down");
       (_a = collapseIcon.querySelector("path")) == null ? void 0 : _a.setAttribute("d", "M3 8L12 17L21 8");
       collapseIcon.onclick = () => {
         this.handleCollapseClick(collapseIcon, plugin, folderOverview.yaml, folderOverview.pathBlacklist, sourceFolderPath, folderOverview, child);
@@ -5174,9 +3711,13 @@ var FileExplorerOverview = class {
     folderTitle.draggable = true;
     folderTitle.addEventListener("dragstart", (e) => {
       const { dragManager } = this.plugin.app;
-      const dragData = dragManager.dragFolder(e, child);
-      dragManager.onDragStart(e, dragData);
-      folderTitle == null ? void 0 : folderTitle.classList.add("is-being-dragged");
+      if (dragManager && typeof dragManager.dragFolder === "function") {
+        const dragData = dragManager.dragFolder(e, child);
+        if (typeof dragManager.onDragStart === "function") {
+          dragManager.onDragStart(e, dragData);
+        }
+        folderTitle == null ? void 0 : folderTitle.classList.add("is-being-dragged");
+      }
     });
     folderTitle.addEventListener("dragend", () => {
       folderTitle == null ? void 0 : folderTitle.classList.remove("is-being-dragged");
@@ -5220,10 +3761,14 @@ var FileExplorerOverview = class {
     if (yaml.allowDragAndDrop) {
       fileTitle.draggable = true;
       fileTitle.addEventListener("dragstart", (e) => {
-        const dragManager = plugin.app.dragManager;
-        const dragData = dragManager.dragFile(e, child);
-        dragManager.onDragStart(e, dragData);
-        fileTitle.classList.add("is-being-dragged");
+        const { dragManager } = plugin.app;
+        if (dragManager && typeof dragManager.dragFile === "function") {
+          const dragData = dragManager.dragFile(e, child);
+          if (typeof dragManager.onDragStart === "function") {
+            dragManager.onDragStart(e, dragData);
+          }
+          fileTitle.classList.add("is-being-dragged");
+        }
       });
       fileTitle.addEventListener("dragend", () => {
         fileTitle.classList.remove("is-being-dragged");
@@ -5280,21 +3825,21 @@ var FileExplorerOverview = class {
 };
 
 // src/obsidian-folder-overview/src/styles/List.ts
-var import_obsidian31 = require("obsidian");
+var import_obsidian30 = require("obsidian");
 async function renderListOverview(plugin, ctx, root, yaml, pathBlacklist, folderOverview) {
   const overviewList = folderOverview.listEl;
-  const { app: app2 } = plugin;
+  const { app } = plugin;
   overviewList == null ? void 0 : overviewList.empty();
-  let tFolder = app2.vault.getAbstractFileByPath(yaml.folderPath);
+  let tFolder = app.vault.getAbstractFileByPath(yaml.folderPath);
   if (!tFolder && yaml.folderPath.trim() === "") {
     if (ctx.sourcePath.includes("/")) {
-      tFolder = app2.vault.getAbstractFileByPath(getFolderPathFromString(ctx.sourcePath));
+      tFolder = app.vault.getAbstractFileByPath(getFolderPathFromString(ctx.sourcePath));
     } else {
       yaml.folderPath = "/";
-      tFolder = app2.vault.getAbstractFileByPath("/");
+      tFolder = app.vault.getAbstractFileByPath("/");
     }
   }
-  if (!(tFolder instanceof import_obsidian31.TFolder)) {
+  if (!(tFolder instanceof import_obsidian30.TFolder)) {
     return;
   }
   let files = tFolder.children;
@@ -5304,10 +3849,13 @@ async function renderListOverview(plugin, ctx, root, yaml, pathBlacklist, folder
   const ul = folderOverview.listEl;
   const sourceFolderPath = tFolder.path;
   files = await filterFiles(files, plugin, sourceFolderPath, yaml.depth, folderOverview.pathBlacklist, yaml, folderOverview.sourceFile);
-  const folders = sortFiles(files.filter((f) => f instanceof import_obsidian31.TFolder), folderOverview.yaml, plugin);
-  files = sortFiles(files.filter((f) => f instanceof import_obsidian31.TFile), folderOverview.yaml, plugin);
+  const folders = sortFiles(files.filter((f) => f instanceof import_obsidian30.TFolder), folderOverview.yaml, plugin);
+  files = sortFiles(files.filter((f) => f instanceof import_obsidian30.TFile), folderOverview.yaml, plugin);
+  if (!ul) {
+    return;
+  }
   folders.forEach(async (file) => {
-    if (file instanceof import_obsidian31.TFolder) {
+    if (file instanceof import_obsidian30.TFolder) {
       if (yaml.includeTypes.includes("folder")) {
         const folderItem = await addFolderList(plugin, ul, folderOverview.pathBlacklist, file, folderOverview);
         if (!folderItem) {
@@ -5320,22 +3868,22 @@ async function renderListOverview(plugin, ctx, root, yaml, pathBlacklist, folder
     }
   });
   files.forEach((file) => {
-    if (file instanceof import_obsidian31.TFile) {
+    if (file instanceof import_obsidian30.TFile) {
       addFileList(plugin, ul, folderOverview.pathBlacklist, file, folderOverview.yaml.includeTypes, folderOverview.yaml.disableFileTag, folderOverview);
     }
   });
   const DEBOUNCE_DELAY = 300;
-  const debouncedRenderListOverview = debounce3(() => renderListOverview(plugin, ctx, root, yaml, pathBlacklist, folderOverview), DEBOUNCE_DELAY);
+  const debouncedRenderListOverview = debounce2(() => renderListOverview(plugin, ctx, root, yaml, pathBlacklist, folderOverview), DEBOUNCE_DELAY);
   const handleVaultChange = () => {
     debouncedRenderListOverview();
   };
   folderOverview.on("vault-change", handleVaultChange);
 }
-function debounce3(func, wait) {
+function debounce2(func, wait) {
   let timeout;
   return (...args) => {
     clearTimeout(timeout);
-    timeout = window.setTimeout(() => func.apply(this, args), wait);
+    timeout = window.setTimeout(() => func(...args), wait);
   };
 }
 async function addFolderList(plugin, list, pathBlacklist, folder, folderOverview) {
@@ -5352,7 +3900,7 @@ async function addFolderList(plugin, list, pathBlacklist, folder, folderOverview
   const folderItem = list.createEl("li", { cls: "folder-overview-list folder-list" });
   if (plugin instanceof FolderNotesPlugin) {
     const folderNote = getFolderNote(plugin, folder.path);
-    if (folderNote instanceof import_obsidian31.TFile) {
+    if (folderNote instanceof import_obsidian30.TFile) {
       const folderNoteLink = folderItem.createEl("a", {
         cls: "folder-overview-list-item folder-name-item internal-link",
         href: folderNote.path
@@ -5392,11 +3940,11 @@ async function goThroughFolders(plugin, list, folder, depth, sourceFolderPath, c
     depth--;
   }
   const allFiles = await filterFiles(folder.children, plugin, sourceFolderPath, depth, pathBlacklist, yaml, folderOverview.sourceFile);
-  const files = sortFiles(allFiles.filter((file) => !(file instanceof import_obsidian31.TFolder) && file !== null), yaml, plugin);
-  const folders = sortFiles(allFiles.filter((file) => file instanceof import_obsidian31.TFolder && file !== null), yaml, plugin);
+  const files = sortFiles(allFiles.filter((file) => !(file instanceof import_obsidian30.TFolder) && file !== null), yaml, plugin);
+  const folders = sortFiles(allFiles.filter((file) => file instanceof import_obsidian30.TFolder && file !== null), yaml, plugin);
   const ul = list.createEl("ul", { cls: "folder-overview-list" });
   folders.forEach(async (file) => {
-    if (file instanceof import_obsidian31.TFolder) {
+    if (file instanceof import_obsidian30.TFolder) {
       if (yaml.includeTypes.includes("folder")) {
         const folderItem = await addFolderList(plugin, ul, pathBlacklist, file, folderOverview);
         if (!folderItem) {
@@ -5409,7 +3957,7 @@ async function goThroughFolders(plugin, list, folder, depth, sourceFolderPath, c
     }
   });
   files.forEach((file) => {
-    if (file instanceof import_obsidian31.TFile) {
+    if (file instanceof import_obsidian30.TFile) {
       if (yaml.includeTypes.includes("folder")) {
         addFileList(plugin, ul, pathBlacklist, file, includeTypes, disableFileTag, folderOverview);
       } else {
@@ -5446,12 +3994,12 @@ async function addFileList(plugin, list, pathBlacklist, file, includeTypes, disa
 }
 
 // src/modals/NewFolderName.ts
-var import_obsidian32 = require("obsidian");
-var NewFolderNameModal = class extends import_obsidian32.Modal {
-  constructor(app2, plugin, folder) {
-    super(app2);
+var import_obsidian31 = require("obsidian");
+var NewFolderNameModal = class extends import_obsidian31.Modal {
+  constructor(app, plugin, folder) {
+    super(app);
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
     this.folder = folder;
   }
   onOpen() {
@@ -5561,7 +4109,7 @@ var FolderOverview = class {
   async create(plugin, el, ctx) {
     var _a, _b, _c;
     el.empty();
-    if (!(this.sourceFile instanceof import_obsidian33.TFile))
+    if (!(this.sourceFile instanceof import_obsidian32.TFile))
       return;
     (_a = el.parentElement) == null ? void 0 : _a.classList.add("folder-overview-container");
     if (this.yaml.hideFolderOverview) {
@@ -5585,7 +4133,7 @@ var FolderOverview = class {
       this.addEditButton(this.root);
       return;
     }
-    let files = this.getInitialFiles(plugin, this.sourceFolder);
+    let files = getInitialFiles(plugin, this.sourceFolder);
     files = await this.filterAndProcessFiles(files, plugin, sourceFolderPath, this.yaml, this.sourceFile);
     if (files.length === 0) {
       updateLinkList(files, this.plugin, this.yaml, this.pathBlacklist, this.sourceFile);
@@ -5598,7 +4146,7 @@ var FolderOverview = class {
     this.addEditButton(this.root);
   }
   parseYamlOrUseDefault(source) {
-    let yaml = (0, import_obsidian33.parseYaml)(source);
+    let yaml = (0, import_obsidian32.parseYaml)(source);
     if (!yaml) {
       yaml = {};
     }
@@ -5606,7 +4154,7 @@ var FolderOverview = class {
   }
   getSourceFile(ctx) {
     const sourceFile = this.plugin.app.vault.getAbstractFileByPath(ctx.sourcePath);
-    if (sourceFile instanceof import_obsidian33.TFile) {
+    if (sourceFile instanceof import_obsidian32.TFile) {
       return sourceFile;
     }
     return void 0;
@@ -5642,37 +4190,7 @@ var FolderOverview = class {
     this.eventListeners.push(() => plugin.app.vault.off("delete", handleDelete2));
   }
   setSourceFolder() {
-    var _a;
-    switch ((_a = this.yaml) == null ? void 0 : _a.folderPath.trim()) {
-      case "":
-      case "File\u2019s parent folder path": {
-        const folderPath = getFolderPathFromString(this.ctx.sourcePath);
-        const sourceFolder = this.plugin.app.vault.getAbstractFileByPath(folderPath);
-        if (sourceFolder instanceof import_obsidian33.TFolder) {
-          this.yaml.folderPath = sourceFolder.path;
-          this.sourceFolder = sourceFolder;
-        }
-        break;
-      }
-      case "Path of folder linked to the file": {
-        if (this.plugin instanceof FolderNotesPlugin && this.sourceFile instanceof import_obsidian33.TFile) {
-          const folderNoteFolder = getFolder(this.plugin, this.sourceFile);
-          if (folderNoteFolder instanceof import_obsidian33.TFolder) {
-            this.sourceFolder = folderNoteFolder;
-            this.yaml.folderPath = folderNoteFolder.path;
-          } else {
-            this.yaml.folderPath = "";
-          }
-        }
-        break;
-      }
-      default: {
-        const sourceFolder = this.plugin.app.vault.getAbstractFileByPath(this.yaml.folderPath);
-        if (sourceFolder instanceof import_obsidian33.TFolder) {
-          this.sourceFolder = sourceFolder;
-        }
-      }
-    }
+    this.sourceFolder = resolveSourceFolder(this.plugin, this.yaml, this.sourceFile, this.ctx.sourcePath);
   }
   async filterAndProcessFiles(files, plugin, sourceFolderPath, yaml, sourceFile) {
     let filteredFiles = await filterFiles(files, plugin, sourceFolderPath, yaml.depth, this.pathBlacklist, yaml, sourceFile);
@@ -5690,24 +4208,25 @@ var FolderOverview = class {
   }
   handleLinkList(files) {
     if (this.yaml.useActualLinks) {
-      if (this.sourceFile) {
-        setTimeout(() => {
+      setTimeout(() => {
+        if (this.sourceFile instanceof import_obsidian32.TFile) {
           updateLinkList(files, this.plugin, this.yaml, this.pathBlacklist, this.sourceFile);
-        }, this.LINK_LIST_UPDATE_DELAY_MS);
-      }
+        }
+      }, this.LINK_LIST_UPDATE_DELAY_MS);
     } else {
       removeLinkList(this.plugin, this.sourceFile, this.yaml);
     }
   }
   async renderTitle(sourceFolder, sourceFolderPath, sourceFile, titleEl) {
     var _a, _b, _c, _d, _e, _f;
+    titleEl.toggleClass("hide", !this.yaml.showTitle);
     if (!this.yaml.showTitle)
       return;
     const variables = {
       folderName: (sourceFolder == null ? void 0 : sourceFolder.path) === "/" || sourceFolderPath === "/" ? "Vault" : (_a = sourceFolder == null ? void 0 : sourceFolder.name) != null ? _a : "",
       folderPath: (_c = (_b = sourceFolder == null ? void 0 : sourceFolder.path) != null ? _b : sourceFolderPath) != null ? _c : "",
       filePath: sourceFile.path,
-      fileName: sourceFile instanceof import_obsidian33.TFile ? sourceFile.basename : "",
+      fileName: sourceFile instanceof import_obsidian32.TFile ? sourceFile.basename : "",
       fmtpFileName: (_e = await ((_d = this.plugin.fmtpHandler) == null ? void 0 : _d.getNewFileName(sourceFile))) != null ? _e : ""
     };
     const fileCache = this.plugin.app.metadataCache.getFileCache(sourceFile);
@@ -5719,33 +4238,16 @@ var FolderOverview = class {
   }
   validateSourceFolder(sourceFolder, sourceFolderPath) {
     if (!sourceFolder && sourceFolderPath !== "/" && sourceFolderPath !== "") {
-      new import_obsidian33.Notice("Folder overview: Couldn't find the folder");
+      new import_obsidian32.Notice("Folder overview: Couldn't find the folder");
       return false;
     }
     if (!sourceFolder && sourceFolderPath === "") {
       sourceFolderPath = "/";
     }
-    if (!(sourceFolder instanceof import_obsidian33.TFolder) && sourceFolderPath !== "/") {
+    if (!(sourceFolder instanceof import_obsidian32.TFolder) && sourceFolderPath !== "/") {
       return false;
     }
     return true;
-  }
-  getInitialFiles(plugin, sourceFolder) {
-    if ((sourceFolder == null ? void 0 : sourceFolder.path) === "/") {
-      const rootFiles = [];
-      plugin.app.vault.getAllLoadedFiles().filter((f) => {
-        var _a;
-        return ((_a = f.parent) == null ? void 0 : _a.path) === "/";
-      }).forEach((file) => {
-        if (!file.path.includes("/")) {
-          rootFiles.push(file);
-        }
-      });
-      return rootFiles;
-    } else if (sourceFolder instanceof import_obsidian33.TFolder) {
-      return sourceFolder.children;
-    }
-    return [];
   }
   renderOverviewStyle(plugin, ctx, root) {
     if (this.yaml.style === "grid") {
@@ -5770,7 +4272,7 @@ var FolderOverview = class {
   }
   fileMenu(file, e) {
     const { plugin } = this;
-    const fileMenu = new import_obsidian33.Menu();
+    const fileMenu = new import_obsidian32.Menu();
     fileMenu.addItem((item) => {
       item.setTitle("Edit folder overview");
       item.setIcon("pencil");
@@ -5801,7 +4303,7 @@ var FolderOverview = class {
   }
   folderMenu(folder, e) {
     const { plugin } = this;
-    const folderMenu = new import_obsidian33.Menu();
+    const folderMenu = new import_obsidian32.Menu();
     folderMenu.addItem((item) => {
       item.setTitle("Edit folder overview");
       item.setIcon("pencil");
@@ -5834,7 +4336,7 @@ var FolderOverview = class {
   }
   editOverviewContextMenu(e) {
     const { plugin } = this;
-    const menu = new import_obsidian33.Menu();
+    const menu = new import_obsidian32.Menu();
     menu.addItem((item) => {
       item.setTitle("Edit folder overview");
       item.setIcon("pencil");
@@ -5846,6 +4348,8 @@ var FolderOverview = class {
   }
   getElFromOverview(path) {
     const selector = `[data-path='${CSS.escape(path)}']`;
+    if (!this.listEl)
+      return null;
     const el = this.listEl.querySelector(selector);
     return el;
   }
@@ -5853,9 +4357,9 @@ var FolderOverview = class {
 async function updateYaml(plugin, ctx, el, yaml, addLinkList) {
   const NO_CODEBLOCK_END = -1;
   const file = plugin.app.vault.getAbstractFileByPath(ctx.sourcePath);
-  if (!(file instanceof import_obsidian33.TFile))
+  if (!(file instanceof import_obsidian32.TFile))
     return;
-  let stringYaml = (0, import_obsidian33.stringifyYaml)(yaml);
+  let stringYaml = (0, import_obsidian32.stringifyYaml)(yaml);
   plugin.app.vault.process(file, (text) => {
     const info = ctx.getSectionInfo(el);
     if (stringYaml[stringYaml.length - 1] !== "\n") {
@@ -5899,7 +4403,7 @@ async function getOverviews(plugin, file) {
   if (calloutYamlBlocks) {
     for (const block of calloutYamlBlocks) {
       const cleanedBlock = block.replace(/^> ```folder-overview\n/, "").replace(/```$/, "").replace(/^> ?/gm, "");
-      const yaml = (0, import_obsidian33.parseYaml)(cleanedBlock);
+      const yaml = (0, import_obsidian32.parseYaml)(cleanedBlock);
       if (yaml) {
         yaml.isInCallout = true;
         overviews.push(yaml);
@@ -5909,7 +4413,7 @@ async function getOverviews(plugin, file) {
   if (!yamlBlocks)
     return overviews;
   for (const block of yamlBlocks) {
-    const yaml = (0, import_obsidian33.parseYaml)(block.replace("```folder-overview\n", "").replace("```", ""));
+    const yaml = (0, import_obsidian32.parseYaml)(block.replace("```folder-overview\n", "").replace("```", ""));
     if (!yaml)
       continue;
     overviews.push(yaml);
@@ -5923,7 +4427,53 @@ async function hasOverviewYaml(plugin, file) {
   const yamlBlocks = content.match(/```folder-overview\n([\s\S]*?)```/g);
   return !!yamlBlocks;
 }
-var CustomMarkdownRenderChild = class extends import_obsidian33.MarkdownRenderChild {
+function resolveSourceFolder(plugin, yaml, sourceFile, sourcePath) {
+  switch (yaml.folderPath.trim()) {
+    case "":
+    case "File\u2019s parent folder path": {
+      const folderPath = getFolderPathFromString(sourcePath);
+      const sourceFolder = plugin.app.vault.getAbstractFileByPath(folderPath);
+      if (!(sourceFolder instanceof import_obsidian32.TFolder))
+        return void 0;
+      yaml.folderPath = sourceFolder.path;
+      return sourceFolder;
+    }
+    case "Path of folder linked to the file": {
+      if (!(plugin instanceof FolderNotesPlugin) || !(sourceFile instanceof import_obsidian32.TFile)) {
+        return void 0;
+      }
+      const folderNoteFolder = getFolder(plugin, sourceFile);
+      if (!(folderNoteFolder instanceof import_obsidian32.TFolder)) {
+        yaml.folderPath = "";
+        return void 0;
+      }
+      yaml.folderPath = folderNoteFolder.path;
+      return folderNoteFolder;
+    }
+    default: {
+      const sourceFolder = plugin.app.vault.getAbstractFileByPath(yaml.folderPath);
+      return sourceFolder instanceof import_obsidian32.TFolder ? sourceFolder : void 0;
+    }
+  }
+}
+function getInitialFiles(plugin, sourceFolder) {
+  if ((sourceFolder == null ? void 0 : sourceFolder.path) === "/") {
+    const rootFiles = [];
+    plugin.app.vault.getAllLoadedFiles().filter((f) => {
+      var _a;
+      return ((_a = f.parent) == null ? void 0 : _a.path) === "/";
+    }).forEach((file) => {
+      if (!file.path.includes("/")) {
+        rootFiles.push(file);
+      }
+    });
+    return rootFiles;
+  } else if (sourceFolder instanceof import_obsidian32.TFolder) {
+    return sourceFolder.children;
+  }
+  return [];
+}
+var CustomMarkdownRenderChild = class extends import_obsidian32.MarkdownRenderChild {
   constructor(el, folderOverview) {
     super(el);
     this.folderOverview = folderOverview;
@@ -5944,10 +4494,10 @@ function sortFiles(files, yaml, plugin) {
   const FILE_FIRST = 1;
   const EQUAL = 0;
   function compareFilesAndFolders(a, b) {
-    const a_IsFolder = a instanceof import_obsidian33.TFolder;
-    const b_IsFolder = b instanceof import_obsidian33.TFolder;
-    const a_IsFile = a instanceof import_obsidian33.TFile;
-    const b_IsFile = b instanceof import_obsidian33.TFile;
+    const a_IsFolder = a instanceof import_obsidian32.TFolder;
+    const b_IsFolder = b instanceof import_obsidian32.TFolder;
+    const a_IsFile = a instanceof import_obsidian32.TFile;
+    const b_IsFile = b instanceof import_obsidian32.TFile;
     if (a_IsFolder && !b_IsFolder) {
       return FOLDER_FIRST;
     }
@@ -5955,7 +4505,7 @@ function sortFiles(files, yaml, plugin) {
       return FILE_FIRST;
     }
     if (a_IsFolder && b_IsFolder) {
-      return yaml.sortByAsc ? collator.compare(a.name, b.name) : collator.compare(b.name, a.name);
+      return yaml.sortByAsc ? collator.compare(getSortName(a), getSortName(b)) : collator.compare(getSortName(b), getSortName(a));
     }
     if (a_IsFile && b_IsFile) {
       return compareFiles(a, b);
@@ -5968,9 +4518,27 @@ function sortFiles(files, yaml, plugin) {
     } else if (yaml.sortBy === "modified") {
       return yaml.sortByAsc ? a.stat.mtime - b.stat.mtime : b.stat.mtime - a.stat.mtime;
     } else if (yaml.sortBy === "name") {
-      return yaml.sortByAsc ? collator.compare(a.basename, b.basename) : collator.compare(b.basename, a.basename);
+      return yaml.sortByAsc ? collator.compare(getSortName(a), getSortName(b)) : collator.compare(getSortName(b), getSortName(a));
     }
     return 0;
+  }
+  function getSortName(file) {
+    var _a2, _b2;
+    const fallback = file instanceof import_obsidian32.TFile ? file.basename : file.name;
+    if (!yaml.fmtpIntegration) {
+      return fallback;
+    }
+    if (file instanceof import_obsidian32.TFile) {
+      return ((_a2 = plugin.fmtpHandler) == null ? void 0 : _a2.resolveTitle(file.path)) || fallback;
+    }
+    if (!(plugin instanceof FolderNotesPlugin)) {
+      return fallback;
+    }
+    const folderNote = getFolderNote(plugin, file.path);
+    if (!folderNote) {
+      return fallback;
+    }
+    return ((_b2 = plugin.fmtpHandler) == null ? void 0 : _b2.resolveTitle(folderNote.path)) || fallback;
   }
   files.sort(compareFilesAndFolders);
   return files;
@@ -5984,7 +4552,7 @@ async function filterSingleFile(file, plugin, sourceFolderPath, depth, pathBlack
   const dontShowFolderNote = pathBlacklist.includes(file.path);
   const isSubfolder = isFileInSubfolder(sourceFolderPath, folderPath);
   const isSourceFile = sourceFile ? file.path === sourceFile.path : false;
-  const isFile = file instanceof import_obsidian33.TFile;
+  const isFile = file instanceof import_obsidian32.TFile;
   const includeTypes = yaml.includeTypes || [];
   const extension = isFile ? file.extension.toLowerCase() : "";
   const imageTypes = ["jpg", "jpeg", "png", "gif", "svg", "webp"];
@@ -6050,7 +4618,7 @@ function getAllFiles(files, sourceFolderPath, depth) {
   };
   files.forEach((file) => {
     const fileDepth = getDepth(file.path);
-    if (file instanceof import_obsidian33.TFolder) {
+    if (file instanceof import_obsidian32.TFolder) {
       if (fileDepth < depth) {
         allFiles.push(...getAllFiles(file.children, sourceFolderPath, depth));
       }
@@ -6062,9 +4630,9 @@ function getAllFiles(files, sourceFolderPath, depth) {
 }
 
 // src/obsidian-folder-overview/src/suggesters/FolderSuggester.ts
-var import_obsidian34 = require("obsidian");
+var import_obsidian33 = require("obsidian");
 var MAX_LOADED_FILES = 100;
-var FolderSuggest2 = class extends import_obsidian34.AbstractInputSuggest {
+var FolderSuggest2 = class extends import_obsidian33.AbstractInputSuggest {
   constructor(inputEl, plugin, whitelistSuggester, folder) {
     super(plugin.app, inputEl);
     this.inputEl = inputEl;
@@ -6086,7 +4654,7 @@ var FolderSuggest2 = class extends import_obsidian34.AbstractInputSuggest {
       folders.push({ path: "Path of folder linked to the file" });
     }
     files.forEach((folder) => {
-      if (folder instanceof import_obsidian34.TFolder && folder.path.toLowerCase().contains(lower_input_str) && (this.plugin instanceof FolderNotesPlugin ? !this.plugin.settings.excludeFolders.find((f) => f.path === folder.path) || this.whitelistSuggester : true)) {
+      if (folder instanceof import_obsidian33.TFolder && folder.path.toLowerCase().contains(lower_input_str) && (this.plugin instanceof FolderNotesPlugin ? !this.plugin.settings.excludeFolders.find((f) => f.path === folder.path) || this.whitelistSuggester : true)) {
         folders.push(folder);
       }
     });
@@ -6103,9 +4671,10 @@ var FolderSuggest2 = class extends import_obsidian34.AbstractInputSuggest {
 };
 
 // src/obsidian-folder-overview/src/utils/ListComponent.ts
-var import_obsidian35 = require("obsidian");
+var import_obsidian34 = require("obsidian");
 var ListComponent2 = class {
   constructor(containerEl, values = [], defaultValues = []) {
+    this.values = [];
     this.emitter = new CustomEventEmitter2();
     this.containerEl = containerEl;
     this.controlEl = containerEl.querySelector(".setting-item-control") || containerEl;
@@ -6148,7 +4717,7 @@ var ListComponent2 = class {
         cls: "ofn-list-item-remove setting-hotkey-icon"
       });
       const svgElement = removeSpan.createEl("span", { cls: "ofn-list-item-remove-icon" });
-      (0, import_obsidian35.setIcon)(svgElement, "x");
+      (0, import_obsidian34.setIcon)(svgElement, "x");
       removeSpan.onClickEvent(() => {
         this.removeValue(value);
         span.remove();
@@ -6165,7 +4734,7 @@ var ListComponent2 = class {
     const resetButton = this.controlEl.createEl("span", {
       cls: "clickable-icon setting-restore-hotkey-button"
     });
-    (0, import_obsidian35.setIcon)(resetButton, "rotate-ccw");
+    (0, import_obsidian34.setIcon)(resetButton, "rotate-ccw");
     resetButton.onClickEvent(() => {
       this.setValues(this.defaultValues);
     });
@@ -6216,14 +4785,15 @@ var DEFAULT_SETTINGS = {
   firstTimeInsertOverview: false
 };
 var MAX_INCLUDE_TYPES_FOR_DROPDOWN = 8;
-var SettingsTab = class extends import_obsidian36.PluginSettingTab {
+var SettingsTab = class extends import_obsidian35.PluginSettingTab {
   constructor(plugin) {
     super(plugin.app, plugin);
+    this.plugin = plugin;
   }
   display() {
     const { containerEl } = this;
     containerEl.createEl("h3", { text: "Global settings" });
-    new import_obsidian36.Setting(containerEl).setName("Auto-update links without opening the overview").setDesc("If enabled, the links that appear in the graph view will be updated even when you don't have the overview open somewhere.").addToggle((toggle) => toggle.setValue(this.plugin.settings.globalSettings.autoUpdateLinks).onChange(async (value) => {
+    new import_obsidian35.Setting(containerEl).setName("Auto-update links without opening the overview").setDesc("If enabled, the links that appear in the graph view will be updated even when you don't have the overview open somewhere.").addToggle((toggle3) => toggle3.setValue(this.plugin.settings.globalSettings.autoUpdateLinks).onChange(async (value) => {
       this.plugin.settings.globalSettings.autoUpdateLinks = value;
       await this.plugin.saveSettings();
       if (value) {
@@ -6266,28 +4836,28 @@ var createOrReplaceSetting = (container, section, changedSection, renderSetting)
 async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal, changedSection) {
   changedSection = changedSection != null ? changedSection : null;
   createOrReplaceSetting(contentEl, "auto-sync", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Auto sync").setDesc("Choose if the overview should automatically update when you delete, create or rename a file/folder").addToggle((toggle) => toggle.setValue(yaml.autoSync).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Auto sync").setDesc("Choose if the overview should automatically update when you delete, create or rename a file/folder").addToggle((toggle3) => toggle3.setValue(yaml.autoSync).onChange(async (value) => {
       yaml.autoSync = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
     }));
   });
   createOrReplaceSetting(contentEl, "allow-drag-and-drop", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Allow drag and drop").setDesc("Choose if you want to allow drag and drop in the overview").addToggle((toggle) => toggle.setValue(yaml.allowDragAndDrop).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Allow drag and drop").setDesc("Choose if you want to allow drag and drop in the overview").addToggle((toggle3) => toggle3.setValue(yaml.allowDragAndDrop).onChange(async (value) => {
       yaml.allowDragAndDrop = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
     }));
   });
   createOrReplaceSetting(contentEl, "showTitle", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Show the title").setDesc("Choose if the title above the folder overview should be shown").addToggle((toggle) => toggle.setValue(yaml.showTitle).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Show the title").setDesc("Choose if the title above the folder overview should be shown").addToggle((toggle3) => toggle3.setValue(yaml.showTitle).onChange(async (value) => {
       yaml.showTitle = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
     }));
   });
   createOrReplaceSetting(contentEl, "title-container-fn", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Title").setDesc(createFragment((frag) => {
+    new import_obsidian35.Setting(settingEl).setName("Title").setDesc(createFragment((frag) => {
       const link = frag.createEl("a", {
         text: "Find more information about the title in the documentation. There is also a list of variables you can use",
         href: "https://lostpaul.github.io/obsidian-folder-notes/Folder%20overview/#title"
@@ -6300,15 +4870,15 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
   });
   createOrReplaceSetting(contentEl, "title-size", changedSection, (settingEl) => {
     const MIN_TITLE_SIZE = 1;
-    const MAX_TITLE_SIZE = 6;
-    new import_obsidian36.Setting(settingEl).setName("Title size").setDesc("The larger the number, the smaller the title will be displayed.").addSlider((slider) => slider.setValue(yaml.titleSize).setLimits(MIN_TITLE_SIZE, MAX_TITLE_SIZE, 1).setDynamicTooltip().onChange(async (value) => {
+    const MAX_TITLE_SIZE2 = 6;
+    new import_obsidian35.Setting(settingEl).setName("Title size").setDesc("The larger the number, the smaller the title will be displayed.").addSlider((slider) => slider.setValue(yaml.titleSize).setLimits(MIN_TITLE_SIZE, MAX_TITLE_SIZE2, 1).setDynamicTooltip().onChange(async (value) => {
       yaml.titleSize = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
     }));
   });
   createOrReplaceSetting(contentEl, "folder-path", changedSection, (settingEl) => {
-    const folderPathSetting = new import_obsidian36.Setting(settingEl).setName("Folder path for the overview").setDesc(createFragment((frag) => {
+    const folderPathSetting = new import_obsidian35.Setting(settingEl).setName("Folder path for the overview").setDesc(createFragment((frag) => {
       frag.appendText("The overview will show the subfolders and files of the folder you choose here. ");
       const link = frag.createEl("a", {
         text: "Find more information about this setting in the documentation.",
@@ -6323,11 +4893,11 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
           "Path of folder linked to the file"
         ];
         if (value.trim() !== "" && !whiteList.includes(value.trim())) {
-          value = (0, import_obsidian36.normalizePath)(value);
+          value = (0, import_obsidian35.normalizePath)(value);
         }
         if (!whiteList.includes(value.trim())) {
           const abstractFile = plugin.app.vault.getAbstractFileByPath(value);
-          const isFolder = abstractFile instanceof import_obsidian36.TFolder;
+          const isFolder = abstractFile instanceof import_obsidian35.TFolder;
           if (!isFolder && value !== "") {
             return;
           }
@@ -6339,21 +4909,21 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
     folderPathSetting.settingEl.classList.add("fn-overview-folder-path");
   });
   createOrReplaceSetting(contentEl, "use-actual-links", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Use actual links").setDesc("Choose if the links in the overview should be showed in the graph view. This requires a second list under the actual overview and which is hidden by default.").addToggle((toggle) => toggle.setValue(yaml.useActualLinks).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Use actual links").setDesc("Choose if the links in the overview should be showed in the graph view. This requires a second list under the actual overview and which is hidden by default.").addToggle((toggle3) => toggle3.setValue(yaml.useActualLinks).onChange(async (value) => {
       yaml.useActualLinks = value;
       updateSettings(contentEl, yaml, plugin, yaml.useActualLinks, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
     }));
   });
   createOrReplaceSetting(contentEl, "use-wikilinks", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Use wikilinks").setDesc("Choose if the links in the link list should be in wikilink format or markdown link format (e.g., [[link]] vs [link](url)).").addToggle((toggle) => toggle.setValue(yaml.useWikilinks).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Use wikilinks").setDesc("Choose if the links in the link list should be in wikilink format or markdown link format (e.g., [[link]] vs [link](url)).").addToggle((toggle3) => toggle3.setValue(yaml.useWikilinks).onChange(async (value) => {
       yaml.useWikilinks = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
     }));
   });
   createOrReplaceSetting(contentEl, "hide-folder-overview", changedSection, (settingEl) => {
-    const hideOverviewSeting = new import_obsidian36.Setting(settingEl).setName("Hide folder overview").setDesc("Choose if the folder overview should be hidden and instead only the link list should be shown").addToggle((toggle) => toggle.setValue(yaml.hideFolderOverview).onChange(async (value) => {
+    const hideOverviewSeting = new import_obsidian35.Setting(settingEl).setName("Hide folder overview").setDesc("Choose if the folder overview should be hidden and instead only the link list should be shown").addToggle((toggle3) => toggle3.setValue(yaml.hideFolderOverview).onChange(async (value) => {
       yaml.hideFolderOverview = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
@@ -6361,7 +4931,7 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
     hideOverviewSeting.settingEl.classList.add("fn-hide-overview-setting");
   });
   createOrReplaceSetting(contentEl, "hide-link-list", changedSection, (settingEl) => {
-    const hideLinkListSetting = new import_obsidian36.Setting(settingEl).setName("Hide link list").setDesc("Choose if only link list under the folder overview should be shown").addToggle((toggle) => toggle.setValue(yaml.hideLinkList).onChange(async (value) => {
+    const hideLinkListSetting = new import_obsidian35.Setting(settingEl).setName("Hide link list").setDesc("Choose if only link list under the folder overview should be shown").addToggle((toggle3) => toggle3.setValue(yaml.hideLinkList).onChange(async (value) => {
       yaml.hideLinkList = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
@@ -6369,7 +4939,7 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
     hideLinkListSetting.settingEl.classList.add("fn-hide-link-list-setting");
   });
   createOrReplaceSetting(contentEl, "overview-style", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Overview style").setDesc("Choose the style of the overview (grid style soon)").addDropdown((dropdown) => dropdown.addOption("list", "List").addOption("explorer", "Explorer").setValue((yaml == null ? void 0 : yaml.style) || "list").onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Overview style").setDesc("Choose the style of the overview (grid style soon)").addDropdown((dropdown) => dropdown.addOption("list", "List").addOption("explorer", "Explorer").setValue((yaml == null ? void 0 : yaml.style) || "list").onChange((value) => {
       yaml.style = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       refresh(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab, modal);
@@ -6377,7 +4947,7 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
   });
   createOrReplaceSetting(contentEl, "include-types", changedSection, (settingEl) => {
     var _a, _b;
-    const setting = new import_obsidian36.Setting(settingEl);
+    const setting = new import_obsidian35.Setting(settingEl);
     setting.setName("Include types");
     const list = new ListComponent2(setting.settingEl, yaml.includeTypes || [], ["markdown", "folder"]);
     list.on("update", (values) => {
@@ -6424,29 +4994,29 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
     }
   });
   createOrReplaceSetting(contentEl, "file-tag", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Disable file tag").setDesc("Choose if the file tag should be shown after the file name").addToggle((toggle) => {
-      toggle.setValue(yaml.disableFileTag).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Disable file tag").setDesc("Choose if the file tag should be shown after the file name").addToggle((toggle3) => {
+      toggle3.setValue(yaml.disableFileTag).onChange(async (value) => {
         yaml.disableFileTag = value;
         updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       });
     });
   });
   createOrReplaceSetting(contentEl, "show-folder-notes", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Show folder notes").setDesc("Choose if folder notes (the note itself and not the folder name) should be shown in the overview").addToggle((toggle) => toggle.setValue(yaml.showFolderNotes).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Show folder notes").setDesc("Choose if folder notes (the note itself and not the folder name) should be shown in the overview").addToggle((toggle3) => toggle3.setValue(yaml.showFolderNotes).onChange(async (value) => {
       yaml.showFolderNotes = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
     }));
   });
   createOrReplaceSetting(contentEl, "file-depth", changedSection, (settingEl) => {
     const DEFAULT_DEPTH = 2;
-    const MAX_DEPTH = 10;
-    new import_obsidian36.Setting(settingEl).setName("File depth").setDesc("File & folder = +1 depth").addSlider((slider) => slider.setValue((yaml == null ? void 0 : yaml.depth) || DEFAULT_DEPTH).setLimits(1, MAX_DEPTH, 1).setDynamicTooltip().onChange(async (value) => {
+    const MAX_DEPTH2 = 10;
+    new import_obsidian35.Setting(settingEl).setName("File depth").setDesc("File & folder = +1 depth").addSlider((slider) => slider.setValue((yaml == null ? void 0 : yaml.depth) || DEFAULT_DEPTH).setLimits(1, MAX_DEPTH2, 1).setDynamicTooltip().onChange(async (value) => {
       yaml.depth = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
     }));
   });
   createOrReplaceSetting(contentEl, "sort-files", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Sort files by").setDesc("Choose how the files should be sorted").addDropdown((dropdown) => dropdown.addOption("name", "Name").addOption("created", "Created").addOption("modified", "Modified").setValue((yaml == null ? void 0 : yaml.sortBy) || "name").onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Sort files by").setDesc("Choose how the files should be sorted").addDropdown((dropdown) => dropdown.addOption("name", "Name").addOption("created", "Created").addOption("modified", "Modified").setValue((yaml == null ? void 0 : yaml.sortBy) || "name").onChange(async (value) => {
       yaml.sortBy = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
     })).addDropdown((dropdown) => {
@@ -6463,8 +5033,8 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
     });
   });
   createOrReplaceSetting(contentEl, "show-empty-folders", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Show folder names of folders that appear empty in the folder overview").setDesc("Show the names of folders that appear to have no files/folders in the folder overview. That's mostly the case when you set the file depth to 1.").addToggle((toggle) => {
-      toggle.setValue(yaml.showEmptyFolders).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Show folder names of folders that appear empty in the folder overview").setDesc("Show the names of folders that appear to have no files/folders in the folder overview. That's mostly the case when you set the file depth to 1.").addToggle((toggle3) => {
+      toggle3.setValue(yaml.showEmptyFolders).onChange(async (value) => {
         yaml.showEmptyFolders = value;
         yaml.onlyIncludeSubfolders = false;
         updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
@@ -6473,37 +5043,37 @@ async function createOverviewSettings(contentEl, yaml, plugin, defaultSettings, 
     });
   });
   createOrReplaceSetting(contentEl, "show-empty-folders-only-first-level", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Only show empty folders which are on the first level of the folder overview").addToggle((toggle) => {
-      toggle.setValue(yaml.onlyIncludeSubfolders).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Only show empty folders which are on the first level of the folder overview").addToggle((toggle3) => {
+      toggle3.setValue(yaml.onlyIncludeSubfolders).onChange(async (value) => {
         yaml.onlyIncludeSubfolders = value;
         updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       });
     });
   });
   createOrReplaceSetting(contentEl, "disable-collapse-icon", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Disable collapse icon for folder notes").setDesc("Remove the collapse icon next to the folder name for folder notes when they only contain the folder note itself").addToggle((toggle) => {
-      toggle.setValue(yaml.disableCollapseIcon).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Disable collapse icon for folder notes").setDesc("Remove the collapse icon next to the folder name for folder notes when they only contain the folder note itself").addToggle((toggle3) => {
+      toggle3.setValue(yaml.disableCollapseIcon).onChange(async (value) => {
         yaml.disableCollapseIcon = value;
         updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       });
     });
   });
   createOrReplaceSetting(contentEl, "store-collapse-condition", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Store collapsed condition").setDesc("Choose if the collapsed condition should be stored until you restart Obsidian").addToggle((toggle) => toggle.setValue(yaml.storeFolderCondition).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Store collapsed condition").setDesc("Choose if the collapsed condition should be stored until you restart Obsidian").addToggle((toggle3) => toggle3.setValue(yaml.storeFolderCondition).onChange(async (value) => {
       yaml.storeFolderCondition = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
     }));
   });
   createOrReplaceSetting(contentEl, "collapse-all-by-default", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Collapse all in the tree by default").setDesc("Collapse every folder in the file explorer in the overview by default").addToggle((toggle) => {
-      toggle.setValue(yaml.alwaysCollapse).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Collapse all in the tree by default").setDesc("Collapse every folder in the file explorer in the overview by default").addToggle((toggle3) => {
+      toggle3.setValue(yaml.alwaysCollapse).onChange(async (value) => {
         yaml.alwaysCollapse = value;
         updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
       });
     });
   });
   createOrReplaceSetting(contentEl, "fmtp-integration", changedSection, (settingEl) => {
-    new import_obsidian36.Setting(settingEl).setName("Front Matter Title Plugin integration").setDesc("Replace the folder/file name with the title from the Front Matter Title Plugin. This requires the plugin to be installed and enabled.").addToggle((toggle) => toggle.setValue(yaml.fmtpIntegration).onChange(async (value) => {
+    new import_obsidian35.Setting(settingEl).setName("Front Matter Title Plugin integration").setDesc("Replace the folder/file name with the title from the Front Matter Title Plugin. This requires the plugin to be installed and enabled.").addToggle((toggle3) => toggle3.setValue(yaml.fmtpIntegration).onChange(async (value) => {
       yaml.fmtpIntegration = value;
       updateSettings(contentEl, yaml, plugin, false, defaultSettings, el, ctx, file);
     }));
@@ -6574,43 +5144,50 @@ function toggleSections(contentEl, sections) {
 }
 
 // src/settings/FolderOverviewSettings.ts
-async function renderFolderOverview(settingsTab) {
+var CHANGED_SECTION_ARG = 10;
+function renderOverviewDefaults(settingsTab, containerEl) {
   const { plugin } = settingsTab;
-  const defaultOverviewSettings = plugin.settings.defaultOverview;
-  const containerEl = settingsTab.settingsPage;
-  containerEl.createEl("h3", { text: "Global settings" });
-  new import_obsidian37.Setting(containerEl).setName("Auto-update links without opening the overview").setDesc("If enabled, the links that appear in the graph view will be updated even when you don't have the overview open somewhere.").addToggle((toggle) => toggle.setValue(plugin.settings.fvGlobalSettings.autoUpdateLinks).onChange(async (value) => {
-    plugin.settings.fvGlobalSettings.autoUpdateLinks = value;
-    await plugin.saveSettings();
-    if (value) {
-      plugin.fvIndexDB.init(true);
-    } else {
-      plugin.fvIndexDB.active = false;
-    }
-  }));
-  containerEl.createEl("h3", { text: "Overviews default settings" });
   const pEl = containerEl.createEl("p", {
     text: "Edit the default settings for new folder overviews, ",
     cls: "setting-item-description"
   });
-  const span = createSpan({ text: "this won't apply to already existing overviews.", cls: "" });
-  const accentColor = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
-  span.setAttr("style", `color: ${accentColor};`);
-  pEl.appendChild(span);
-  createOverviewSettings(containerEl, defaultOverviewSettings, plugin, plugin.settings.defaultOverview, settingsTab.display, void 0, void 0, void 0, settingsTab);
+  pEl.createSpan({ text: "this won't apply to already existing overviews.", cls: "fn-restart-note" });
+  const settingsEl = containerEl.createDiv();
+  const render = (...args) => {
+    const changedSection = args[CHANGED_SECTION_ARG];
+    void createOverviewSettings(settingsEl, plugin.settings.defaultOverview, plugin, plugin.settings.defaultOverview, render, void 0, void 0, void 0, settingsTab, void 0, changedSection);
+  };
+  render();
+}
+async function renderFolderOverview(settingsTab) {
+  const { plugin } = settingsTab;
+  const containerEl = settingsTab.settingsPage;
+  containerEl.createEl("h3", { text: "Global settings" });
+  new import_obsidian36.Setting(containerEl).setName("Auto-update links without opening the overview").setDesc("If enabled, the links that appear in the graph view will be updated even when you don't have the overview open somewhere.").addToggle((toggle3) => toggle3.setValue(plugin.settings.fvGlobalSettings.autoUpdateLinks).onChange(async (value) => {
+    await settingsTab.setControlValue("fvGlobalSettings.autoUpdateLinks", value);
+  }));
+  containerEl.createEl("h3", { text: "Overviews default settings" });
+  renderOverviewDefaults(settingsTab, containerEl);
 }
 
 // src/settings/ExcludedFoldersSettings.ts
-var import_obsidian39 = require("obsidian");
+var import_obsidian38 = require("obsidian");
 
 // src/ExcludeFolders/modals/WhitelistedFoldersSettings.ts
-var import_obsidian38 = require("obsidian");
+var import_obsidian37 = require("obsidian");
 
 // src/ExcludeFolders/WhitelistFolder.ts
 var WhitelistedFolder = class {
   constructor(path, position, id, plugin) {
+    this.enableSync = false;
+    this.enableAutoCreate = false;
+    this.enableFolderNote = false;
+    this.disableCollapsing = false;
+    this.showInFolderOverview = false;
+    this.hideInFileExplorer = false;
+    this.hideInSettings = false;
     this.type = "folder";
-    this.id = id || crypto.randomUUID();
+    this.id = id || generateId();
     this.path = path;
     this.subFolders = plugin.settings.excludeFolderDefaultSettings.subFolders;
     this.position = position;
@@ -6619,7 +5196,7 @@ var WhitelistedFolder = class {
 };
 
 // src/ExcludeFolders/modals/WhitelistedFoldersSettings.ts
-var WhitelistedFoldersSettings = class extends import_obsidian38.Modal {
+var WhitelistedFoldersSettings = class extends import_obsidian37.Modal {
   constructor(settingsTab) {
     super(settingsTab.app);
     this.plugin = settingsTab.plugin;
@@ -6629,7 +5206,7 @@ var WhitelistedFoldersSettings = class extends import_obsidian38.Modal {
   onOpen() {
     const { contentEl } = this;
     contentEl.createEl("h2", { text: "Manage whitelisted folders" });
-    new import_obsidian38.Setting(contentEl).setName("Add whitelisted folder").setClass("add-exclude-folder-item").addButton((cb) => {
+    new import_obsidian37.Setting(contentEl).setName("Add whitelisted folder").setClass("add-exclude-folder-item").addButton((cb) => {
       cb.setIcon("plus");
       cb.setClass("add-exclude-folder");
       cb.setTooltip("Add whitelisted folder");
@@ -6637,7 +5214,6 @@ var WhitelistedFoldersSettings = class extends import_obsidian38.Modal {
         const whitelistedFolder = new WhitelistedFolder("", this.plugin.settings.whitelistFolders.length, void 0, this.plugin);
         addWhitelistFolderListItem(this.plugin.settingsTab, contentEl, whitelistedFolder);
         addWhitelistedFolder(this.plugin, whitelistedFolder);
-        this.settingsTab.renderSettingsPage(this.settingsTab.plugin.settings.settingsTab);
       });
     });
     this.plugin.settings.whitelistFolders.sort((a, b) => a.position - b.position).forEach((whitelistedFolder) => {
@@ -6658,7 +5234,7 @@ var WhitelistedFoldersSettings = class extends import_obsidian38.Modal {
 // src/settings/ExcludedFoldersSettings.ts
 async function renderExcludeFolders(settingsTab) {
   const containerEl = settingsTab.settingsPage;
-  const manageExcluded = new import_obsidian39.Setting(containerEl).setHeading().setClass("fn-excluded-folder-heading").setName("Manage excluded folders");
+  const manageExcluded = new import_obsidian38.Setting(containerEl).setHeading().setClass("fn-excluded-folder-heading").setName("Manage excluded folders");
   const desc3 = document.createDocumentFragment();
   desc3.append("Add {regex} at the beginning of the folder name to use a regex pattern.", desc3.createEl("br"), "Use * before and after to exclude folders that include the name between the *s.", desc3.createEl("br"), "Use * before the folder name to exclude folders that end with the folder name.", desc3.createEl("br"), "Use * after the folder name to exclude folders that start with the folder name.");
   manageExcluded.setDesc(desc3);
@@ -6666,28 +5242,28 @@ async function renderExcludeFolders(settingsTab) {
   manageExcluded.infoEl.createEl("br");
   manageExcluded.infoEl.appendText("If you want to switch to a folder path delete the pattern first.");
   manageExcluded.infoEl.style.color = settingsTab.app.vault.getConfig("accentColor") || "#7d5bed";
-  new import_obsidian39.Setting(containerEl).setName("Whitelisted folders").setDesc("Folders that override the excluded folders/patterns").addButton((cb) => {
+  new import_obsidian38.Setting(containerEl).setName("Whitelisted folders").setDesc("Folders that override the excluded folders/patterns").addButton((cb) => {
     cb.setButtonText("Manage");
     cb.setCta();
     cb.onClick(async () => {
       new WhitelistedFoldersSettings(settingsTab).open();
     });
   });
-  new import_obsidian39.Setting(containerEl).setName("Exclude folder default settings").addButton((cb) => {
+  new import_obsidian38.Setting(containerEl).setName("Exclude folder default settings").addButton((cb) => {
     cb.setButtonText("Manage");
     cb.setCta();
     cb.onClick(async () => {
       new ExcludedFolderSettings(settingsTab.app, settingsTab.plugin, settingsTab.plugin.settings.excludeFolderDefaultSettings).open();
     });
   });
-  new import_obsidian39.Setting(containerEl).setName("Exclude pattern default settings").addButton((cb) => {
+  new import_obsidian38.Setting(containerEl).setName("Exclude pattern default settings").addButton((cb) => {
     cb.setButtonText("Manage");
     cb.setCta();
     cb.onClick(async () => {
       new PatternSettings(settingsTab.app, settingsTab.plugin, settingsTab.plugin.settings.excludePatternDefaultSettings).open();
     });
   });
-  new import_obsidian39.Setting(containerEl).setName("Add excluded folder").setClass("add-exclude-folder-item").addButton((cb) => {
+  new import_obsidian38.Setting(containerEl).setName("Add excluded folder").setClass("add-exclude-folder-item").addButton((cb) => {
     cb.setIcon("plus");
     cb.setClass("add-exclude-folder");
     cb.setTooltip("Add excluded folder");
@@ -6706,6 +5282,750 @@ async function renderExcludeFolders(settingsTab) {
       addExcludeFolderListItem(settingsTab, containerEl, excludedFolder);
     }
   });
+}
+
+// src/settings/SettingDefinitions.ts
+var import_obsidian39 = require("obsidian");
+
+// src/settings/OverviewDefinitions.ts
+var KEY = "defaultOverview";
+var MAX_TITLE_SIZE = 6;
+var MAX_DEPTH = 10;
+var MAX_INCLUDE_TYPES_FOR_DROPDOWN2 = 8;
+var INCLUDE_TYPE_OPTIONS = {
+  markdown: "Markdown",
+  folder: "Folder",
+  canvas: "Canvas",
+  pdf: "PDF",
+  image: "Image",
+  audio: "Audio",
+  video: "Video",
+  other: "All other file types",
+  all: "All file types"
+};
+function toggle(name, field, desc, visible) {
+  return { name, desc, visible, control: { type: "toggle", key: `${KEY}.${field}` } };
+}
+function docsLink(text, anchor, before = "") {
+  return createFragment((frag) => {
+    if (before)
+      frag.appendText(before);
+    frag.createEl("a", {
+      text,
+      href: `https://lostpaul.github.io/obsidian-folder-notes/Folder%20overview/#${anchor}`,
+      attr: { target: "_blank" }
+    });
+  });
+}
+function renderIncludeTypes(tab, setting) {
+  const overview = tab.plugin.settings.defaultOverview;
+  const list = new ListComponent2(setting.settingEl, overview.includeTypes || [], ["markdown", "folder"]);
+  list.on("update", (values) => {
+    overview.includeTypes = values;
+    void tab.saveOverviewDefaults();
+    tab.refresh();
+  });
+  if (overview.includeTypes.length >= MAX_INCLUDE_TYPES_FOR_DROPDOWN2 || overview.includeTypes.includes("all"))
+    return;
+  setting.addDropdown((dropdown) => {
+    Object.entries(INCLUDE_TYPE_OPTIONS).filter(([value]) => !overview.includeTypes.includes(value)).forEach(([value, label]) => dropdown.addOption(value, label));
+    dropdown.addOption("+", "+");
+    dropdown.setValue("+");
+    dropdown.onChange(async (value) => {
+      if (value === "all") {
+        list.setValues(overview.includeTypes.filter((type) => type === "folder"));
+      }
+      await list.addValue(value);
+    });
+  });
+}
+function overviewDefaultsItems(tab) {
+  const overview = () => tab.plugin.settings.defaultOverview;
+  const isExplorer = () => overview().style === "explorer";
+  const isList = () => overview().style === "list";
+  const showsOtherTypes = () => overview().includeTypes.some((type) => type !== "markdown" && type !== "folder");
+  const intro = createFragment((frag) => {
+    frag.appendText("Edit the default settings for new folder overviews, ");
+    frag.createSpan({ cls: "fn-restart-note", text: "this won't apply to already existing overviews." });
+  });
+  return [
+    {
+      type: "group",
+      heading: "General",
+      items: [
+        { name: "Defaults for new overviews", desc: intro, searchable: false },
+        toggle("Auto sync", "autoSync", "Choose if the overview should automatically update when you delete, create or rename a file/folder"),
+        toggle("Show the title", "showTitle", "Choose if the title above the folder overview should be shown"),
+        {
+          name: "Title",
+          desc: docsLink("Find more information about the title in the documentation. There is also a list of variables you can use", "title"),
+          visible: () => overview().showTitle,
+          control: { type: "text", key: `${KEY}.title`, defaultValue: "{{folderName}} overview" }
+        },
+        {
+          name: "Title size",
+          desc: "The larger the number, the smaller the title will be displayed.",
+          visible: () => overview().showTitle,
+          control: { type: "slider", key: `${KEY}.titleSize`, min: 1, max: MAX_TITLE_SIZE, step: 1 }
+        },
+        {
+          name: "Folder path for the overview",
+          desc: docsLink("Find more information about this setting in the documentation.", "folder-path", "The overview will show the subfolders and files of the folder you choose here. "),
+          control: { type: "folder", key: `${KEY}.folderPath`, placeholder: "Folder path", includeRoot: true }
+        },
+        {
+          name: "Overview style",
+          desc: "Choose the style of the overview (grid style soon)",
+          control: { type: "dropdown", key: `${KEY}.style`, options: { list: "List", explorer: "Explorer" } }
+        }
+      ]
+    },
+    {
+      type: "group",
+      heading: "Content",
+      items: [
+        {
+          name: "Include types",
+          desc: "File types that are shown in the overview.",
+          render: (setting) => renderIncludeTypes(tab, setting)
+        },
+        toggle("Disable file tag", "disableFileTag", "Choose if the file tag should be shown after the file name", showsOtherTypes),
+        toggle("Show folder notes", "showFolderNotes", "Choose if folder notes (the note itself and not the folder name) should be shown in the overview"),
+        {
+          name: "File depth",
+          desc: "File & folder = +1 depth",
+          control: { type: "slider", key: `${KEY}.depth`, min: 1, max: MAX_DEPTH, step: 1 }
+        },
+        {
+          name: "Sort files by",
+          desc: "Choose how the files should be sorted",
+          control: { type: "dropdown", key: `${KEY}.sortBy`, options: { name: "Name", created: "Created", modified: "Modified" } }
+        },
+        {
+          name: "Sort order",
+          control: { type: "dropdown", key: "overviewSortOrder", options: { desc: "Descending", asc: "Ascending" } }
+        },
+        toggle("Show folder names of folders that appear empty in the folder overview", "showEmptyFolders", "Show the names of folders that appear to have no files/folders in the folder overview. That's mostly the case when you set the file depth to 1.", isList),
+        toggle("Only show empty folders which are on the first level of the folder overview", "onlyIncludeSubfolders", void 0, () => isList() && overview().showEmptyFolders)
+      ]
+    },
+    {
+      type: "group",
+      heading: "Explorer style",
+      visible: isExplorer,
+      items: [
+        toggle("Allow drag and drop", "allowDragAndDrop", "Choose if you want to allow drag and drop in the overview"),
+        toggle("Disable collapse icon for folder notes", "disableCollapseIcon", "Remove the collapse icon next to the folder name for folder notes when they only contain the folder note itself"),
+        toggle("Store collapsed condition", "storeFolderCondition", "Choose if the collapsed condition should be stored until you restart Obsidian"),
+        toggle("Collapse all in the tree by default", "alwaysCollapse", "Collapse every folder in the file explorer in the overview by default")
+      ]
+    },
+    {
+      type: "group",
+      heading: "Links",
+      items: [
+        toggle("Use actual links", "useActualLinks", "Choose if the links in the overview should be showed in the graph view. This requires a second list under the actual overview and which is hidden by default."),
+        toggle("Use wikilinks", "useWikilinks", "Choose if the links in the link list should be in wikilink format or markdown link format (e.g., [[link]] vs [link](url)).", () => overview().useActualLinks),
+        toggle("Hide folder overview", "hideFolderOverview", "Choose if the folder overview should be hidden and instead only the link list should be shown", () => !overview().hideLinkList && overview().useActualLinks),
+        toggle("Hide link list", "hideLinkList", "Choose if only link list under the folder overview should be shown", () => !overview().hideFolderOverview && overview().useActualLinks)
+      ]
+    },
+    {
+      type: "group",
+      heading: "Integrations",
+      visible: () => !!tab.app.plugins.getPlugin("obsidian-front-matter-title-plugin"),
+      items: [
+        toggle("Front Matter Title Plugin integration", "fmtpIntegration", "Replace the folder/file name with the title from the Front Matter Title Plugin. This requires the plugin to be installed and enabled.")
+      ]
+    }
+  ];
+}
+
+// src/settings/SettingDefinitions.ts
+var MAX_FILE_EXPLORER_REVEAL_MARGIN2 = 10;
+function bodyClass(cls, invert = false) {
+  return (_tab, value) => activeDocument.body.classList.toggle(cls, invert ? !value : !!value);
+}
+function updateFmtpFileNames(tab) {
+  tab.plugin.app.vault.getFiles().forEach((file) => {
+    var _a;
+    void ((_a = tab.plugin.fmtpHandler) == null ? void 0 : _a.fmptUpdateFileName({ id: "", result: false, path: file.path, pathOnly: false }, false));
+  });
+}
+var SETTING_EFFECTS = {
+  "tabManagerEnabled": (tab, value) => {
+    if (value) {
+      tab.plugin.tabManager.updateTabs();
+    } else {
+      tab.plugin.tabManager.resetTabs();
+    }
+  },
+  "storageLocation": (tab) => refreshAllFolderStyles(void 0, tab.plugin),
+  "hideFolderNote": bodyClass("hide-folder-note"),
+  "!stopWhitespaceCollapsing": bodyClass("fn-whitespace-stop-collapsing", true),
+  "highlightFolder": bodyClass("disable-folder-highlight", true),
+  "hideCollapsingIcon": bodyClass("fn-hide-collapse-icon"),
+  "hideCollapsingIconForEmptyFolders": bodyClass("fn-hide-empty-collapse-icon"),
+  "ignoreAttachmentFolder": bodyClass("fn-ignore-attachment-folder"),
+  "underlineFolder": bodyClass("folder-note-underline"),
+  "boldName": bodyClass("folder-note-bold"),
+  "cursiveName": bodyClass("folder-note-cursive"),
+  "underlineFolderInPath": bodyClass("folder-note-underline-path"),
+  "boldNameInPath": bodyClass("folder-note-bold-path"),
+  "cursiveNameInPath": bodyClass("folder-note-cursive-path"),
+  "hideFolderNoteNameInPath": bodyClass("folder-note-hide-name-path"),
+  "frontMatterTitle.enabled": (tab, value) => {
+    var _a;
+    const { plugin } = tab;
+    if (!value) {
+      if (plugin.fmtpHandler) {
+        plugin.updateAllBreadcrumbs(true);
+      }
+      updateFmtpFileNames(tab);
+      (_a = plugin.fmtpHandler) == null ? void 0 : _a.deleteEvent();
+    }
+    plugin.fmtpHandler = new FrontMatterTitlePluginHandler(plugin);
+  },
+  "frontMatterTitle.explorer": (tab) => updateFmtpFileNames(tab),
+  "frontMatterTitle.path": (tab, value) => tab.plugin.updateAllBreadcrumbs(!value),
+  "fvGlobalSettings.autoUpdateLinks": (tab, value) => {
+    if (value) {
+      tab.plugin.fvIndexDB.init(true);
+    } else {
+      tab.plugin.fvIndexDB.active = false;
+    }
+  }
+};
+function restartDesc(desc) {
+  return createFragment((frag) => {
+    frag.appendText(`${desc} `);
+    frag.createSpan({ cls: "fn-restart-note", text: "Requires a restart to take effect." });
+  });
+}
+function toggle2(name, key, desc, extra = {}) {
+  return { name, desc, control: { type: "toggle", key }, ...extra };
+}
+function normalizeFolderNoteType2(tab) {
+  const { settings } = tab.plugin;
+  const supported = (type2) => settings.supportedFileTypes.includes(type2.replace(".", ""));
+  let type = settings.folderNoteType.startsWith(".") ? settings.folderNoteType : `.${settings.folderNoteType}`;
+  if (type !== ".ask" && !supported(type))
+    type = ".md";
+  if (type !== ".ask" && !supported(type))
+    type = ".ask";
+  if (type !== settings.folderNoteType) {
+    settings.folderNoteType = type;
+    void tab.plugin.saveSettings();
+  }
+}
+function fileTypeOptions(tab) {
+  const options = { ".ask": "Ask for file type" };
+  tab.plugin.settings.supportedFileTypes.forEach((type) => {
+    if (type === "md" || type === ".md") {
+      options[".md"] = "Markdown";
+    } else {
+      options[`.${type}`] = type;
+    }
+  });
+  return options;
+}
+function renderFolderNoteName(tab, setting) {
+  const { plugin } = tab;
+  setting.addText((text) => text.setValue(plugin.settings.folderNoteName).onChange(async (value) => {
+    if (value.trim() === "")
+      return;
+    plugin.settings.folderNoteName = value;
+    await tab.save();
+    tab.refreshDomState();
+  })).addButton((button) => button.setButtonText("Rename existing folder notes").setCta().onClick(() => {
+    var _a;
+    new RenameFolderNotesModal(plugin, "Rename all existing folder notes", 'When you click on "Confirm" all existing folder notes will be renamed to the new folder note name.', tab.renameFolderNotes, [(_a = plugin.settings.oldFolderNoteName) != null ? _a : "{{folder_name}}"]).open();
+  }));
+}
+function renderSupportedFileTypes(tab, setting) {
+  const { plugin } = tab;
+  const list = new ListComponent(setting.settingEl, plugin.settings.supportedFileTypes || [], ["md", "canvas"]);
+  list.on("update", (values) => {
+    plugin.settings.supportedFileTypes = values;
+    normalizeFolderNoteType2(tab);
+    void tab.save();
+    tab.refresh();
+  });
+  const openCustomModal = () => new AddSupportedFileModal(tab.app, plugin, tab, list).open();
+  const options = {
+    md: "Markdown",
+    canvas: "Canvas",
+    base: "Bases",
+    excalidraw: "Excalidraw"
+  };
+  const missing = Object.keys(options).filter((type) => !plugin.settings.supportedFileTypes.includes(type));
+  if (missing.length === 0) {
+    setting.addButton((button) => button.setButtonText("Add custom file type").setCta().onClick(openCustomModal));
+    return;
+  }
+  setting.addDropdown((dropdown) => {
+    missing.forEach((type) => dropdown.addOption(type, options[type]));
+    dropdown.addOption("custom", "Custom extension");
+    dropdown.addOption("+", "+");
+    dropdown.setValue("+");
+    dropdown.onChange(async (value) => {
+      if (value === "custom")
+        return openCustomModal();
+      await list.addValue(value.toLowerCase());
+    });
+  });
+}
+function renderTemplatePath(tab, setting) {
+  const { plugin } = tab;
+  setting.addSearch((cb) => {
+    new TemplateSuggest(cb.inputEl, plugin);
+    cb.setPlaceholder("Template path");
+    const templateFile = plugin.app.vault.getAbstractFileByPath(plugin.settings.templatePath);
+    cb.setValue((templateFile == null ? void 0 : templateFile.name.replace(".md", "")) || "");
+    cb.onChange(async (value) => {
+      if (value.trim() !== "")
+        return;
+      plugin.settings.templatePath = "";
+      await tab.save();
+    });
+  });
+}
+function renderStorageLocation(tab, setting) {
+  const { plugin } = tab;
+  setting.addDropdown((dropdown) => dropdown.addOption("insideFolder", "Inside the folder").addOption("parentFolder", "In the parent folder").setValue(plugin.settings.storageLocation).onChange(async (value) => {
+    await tab.setControlValue("storageLocation", value);
+  })).addButton((button) => button.setButtonText("Switch").setCta().onClick(() => {
+    const current = plugin.settings.storageLocation;
+    const oldStorageLocation = current === "parentFolder" ? "insideFolder" : "parentFolder";
+    new BackupWarningModal(plugin, "Switch storage location", 'When you click on "Confirm" all folder notes will be moved to the new storage location.', tab.switchStorageLocation, [oldStorageLocation]).open();
+  }));
+}
+function folderNotesPage(tab) {
+  const { settings } = tab.plugin;
+  return {
+    type: "page",
+    name: "General",
+    desc: "Name template, file types, template, and storage location.",
+    items: [
+      {
+        type: "group",
+        heading: "Naming",
+        items: [
+          {
+            name: "Folder note name template",
+            desc: restartDesc("All folder notes will use this name. Use {{folder_name}} to insert the folder\u2019s name. Existing notes won\u2019t update automatically; click on the button to apply the new name."),
+            aliases: ["rename"],
+            render: (setting) => renderFolderNoteName(tab, setting)
+          },
+          toggle2("Display folder name in tab title", "tabManagerEnabled", 'Use the actual folder name in the tab title instead of the custom folder note name (e.g., "folder note").', { visible: () => !settings.folderNoteName.includes("{{folder_name}}") })
+        ]
+      },
+      {
+        type: "group",
+        heading: "File types",
+        items: [
+          {
+            name: "Default file type for new folder notes",
+            desc: "Choose the default file type (canvas, Markdown, ...) used when creating new folder notes.",
+            control: { type: "dropdown", key: "folderNoteType", options: fileTypeOptions(tab) }
+          },
+          {
+            name: "Supported file types",
+            desc: "Specify which file types are allowed as folder notes. Applies to both new and existing folders. Adding many types may affect performance.",
+            aliases: ["extensions", "canvas", "excalidraw", "bases"],
+            render: (setting) => renderSupportedFileTypes(tab, setting)
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: "Template",
+        items: [
+          {
+            name: "Template path",
+            desc: restartDesc("Can be used with templater/templates plugin. If you add the location of the templates there."),
+            aliases: ["templater"],
+            render: (setting) => renderTemplatePath(tab, setting)
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: "Storage",
+        items: [
+          {
+            name: "Storage location",
+            desc: restartDesc("Choose where to store the folder notes."),
+            render: (setting) => renderStorageLocation(tab, setting)
+          },
+          toggle2("Delete folder notes when deleting the folder", "syncDelete", "Delete the folder note when deleting the folder", { visible: () => settings.storageLocation === "parentFolder" }),
+          toggle2("Move folder notes when moving the folder", "syncMove", "Move the folder note file along with the folder when it is moved", { visible: () => settings.storageLocation === "parentFolder" })
+        ]
+      }
+    ]
+  };
+}
+function behaviorPage(tab) {
+  const { settings } = tab.plugin;
+  const ctrl = import_obsidian39.Platform.isMacOS ? "Cmd + Click" : "Ctrl + Click";
+  const alt = import_obsidian39.Platform.isMacOS ? "Option + Click" : "Alt + Click";
+  return {
+    type: "page",
+    name: "Behavior",
+    desc: "Keyboard shortcuts, opening, deletion, and folder name sync.",
+    items: [
+      {
+        type: "group",
+        heading: "Keyboard shortcuts",
+        visible: import_obsidian39.Platform.isDesktopApp,
+        items: [
+          {
+            name: "Key for creating folder note",
+            desc: "The key combination to create a folder note",
+            control: { type: "dropdown", key: "createKey", options: { ctrl, alt } }
+          },
+          {
+            name: "Key for opening folder note",
+            desc: "Select the combination to open a folder note",
+            control: { type: "dropdown", key: "openKey", options: { click: "Mouse click", ctrl, alt } }
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: "Opening",
+        items: [
+          toggle2("Open folder note in a new tab by default", "openInNewTab", restartDesc("Always open folder notes in a new tab unless the note is already open in the current tab."), { visible: import_obsidian39.Platform.isDesktop }),
+          toggle2("Focus existing tab instead of creating a new one", "focusExistingTab", "If a folder note is already open in a tab, focus that tab instead of creating a new one.", { visible: () => settings.openInNewTab })
+        ]
+      },
+      {
+        type: "group",
+        heading: "Deletion",
+        items: [
+          toggle2("Confirm folder note deletion", "showDeleteConfirmation", "Ask for confirmation before deleting a folder note"),
+          {
+            name: "Deleted folder notes",
+            desc: "What happens to the folder note after you delete it",
+            control: {
+              type: "dropdown",
+              key: "deleteFilesAction",
+              options: {
+                trash: "Move to system trash",
+                obsidianTrash: "Move to Obsidian trash (.trash folder)",
+                delete: "Delete permanently"
+              }
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: "Sync",
+        items: [
+          toggle2("Sync folder name", "syncFolderName", "Automatically rename the folder note when the folder name is changed")
+        ]
+      }
+    ]
+  };
+}
+function automationPage(tab) {
+  const { settings } = tab.plugin;
+  return {
+    type: "page",
+    name: "Automation",
+    desc: "Create folder notes for every folder and auto-create rules.",
+    items: [
+      {
+        type: "group",
+        items: [
+          {
+            name: "Create folder notes for all folders",
+            desc: "Generate folder notes for every folder in the vault.",
+            action: () => new ConfirmationModal(tab.app, tab.plugin).open()
+          },
+          toggle2("Auto-create on folder creation", "autoCreate", "Automatically create a folder note whenever a new folder is added."),
+          toggle2("Auto-open after creation", "autoCreateFocusFiles", "Open the folder note immediately after it\u2019s created automatically.", { visible: () => settings.autoCreate }),
+          toggle2("Auto-create for attachment folders", "autoCreateForAttachmentFolder", 'Also automatically create folder notes for attachment folders (e.g., "attachments", "media", etc.).', { visible: () => settings.autoCreate }),
+          toggle2("Auto-create when creating notes", "autoCreateForFiles", "Automatically create a folder note when a regular note is created inside a folder. Works for supported file types only.")
+        ]
+      }
+    ]
+  };
+}
+function fileExplorerPage(tab) {
+  const { settings } = tab.plugin;
+  return {
+    type: "page",
+    name: "File explorer",
+    desc: "Hiding folder notes, click behavior, collapse icons, and styling.",
+    items: [
+      {
+        type: "group",
+        heading: "Behavior",
+        items: [
+          toggle2("Hide folder note", "hideFolderNote", "Hide the folder note file from appearing in the file explorer"),
+          toggle2("Disable click-to-open folder note on mobile", "disableOpenFolderNoteOnClick", restartDesc("Prevents folder notes from opening when tapping the folder name or surrounding area on mobile devices. They can now only be opened via the context menu or a command.")),
+          toggle2("Open folder notes by only clicking directly on the folder name", "!stopWhitespaceCollapsing", "Only allow folder notes to open when clicking directly on the folder name in the file explorer"),
+          toggle2("Disable folder collapsing", "!enableCollapsing", restartDesc("When enabled, folders in the file explorer will only collapse when clicking the collapse icon next to the folder name, not when clicking near a folder name when it has a folder note.")),
+          toggle2("Use submenus", "useSubmenus", "Use submenus for file/folder commands"),
+          toggle2("Auto update folder name in the file explorer (front matter title plugin only)", "frontMatterTitle.explorer", "Automatically update the folder name in the file explorer when the front matter title plugin is enabled and the title for a folder note is changed in the front matter. This will not change the file name, only the displayed name in the file explorer.", { visible: () => settings.frontMatterTitle.enabled })
+        ]
+      },
+      {
+        type: "group",
+        heading: "Style",
+        items: [
+          toggle2("Highlight folder in the file explorer", "highlightFolder", "Highlight the folder in the file explorer when it has a folder note and the folder note is open in the editor"),
+          toggle2("Hide collapse icon", "hideCollapsingIcon", "Hide the collapse icon in the file explorer next to the name of a folder when a folder only contains a folder note"),
+          toggle2("Hide collapse icon for every empty folder", "hideCollapsingIconForEmptyFolders", "Hide the collapse icon in the file explorer next to the name of a folder when a folder is empty"),
+          toggle2("Hide collapse icon also when only the attachment folder is in the same folder", "ignoreAttachmentFolder", void 0, { visible: () => settings.hideCollapsingIcon }),
+          toggle2("Underline the name of folder notes", "underlineFolder", "Add an underline to folders that have a folder note in the file explorer"),
+          toggle2("Bold the name of folder notes", "boldName", "Make the folder name bold in the file explorer when it has a folder note"),
+          toggle2("Cursive the name of folder notes", "cursiveName", "Make the folder name cursive in the file explorer when it has a folder note")
+        ]
+      },
+      {
+        type: "group",
+        heading: "Advanced",
+        items: [
+          {
+            name: "File explorer reveal margin",
+            desc: "Controls the margin around a folder when revealing a hidden folder note in the file explorer. Increase this if the revealed folder is not shown correctly.",
+            control: { type: "slider", key: "fileExplorerRevealMargin", min: 0, max: MAX_FILE_EXPLORER_REVEAL_MARGIN2, step: 1 }
+          }
+        ]
+      }
+    ]
+  };
+}
+function pathPage(tab) {
+  const { settings } = tab.plugin;
+  return {
+    type: "page",
+    name: "Path",
+    desc: "Opening folder notes from the path above a note, and path styling.",
+    items: [
+      {
+        type: "group",
+        heading: "Behavior",
+        items: [
+          toggle2("Open folder note through path", "openFolderNoteOnClickInPath", "Open a folder note when clicking on a folder name in the path if it is a folder note"),
+          toggle2("Open sidebar when opening a folder note through path (mobile only)", "openSidebar.mobile", "Open the sidebar when opening a folder note through the path on mobile", { visible: () => settings.openFolderNoteOnClickInPath }),
+          toggle2("Open sidebar when opening a folder note through path (desktop only)", "openSidebar.desktop", "Open the sidebar when opening a folder note through the path on desktop", { visible: () => settings.openFolderNoteOnClickInPath }),
+          toggle2("Auto update folder name in the path (front matter title plugin only)", "frontMatterTitle.path", "Automatically update the folder name in the path when the front matter title plugin is enabled and the title for a folder note is changed in the front matter. This will not change the file name, only the displayed name in the path.", { visible: () => settings.frontMatterTitle.enabled })
+        ]
+      },
+      {
+        type: "group",
+        heading: "Style",
+        items: [
+          toggle2("Underline folders in the path", "underlineFolderInPath", "Add an underline to folders that have a folder note in the path above a note"),
+          toggle2("Bold folders in the path", "boldNameInPath", "Make the folder name bold in the path above a note when it has a folder note"),
+          toggle2("Cursive the name of folder notes in the path", "cursiveNameInPath", "Make the folder name cursive in the path above a note when it has a folder note"),
+          toggle2("Hide folder note name in the path", "hideFolderNoteNameInPath", "Only show the folder name in the path and hide the folder note name.")
+        ]
+      }
+    ]
+  };
+}
+function folderOverviewPage(tab) {
+  return {
+    type: "page",
+    name: "Folder overview",
+    desc: "Link auto-updating and the default settings for new overviews.",
+    items: [
+      {
+        type: "group",
+        heading: "Global settings",
+        items: [
+          toggle2("Auto-update links without opening the overview", "fvGlobalSettings.autoUpdateLinks", "If enabled, the links that appear in the graph view will be updated even when you don't have the overview open somewhere."),
+          {
+            type: "page",
+            name: "Default overview settings",
+            desc: "Style, title, included file types, sorting, and links for new folder overviews.",
+            items: overviewDefaultsItems(tab)
+          }
+        ]
+      }
+    ]
+  };
+}
+function visibleExcludedFolders(tab) {
+  return tab.plugin.settings.excludeFolders.filter((folder) => !folder.hideInSettings).sort((a, b) => a.position - b.position);
+}
+function isPattern(folder) {
+  var _a, _b;
+  return ((_a = folder.string) == null ? void 0 : _a.trim()) !== "" && ((_b = folder.path) == null ? void 0 : _b.trim()) === "";
+}
+function renderExcludedFolder(tab, setting, excludedFolder) {
+  const { plugin } = tab;
+  setting.setClass("fn-exclude-folder-list");
+  setting.addSearch((cb) => {
+    new FolderSuggest(cb.inputEl, plugin, false);
+    cb.containerEl.addClass("fn-exclude-folder-path");
+    cb.setPlaceholder("Folder path");
+    cb.setValue(excludedFolder.path || "");
+    cb.onChange(async (value) => {
+      if (value.startsWith("{regex}") || value.includes("*")) {
+        const pattern = new ExcludePattern(value, excludedFolder.position, void 0, plugin);
+        await deleteExcludedFolder(plugin, excludedFolder);
+        addExcludedFolder(plugin, pattern);
+        tab.refresh();
+        return;
+      }
+      if (!plugin.app.vault.getAbstractFileByPath(value))
+        return;
+      excludedFolder.path = value;
+      updateExcludedFolder(plugin, excludedFolder, excludedFolder);
+    });
+  });
+  setting.addExtraButton((cb) => cb.setIcon("settings").setTooltip("Edit excluded folder").onClick(() => new ExcludedFolderSettings(plugin.app, plugin, excludedFolder).open()));
+}
+function renderExcludedPattern(tab, setting, pattern) {
+  const { plugin } = tab;
+  setting.setClass("fn-exclude-folder-list");
+  setting.addSearch((cb) => {
+    cb.containerEl.addClass("fn-exclude-folder-path");
+    cb.setPlaceholder("Pattern");
+    cb.setValue(pattern.string);
+    cb.onChange((value) => {
+      pattern.string = value;
+      updatePattern(plugin, pattern, pattern);
+    });
+  });
+  setting.addExtraButton((cb) => cb.setIcon("settings").setTooltip("Edit pattern").onClick(() => new PatternSettings(plugin.app, plugin, pattern).open()));
+}
+function reorderExcludedFolders(tab, oldIndex, newIndex) {
+  const visible = visibleExcludedFolders(tab);
+  const slots = visible.map((folder) => folder.position);
+  const [moved] = visible.splice(oldIndex, 1);
+  visible.splice(newIndex, 0, moved);
+  visible.forEach((folder, index) => {
+    folder.position = slots[index];
+  });
+  tab.plugin.settings.excludeFolders.sort((a, b) => a.position - b.position);
+  void tab.plugin.saveSettings(true);
+  tab.refresh();
+}
+function excludedFoldersList(tab) {
+  const { plugin } = tab;
+  const folders = visibleExcludedFolders(tab);
+  return {
+    type: "list",
+    heading: "Excluded folders and patterns",
+    emptyState: "No excluded folders yet.",
+    items: folders.map((folder) => ({
+      name: isPattern(folder) ? folder.string : folder.path,
+      searchable: false,
+      render: (setting) => {
+        if (isPattern(folder)) {
+          renderExcludedPattern(tab, setting, folder);
+        } else {
+          renderExcludedFolder(tab, setting, folder);
+        }
+      }
+    })),
+    onReorder: (oldIndex, newIndex) => reorderExcludedFolders(tab, oldIndex, newIndex),
+    onDelete: (index) => {
+      const folder = folders[index];
+      if (!folder)
+        return;
+      const done = isPattern(folder) ? deletePattern(plugin, folder) : deleteExcludedFolder(plugin, folder);
+      void done.then(() => tab.refresh());
+    },
+    addItem: {
+      name: "Add excluded folder",
+      action: () => {
+        const excludedFolder = new ExcludedFolder("", plugin.settings.excludeFolders.length, void 0, plugin);
+        addExcludedFolder(plugin, excludedFolder);
+        tab.refresh();
+      }
+    }
+  };
+}
+function excludedFoldersPage(tab) {
+  const { plugin } = tab;
+  const patternHelp = createFragment((frag) => {
+    frag.appendText("Add {regex} at the beginning of the folder name to use a regex pattern.");
+    frag.createEl("br");
+    frag.appendText("Use * before and after to exclude folders that include the name between the *s.");
+    frag.createEl("br");
+    frag.appendText("Use * before the folder name to exclude folders that end with the folder name.");
+    frag.createEl("br");
+    frag.appendText("Use * after the folder name to exclude folders that start with the folder name.");
+    frag.createEl("br");
+    frag.createSpan({
+      cls: "fn-restart-note",
+      text: "The regexes and wildcards are only for the folder name, not the path. If you want to switch to a folder path delete the pattern first."
+    });
+  });
+  return {
+    type: "page",
+    name: "Excluded folders",
+    desc: "Excluded folders and patterns, whitelisted folders, and their default settings.",
+    items: [
+      {
+        type: "group",
+        items: [
+          { name: "Patterns", desc: patternHelp, aliases: ["regex", "wildcard"] },
+          {
+            name: "Whitelisted folders",
+            desc: "Folders that override the excluded folders/patterns",
+            action: () => new WhitelistedFoldersSettings(tab).open()
+          },
+          {
+            name: "Exclude folder default settings",
+            desc: "Settings applied to newly excluded folders.",
+            action: () => new ExcludedFolderSettings(tab.app, plugin, plugin.settings.excludeFolderDefaultSettings).open()
+          },
+          {
+            name: "Exclude pattern default settings",
+            desc: "Settings applied to newly excluded patterns.",
+            action: () => new PatternSettings(tab.app, plugin, plugin.settings.excludePatternDefaultSettings).open()
+          }
+        ]
+      },
+      excludedFoldersList(tab)
+    ]
+  };
+}
+function getFolderNotesSettingDefinitions(tab) {
+  normalizeFolderNoteType2(tab);
+  const fmtpDesc = createFragment((frag) => {
+    frag.appendText("Allows you to use the ");
+    frag.createEl("a", {
+      text: "Front matter title plugin",
+      href: "https://github.com/snezhig/obsidian-front-matter-title",
+      attr: { target: "_blank" }
+    });
+    frag.appendText(" with folder notes. It allows you to set the folder name to some name you set in the front matter. ");
+    frag.createSpan({ cls: "fn-restart-note", text: "Requires a restart to take effect." });
+  });
+  return [
+    {
+      type: "group",
+      heading: "Configuration",
+      items: [folderNotesPage(tab), behaviorPage(tab), automationPage(tab), folderOverviewPage(tab)]
+    },
+    {
+      type: "group",
+      heading: "Styling",
+      items: [fileExplorerPage(tab), pathPage(tab)]
+    },
+    {
+      type: "group",
+      heading: "Exclusions",
+      items: [excludedFoldersPage(tab)]
+    },
+    {
+      type: "group",
+      heading: "Integrations",
+      items: [
+        toggle2("Enable front matter title plugin integration", "frontMatterTitle.enabled", fmtpDesc, { aliases: ["fmtp"] })
+      ]
+    }
+  ];
 }
 
 // src/settings/SettingsTab.ts
@@ -6784,7 +6104,7 @@ var DEFAULT_SETTINGS2 = {
   excludeFolderDefaultSettings: {
     type: "folder",
     path: "",
-    id: crypto.randomUUID(),
+    id: generateId(),
     subFolders: true,
     disableSync: true,
     disableAutoCreate: true,
@@ -6800,8 +6120,9 @@ var DEFAULT_SETTINGS2 = {
   excludePatternDefaultSettings: {
     type: "pattern",
     path: "",
-    id: crypto.randomUUID(),
+    id: generateId(),
     subFolders: true,
+    includeSubfolders: false,
     disableSync: true,
     disableAutoCreate: true,
     disableFolderNote: false,
@@ -6831,11 +6152,12 @@ var DEFAULT_SETTINGS2 = {
   fvGlobalSettings: {
     autoUpdateLinks: false
   },
-  hideFolderNoteNameInPath: false
+  hideFolderNoteNameInPath: false,
+  fileExplorerRevealMargin: 4
 };
 var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
-  constructor(app2, plugin) {
-    super(app2, plugin);
+  constructor(app, plugin) {
+    super(app, plugin);
     this.TABS = {
       GENERAL: {
         name: "General",
@@ -6863,31 +6185,97 @@ var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
     this.settingsPage.empty();
     switch (tabId.toLocaleLowerCase()) {
       case this.TABS.GENERAL.id:
-        renderGeneral(this);
+        void renderGeneral(this);
         break;
       case this.TABS.FOLDER_OVERVIEW.id:
-        renderFolderOverview(this);
+        void renderFolderOverview(this);
         break;
       case this.TABS.EXCLUDE_FOLDERS.id:
-        renderExcludeFolders(this);
+        void renderExcludeFolders(this);
         break;
       case this.TABS.FILE_EXPLORER.id:
-        renderFileExplorer(this);
+        void renderFileExplorer(this);
         break;
       case this.TABS.PATH.id:
-        renderPath(this);
+        void renderPath(this);
         break;
     }
   }
-  display(contentEl, yaml, plugin, defaultSettings, display, el, ctx, file, settingsTab) {
-    var _a;
-    plugin = (_a = this == null ? void 0 : this.plugin) != null ? _a : plugin;
-    if (plugin) {
-      plugin.settingsOpened = true;
+  getSettingDefinitions() {
+    return getFolderNotesSettingDefinitions(this);
+  }
+  getControlValue(key) {
+    const { settings } = this.plugin;
+    switch (key) {
+      case "createKey":
+        return settings.ctrlKey ? "ctrl" : "alt";
+      case "openKey":
+        if (settings.openByClick)
+          return "click";
+        return settings.openWithCtrl ? "ctrl" : "alt";
+      case "overviewSortOrder":
+        return settings.defaultOverview.sortByAsc ? "asc" : "desc";
     }
-    settingsTab = this != null ? this : settingsTab;
+    if (key.startsWith("!")) {
+      return !this.getControlValue(key.slice(1));
+    }
+    return key.split(".").reduce((obj, part) => obj == null ? void 0 : obj[part], settings);
+  }
+  async setControlValue(key, value) {
+    var _a, _b;
+    const { settings } = this.plugin;
+    if (key === "createKey") {
+      settings.ctrlKey = value === "ctrl";
+      settings.altKey = value === "alt";
+    } else if (key === "openKey") {
+      settings.openByClick = value === "click";
+      settings.openWithCtrl = value === "ctrl";
+      settings.openWithAlt = value === "alt";
+    } else if (key === "overviewSortOrder") {
+      settings.defaultOverview.sortByAsc = value === "asc";
+    } else {
+      const path = (key.startsWith("!") ? key.slice(1) : key).split(".");
+      const last = path.pop();
+      const target = path.reduce((obj, part) => obj[part], settings);
+      target[last] = key.startsWith("!") ? !value : value;
+    }
+    if (key === "defaultOverview.showEmptyFolders") {
+      settings.defaultOverview.onlyIncludeSubfolders = false;
+    }
+    if (key.startsWith("defaultOverview.") || key === "overviewSortOrder") {
+      await this.saveOverviewDefaults();
+    } else {
+      await this.save();
+    }
+    (_b = (_a = SETTING_EFFECTS)[key]) == null ? void 0 : _b.call(_a, this, value);
+    if (this.usesSettingDefinitions()) {
+      this.refreshDomState();
+    }
+  }
+  async save() {
+    this.plugin.settingsOpened = true;
+    await this.plugin.saveSettings();
+  }
+  async saveOverviewDefaults() {
+    await this.save();
+    this.plugin.updateOverviewView(this.plugin);
+  }
+  usesSettingDefinitions() {
+    return (0, import_obsidian40.requireApiVersion)("1.13.0");
+  }
+  refresh() {
+    if (this.usesSettingDefinitions()) {
+      this.update();
+    } else {
+      this.display();
+    }
+  }
+  display() {
+    const { plugin } = this;
+    const settingsTab = this;
+    plugin.settingsOpened = true;
     const { containerEl } = settingsTab;
-    if (plugin && !plugin.settings.persistentSettingsTab.afterChangingTab) {
+    if (!plugin.settings.persistentSettingsTab.afterChangingTab) {
       plugin.settings.settingsTab = this.TABS.GENERAL.id;
     }
     containerEl.empty();
@@ -6895,32 +6283,24 @@ var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
     for (const [tabId, tabInfo] of Object.entries(settingsTab.TABS)) {
       const tabEl = tabBar.createEl("div", { cls: "fn-settings-tab" });
       tabEl.createEl("div", { cls: "fn-settings-tab-name", text: tabInfo.name });
-      if (plugin && plugin.settings.settingsTab.toLocaleLowerCase() === tabId.toLocaleLowerCase()) {
+      if (plugin.settings.settingsTab.toLocaleLowerCase() === tabId.toLocaleLowerCase()) {
         tabEl.addClass("fn-settings-tab-active");
       }
       tabEl.addEventListener("click", () => {
-        for (const child of tabBar.children) {
-          child.removeClass("fn-settings-tab-active");
-          if (!plugin) {
-            return;
-          }
+        for (const child of Array.from(tabBar.children)) {
+          child.classList.remove("fn-settings-tab-active");
           plugin.settings.settingsTab = tabId.toLocaleLowerCase();
-          plugin.saveSettings();
+          void plugin.saveSettings();
         }
         tabEl.addClass("fn-settings-tab-active");
-        if (!settingsTab) {
-          return;
-        }
         settingsTab.renderSettingsPage(tabId);
       });
     }
     settingsTab.settingsPage = containerEl.createDiv({ cls: "fn-settings-page" });
-    if (plugin) {
-      if (plugin.settings.persistentSettingsTab) {
-        settingsTab.renderSettingsPage(plugin.settings.settingsTab);
-      } else {
-        settingsTab.renderSettingsPage(this.TABS.GENERAL.id);
-      }
+    if (plugin.settings.persistentSettingsTab) {
+      settingsTab.renderSettingsPage(plugin.settings.settingsTab);
+    } else {
+      settingsTab.renderSettingsPage(this.TABS.GENERAL.id);
     }
   }
   renameFolderNotes() {
@@ -6945,11 +6325,11 @@ var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
         } else if (this.plugin.settings.storageLocation === "insideFolder") {
           newPath = `${folder.path}/${newFolderNoteName}.${folderNote.extension}`;
         }
-        this.app.fileManager.renameFile(folderNote, newPath);
+        void this.app.fileManager.renameFile(folderNote, newPath);
       }
     }
     this.plugin.settings.oldFolderNoteName = this.plugin.settings.folderNoteName;
-    this.plugin.saveSettings();
+    void this.plugin.saveSettings();
     new import_obsidian40.Notice("Finished updating folder notes");
   }
   switchStorageLocation(oldMethod) {
@@ -6965,13 +6345,13 @@ var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
             } else {
               newPath = `${getFolderPathFromString(file.path)}/${folderNote.name}`;
             }
-            this.plugin.app.fileManager.renameFile(folderNote, newPath);
+            void this.plugin.app.fileManager.renameFile(folderNote, newPath);
           } else if (this.plugin.settings.storageLocation === "insideFolder") {
             if (getFolderPathFromString(folderNote.path) === file.path) {
               return;
             }
             const newPath = `${file.path}/${folderNote.name}`;
-            this.plugin.app.fileManager.renameFile(folderNote, newPath);
+            void this.plugin.app.fileManager.renameFile(folderNote, newPath);
           }
         }
       }
@@ -6986,9 +6366,9 @@ var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
 // src/Commands.ts
 var import_obsidian41 = require("obsidian");
 var Commands = class {
-  constructor(app2, plugin) {
+  constructor(app, plugin) {
     this.plugin = plugin;
-    this.app = app2;
+    this.app = app;
   }
   registerCommands() {
     this.editorCommands();
@@ -7013,7 +6393,7 @@ var Commands = class {
           return false;
         if (checking)
           return true;
-        turnIntoFolderNote(this.plugin, file, folder, folderNote);
+        void turnIntoFolderNote(this.plugin, file, folder, folderNote);
       }
     });
     this.plugin.addCommand({
@@ -7033,19 +6413,19 @@ var Commands = class {
         }
         const automaticallyCreateFolderNote = this.plugin.settings.autoCreate;
         this.plugin.settings.autoCreate = false;
-        this.plugin.saveSettings();
+        void this.plugin.saveSettings();
         await this.plugin.app.vault.createFolder(newPath);
         const folder = this.plugin.app.vault.getAbstractFileByPath(newPath);
         if (!(folder instanceof import_obsidian41.TFolder))
           return;
-        createFolderNote(this.plugin, folder.path, true, "." + file.extension, false, file);
+        await createFolderNote(this.plugin, folder.path, true, "." + file.extension, false, file);
         this.plugin.settings.autoCreate = automaticallyCreateFolderNote;
-        this.plugin.saveSettings();
+        void this.plugin.saveSettings();
       }
     });
     this.plugin.addCommand({
       id: "create-folder-note-for-current-folder",
-      name: "Create markdown folder note for this folder",
+      name: "Create Markdown folder note for this folder",
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!(file instanceof import_obsidian41.TFile))
@@ -7057,7 +6437,7 @@ var Commands = class {
           return false;
         if (checking)
           return true;
-        createFolderNote(this.plugin, folder.path, true, ".md", false);
+        void createFolderNote(this.plugin, folder.path, true, ".md", false);
       }
     });
     this.plugin.settings.supportedFileTypes.forEach((fileType) => {
@@ -7077,7 +6457,7 @@ var Commands = class {
             return false;
           if (checking)
             return true;
-          createFolderNote(this.plugin, folder.path, true, "." + fileType, false);
+          void createFolderNote(this.plugin, folder.path, true, "." + fileType, false);
         }
       });
     });
@@ -7087,7 +6467,7 @@ var Commands = class {
         id: `create-${type}-folder-note-for-active-file-explorer-folder`,
         name: `Create ${type} folder note for current active folder in file explorer`,
         checkCallback: (checking) => {
-          const folder = getFileExplorerActiveFolder();
+          const folder = getFileExplorerActiveFolder(this.plugin);
           if (!folder)
             return false;
           const folderNote = getFolderNote(this.plugin, folder.path);
@@ -7097,7 +6477,7 @@ var Commands = class {
             return true;
           const ext = "." + fileType;
           const { path } = folder;
-          createFolderNote(this.plugin, path, true, ext, false);
+          void createFolderNote(this.plugin, path, true, ext, false);
         }
       });
     });
@@ -7116,14 +6496,14 @@ var Commands = class {
           return false;
         if (checking)
           return true;
-        deleteFolderNote(this.plugin, folderNote, true);
+        void deleteFolderNote(this.plugin, folderNote, true);
       }
     });
     this.plugin.addCommand({
       id: "delete-folder-note-of-active-file-explorer-folder",
       name: "Delete folder note of current active folder in file explorer",
       checkCallback: (checking) => {
-        const folder = getFileExplorerActiveFolder();
+        const folder = getFileExplorerActiveFolder(this.plugin);
         if (!folder)
           return false;
         const folderNote = getFolderNote(this.plugin, folder.path);
@@ -7131,7 +6511,7 @@ var Commands = class {
           return false;
         if (checking)
           return true;
-        deleteFolderNote(this.plugin, folderNote, true);
+        void deleteFolderNote(this.plugin, folderNote, true);
       }
     });
     this.plugin.addCommand({
@@ -7149,14 +6529,14 @@ var Commands = class {
           return false;
         if (checking)
           return true;
-        openFolderNote(this.plugin, folderNote);
+        void openFolderNote(this.plugin, folderNote);
       }
     });
     this.plugin.addCommand({
       id: "open-folder-note-of-active-file-explorer-folder",
       name: "Open folder note of current active folder in file explorer",
       checkCallback: (checking) => {
-        const folder = getFileExplorerActiveFolder();
+        const folder = getFileExplorerActiveFolder(this.plugin);
         if (!folder)
           return false;
         const folderNote = getFolderNote(this.plugin, folder.path);
@@ -7164,7 +6544,7 @@ var Commands = class {
           return false;
         if (checking)
           return true;
-        openFolderNote(this.plugin, folderNote);
+        void openFolderNote(this.plugin, folderNote);
       }
     });
     this.plugin.addCommand({
@@ -7198,8 +6578,8 @@ var Commands = class {
               new import_obsidian41.Notice("Folder note already exists");
               return false;
             }
-            this.plugin.app.vault.createFolder(text);
-            createFolderNote(this.plugin, text, false);
+            void this.plugin.app.vault.createFolder(text);
+            void createFolderNote(this.plugin, text, false);
           } else {
             const folderFullPath = folderPath + "/" + text;
             folder = this.plugin.app.vault.getAbstractFileByPath(folderFullPath);
@@ -7213,8 +6593,8 @@ var Commands = class {
                 return false;
               }
             }
-            this.plugin.app.vault.createFolder(folderPath + "/" + text);
-            createFolderNote(this.plugin, folderPath + "/" + text, false);
+            void this.plugin.app.vault.createFolder(folderPath + "/" + text);
+            void createFolderNote(this.plugin, folderPath + "/" + text, false);
           }
           const { folderNoteName } = this.plugin.settings;
           const fileName = folderNoteName.replace("{{folder_name}}", text);
@@ -7274,14 +6654,14 @@ var Commands = class {
               }
               const automaticallyCreateFolderNote = this.plugin.settings.autoCreate;
               this.plugin.settings.autoCreate = false;
-              this.plugin.saveSettings();
+              void this.plugin.saveSettings();
               await this.plugin.app.vault.createFolder(newPath);
               const newFolder = this.plugin.app.vault.getAbstractFileByPath(newPath);
               if (!(newFolder instanceof import_obsidian41.TFolder))
                 return;
               await createFolderNote(this.plugin, newFolder.path, true, "." + file.extension, false, file);
               this.plugin.settings.autoCreate = automaticallyCreateFolderNote;
-              this.plugin.saveSettings();
+              void this.plugin.saveSettings();
             });
           });
           if (getFolderPathFromString(file.path) === "")
@@ -7297,7 +6677,7 @@ var Commands = class {
               if (!folder || !(folder instanceof import_obsidian41.TFolder))
                 return;
               const folderNote2 = getFolderNote(this.plugin, folder.path);
-              turnIntoFolderNote(this.plugin, file, folder, folderNote2);
+              void turnIntoFolderNote(this.plugin, file, folder, folderNote2);
             });
           });
         }
@@ -7311,7 +6691,7 @@ var Commands = class {
             item.setIcon("trash");
             item.onClick(() => {
               this.plugin.settings.excludeFolders = this.plugin.settings.excludeFolders.filter((excluded) => excluded.path !== file.path || excluded.detached);
-              this.plugin.saveSettings(true);
+              void this.plugin.saveSettings(true);
               new import_obsidian41.Notice("Successfully removed folder from excluded folders");
             });
           });
@@ -7322,7 +6702,7 @@ var Commands = class {
             item.setTitle("Remove folder from detached folders");
             item.setIcon("trash");
             item.onClick(() => {
-              deleteExcludedFolder(this.plugin, detachedExcludedFolder);
+              void deleteExcludedFolder(this.plugin, detachedExcludedFolder);
             });
           });
         }
@@ -7335,7 +6715,7 @@ var Commands = class {
           item.onClick(() => {
             const newExcludedFolder = new ExcludedFolder(file.path, this.plugin.settings.excludeFolders.length, void 0, this.plugin);
             this.plugin.settings.excludeFolders.push(newExcludedFolder);
-            this.plugin.saveSettings(true);
+            void this.plugin.saveSettings(true);
             new import_obsidian41.Notice("Successfully excluded folder from folder notes");
           });
         });
@@ -7347,14 +6727,14 @@ var Commands = class {
             item.setTitle("Delete folder note");
             item.setIcon("trash");
             item.onClick(() => {
-              deleteFolderNote(this.plugin, folderNote, true);
+              void deleteFolderNote(this.plugin, folderNote, true);
             });
           });
           folderMenu.addItem((item) => {
             item.setTitle("Open folder note");
             item.setIcon("chevron-right-square");
             item.onClick(() => {
-              openFolderNote(this.plugin, folderNote);
+              void openFolderNote(this.plugin, folderNote);
             });
           });
           folderMenu.addItem((item) => {
@@ -7392,10 +6772,10 @@ var Commands = class {
           }
         } else {
           folderMenu.addItem((item) => {
-            item.setTitle("Create markdown folder note");
+            item.setTitle("Create Markdown folder note");
             item.setIcon("edit");
             item.onClick(() => {
-              createFolderNote(this.plugin, file.path, true, ".md");
+              void createFolderNote(this.plugin, file.path, true, ".md");
             });
           });
           this.plugin.settings.supportedFileTypes.forEach((fileType) => {
@@ -7405,7 +6785,7 @@ var Commands = class {
               item.setTitle(`Create ${fileType} folder note`);
               item.setIcon("edit");
               item.onClick(() => {
-                createFolderNote(this.plugin, file.path, true, "." + fileType);
+                void createFolderNote(this.plugin, file.path, true, "." + fileType);
               });
             });
           });
@@ -7413,7 +6793,7 @@ var Commands = class {
       };
       if (import_obsidian41.Platform.isDesktop && !import_obsidian41.Platform.isTablet && this.plugin.settings.useSubmenus) {
         menu.addItem(async (item) => {
-          item.setTitle("Folder Note Commands").setIcon("folder-edit");
+          item.setTitle("Folder note commands").setIcon("folder-edit");
           let subMenu = item.setSubmenu();
           addFolderNoteActions(subMenu);
         });
@@ -7452,8 +6832,8 @@ var Commands = class {
             if (folder instanceof import_obsidian41.TFolder) {
               return new import_obsidian41.Notice("Folder note already exists");
             }
-            this.plugin.app.vault.createFolder(text);
-            createFolderNote(this.plugin, text, false);
+            void this.plugin.app.vault.createFolder(text);
+            void createFolderNote(this.plugin, text, false);
           } else {
             folder = this.plugin.app.vault.getAbstractFileByPath(folderPath + "/" + text);
             if (folder instanceof import_obsidian41.TFolder) {
@@ -7464,8 +6844,8 @@ var Commands = class {
                 return new import_obsidian41.Notice("File already exists");
               }
             }
-            this.plugin.app.vault.createFolder(folderPath + "/" + text);
-            createFolderNote(this.plugin, folderPath + "/" + text, false);
+            void this.plugin.app.vault.createFolder(folderPath + "/" + text);
+            void createFolderNote(this.plugin, folderPath + "/" + text, false);
           }
           if (fileName !== text) {
             editor.replaceSelection(`[[${fileName}]]`);
@@ -7524,7 +6904,7 @@ async function handleFolderNoteReveal(plugin, folderNote) {
   const fileExplorerPlugin = plugin.app.internalPlugins.getEnabledPluginById("file-explorer");
   if (fileExplorerPlugin && import_obsidian42.Platform.isMobile && plugin.settings.openSidebar.mobile) {
     const OPEN_SIDEBAR_DELAY = 200;
-    setTimeout(() => {
+    window.setTimeout(() => {
       fileExplorerPlugin.revealInFolder(folderNote);
     }, OPEN_SIDEBAR_DELAY);
   } else if (fileExplorerPlugin && import_obsidian42.Platform.isDesktop && plugin.settings.openSidebar.desktop) {
@@ -7572,11 +6952,11 @@ function initializeFolderNoteFeatures(plugin) {
   observeFolderTitleMutations(plugin);
 }
 function initializeBreadcrumbs(plugin) {
-  const titleContainers = document.querySelectorAll(".view-header-title-container");
+  const titleContainers = activeDocument.querySelectorAll(".view-header-title-container");
   if (!titleContainers.length)
     return;
   titleContainers.forEach((container) => {
-    if (!(container instanceof HTMLElement))
+    if (!container.instanceOf(HTMLElement))
       return;
     scheduleIdle(() => updateFolderNamesInPath(plugin, container), { timeout: 1e3 });
   });
@@ -7586,18 +6966,33 @@ function observeFolderTitleMutations(plugin) {
     fileExplorerMutationObserver.disconnect();
   }
   fileExplorerMutationObserver = new MutationObserver((mutations) => {
+    const affectedFolderPaths = /* @__PURE__ */ new Set();
     for (const mutation of mutations) {
+      const folderPath = getAffectedFolderPath(mutation.target);
+      if (folderPath)
+        affectedFolderPaths.add(folderPath);
       for (const node of Array.from(mutation.addedNodes)) {
-        if (!(node instanceof HTMLElement))
+        if (!node.instanceOf(HTMLElement))
           continue;
         processAddedFolders(node, plugin);
       }
     }
+    affectedFolderPaths.forEach((folderPath) => {
+      void updateCSSClassesForFolder(folderPath, plugin);
+    });
   });
   fileExplorerMutationObserver.observe(document, { childList: true, subtree: true });
 }
+function getAffectedFolderPath(target) {
+  var _a;
+  if (!target.instanceOf(HTMLElement))
+    return null;
+  const folder = target.closest(".nav-folder");
+  const folderTitle = folder == null ? void 0 : folder.querySelector(".nav-folder-title");
+  return (_a = folderTitle == null ? void 0 : folderTitle.getAttribute("data-path")) != null ? _a : null;
+}
 function initializeAllFolderTitles(plugin) {
-  const allTitles = document.querySelectorAll(".nav-folder-title-content");
+  const allTitles = activeDocument.querySelectorAll(".nav-folder-title-content");
   for (const title of Array.from(allTitles)) {
     const folderTitle = title;
     const folderEl = folderTitle.closest(".nav-folder-title");
@@ -7620,7 +7015,7 @@ function processAddedFolders(node, plugin) {
     const folderPath = (folderEl == null ? void 0 : folderEl.getAttribute("data-path")) || "";
     const RETRY_TIMEOUT = 50;
     if (!folderEl || !folderPath) {
-      setTimeout(() => {
+      window.setTimeout(() => {
         const retryFolderEl = folderTitle.closest(".nav-folder-title");
         const retryFolderPath = (retryFolderEl == null ? void 0 : retryFolderEl.getAttribute("data-path")) || "";
         if (retryFolderEl && retryFolderPath) {
@@ -7672,34 +7067,37 @@ async function setupFolderTitle(folderTitle, plugin, folderPath) {
   });
 }
 async function updateFolderNamesInPath(plugin, titleContainer) {
+  var _a, _b, _c, _d, _e, _f, _g;
   const titleParent = titleContainer.querySelector(".view-header-title-parent");
   let path = "";
   const TRAILING_SLASH_LENGTH = 1;
   if ((titleParent == null ? void 0 : titleParent.childNodes.length) === 0) {
     titleContainer.classList.remove("hide-folder-note-title-in-path");
   }
-  titleParent == null ? void 0 : titleParent.childNodes.forEach(async (breadcrumb) => {
-    var _a, _b, _c, _d, _e, _f, _g;
+  for (const breadcrumb of Array.from((_a = titleParent == null ? void 0 : titleParent.childNodes) != null ? _a : [])) {
     if (!(breadcrumb instanceof HTMLElement))
-      return;
+      continue;
     if (breadcrumb.classList.contains("view-header-breadcrumb-separator")) {
       if (breadcrumb.nextSibling === null) {
         breadcrumb.classList.add("is-last-separator");
       }
-      return;
+      continue;
     }
-    path += (_a = breadcrumb.getAttribute("old-name")) != null ? _a : breadcrumb.innerText.trim();
+    path += (_b = breadcrumb.getAttribute("old-name")) != null ? _b : breadcrumb.innerText.trim();
     path += "/";
     const folderPath = path.slice(0, -TRAILING_SLASH_LENGTH);
     const excludedFolder = getExcludedFolder(plugin, folderPath, true);
-    if (excludedFolder == null ? void 0 : excludedFolder.disableFolderNote)
-      return;
+    if (excludedFolder == null ? void 0 : excludedFolder.disableFolderNote) {
+      breadcrumb.classList.remove("has-folder-note");
+      breadcrumb.removeAttribute("data-path");
+      continue;
+    }
     const folderNote = getFolderNote(plugin, folderPath);
     const viewHeaderTitle = titleContainer.querySelector(".view-header-title");
-    if (viewHeaderTitle) {
+    if (viewHeaderTitle && folderNote) {
       const filePath = path + viewHeaderTitle.innerText.trim() + ".md";
       const file = plugin.app.vault.getAbstractFileByPath(filePath);
-      const folder = getFolderNoteFolder(plugin, (_b = file == null ? void 0 : file.path) != null ? _b : "", (_c = file == null ? void 0 : file.name) != null ? _c : "");
+      const folder = getFolderNoteFolder(plugin, folderNote, (_c = file == null ? void 0 : file.name) != null ? _c : "");
       if (folder && file && file.path === (folderNote == null ? void 0 : folderNote.path) && ((_d = file.parent) == null ? void 0 : _d.path) !== "/") {
         (_e = viewHeaderTitle.parentElement) == null ? void 0 : _e.classList.add("hide-folder-note-title-in-path");
         viewHeaderTitle.classList.add("path-is-folder-note");
@@ -7708,10 +7106,12 @@ async function updateFolderNamesInPath(plugin, titleContainer) {
         viewHeaderTitle.classList.remove("path-is-folder-note");
       }
     }
-    if (!folderNote)
-      return;
-    if (folderNote)
-      breadcrumb.classList.add("has-folder-note");
+    if (!folderNote) {
+      breadcrumb.classList.remove("has-folder-note");
+      breadcrumb.removeAttribute("data-path");
+      continue;
+    }
+    breadcrumb.classList.add("has-folder-note");
     breadcrumb == null ? void 0 : breadcrumb.setAttribute("data-path", path.slice(0, -TRAILING_SLASH_LENGTH));
     if (!breadcrumb.onclick) {
       breadcrumb.addEventListener("click", (e) => {
@@ -7721,7 +7121,7 @@ async function updateFolderNamesInPath(plugin, titleContainer) {
     if (plugin.settings.frontMatterTitle.enabled) {
       (_g = plugin.fmtpHandler) == null ? void 0 : _g.fmptUpdateFolderName({ id: "", result: false, path: folderPath, pathOnly: true, breadcrumb }, true);
     }
-  });
+  }
 }
 function scheduleIdle(callback, options) {
   const DEFAULT_IDLE_TIMEOUT = 200;
@@ -7729,7 +7129,7 @@ function scheduleIdle(callback, options) {
     const windowWithIdle = window;
     windowWithIdle.requestIdleCallback(callback, options);
   } else {
-    setTimeout(callback, (options == null ? void 0 : options.timeout) || DEFAULT_IDLE_TIMEOUT);
+    globalThis.setTimeout(callback, (options == null ? void 0 : options.timeout) || DEFAULT_IDLE_TIMEOUT);
   }
 }
 
@@ -7756,6 +7156,9 @@ function handleRename(file, oldPath, plugin) {
     folder = file;
     plugin.tabManager.updateTab(folder.path);
     updateExcludedFolderPath(folder, oldPath, plugin);
+    window.setTimeout(() => {
+      void updateCSSClassesForFolder(file.path, plugin);
+    });
     if (isFolderRename(folder, oldPath)) {
       handleFolderRename(folder, oldPath, plugin);
       return;
@@ -7939,7 +7342,7 @@ async function handleFileRename(file, oldPath, plugin) {
     return;
   }
   if (shouldRemoveFolderNoteClasses(excludedFolder, folderName, newFolder)) {
-    handleFolderNoteRemoval(file, newFolder, plugin);
+    handleFolderNoteRemoval(file, newFolder, excludedFolder, plugin);
   }
   if ((excludedFolder == null ? void 0 : excludedFolder.disableSync) || !plugin.settings.syncFolderName) {
     return;
@@ -7987,25 +7390,21 @@ async function renameFolderOnFileRename(file, oldPath, oldFolder, plugin) {
   plugin.app.fileManager.renameFile(oldFolder, newFolderPath);
 }
 function updateExcludedFolderPath(folder, oldPath, plugin) {
-  const excludedFolders = plugin.settings.excludeFolders.filter((excludedFolder) => {
-    var _a;
-    return (_a = excludedFolder.path) == null ? void 0 : _a.includes(oldPath);
-  });
-  excludedFolders.forEach((excludedFolder) => {
-    if (excludedFolder.path === oldPath) {
+  const oldPathPrefix = `${oldPath}/`;
+  let pathsChanged = false;
+  plugin.settings.excludeFolders.forEach((excludedFolder) => {
+    const { path } = excludedFolder;
+    if (path === oldPath) {
       excludedFolder.path = folder.path;
+    } else if (path == null ? void 0 : path.startsWith(oldPathPrefix)) {
+      excludedFolder.path = folder.path + path.slice(oldPath.length);
+    } else {
       return;
     }
-    if (!excludedFolder.path)
-      return;
-    const folders = excludedFolder.path.split("/");
-    if (folders.length < 1) {
-      folders.push(excludedFolder.path);
-    }
-    folders[folders.indexOf(folder.name)] = folder.name;
-    excludedFolder.path = folders.join("/");
+    pathsChanged = true;
   });
-  plugin.saveSettings();
+  if (pathsChanged)
+    void plugin.saveSettings(false);
 }
 function shouldCreateFolderNote(excludedFolder, folderName, newFolder, detachedExcludedFolder) {
   return !(excludedFolder == null ? void 0 : excludedFolder.disableFolderNote) && folderName === (newFolder == null ? void 0 : newFolder.name) && !detachedExcludedFolder;
@@ -8017,9 +7416,13 @@ function handleFolderNoteCreation2(file, newFolder, plugin) {
   addCSSClassToFileExplorerEl(file.path, "is-folder-note", false, plugin);
   addCSSClassToFileExplorerEl(newFolder.path, "has-folder-note", false, plugin);
 }
-function handleFolderNoteRemoval(file, newFolder, plugin) {
+function handleFolderNoteRemoval(file, newFolder, excludedFolder, plugin) {
   removeCSSClassFromFileExplorerEL(file.path, "is-folder-note", false, plugin);
-  removeCSSClassFromFileExplorerEL((newFolder == null ? void 0 : newFolder.path) || "", "has-folder-note", false, plugin);
+  if (!newFolder)
+    return;
+  if ((excludedFolder == null ? void 0 : excludedFolder.disableFolderNote) || !getFolderNote(plugin, newFolder.path)) {
+    removeCSSClassFromFileExplorerEL(newFolder.path, "has-folder-note", false, plugin);
+  }
 }
 function handleSameFolderRename(file, newFolder, oldFolder, plugin) {
   addCSSClassToFileExplorerEl(file.path, "is-folder-note", false, plugin);
@@ -8055,13 +7458,9 @@ async function handleCreate(file, plugin) {
 }
 async function handleFileCreation(file, plugin) {
   const folder = getFolder(plugin, file);
-  if (!(folder instanceof import_obsidian45.TFolder) && plugin.settings.autoCreateForFiles) {
-    if (!file.parent) {
-      return;
-    }
-    const newFolder = await plugin.app.fileManager.createNewFolder(file.parent);
-    turnIntoFolderNote(plugin, file, newFolder);
-  } else if (folder instanceof import_obsidian45.TFolder) {
+  if (!(folder instanceof import_obsidian45.TFolder)) {
+    await createFolderForFile(file, plugin);
+  } else {
     if (folder.children.length >= 1) {
       removeCSSClassFromFileExplorerEL(folder.path, "fn-empty-folder", false, plugin);
     }
@@ -8073,14 +7472,31 @@ async function handleFileCreation(file, plugin) {
     if (folderNote && folderNote.path === file.path) {
       addCSSClassToFileExplorerEl(folder.path, "has-folder-note", false, plugin);
       addCSSClassToFileExplorerEl(file.path, "is-folder-note", false, plugin);
-    } else if (plugin.settings.autoCreateForFiles) {
-      if (!file.parent) {
-        return;
-      }
-      const newFolder = await plugin.app.fileManager.createNewFolder(file.parent);
-      turnIntoFolderNote(plugin, file, newFolder);
+    } else {
+      await createFolderForFile(file, plugin);
     }
   }
+}
+async function createFolderForFile(file, plugin) {
+  if (!plugin.settings.autoCreateForFiles) {
+    return;
+  }
+  if (!plugin.settings.supportedFileTypes.includes(file.extension)) {
+    return;
+  }
+  if (isFileInAttachmentFolder(plugin, file)) {
+    return;
+  }
+  const { parent } = file;
+  if (!parent) {
+    return;
+  }
+  const folderPath = parent.isRoot() ? file.basename : `${parent.path}/${file.basename}`;
+  if (plugin.app.vault.getAbstractFileByPath(folderPath)) {
+    return;
+  }
+  const newFolder = await plugin.app.vault.createFolder(folderPath);
+  turnIntoFolderNote(plugin, file, newFolder);
 }
 async function handleFolderCreation(folder, plugin) {
   let openFile = plugin.settings.autoCreateFocusFiles;
@@ -8100,7 +7516,7 @@ async function handleFolderCreation(folder, plugin) {
   const folderNote = getFolderNote(plugin, folder.path);
   if (folderNote)
     return;
-  createFolderNote(plugin, folder.path, openFile, void 0, true);
+  void createFolderNote(plugin, folder.path, openFile, void 0, true);
   addCSSClassToFileExplorerEl(folder.path, "has-folder-note", false, plugin);
 }
 
@@ -8320,6 +7736,8 @@ var FrontMatterTitlePluginHandler2 = class {
     this.api = null;
     this.deffer = null;
     this.modifiedFolders = /* @__PURE__ */ new Map();
+    this.eventRef = null;
+    this.dispatcher = null;
     this.plugin = plugin;
     this.app = plugin.app;
     (async () => {
@@ -8341,15 +7759,19 @@ var FrontMatterTitlePluginHandler2 = class {
     })();
   }
   deleteEvent() {
+    var _a;
     if (this.eventRef) {
-      this.dispatcher.removeListener(this.eventRef);
+      (_a = this.dispatcher) == null ? void 0 : _a.removeListener(this.eventRef);
     }
   }
   async getNewFileName(file) {
+    var _a;
+    return this.resolveTitle((_a = file == null ? void 0 : file.path) != null ? _a : "");
+  }
+  resolveTitle(path) {
     var _a, _b, _c;
     const resolver = (_b = (_a = this.api) == null ? void 0 : _a.getResolverFactory()) == null ? void 0 : _b.createResolver("#feature-id#");
-    const changedName = resolver == null ? void 0 : resolver.resolve((_c = file == null ? void 0 : file.path) != null ? _c : "");
-    return changedName != null ? changedName : null;
+    return (_c = resolver == null ? void 0 : resolver.resolve(path)) != null ? _c : null;
   }
 };
 
@@ -8479,19 +7901,25 @@ var FvIndexDB = class {
 };
 
 // src/obsidian-folder-overview/src/main.ts
+var DEBOUNCE_DELAY_MS = 2e3;
 var FolderOverviewPlugin = class extends import_obsidian50.Plugin {
   constructor() {
     super(...arguments);
+    this.settings = DEFAULT_SETTINGS;
+    this.settingsTab = new SettingsTab(this);
+    this.fvIndexDB = new FvIndexDB(this);
+    this.updateAllOverviewsDebounced = (0, import_obsidian50.debounce)(() => {
+      updateAllOverviews(this);
+    }, DEBOUNCE_DELAY_MS, true);
+    this.editButtonHandlers = /* @__PURE__ */ new WeakMap();
     this.updateOverviewView = updateOverviewView;
     this.updateViewDropdown = updateViewDropdown;
   }
   async onload() {
     await this.loadSettings();
-    this.settingsTab = new SettingsTab(this);
     this.addSettingTab(this.settingsTab);
     this.settingsTab.display();
     registerOverviewCommands(this);
-    this.fvIndexDB = new FvIndexDB(this);
     this.app.workspace.onLayoutReady(async () => {
       this.registerView(FOLDER_OVERVIEW_VIEW, (leaf) => {
         return new FolderOverviewView(leaf, this);
@@ -8509,28 +7937,34 @@ var FolderOverviewPlugin = class extends import_obsidian50.Plugin {
     this.registerMarkdownCodeBlockProcessor("folder-overview", (source, el, ctx) => {
       this.handleOverviewBlock(source, el, ctx);
     });
-    console.log("loading Folder Overview plugin");
+    console.debug("loading Folder Overview plugin");
   }
   handleVaultChange() {
-    const DEBOUNCE_DELAY_MS = 2e3;
+    if (!this.app.workspace.layoutReady)
+      return;
     if (!this.settings.globalSettings.autoUpdateLinks)
       return;
-    (0, import_obsidian50.debounce)(() => {
-      updateAllOverviews(this);
-    }, DEBOUNCE_DELAY_MS, true)();
+    this.updateAllOverviewsDebounced();
   }
   async handleOverviewBlock(source, el, ctx) {
     const observer = new MutationObserver(() => {
       var _a;
       const editButton = (_a = el.parentElement) == null ? void 0 : _a.childNodes.item(1);
-      if (editButton) {
-        editButton.addEventListener("click", (e) => {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          e.stopPropagation();
-          new FolderOverviewSettings(this.app, this, (0, import_obsidian50.parseYaml)(source), ctx, el, this.settings.defaultOverviewSettings).open();
-        }, { capture: true });
-      }
+      if (!editButton)
+        return;
+      const hasListener = this.editButtonHandlers.has(editButton);
+      this.editButtonHandlers.set(editButton, () => {
+        new FolderOverviewSettings(this.app, this, (0, import_obsidian50.parseYaml)(source), ctx, el, this.settings.defaultOverviewSettings).open();
+      });
+      if (hasListener)
+        return;
+      editButton.addEventListener("click", (e) => {
+        var _a2;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        e.stopPropagation();
+        (_a2 = this.editButtonHandlers.get(editButton)) == null ? void 0 : _a2();
+      }, { capture: true });
     });
     observer.observe(el, {
       childList: true,
@@ -8548,7 +7982,7 @@ var FolderOverviewPlugin = class extends import_obsidian50.Plugin {
     }
   }
   async onunload() {
-    console.log("Unloading Folder Overview plugin");
+    console.debug("Unloading Folder Overview plugin");
   }
   async loadSettings() {
     var _a;
@@ -8616,7 +8050,10 @@ var FolderOverviewView = class extends import_obsidian51.ItemView {
       this.defaultSettings = plugin.settings.defaultOverviewSettings;
     } else if (plugin instanceof FolderNotesPlugin) {
       this.defaultSettings = plugin.settings.defaultOverview;
+    } else {
+      throw new Error("Plugin must be an instance of FolderOverviewPlugin or FolderNotesPlugin");
     }
+    this.yaml = this.defaultSettings;
     this.registerEvent(this.plugin.app.workspace.on("file-open", (file) => {
       this.activeFile = file;
       this.display(this.contentEl, this.yaml, this.plugin, this.defaultSettings, this.display, void 0, void 0, file, void 0, void 0, "all");
@@ -8705,6 +8142,7 @@ var FolderOverviewView = class extends import_obsidian51.ItemView {
 };
 
 // src/main.ts
+var OVERVIEW_UPDATE_DEBOUNCE_MS = 2e3;
 var FolderNotesPlugin = class extends import_obsidian52.Plugin {
   constructor() {
     super(...arguments);
@@ -8714,20 +8152,25 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     this.hoverLinkTriggered = false;
     this.settingsOpened = false;
     this.askModalCurrentlyOpen = false;
+    this.overviewEditHandlers = /* @__PURE__ */ new WeakMap();
+    this.fileExplorerClickComponents = /* @__PURE__ */ new Map();
+    this.updateAllOverviewsDebounced = (0, import_obsidian52.debounce)(() => {
+      void updateAllOverviews(this);
+    }, OVERVIEW_UPDATE_DEBOUNCE_MS, true);
     this.updateOverviewView = updateOverviewView;
     this.updateViewDropdown = updateViewDropdown;
   }
   async onload() {
-    console.log("loading folder notes plugin");
+    console.debug("loading folder notes plugin");
     await this.loadSettings();
     this.settingsTab = new SettingsTab2(this.app, this);
     this.addSettingTab(this.settingsTab);
-    this.saveSettings();
+    await this.saveSettings();
     this.fvIndexDB = new FvIndexDB(this);
     this.addSettingCssClasses();
     new Commands(this.app, this).registerCommands();
     registerOverviewCommands(this);
-    this.app.workspace.onLayoutReady(this.onLayoutReady.bind(this));
+    this.app.workspace.onLayoutReady(() => this.onLayoutReady());
     if (!this.settings.persistentSettingsTab.afterRestart) {
       this.settings.settingsTab = "general";
     }
@@ -8756,13 +8199,13 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       });
       this.hoverLinkTriggered = true;
     });
-    this.registerEvent(this.app.workspace.on("file-open", async (openFile) => {
+    this.registerEvent(this.app.workspace.on("file-open", (openFile) => {
       removeActiveFolder(this);
       if (!openFile || !openFile.basename) {
         return;
       }
       const folder = getFolder(this, openFile);
-      if (!folder) {
+      if (!(folder instanceof import_obsidian52.TFolder)) {
         return;
       }
       const excludedFolder = getExcludedFolder(this, folder.path, true);
@@ -8776,9 +8219,15 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
         return;
       }
       setActiveFolder(folder.path, this);
+      if (!(excludedFolder == null ? void 0 : excludedFolder.showFolderNote)) {
+        this.revealFolderNoteInExplorer(folder, folderNote.path);
+      }
     }));
     this.registerEvent(this.app.vault.on("create", (file) => {
-      handleCreate(file, this);
+      handleCreate(file, this).catch((err) => {
+        console.error(err);
+        new import_obsidian52.Notice("Error handling file creation");
+      });
       this.handleVaultChange();
     }));
     this.registerEvent(this.app.vault.on("rename", (file, oldPath) => {
@@ -8793,57 +8242,80 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       this.handleOverviewBlock(source, el, ctx);
     });
   }
-  addSettingCssClasses() {
-    document.body.classList.add("folder-notes-plugin");
-    if (this.settings.hideFolderNote) {
-      document.body.classList.add("hide-folder-note");
-    }
-    if (this.settings.hideCollapsingIconForEmptyFolders) {
-      document.body.classList.add("fn-hide-empty-collapse-icon");
-    }
-    if (this.settings.hideFolderNoteNameInPath) {
-      document.body.classList.add("folder-note-hide-name-path");
-    }
-    if (this.settings.underlineFolder) {
-      document.body.classList.add("folder-note-underline");
-    }
-    if (this.settings.boldName) {
-      document.body.classList.add("folder-note-bold");
-    }
-    if (this.settings.cursiveName) {
-      document.body.classList.add("folder-note-cursive");
-    }
-    if (this.settings.boldNameInPath) {
-      document.body.classList.add("folder-note-bold-path");
-    }
-    if (this.settings.cursiveNameInPath) {
-      document.body.classList.add("folder-note-cursive-path");
-    }
-    if (this.settings.underlineFolderInPath) {
-      document.body.classList.add("folder-note-underline-path");
-    }
-    if (this.settings.stopWhitespaceCollapsing) {
-      document.body.classList.add("fn-whitespace-stop-collapsing");
-    }
-    if (this.settings.hideCollapsingIcon) {
-      document.body.classList.add("fn-hide-collapse-icon");
-    }
-    if (this.settings.ignoreAttachmentFolder) {
-      document.body.classList.add("fn-ignore-attachment-folder");
-    }
-    if (!this.settings.highlightFolder) {
-      document.body.classList.add("disable-folder-highlight");
-    }
-    if ((0, import_obsidian52.requireApiVersion)("1.7.2")) {
-      document.body.classList.add("version-1-7-2");
-    }
+  getSettingCssClasses() {
+    return {
+      "folder-notes-plugin": true,
+      "hide-folder-note": this.settings.hideFolderNote,
+      "fn-hide-empty-collapse-icon": this.settings.hideCollapsingIconForEmptyFolders,
+      "folder-note-hide-name-path": this.settings.hideFolderNoteNameInPath,
+      "folder-note-underline": this.settings.underlineFolder,
+      "folder-note-bold": this.settings.boldName,
+      "folder-note-cursive": this.settings.cursiveName,
+      "folder-note-bold-path": this.settings.boldNameInPath,
+      "folder-note-cursive-path": this.settings.cursiveNameInPath,
+      "folder-note-underline-path": this.settings.underlineFolderInPath,
+      "fn-whitespace-stop-collapsing": this.settings.stopWhitespaceCollapsing,
+      "fn-hide-collapse-icon": this.settings.hideCollapsingIcon,
+      "fn-ignore-attachment-folder": this.settings.ignoreAttachmentFolder,
+      "disable-folder-highlight": !this.settings.highlightFolder,
+      "version-1-7-2": (0, import_obsidian52.requireApiVersion)("1.7.2")
+    };
+  }
+  addSettingCssClasses(doc = this.app.workspace.containerEl.ownerDocument) {
+    Object.entries(this.getSettingCssClasses()).forEach(([name, enabled]) => {
+      doc.body.classList.toggle(name, enabled);
+    });
+  }
+  removeSettingCssClasses(doc) {
+    doc.body.classList.remove(...Object.keys(this.getSettingCssClasses()));
+  }
+  registerFileExplorerClickEvents() {
+    const { workspace } = this.app;
+    this.registerEvent(workspace.on("window-open", (workspaceWindow) => {
+      this.registerFileExplorerDocument(workspaceWindow.doc);
+    }));
+    this.registerEvent(workspace.on("window-close", (workspaceWindow) => {
+      const component = this.fileExplorerClickComponents.get(workspaceWindow.doc);
+      if (component)
+        this.removeChild(component);
+    }));
+    this.registerFileExplorerDocument(workspace.containerEl.ownerDocument);
+    workspace.iterateAllLeaves((leaf) => {
+      this.registerFileExplorerDocument(leaf.view.containerEl.ownerDocument);
+    });
+  }
+  registerFileExplorerDocument(doc) {
+    if (this.fileExplorerClickComponents.has(doc))
+      return;
+    const component = this.addChild(new import_obsidian52.Component());
+    this.fileExplorerClickComponents.set(doc, component);
+    this.addSettingCssClasses(doc);
+    component.register(() => {
+      this.removeSettingCssClasses(doc);
+      this.fileExplorerClickComponents.delete(doc);
+    });
+    component.registerDomEvent(doc, "click", (evt) => {
+      this.handleFileExplorerClick(evt);
+    }, true);
+    component.registerDomEvent(doc, "auxclick", (evt) => {
+      const rightClick = 2;
+      if (evt.button === rightClick)
+        return;
+      this.handleFileExplorerClick(evt);
+    }, true);
   }
   onLayoutReady() {
-    var _a, _b, _c;
+    var _a, _b, _c, _d;
     if (!this._loaded) {
       return;
     }
+    this.registerFileExplorerClickEvents();
     registerFileExplorerObserver(this);
+    const fileExplorer = getFileExplorer(this);
+    const infinityScroll = (_b = (_a = fileExplorer == null ? void 0 : fileExplorer.view) == null ? void 0 : _a.tree) == null ? void 0 : _b.infinityScroll;
+    if (infinityScroll) {
+      infinityScroll.rootMargin = 1.5;
+    }
     this.registerView(FOLDER_OVERVIEW_VIEW, (leaf2) => {
       return new FolderOverviewView(leaf2, this);
     });
@@ -8855,36 +8327,32 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     }
     this.tabManager = new TabManager(this);
     this.tabManager.updateTabs();
-    this.registerDomEvent(document, "click", (evt) => {
-      this.handleFileExplorerClick(evt);
-    }, true);
-    this.registerDomEvent(document, "auxclick", (evt) => {
-      const rightClick = 2;
-      if (evt.button === rightClick)
-        return;
-      this.handleFileExplorerClick(evt);
-    }, true);
     const fileExplorerPlugin = this.app.internalPlugins.getEnabledPluginById("file-explorer");
     if (fileExplorerPlugin) {
-      const originalRevealInFolder = fileExplorerPlugin.revealInFolder.bind(fileExplorerPlugin);
-      fileExplorerPlugin.revealInFolder = (file) => {
+      const fileExplorerInstance = fileExplorerPlugin;
+      const originalRevealInFolder = fileExplorerInstance.revealInFolder.bind(fileExplorerInstance);
+      fileExplorerInstance.revealInFolder = (file) => {
         if (file instanceof import_obsidian52.TFile) {
           const folder = getFolder(this, file);
           if (folder instanceof import_obsidian52.TFolder) {
             const folderNote = getFolderNote(this, folder.path);
             if (!folderNote || folderNote.path !== file.path) {
-              return originalRevealInFolder.call(fileExplorerPlugin, file);
+              originalRevealInFolder(file);
+              return;
             }
-            document.body.classList.remove("hide-folder-note");
-            originalRevealInFolder.call(fileExplorerPlugin, folder);
-            const FOLDER_REVEAL_DELAY = 100;
-            setTimeout(() => {
-              document.body.classList.add("hide-folder-note");
-            }, FOLDER_REVEAL_DELAY);
+            const excludedFolder = getExcludedFolder(this, folder.path, true);
+            if (!this.settings.hideFolderNote || (excludedFolder == null ? void 0 : excludedFolder.showFolderNote) || (excludedFolder == null ? void 0 : excludedFolder.disableFolderNote)) {
+              originalRevealInFolder(file);
+              return;
+            }
+            originalRevealInFolder(folder);
             return;
           }
         }
-        return originalRevealInFolder.call(fileExplorerPlugin, file);
+        if (file instanceof import_obsidian52.TFolder || file instanceof import_obsidian52.TFile) {
+          originalRevealInFolder(file);
+          return;
+        }
       };
     }
     const leaf = this.app.workspace.getLeavesOfType("markdown").first();
@@ -8892,19 +8360,22 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     if (!view) {
       return;
     }
-    const editMode = (_c = (_a = view.editMode) != null ? _a : view.sourceMode) != null ? _c : (_b = this.app.workspace.activeEditor) == null ? void 0 : _b.editMode;
-    const plugin = this;
+    const viewWithEditModes = view;
+    const activeEditor = this.app.workspace.activeEditor;
+    const editMode = (_d = (_c = viewWithEditModes.editMode) != null ? _c : viewWithEditModes.sourceMode) != null ? _d : activeEditor == null ? void 0 : activeEditor.editMode;
     if (!editMode) {
       return;
     }
-    const clipboardProto = editMode.clipboardManager.constructor.prototype;
+    const { clipboardManager } = editMode;
+    const clipboardProto = Object.getPrototypeOf(clipboardManager);
     const originalHandleDragOver = clipboardProto.handleDragOver;
     const originalHandleDrop = clipboardProto.handleDrop;
+    const folderNotePlugin = this;
     clipboardProto.handleDragOver = function(evt, ...args) {
       const { dragManager } = this.app;
       const draggable = dragManager == null ? void 0 : dragManager.draggable;
       if ((draggable == null ? void 0 : draggable.file) instanceof import_obsidian52.TFolder) {
-        const folderNote = getFolderNote(plugin, draggable.file.path);
+        const folderNote = getFolderNote(folderNotePlugin, draggable.file.path);
         if (folderNote) {
           dragManager.setAction(window.i18next.t("interface.drag-and-drop.insert-link-here"));
           return;
@@ -8916,7 +8387,7 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       const { dragManager } = this.app;
       const draggable = dragManager == null ? void 0 : dragManager.draggable;
       if ((draggable == null ? void 0 : draggable.file) instanceof import_obsidian52.TFolder) {
-        const folderNote = getFolderNote(plugin, draggable.file.path);
+        const folderNote = getFolderNote(folderNotePlugin, draggable.file.path);
         if (folderNote) {
           draggable.file = folderNote;
           draggable.type = "file";
@@ -8928,13 +8399,50 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       this.fvIndexDB.init(false);
     }
   }
+  revealFolderNoteInExplorer(folder, folderNotePath) {
+    var _a;
+    if (!this.settings.hideFolderNote)
+      return;
+    const fileExplorerView = (_a = getFileExplorer(this)) == null ? void 0 : _a.view;
+    if (!(fileExplorerView == null ? void 0 : fileExplorerView.autoRevealFile))
+      return;
+    const { defaultView } = fileExplorerView.containerEl.ownerDocument;
+    if (!defaultView)
+      return;
+    const folderNoteIsStillActive = () => {
+      var _a2;
+      return ((_a2 = this.app.workspace.getActiveFile()) == null ? void 0 : _a2.path) === folderNotePath;
+    };
+    defaultView.requestAnimationFrame(() => {
+      var _a2, _b, _c;
+      if (!folderNoteIsStillActive())
+        return;
+      const ancestors = [];
+      let { parent } = folder;
+      while (parent && !parent.isRoot()) {
+        ancestors.unshift(parent);
+        ({ parent } = parent);
+      }
+      for (const ancestor of ancestors) {
+        (_c = (_b = (_a2 = fileExplorerView.fileItems) == null ? void 0 : _a2[ancestor.path]) == null ? void 0 : _b.setCollapsed) == null ? void 0 : _c.call(_b, false);
+      }
+      defaultView.requestAnimationFrame(() => {
+        var _a3, _b2;
+        if (!folderNoteIsStillActive())
+          return;
+        const folderItem = (_a3 = fileExplorerView.fileItems) == null ? void 0 : _a3[folder.path];
+        if (!folderItem)
+          return;
+        (_b2 = fileExplorerView.tree.infinityScroll) == null ? void 0 : _b2.scrollIntoView(folderItem, this.settings.fileExplorerRevealMargin);
+      });
+    });
+  }
   handleVaultChange() {
+    if (!this.app.workspace.layoutReady)
+      return;
     if (!this.settings.fvGlobalSettings.autoUpdateLinks)
       return;
-    const DEBOUNCE_DELAY = 2e3;
-    (0, import_obsidian52.debounce)(() => {
-      updateAllOverviews(this);
-    }, DEBOUNCE_DELAY, true)();
+    this.updateAllOverviewsDebounced();
   }
   handleFileExplorerClick(evt) {
     const target = evt.target;
@@ -8964,7 +8472,7 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       evt.preventDefault();
       evt.stopImmediatePropagation();
     }
-    openFolderNote(this, folderNote, evt);
+    void openFolderNote(this, folderNote, evt);
   }
   isMobileClickDisabled() {
     return import_obsidian52.Platform.isMobile && this.settings.disableOpenFolderNoteOnClick;
@@ -8972,7 +8480,10 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
   getFolderTitleInfo(target) {
     const folderTitleEl = target.closest(".nav-folder-title");
     const onlyClickedOnFolderTitle = !!target.closest(".nav-folder-title-content");
-    return { folderTitleEl, onlyClickedOnFolderTitle };
+    return {
+      folderTitleEl: (folderTitleEl == null ? void 0 : folderTitleEl.instanceOf(HTMLElement)) ? folderTitleEl : null,
+      onlyClickedOnFolderTitle
+    };
   }
   shouldIgnoreClickByWhitespaceOrCollapse(target, onlyClickedOnFolderTitle) {
     if (!this.settings.stopWhitespaceCollapsing && !onlyClickedOnFolderTitle)
@@ -9000,9 +8511,9 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     return this.settings.altKey && evt.altKey || usedCtrl && this.settings.ctrlKey;
   }
   createNoteAndMark(folderPath) {
-    createFolderNote(this, folderPath, true, void 0, true);
-    addCSSClassToFileExplorerEl(folderPath, "has-folder-note", false, this);
-    removeCSSClassFromFileExplorerEL(folderPath, "has-not-folder-note", false, this);
+    void createFolderNote(this, folderPath, true, void 0, true);
+    void addCSSClassToFileExplorerEl(folderPath, "has-folder-note", false, this);
+    void removeCSSClassFromFileExplorerEL(folderPath, "has-not-folder-note", false, this);
   }
   shouldOpenNote(usedCtrl, evt) {
     if (this.settings.openWithCtrl && !usedCtrl)
@@ -9015,14 +8526,21 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     const observer = new MutationObserver(() => {
       var _a;
       const editButton = (_a = el.parentElement) == null ? void 0 : _a.childNodes.item(1);
-      if (editButton) {
-        editButton.addEventListener("click", (e) => {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          e.stopPropagation();
-          new FolderOverviewSettings(this.app, this, (0, import_obsidian52.parseYaml)(source), ctx, el, this.settings.defaultOverview).open();
-        }, { capture: true });
-      }
+      if (!editButton)
+        return;
+      const hasListener = this.overviewEditHandlers.has(editButton);
+      this.overviewEditHandlers.set(editButton, () => {
+        new FolderOverviewSettings(this.app, this, (0, import_obsidian52.parseYaml)(source), ctx, el, this.settings.defaultOverview).open();
+      });
+      if (hasListener)
+        return;
+      editButton.addEventListener("click", (e) => {
+        var _a2;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        e.stopPropagation();
+        (_a2 = this.overviewEditHandlers.get(editButton)) == null ? void 0 : _a2();
+      }, { capture: true });
     });
     observer.observe(el, {
       childList: true,
@@ -9032,11 +8550,11 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       if (this.app.workspace.layoutReady) {
         const { defaultOverview } = this.settings;
         const folderOverview = new FolderOverview(this, ctx, source, el, defaultOverview);
-        folderOverview.create(this, el, ctx);
+        void folderOverview.create(this, el, ctx);
       } else {
         this.app.workspace.onLayoutReady(() => {
           const folderOverview = new FolderOverview(this, ctx, source, el, this.settings.defaultOverview);
-          folderOverview.create(this, el, ctx);
+          void folderOverview.create(this, el, ctx);
         });
       }
     } catch (e) {
@@ -9056,7 +8574,7 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     }
     if (!leaf)
       return;
-    workspace.revealLeaf(leaf);
+    void workspace.revealLeaf(leaf);
   }
   isEmptyFolderNoteFolder(folder) {
     let attachmentFolderPath = this.app.vault.getConfig("attachmentFolderPath");
@@ -9064,11 +8582,11 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     const attachmentsAreInRootFolder = attachmentFolderPath === "./" || attachmentFolderPath === "";
     const threshold = this.settings.storageLocation === "insideFolder" ? 1 : 0;
     if (folder.children.length === 0) {
-      addCSSClassToFileExplorerEl(folder.path, "fn-empty-folder", false, this);
+      void addCSSClassToFileExplorerEl(folder.path, "fn-empty-folder", false, this);
     }
     attachmentFolderPath = `${folder.path}/${cleanAttachmentFolderPath}`;
     if (folder.children.length === threshold) {
-      addCSSClassToFileExplorerEl(folder.path, "fn-empty-folder", false, this);
+      void addCSSClassToFileExplorerEl(folder.path, "fn-empty-folder", false, this);
       return true;
     } else if (folder.children.length > threshold) {
       if (attachmentsAreInRootFolder) {
@@ -9076,9 +8594,9 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
       } else if (this.app.vault.getAbstractFileByPath(attachmentFolderPath) instanceof import_obsidian52.TFolder) {
         const attachmentFolder = this.app.vault.getAbstractFileByPath(attachmentFolderPath);
         if (attachmentFolder instanceof import_obsidian52.TFolder && folder.children.length <= threshold + 1) {
-          addCSSClassToFileExplorerEl(folder.path, "fn-empty-folder", false, this);
-          addCSSClassToFileExplorerEl(folder.path, "fn-has-attachment-folder", false, this);
-          addCSSClassToFileExplorerEl(folder.path, "fn-has-attachment-folder", true, this);
+          void addCSSClassToFileExplorerEl(folder.path, "fn-empty-folder", false, this);
+          void addCSSClassToFileExplorerEl(folder.path, "fn-has-attachment-folder", false, this);
+          void addCSSClassToFileExplorerEl(folder.path, "fn-has-attachment-folder", true, this);
         }
         return folder.children.length <= threshold + 1;
       }
@@ -9094,7 +8612,7 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     let fileExplorerItem = getFileExplorerElement(folder.path, this);
     if (!fileExplorerItem) {
       if (waitForCreate && count < MAX_RETRY_COUNT) {
-        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+        await new Promise((resolve) => window.setTimeout(resolve, RETRY_DELAY_MS));
         void this.changeFolderNameInExplorer(folder, newName, waitForCreate, count + 1);
         return;
       }
@@ -9123,7 +8641,7 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
     if (!this.settings.frontMatterTitle.path && !remove) {
       return;
     }
-    const viewHeaderItems = document.querySelectorAll("span.view-header-breadcrumb");
+    const viewHeaderItems = activeDocument.querySelectorAll("span.view-header-breadcrumb");
     const files = this.app.vault.getAllLoadedFiles().filter((file) => file instanceof import_obsidian52.TFolder);
     viewHeaderItems.forEach((item) => {
       if (!item.hasAttribute("data-path")) {
@@ -9146,10 +8664,7 @@ var FolderNotesPlugin = class extends import_obsidian52.Plugin {
   }
   onunload() {
     unregisterFileExplorerObserver();
-    document.body.classList.remove("folder-notes-plugin");
-    document.body.classList.remove("folder-note-underline");
-    document.body.classList.remove("hide-folder-note");
-    document.body.classList.remove("fn-whitespace-stop-collapsing");
+    this.removeSettingCssClasses(this.app.workspace.containerEl.ownerDocument);
     removeActiveFolder(this);
     if (this.fmtpHandler) {
       this.fmtpHandler.deleteEvent();

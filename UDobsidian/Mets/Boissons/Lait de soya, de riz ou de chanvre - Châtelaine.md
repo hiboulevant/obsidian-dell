@@ -5,8 +5,6 @@ tags:
   - soya
   - chanvre
   - ritz
-feature: Jointes/eec09d79fea276b16c74936b2ded700f69879b0a28d2c65d662ae5d5391869c84c60fbbe5db6e2eefdc35f059c695710897a566c93776d0b4e5bd59807bc3e98.jpeg
-thumbnail: thumbnails/resized/f1e8e4827e989e6012172724b8cfb975_86cf658e.webp
 ---
 # Lait de soya, de riz ou de chanvre - Châtelaine
 

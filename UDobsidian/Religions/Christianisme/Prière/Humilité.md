@@ -1,7 +1,3 @@
----
-feature: Jointes/c76b940e846c5f8fd7c72f486f1aaa46bb82d47210507a1003411a84beebf609cbf86209feba9582c5afba368d5174726958f8223a35b429d469968b72c931aa.png
-thumbnail: thumbnails/resized/075d7b19e1776811b7f202d2df54d662_86cf658e.webp
----
 # Humilité
 
 #humilite Priere/humilite

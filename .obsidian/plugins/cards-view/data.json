@@ -1,6 +1,7 @@
 {
   "baseQuery": "",
   "minCardWidth": 200,
+  "maxColumns": 0,
   "launchOnStart": false,
   "showDeleteButton": true,
   "displayTitle": "Both",

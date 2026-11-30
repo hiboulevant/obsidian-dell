@@ -2,6 +2,7 @@
 sticker:
   - emoji//27b0
   - emoji//1f9a0
+tags: linux
 ---
 # OS Linux
 #Linux #mint 

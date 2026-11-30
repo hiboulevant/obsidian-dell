@@ -3,8 +3,6 @@ tags:
   - autogène
   - détente
   - relaxation
-feature: Jointes/fe817a0de2d1babc30404b734bd09440ca55b84aa04fdb6de7cfffcf4b4b8134995c202f2e5ee25ae634667c1c4184260adcec70fec7d42c0cfc40ea80b5bd58.png
-thumbnail: thumbnails/resized/09805a28cfb7cd76c978c585fb0d31ef_86cf658e.webp
 ---
 # Autogène de Shultz
 

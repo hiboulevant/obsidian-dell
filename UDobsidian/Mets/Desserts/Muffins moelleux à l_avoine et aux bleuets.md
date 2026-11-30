@@ -1,7 +1,3 @@
----
-feature: Jointes/3e0f06282171082d57c824dd1582484110fefff8d8450732513003e6fdd17b170c616cf9c3b9e9d2153812f201e76703d4458e688179ec0e6930df351c71bed7.jpg
-thumbnail: thumbnails/resized/ce51f7602cd7bfe9498dad5344f1786f_86cf658e.webp
----
 # Muffins moelleux à l_avoine et aux bleuets
 
 ##  Impossible de ne pas craquer pour ces muffins remplis de bleuets frais.

@@ -4,10 +4,12 @@
     "explainSearch": false,
     "extraContext": false,
     "matchingCase": false,
-    "query": "✍️",
-    "sortOrder": "alphabeticalReverse"
+    "query": "",
+    "sortOrder": "alphabetical"
   },
   "showFilePath": false,
   "showInstructions": true,
-  "defaultViewType": "modal"
+  "defaultViewType": "modal",
+  "cmdkTriggerKey": "Shift",
+  "cmdkDoubleTapInterval": 300
 }

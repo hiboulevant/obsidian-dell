@@ -6,7 +6,7 @@
   "showUnsupportedFiles": true,
   "spellcheck": true,
   "attachmentFolderPath": "Jointes",
-  "showInlineTitle": false,
+  "showInlineTitle": true,
   "vimMode": false,
   "defaultViewMode": "preview",
   "livePreview": false,
@@ -46,5 +46,6 @@
     "editor:toggle-italics",
     "editor:toggle-highlight",
     "editor:redo"
-  ]
+  ],
+  "readableLineLength": false
 }

@@ -3,8 +3,6 @@ tags:
   - "#Informatique"
   - "#caractères"
   - Ordinateur/clavier
-feature: Jointes/6b43f0305cbb92bc68f557bda17d8bec60f4d6688049958ce051f9c6335bc9afb6c03a23766e1f1462dc38633a39f024f7e22a31271f8faf6a5ec218ac55a89f.png
-thumbnail: thumbnails/resized/48300ae77ddcac5514e0068e385f566d_86cf658e.webp
 ---
 # Clavier Canada français
 Clavier Canada français

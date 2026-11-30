@@ -7,16 +7,16 @@
     "Change les titres",
     "custom-note-background",
     "CustomIcon-Manual",
-    "inlineAdmonitionsPluginReadOnly",
     "MCL Multi Column",
     "Pretty Highlights",
     "S - Checkboxes",
-    "Setting"
+    "Setting",
+    "custom-admonitions.d40901"
   ],
   "nativeMenus": true,
   "cssTheme": "Everforest Enchanted",
   "theme": "moonstone",
   "interfaceFontFamily": "Calibri",
-  "baseFontSize": 15,
+  "baseFontSize": 14,
   "showRibbon": true
 }

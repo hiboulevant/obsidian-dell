@@ -1,7 +1,3 @@
----
-feature: Jointes/309886434298aa4073ec4c78d160b18f06e687a07364f3d07fbaa02d0ce5e90910e01d078ea14f193938051b568882aefd27fcf550d430408a10aa7ba1c5f01e.png
-thumbnail: thumbnails/resized/337abb072c6a5c3af9bf35a2a7f010ab_86cf658e.webp
----
 [Accueil](http://naya.com/) ‣ [Blogue](http://naya.com/blogue/) ‣ [Buvons santé](http://naya.com/categorie/buvons-sante/) ‣ Margarita Naya Zest pêche-nectarine
 
 # Margarita Naya Zest pêche-nectarine _ Naya 1

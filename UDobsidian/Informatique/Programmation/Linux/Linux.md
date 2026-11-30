@@ -2,7 +2,7 @@
 Linux
 
 
-#Linux #mint 
+ #linux #mint
 
 ### Linux
 

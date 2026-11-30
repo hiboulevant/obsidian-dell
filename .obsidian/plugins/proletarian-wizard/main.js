@@ -8871,7 +8871,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState7(initialState) {
+        function useState8(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -8883,7 +8883,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect6(create, deps) {
+        function useEffect7(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -9665,7 +9665,7 @@ var require_react_development = __commonJS({
         exports.useContext = useContext2;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect6;
+        exports.useEffect = useEffect7;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle;
         exports.useInsertionEffect = useInsertionEffect;
@@ -9673,7 +9673,7 @@ var require_react_development = __commonJS({
         exports.useMemo = useMemo5;
         exports.useReducer = useReducer;
         exports.useRef = useRef2;
-        exports.useState = useState7;
+        exports.useState = useState8;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -42599,6 +42599,9 @@ var PwEvent = class {
   }
   listen(handler) {
     this.handlers.push(handler);
+    return () => {
+      this.handlers = this.handlers.filter((registeredHandler) => registeredHandler !== handler);
+    };
   }
   fireAsync(evtDetails) {
     return __async(this, null, function* () {
@@ -43067,6 +43070,13 @@ var ProletarianWizardSettingsTab = class extends import_obsidian2.PluginSettingT
           this.plugin.settings.defaultDailyWipLimit = value;
       }))
     );
+    new import_obsidian2.Setting(containerEl).setName("Selected tasks in separate columns").setDesc("Show selected tasks in a separate column in the planning view").addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.selectedTasksInSeparateColumns).onChange((value) => __async(this, null, function* () {
+        this.plugin.settings.selectedTasksInSeparateColumns = value;
+        yield this.plugin.saveSettings();
+        this.plugin.refreshPlanningViews();
+      }))
+    );
     new import_obsidian2.Setting(containerEl).setName("Ignore").setHeading();
     const ignoredFoldersSection = containerEl.createEl("div");
     ignoredFoldersSection.addClass("pw-ignored-folders-section");
@@ -43210,7 +43220,8 @@ var DEFAULT_SETTINGS = {
   trackStartTime: true,
   defaultStartHour: "08:00",
   defaultEndHour: "17:00",
-  displayTodayProgressBar: true
+  displayTodayProgressBar: true,
+  selectedTasksInSeparateColumns: true
 };
 
 // src/Commands/CompleteLineCommand.ts
@@ -46650,15 +46661,24 @@ function TodoListComponent({ todos, deps, playSound, dontCrossCompleted, display
 // src/ui/PlanningTodoColumn.tsx
 var CLASSNAME_NORMAL = "";
 var CLASSNAME_HOVER = "pw-planning-column-content--hover";
-function PlanningTodoColumn({ icon, title, planningSettings, onTodoDropped, todos, deps, substyle, playSound, hideIfEmpty, onTitleClick }) {
+function PlanningTodoColumn({ icon, title, planningSettings, selectedTasksInSeparateColumns, onTodoDropped, todos, deps, substyle, playSound, hideIfEmpty, onTitleClick, isSelectedTasksColumn, titleAction }) {
   const { settings } = deps;
-  const selectedTodos = todos.filter((todo) => todo.attributes && !!todo.attributes[settings.selectedAttribute]);
-  const delegatedTodos = todos.filter((todo) => todo.status === 3 /* Delegated */ && (!todo.attributes || !todo.attributes[settings.selectedAttribute]));
-  const regularTodos = todos.filter((todo) => (!todo.attributes || !todo.attributes[settings.selectedAttribute]) && todo.status !== 3 /* Delegated */);
-  const hasSelectedTodos = selectedTodos.length > 0;
+  const selectedTodos = isSelectedTasksColumn || !selectedTasksInSeparateColumns ? todos.filter((todo) => todo.attributes && !!todo.attributes[settings.selectedAttribute]) : [];
+  const delegatedTodos = isSelectedTasksColumn ? [] : todos.filter((todo) => todo.status === 3 /* Delegated */ && (!todo.attributes || !todo.attributes[settings.selectedAttribute]));
+  const regularTodos = isSelectedTasksColumn ? todos : todos.filter((todo) => {
+    var _a;
+    const isSelected = !!((_a = todo.attributes) == null ? void 0 : _a[settings.selectedAttribute]);
+    const isDone = todo.status === 4 /* Complete */ || todo.status === 5 /* Canceled */;
+    if (selectedTasksInSeparateColumns && isSelected && isDone) {
+      return true;
+    }
+    return !isSelected && todo.status !== 3 /* Delegated */;
+  });
+  const hasSelectedTodos = !isSelectedTasksColumn && selectedTodos.length > 0;
   const hasRegularTodos = regularTodos.length > 0;
   const hasDelegatedTodos = delegatedTodos.length > 0;
   const [hoverClassName, setHoverClassName] = React12.useState(CLASSNAME_NORMAL);
+  const [isTitleActionRunning, setIsTitleActionRunning] = React12.useState(false);
   function onDragOver(ev) {
     ev.preventDefault();
   }
@@ -46678,6 +46698,23 @@ function PlanningTodoColumn({ icon, title, planningSettings, onTodoDropped, todo
       }
     }
   }
+  function onTitleActionClick(ev) {
+    return __async(this, null, function* () {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!titleAction || isTitleActionRunning) {
+        return;
+      }
+      setIsTitleActionRunning(true);
+      try {
+        yield titleAction.onClick();
+      } catch (error) {
+        deps.logger.error(`Error while running '${titleAction.label}': ${error}`);
+      } finally {
+        setIsTitleActionRunning(false);
+      }
+    });
+  }
   if (hideIfEmpty && todos.length === 0) {
     return /* @__PURE__ */ React12.createElement(React12.Fragment, null);
   }
@@ -46688,7 +46725,19 @@ function PlanningTodoColumn({ icon, title, planningSettings, onTodoDropped, todo
       onClick: onTitleClick
     },
     /* @__PURE__ */ React12.createElement("span", { className: "pw-planning-column-title-icon" }, icon),
-    /* @__PURE__ */ React12.createElement("span", null, title)
+    /* @__PURE__ */ React12.createElement("span", null, title),
+    titleAction && /* @__PURE__ */ React12.createElement(
+      "button",
+      {
+        type: "button",
+        className: "pw-planning-column-title-action",
+        "aria-label": titleAction.label,
+        title: titleAction.label,
+        disabled: isTitleActionRunning,
+        onClick: onTitleActionClick
+      },
+      titleAction.icon
+    )
   ), /* @__PURE__ */ React12.createElement(
     "div",
     {
@@ -46818,7 +46867,7 @@ var React13 = __toESM(require_react());
 function SoundPlayer({ playSound, deps }) {
   const id = React13.useMemo(() => `audio-${Math.round(Math.random() * 1e9)}`, []);
   React13.useEffect(() => {
-    playSound.listen((sound) => __async(null, null, function* () {
+    const stopListening = playSound.listen((sound) => __async(null, null, function* () {
       deps.logger.debug(`Playing ${sound}`);
       if (sound === "checked") {
         const checkedAudio = document.getElementById(id);
@@ -46827,17 +46876,24 @@ function SoundPlayer({ playSound, deps }) {
         deps.logger.error(`Unknown sound: ${sound}`);
       }
     }));
-  }, [playSound]);
+    return stopListening;
+  }, [playSound, deps, id]);
   return /* @__PURE__ */ React13.createElement(React13.Fragment, null, /* @__PURE__ */ React13.createElement("audio", { id }));
 }
 
 // src/ui/DateTimeProgressComponent.tsx
 var React14 = __toESM(require_react());
 function DateTimeProgressComponent({
-  currentDateTime,
   startTime,
   endTime
 }) {
+  const [currentDateTime, setCurrentDateTime] = React14.useState(DateTime.now());
+  React14.useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentDateTime(DateTime.now());
+    }, 1e3);
+    return () => clearInterval(interval);
+  }, []);
   const dateStr = currentDateTime.toFormat("EEEE, MMMM d, yyyy");
   const timeStr = currentDateTime.toFormat("h:mm:ss a");
   const calculateProgress = () => {
@@ -47106,31 +47162,30 @@ function PlanningComponent({ deps, settings, app }) {
   const [todos, setTodos] = React16.useState(deps.todoIndex.todos);
   const setPlanningSettings = PlanningSettingsStore.decorateSetterWithSaveSettings(setPlanningSettingsState);
   const { searchParameters, hideEmpty, wipLimit } = planningSettings;
+  const { selectedTasksInSeparateColumns } = settings;
   const fileOperations = new FileOperations(settings);
   const dailyNoteService = React16.useMemo(() => new DailyNoteService(app), [app]);
   const defaultStartHour = settings.defaultStartHour || "08:00";
   const defaultEndHour = settings.defaultEndHour || "17:00";
   const [startTime, setStartTime] = React16.useState(defaultStartHour);
   const [endTime, setEndTime] = React16.useState(defaultEndHour);
-  const [currentDateTime, setCurrentDateTime] = React16.useState(DateTime.now());
   const [currentDate, setCurrentDate] = React16.useState(DateTime.now().toISODate() || "");
   const resetViewForNewDay = React16.useCallback(() => {
     setStartTime(defaultStartHour);
     setEndTime(defaultEndHour);
     deps.todoIndex.onUpdateEvent.fireAsync(deps.todoIndex.todos).then(() => {
-      deps.logger.info(`Date changed to ${currentDateTime.toFormat("yyyy-MM-dd")}. Planning view reset.`);
+      deps.logger.info(`Date changed to ${DateTime.now().toFormat("yyyy-MM-dd")}. Planning view reset.`);
     });
-  }, [defaultStartHour, defaultEndHour, deps.todoIndex, deps.logger, currentDateTime]);
+  }, [defaultStartHour, defaultEndHour, deps.todoIndex, deps.logger]);
   React16.useEffect(() => {
     const interval = setInterval(() => {
       const now2 = DateTime.now();
-      setCurrentDateTime(now2);
       const today = now2.toISODate();
       if (today && today !== currentDate) {
         setCurrentDate(today);
         resetViewForNewDay();
       }
-    }, 1e3);
+    }, 6e4);
     return () => clearInterval(interval);
   }, [currentDate, resetViewForNewDay]);
   const playSound = React16.useMemo(() => new PwEvent(), []);
@@ -47139,11 +47194,12 @@ function PlanningComponent({ deps, settings, app }) {
     return todos.filter(filter.matches);
   }, [todos, searchParameters]);
   React16.useEffect(() => {
-    deps.todoIndex.onUpdateEvent.listen((todos2) => __async(null, null, function* () {
+    const stopListening = deps.todoIndex.onUpdateEvent.listen((todos2) => __async(null, null, function* () {
       setTodos(todos2);
     }));
+    return stopListening;
   }, [deps.todoIndex]);
-  function getTodosByDate(from, to, includeSelected = false) {
+  function getTodosByDate(from, to, includeSelected = false, includeSelectedInSeparateColumn = false) {
     const dateIsInRange = (date) => date && (from === null || date >= from) && (to === null || date < to);
     function todoInRange(todo) {
       const isDone = todo.status === 4 /* Complete */ || todo.status === 5 /* Canceled */;
@@ -47156,8 +47212,17 @@ function PlanningComponent({ deps, settings, app }) {
       const isInRangeOrSelected = dueDateIsInRange || isDone && completedDateIsInRange || includeSelected && selectedIsInRange;
       return isInRangeOrSelected;
     }
-    const todosInRange = filteredTodos.filter((todo) => todo.attributes && todoInRange(todo));
+    const todosInRange = filteredTodos.filter((todo) => {
+      if (!todo.attributes || !todoInRange(todo)) {
+        return false;
+      }
+      const isActiveSelectedTodo = !!todo.attributes[settings.selectedAttribute] && todo.status !== 4 /* Complete */ && todo.status !== 5 /* Canceled */;
+      return !selectedTasksInSeparateColumns || includeSelectedInSeparateColumn || !isActiveSelectedTodo;
+    });
     return todosInRange;
+  }
+  function getSelectedTodos() {
+    return filteredTodos.filter((todo) => todo.attributes && !!todo.attributes[settings.selectedAttribute] && todo.status !== 4 /* Complete */ && todo.status !== 5 /* Canceled */);
   }
   function getTodosWithNoDate() {
     return filteredTodos.filter((todo) => !findTodoDate(todo, settings.dueDateAttribute) && todo.attributes && !todo.attributes[settings.selectedAttribute] && todo.status !== 5 /* Canceled */ && todo.status !== 4 /* Complete */);
@@ -47176,6 +47241,18 @@ function PlanningComponent({ deps, settings, app }) {
       fileOperations.updateAttributeAsync(todo, settings.dueDateAttribute, date.toISODate()).then();
     };
   }
+  function moveTodosToDate(todos2, date) {
+    return () => __async(null, null, function* () {
+      for (const todo of todos2) {
+        try {
+          deps.logger.debug(`Moving ${getTodoId(todo)} to ${date}`);
+          yield fileOperations.updateAttributeAsync(todo, settings.dueDateAttribute, date.toISODate());
+        } catch (error) {
+          deps.logger.error(`Couldn't move ${getTodoId(todo)} to ${date}: ${error}`);
+        }
+      }
+    });
+  }
   function removeDate() {
     return (todoId) => {
       const todo = findTodo(todoId);
@@ -47186,7 +47263,7 @@ function PlanningComponent({ deps, settings, app }) {
     };
   }
   function moveToDateAndStatus(date, status) {
-    return (todoId) => {
+    return (todoId) => __async(null, null, function* () {
       const todo = findTodo(todoId);
       deps.logger.debug(`Moving ${todoId} to ${date}`);
       if (!todo) {
@@ -47194,23 +47271,39 @@ function PlanningComponent({ deps, settings, app }) {
         return;
       }
       todo.status = status;
-      fileOperations.updateAttributeAsync(todo, settings.dueDateAttribute, date.toISODate()).then(() => fileOperations.updateTodoStatus(todo, settings.completedDateAttribute)).then(() => {
+      try {
+        yield fileOperations.updateAttributeAsync(todo, settings.dueDateAttribute, date.toISODate());
+        yield fileOperations.updateTodoStatus(todo, settings.completedDateAttribute);
         if (settings.trackStartTime && !todo.attributes[settings.startedAttribute] && status === 2 /* InProgress */) {
-          return fileOperations.updateAttributeAsync(todo, settings.startedAttribute, DateTime.now().toISODate());
+          yield fileOperations.updateAttributeAsync(todo, settings.startedAttribute, DateTime.now().toISODate());
         }
-      });
-    };
+        if (selectedTasksInSeparateColumns) {
+          yield fileOperations.updateAttributeAsync(todo, settings.selectedAttribute, false);
+        }
+      } catch (error) {
+        deps.logger.error(`Couldn't move ${todoId} to ${date} with status ${status}: ${error}`);
+      }
+    });
   }
-  function getTodosByDateAndStatus(from, to, status) {
-    const todos2 = getTodosByDate(from, to, true);
+  function moveToSelected(todoId) {
+    const todo = findTodo(todoId);
+    if (!todo) {
+      deps.logger.warn(`Todo ${todoId} not found, couldn't select`);
+      return;
+    }
+    fileOperations.updateAttributeAsync(todo, settings.selectedAttribute, true).catch((error) => deps.logger.error(`Couldn't select ${todoId}: ${error}`));
+  }
+  function getTodosByDateAndStatus(from, to, status, includeSelectedInSeparateColumn = false) {
+    const todos2 = getTodosByDate(from, to, true, includeSelectedInSeparateColumn);
     return todos2.filter((todo) => status.contains(todo.status));
   }
-  function todoColumn(icon, title, todos2, hideIfEmpty = hideEmpty, onTodoDropped = null, substyle, onTitleClick) {
+  function todoColumn(icon, title, todos2, hideIfEmpty = hideEmpty, onTodoDropped = null, substyle, onTitleClick, titleAction, isSelectedTasksColumn = false) {
     return /* @__PURE__ */ React16.createElement(
       PlanningTodoColumn,
       {
         hideIfEmpty,
         planningSettings,
+        selectedTasksInSeparateColumns,
         icon,
         title,
         key: title,
@@ -47223,7 +47316,9 @@ function PlanningComponent({ deps, settings, app }) {
           logger: deps.logger
         },
         substyle,
-        onTitleClick
+        onTitleClick,
+        isSelectedTasksColumn,
+        titleAction
       }
     );
   }
@@ -47251,7 +47346,12 @@ function PlanningComponent({ deps, settings, app }) {
     }
     const today = DateTime.now().startOf("day");
     const tomorrow = today.plus({ day: 1 });
-    const todos2 = getTodosByDateAndStatus(today, tomorrow, [0 /* AttentionRequired */, 3 /* Delegated */, 2 /* InProgress */, 1 /* Todo */]);
+    const todos2 = getTodosByDateAndStatus(
+      today,
+      tomorrow,
+      [0 /* AttentionRequired */, 3 /* Delegated */, 2 /* InProgress */, 1 /* Todo */],
+      true
+    );
     if (todos2.length > wipLimit.dailyLimit) {
       return "pw-planning-column-content--wip-exceeded";
     }
@@ -47277,6 +47377,19 @@ function PlanningComponent({ deps, settings, app }) {
       "today",
       handleSingleDateClick(today)
     );
+    if (selectedTasksInSeparateColumns) {
+      yield todoColumn(
+        "\u{1F4CC}",
+        "Selected",
+        getSelectedTodos(),
+        false,
+        moveToSelected,
+        "today",
+        void 0,
+        void 0,
+        true
+      );
+    }
     yield todoColumn(
       "\u2705",
       "Done",
@@ -47305,13 +47418,22 @@ function PlanningComponent({ deps, settings, app }) {
       removeDate()
     );
     const today = DateTime.now().startOf("day");
+    const pastTodos = getTodosByDate(null, today).filter(
+      (todo) => todo.status !== 5 /* Canceled */ && todo.status !== 4 /* Complete */
+    );
     yield todoColumn(
       "\u{1F578}\uFE0F",
       "Past",
-      getTodosByDate(null, today).filter(
-        (todo) => todo.status !== 5 /* Canceled */ && todo.status !== 4 /* Complete */
-      ),
-      true
+      pastTodos,
+      true,
+      null,
+      void 0,
+      void 0,
+      {
+        label: "Move to today",
+        icon: "\u2191",
+        onClick: moveTodosToDate(pastTodos, today)
+      }
     );
     let bracketStart = today;
     let bracketEnd = today.plus({ day: 1 });
@@ -47393,11 +47515,10 @@ function PlanningComponent({ deps, settings, app }) {
   return /* @__PURE__ */ React16.createElement(React16.Fragment, null, settings.displayTodayProgressBar !== false && /* @__PURE__ */ React16.createElement(
     DateTimeProgressComponent,
     {
-      currentDateTime,
       startTime,
       endTime
     }
-  ), /* @__PURE__ */ React16.createElement("div", { className: `pw-planning-today ${getTodayWipStyle()}` }, /* @__PURE__ */ React16.createElement(
+  ), /* @__PURE__ */ React16.createElement("div", { className: `pw-planning-today ${getTodayWipStyle()}${selectedTasksInSeparateColumns ? " pw-planning-today--with-selected" : ""}` }, /* @__PURE__ */ React16.createElement(
     "h1",
     {
       className: "pw-planning-today-title--clickable",
@@ -47426,6 +47547,7 @@ function PlanningComponent({ deps, settings, app }) {
 function MountPlanningComponent(onElement, props) {
   const client = (0, import_client.createRoot)(onElement);
   client.render(/* @__PURE__ */ React16.createElement(PlanningComponent, __spreadValues({}, props)));
+  return client;
 }
 
 // src/Views/PlanningView.ts
@@ -47434,6 +47556,7 @@ var _PlanningView = class _PlanningView extends import_obsidian7.ItemView {
     super(leaf);
     this.deps = deps;
     this.settings = settings;
+    this.reactRoot = null;
     this.contentView = this.containerEl.getElementsByClassName("view-content")[0];
   }
   getIcon() {
@@ -47446,11 +47569,20 @@ var _PlanningView = class _PlanningView extends import_obsidian7.ItemView {
     return "Todo planning";
   }
   render() {
+    var _a;
     this.deps.logger.info(`Rendering planning view`);
-    MountPlanningComponent(this.contentView, {
+    (_a = this.reactRoot) == null ? void 0 : _a.unmount();
+    this.reactRoot = MountPlanningComponent(this.contentView, {
       deps: this.deps,
       settings: this.settings,
       app: this.app
+    });
+  }
+  onClose() {
+    return __async(this, null, function* () {
+      var _a;
+      (_a = this.reactRoot) == null ? void 0 : _a.unmount();
+      this.reactRoot = null;
     });
   }
 };
@@ -47501,9 +47633,10 @@ function TodoSidePanelComponent({ deps }) {
   const settings = deps.settings;
   const [todos, setTodos] = React17.useState(deps.todoIndex.todos);
   React17.useEffect(() => {
-    deps.todoIndex.onUpdateEvent.listen((todos2) => __async(null, null, function* () {
+    const stopListening = deps.todoIndex.onUpdateEvent.listen((todos2) => __async(null, null, function* () {
       setTodos(todos2.filter((todo) => todo.status !== 4 /* Complete */ && todo.status !== 5 /* Canceled */));
     }));
+    return stopListening;
   }, [deps.todoIndex]);
   function getSelectedTodos(todos2) {
     return todos2.filter((todo) => todo.status !== 4 /* Complete */ && todo.status !== 5 /* Canceled */ && !!todo.attributes[settings.selectedAttribute]);
@@ -47535,6 +47668,7 @@ function TodoSidePanelComponent({ deps }) {
 function MountSidePanelComponent(onElement, props) {
   const root = (0, import_client2.createRoot)(onElement);
   root.render(/* @__PURE__ */ React17.createElement(TodoSidePanelComponent, __spreadValues({}, props)));
+  return root;
 }
 
 // src/Views/TodoListView.ts
@@ -47544,6 +47678,7 @@ var _TodoListView = class _TodoListView extends import_obsidian8.ItemView {
     this.deps = deps;
     this.todoIndex = todoIndex;
     this.settings = settings;
+    this.reactRoot = null;
   }
   getViewType() {
     return _TodoListView.viewType;
@@ -47555,10 +47690,15 @@ var _TodoListView = class _TodoListView extends import_obsidian8.ItemView {
     return "check-small";
   }
   onClose() {
+    var _a;
+    (_a = this.reactRoot) == null ? void 0 : _a.unmount();
+    this.reactRoot = null;
     return Promise.resolve();
   }
   render() {
-    MountSidePanelComponent(this.containerEl, {
+    var _a;
+    (_a = this.reactRoot) == null ? void 0 : _a.unmount();
+    this.reactRoot = MountSidePanelComponent(this.containerEl, {
       deps: {
         app: this.app,
         logger: this.deps.logger,
@@ -48059,9 +48199,10 @@ function TodoReportComponent({ deps }) {
   const [numberOfWeeks, setNumberOfWeeks] = React18.useState(4);
   const [numberOfMonths, setNumberOfMonths] = React18.useState(5);
   React18.useEffect(() => {
-    deps.todoIndex.onUpdateEvent.listen((todos2) => __async(null, null, function* () {
+    const stopListening = deps.todoIndex.onUpdateEvent.listen((todos2) => __async(null, null, function* () {
       return setTodos(todos2);
     }));
+    return stopListening;
   }, [deps.todoIndex]);
   const containers = React18.useMemo(() => assembleTodosByDate(todos, numberOfWeeks, numberOfMonths, deps.settings), [
     todos,
@@ -48107,6 +48248,7 @@ function TodoReportComponent({ deps }) {
 function MountTodoReportComponent(onElement, props) {
   const client = (0, import_client3.createRoot)(onElement);
   client.render(/* @__PURE__ */ React18.createElement(TodoReportComponent, __spreadValues({}, props)));
+  return client;
 }
 
 // src/Views/TodoReportView.ts
@@ -48115,6 +48257,7 @@ var _TodoReportView = class _TodoReportView extends import_obsidian11.ItemView {
     super(leaf);
     this.deps = deps;
     this.settings = settings;
+    this.reactRoot = null;
   }
   getViewType() {
     return _TodoReportView.viewType;
@@ -48126,10 +48269,15 @@ var _TodoReportView = class _TodoReportView extends import_obsidian11.ItemView {
     return "check-small";
   }
   onClose() {
+    var _a;
+    (_a = this.reactRoot) == null ? void 0 : _a.unmount();
+    this.reactRoot = null;
     return Promise.resolve();
   }
   render() {
-    MountTodoReportComponent(this.containerEl, {
+    var _a;
+    (_a = this.reactRoot) == null ? void 0 : _a.unmount();
+    this.reactRoot = MountTodoReportComponent(this.containerEl, {
       deps: {
         logger: this.deps.logger,
         todoIndex: this.deps.todoIndex,
@@ -48295,6 +48443,13 @@ var ProletarianWizard = class extends import_obsidian12.Plugin {
       );
       view.render();
       return view;
+    });
+  }
+  refreshPlanningViews() {
+    this.app.workspace.getLeavesOfType(PlanningView.viewType).forEach((leaf) => {
+      if (leaf.view instanceof PlanningView) {
+        leaf.view.render();
+      }
     });
   }
   registerEvents() {

@@ -12,7 +12,7 @@
   "showQuickSwitcherIcons": true,
   "showMoveFileIcons": true,
   "showItemName": "desktop",
-  "biggerSearchResults": "mobile",
+  "useSearchKeywords": "on",
   "maxSearchResults": 50,
   "colorPicker1": "list",
   "colorPicker2": "rgb",
@@ -29,6 +29,9 @@
   "appIcons": {},
   "tabIcons": {},
   "fileIcons": {
+    "UDobsidian/Bottins/Accompagnateur/Anna Victoria Gonzalez.md": {
+      "color": "yellow"
+    },
     "UDobsidian/Sciences sociales/Psychologie/Chartes des tâches selon l'Âge.md": {
       "color": "green"
     }
@@ -56,5 +59,6 @@
     }
   ],
   "folderRules": [],
+  "biggerSearchResults": "mobile",
   "rememberDeletedItems": false
 }

@@ -33,6 +33,21 @@ https://www.instagram.com/reel/DSTvk8UCAjJ/?igsh=aW95Z21kNTQ5M3Rv
 
 [Ventre plat](https://www.facebook.com/reel/1253426029975747)
 
+------- 
+Sur tapis - va et vient
+
+[https://www.facebook.com/reel/1506100331308236](https://www.facebook.com/reel/1506100331308236)
+
+[https://www.facebook.com/reel/1506100331308236](https://www.facebook.com/reel/1506100331308236)
+
+Sur le mur:
+
+[https://www.facebook.com/reel/1506100331308236](https://www.facebook.com/reel/1506100331308236)
+
+Au sol:
+
+[(Les abdoments) Facebook](https://www.facebook.com/reel/1131448456441067)
+
 
 
 

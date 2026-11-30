@@ -1,0 +1,29 @@
+{
+  "pythonCommand": "python3",
+  "outputFolder": "SourceDown",
+  "addons": {
+    "audio-transcription": true,
+    "docx": true,
+    "outlook": false,
+    "pdf": true,
+    "pptx": false,
+    "xls": false,
+    "xlsx": false,
+    "youtube-transcription": false
+  },
+  "installedAddons": [
+    "docx",
+    "pdf",
+    "pptx",
+    "xlsx",
+    "audio-transcription"
+  ],
+  "engines": {
+    "markitdown": true,
+    "docling": false,
+    "marker": false
+  },
+  "installedEngines": [
+    "markitdown"
+  ]
+}

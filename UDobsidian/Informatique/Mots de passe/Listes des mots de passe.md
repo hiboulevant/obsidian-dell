@@ -16,12 +16,7 @@ ___
 
 #bitward
 
-## Bitward
-License Key:6db92bc8-3ddb-4287-911b-888830dc8464
-Bitward: %B146Regina
-Brisson.mario@gmail.com
-![[AVS4YOU License.eml]]
--------------------------------- 
+
 
 Brother HL--L32990CDW: sasA#&ia
 Port: BRWD812659C4E9
@@ -30,8 +25,6 @@ ___
 #wifi 
 Bellarmin: Jarry1491# 
 Maison: Dep 2024!!
-
-
 
 ---
 ## C
@@ -187,42 +180,6 @@ mario.brisson@jesuites.og
 
 ## N
 
-Norton:
-brisson.mario@mail.com
-&N8784mbc
-
-Ou Norton Password: &N8784mbc
-NP: Principale: %N8784mbc ou %N8784mbc& ou +&
-Coffre fort: %N399Dolbeau&
-Norton:  X2HXW7WTJWRP7RWD33RFDH2XT
-X2HXW7WTJWRP7RWD33RFDH2XT
-
-
-À partir de l’adresse <[https://my.norton.com/extspa/account/subscriptions](https://my.norton.com/extspa/account/subscriptions)>
-
-29QK7DBBQF8K
-
-À partir de l’adresse < [https://outlook.office.com/mail/id/AAQkAGE3ZjQ5ZDRjLWJjN2UtNGQwZC04Mjc2LWNmNTM0YzMxOTAwZQAQABj119Hn0wBKvKzzh6ZY%2FJc%3D](https://outlook.office.com/mail/id/AAQkAGE3ZjQ5ZDRjLWJjN2UtNGQwZC04Mjc2LWNmNTM0YzMxOTAwZQAQABj119Hn0wBKvKzzh6ZY%2FJc%3D)
-
-Clé de récupération du coffre-fort
-Utilisez cette clé à usage unique pour
-Récupérer l’accès à votre coffre-fort :
-NAQE-XUS 7-WREV-USUB
-COMMENT L’UTILISER ?
-1. Connectez-vous à votre compte Password Manager
-2. Cliquez sur J’ai oublié le mot de passe de mon coffre-fort sur
-La page Déverrouillez votre coffre-fort
-3. Sélectionnez l’option Clé de récupération
-4. Saisissez la clé de récupération ou scannez le code QR
-5. Cliquez sur Suivant et créez un nouveau mot de passe du
-Coffre-fort
-N’OUBLIEZ PAS
-Vous ne pouvez utiliser cette clé qu’une seule fois pour récupérer
-L’accès à votre coffre-fort. Assurez-vous de créer une nouvelle clé
-De récupération après avoir modifié le mot de passe de votre
-Coffre-fort.
-Créée par brisson.mario@gmail.com (2023-12-23 15 h 56
-
 ## *O*
 
 Obsidian:
@@ -235,12 +192,8 @@ Obsidian:
  Mot de passe: 146Reginambc
  [>>ACCÉDER AUX RENOUVELLEMENTS<<](https://mondossierpharma.ca/fr/Prescription/ConfirmRefill?confirmId=aVNmbTh2amhGQ3QwQk4yckhUN2RXcTVTZTlySCtORFZadzZkNjZTNzIxTmxaRy9xNzFRekkzSGI2ZXlQakYzZkN4L2VORzBTL0hKSTQwNGJ6S1hUaWEzYmZLTUhnc3RaZ0tPcHNuMk9zWWR6VHF4cDNISlovZUszaTdVeUZDdFlNWkZqM2YzRjhmZUtCQmlHMDZkRjNnPT0=)
 [Accéder]([Ouverture de session - MonDossierPharma](https://mondossierpharma.ca/fr/Account/LogIn))
-
  
  [[Mes médicaments]]
-
-
-
 
 #photocopieur
 <font color="#00b050">Photocopieur</font>
@@ -263,8 +216,7 @@ https://intranet.lepelerin.co/#/signin
 
 
 ***
-
-**
+*
 ## Q
 
 ## R
@@ -407,11 +359,6 @@ SSID: CLP_wifi_etudiants
 Mot de passe: peleri*etu01
 
 ![[../Mots de passe/image_1_20250224132254_e3db3a20.png]]
-
-# Wifi Francine
-#wifi #Francine
-
-
 
 # WIFI
 ### *Bureau*

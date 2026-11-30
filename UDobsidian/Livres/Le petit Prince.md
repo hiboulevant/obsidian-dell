@@ -6,7 +6,7 @@ title: "Le Petit Prince"
 
 author: "Antoine de Saint-Exupéry"
 
-cover: "[[6adcb6b681ecdf53ae646705848f06cc3456f5fca6d9d5510120ff408d8a7186f90310e85a83efa7e48def1ddfb7d837cbdf53227869d310d6e7118f8077693e.jpg]]"
+cover: "[[ccf27172b153cef091cfb10e7cfa87a79a16068df0563220cedc8dfae3f7e6d71b3fec13a8aa1c564594314e6c38e0c74bed8b4f5a5222414ed7982bfdab337c.jpg]]"
 rating: 5
 
 status: "finished"

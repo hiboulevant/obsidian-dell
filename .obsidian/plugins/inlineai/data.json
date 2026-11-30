@@ -1,7 +1,6 @@
 {
   "provider": "custom",
   "model": "deepseek-reasoner",
-  "apiKey": "sk-dc01b73c185a4d33ae838ad1a7504aea",
   "customURL": "https://api.deepseek.com/v1",
   "azureEndpoint": "",
   "azureApiVersion": "2024-02-15-preview",

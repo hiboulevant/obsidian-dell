@@ -5432,10 +5432,10 @@ ${body}`;
 var import_obsidian34 = require("obsidian");
 
 // src/API.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 
 // src/FormModal.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 
 // node_modules/svelte/src/runtime/internal/utils.js
 function noop() {
@@ -6980,14 +6980,14 @@ function create_if_block_6(ctx) {
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_6*/
-          ctx[10]
+          ctx[11]
         );
         mounted = true;
       }
@@ -7003,11 +7003,11 @@ function create_if_block_6(ctx) {
         );
       }
       if (dirty & /*$value*/
-      8) {
+      16) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7040,14 +7040,14 @@ function create_if_block_5(ctx) {
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_5*/
-          ctx[9]
+          ctx[10]
         );
         mounted = true;
       }
@@ -7063,11 +7063,11 @@ function create_if_block_5(ctx) {
         );
       }
       if (dirty & /*$value*/
-      8) {
+      16) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7100,14 +7100,14 @@ function create_if_block_4(ctx) {
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_4*/
-          ctx[8]
+          ctx[9]
         );
         mounted = true;
       }
@@ -7123,11 +7123,11 @@ function create_if_block_4(ctx) {
         );
       }
       if (dirty & /*$value*/
-      8) {
+      16) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7154,20 +7154,26 @@ function create_if_block_3(ctx) {
         /*name*/
         ctx[2]
       );
+      attr(
+        input,
+        "placeholder",
+        /*placeholder*/
+        ctx[3]
+      );
     },
     m(target, anchor) {
       insert(target, input, anchor);
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_3*/
-          ctx[7]
+          ctx[8]
         );
         mounted = true;
       }
@@ -7182,12 +7188,21 @@ function create_if_block_3(ctx) {
           ctx2[2]
         );
       }
-      if (dirty & /*$value*/
+      if (dirty & /*placeholder*/
       8) {
+        attr(
+          input,
+          "placeholder",
+          /*placeholder*/
+          ctx2[3]
+        );
+      }
+      if (dirty & /*$value*/
+      16) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7214,20 +7229,26 @@ function create_if_block_2(ctx) {
         /*name*/
         ctx[2]
       );
+      attr(
+        input,
+        "placeholder",
+        /*placeholder*/
+        ctx[3]
+      );
     },
     m(target, anchor) {
       insert(target, input, anchor);
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_2*/
-          ctx[6]
+          ctx[7]
         );
         mounted = true;
       }
@@ -7242,13 +7263,22 @@ function create_if_block_2(ctx) {
           ctx2[2]
         );
       }
+      if (dirty & /*placeholder*/
+      8) {
+        attr(
+          input,
+          "placeholder",
+          /*placeholder*/
+          ctx2[3]
+        );
+      }
       if (dirty & /*$value*/
-      8 && input.value !== /*$value*/
-      ctx2[3]) {
+      16 && input.value !== /*$value*/
+      ctx2[4]) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7275,20 +7305,26 @@ function create_if_block_1(ctx) {
         /*name*/
         ctx[2]
       );
+      attr(
+        input,
+        "placeholder",
+        /*placeholder*/
+        ctx[3]
+      );
     },
     m(target, anchor) {
       insert(target, input, anchor);
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_1*/
-          ctx[5]
+          ctx[6]
         );
         mounted = true;
       }
@@ -7303,13 +7339,22 @@ function create_if_block_1(ctx) {
           ctx2[2]
         );
       }
+      if (dirty & /*placeholder*/
+      8) {
+        attr(
+          input,
+          "placeholder",
+          /*placeholder*/
+          ctx2[3]
+        );
+      }
       if (dirty & /*$value*/
-      8 && input.value !== /*$value*/
-      ctx2[3]) {
+      16 && input.value !== /*$value*/
+      ctx2[4]) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7337,20 +7382,26 @@ function create_if_block(ctx) {
         /*name*/
         ctx[2]
       );
+      attr(
+        input,
+        "placeholder",
+        /*placeholder*/
+        ctx[3]
+      );
     },
     m(target, anchor) {
       insert(target, input, anchor);
       set_input_value(
         input,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler*/
-          ctx[4]
+          ctx[5]
         );
         mounted = true;
       }
@@ -7365,13 +7416,22 @@ function create_if_block(ctx) {
           ctx2[2]
         );
       }
+      if (dirty & /*placeholder*/
+      8) {
+        attr(
+          input,
+          "placeholder",
+          /*placeholder*/
+          ctx2[3]
+        );
+      }
       if (dirty & /*$value*/
-      8 && to_number(input.value) !== /*$value*/
-      ctx2[3]) {
+      16 && to_number(input.value) !== /*$value*/
+      ctx2[4]) {
         set_input_value(
           input,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -7462,12 +7522,13 @@ function create_fragment(ctx) {
   };
 }
 function instance($$self, $$props, $$invalidate) {
-  let $value, $$unsubscribe_value = noop, $$subscribe_value = () => ($$unsubscribe_value(), $$unsubscribe_value = subscribe(value, ($$value) => $$invalidate(3, $value = $$value)), value);
+  let $value, $$unsubscribe_value = noop, $$subscribe_value = () => ($$unsubscribe_value(), $$unsubscribe_value = subscribe(value, ($$value) => $$invalidate(4, $value = $$value)), value);
   $$self.$$.on_destroy.push(() => $$unsubscribe_value());
   let { value } = $$props;
   $$subscribe_value();
   let { inputType: inputType2 } = $$props;
   let { name = "" } = $$props;
+  let { placeholder: placeholder2 = "" } = $$props;
   function input_input_handler() {
     $value = to_number(this.value);
     value.set($value);
@@ -7503,11 +7564,14 @@ function instance($$self, $$props, $$invalidate) {
       $$invalidate(1, inputType2 = $$props2.inputType);
     if ("name" in $$props2)
       $$invalidate(2, name = $$props2.name);
+    if ("placeholder" in $$props2)
+      $$invalidate(3, placeholder2 = $$props2.placeholder);
   };
   return [
     value,
     inputType2,
     name,
+    placeholder2,
     $value,
     input_input_handler,
     input_input_handler_1,
@@ -7521,7 +7585,12 @@ function instance($$self, $$props, $$invalidate) {
 var InputField = class extends SvelteComponent {
   constructor(options) {
     super();
-    init4(this, options, instance, create_fragment, safe_not_equal, { value: 0, inputType: 1, name: 2 });
+    init4(this, options, instance, create_fragment, safe_not_equal, {
+      value: 0,
+      inputType: 1,
+      name: 2,
+      placeholder: 3
+    });
   }
 };
 var InputField_default = InputField;
@@ -8805,29 +8874,52 @@ var ImageInput = class extends SvelteComponent {
 var ImageInput_default = ImageInput;
 
 // src/core/input/imageFilenameTemplate.ts
-var moment = window.moment;
-var placeholders = {
-  "{{date}}": () => moment().format("YYYY-MM-DD"),
-  "{{time}}": () => moment().format("HH-mm-ss"),
-  "{{datetime}}": () => moment().format("YYYY-MM-DD-HH-mm-ss")
+var PLACEHOLDER_RE = /\{\{\s*([^{}]*?)\s*\}\}/g;
+var LIST_SEPARATOR = "-";
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+var formatDate = (now2) => `${now2.getFullYear()}-${pad(now2.getMonth() + 1)}-${pad(now2.getDate())}`;
+var formatTime = (now2) => `${pad(now2.getHours())}-${pad(now2.getMinutes())}-${pad(now2.getSeconds())}`;
+var formatDatetime = (now2) => `${formatDate(now2)}-${formatTime(now2)}`;
+var datePlaceholders = {
+  date: formatDate,
+  time: formatTime,
+  datetime: formatDatetime
 };
-function processTemplate(template) {
-  return pipe2(
-    template,
-    (tmpl) => Object.entries(placeholders).reduce(
-      (acc, [placeholder2, fn]) => acc.replace(placeholder2, fn()),
-      tmpl
-    )
-  );
+function hasOwn(object2, name) {
+  return Object.prototype.hasOwnProperty.call(object2, name);
+}
+function isDatePlaceholder(name) {
+  return hasOwn(datePlaceholders, name);
+}
+function valueToString(value) {
+  if (Array.isArray(value))
+    return value.map(String).join(LIST_SEPARATOR);
+  if (value instanceof FileProxy)
+    return value.basename;
+  return String(value);
+}
+function processTemplate(template, values = {}, now2 = new Date()) {
+  return template.replace(PLACEHOLDER_RE, (_match, rawName) => {
+    const name = rawName.trim();
+    if (isDatePlaceholder(name))
+      return datePlaceholders[name](now2);
+    if (!hasOwn(values, name))
+      return "";
+    const value = values[name];
+    return value === void 0 ? "" : valueToString(value);
+  });
 }
 function sanitizeFilename(filename) {
   return filename.replace(/[<>:"/\\|?*]/g, "-");
 }
-function createFilename(template) {
+function createFilename(template, values = {}, now2 = new Date()) {
   return pipe2(
-    template,
-    processTemplate,
-    sanitizeFilename
+    processTemplate(template, values, now2),
+    sanitizeFilename,
+    (filename) => filename.trim(),
+    (filename) => filename === "" ? formatDatetime(now2) : filename
   );
 }
 
@@ -8865,6 +8957,7 @@ function getImageExtension(dataUrl) {
 function makeImageInputModel({
   fileService,
   input,
+  getFormValues = () => ({}),
   l = logger
 }) {
   const error2 = writable(null);
@@ -8890,7 +8983,7 @@ function makeImageInputModel({
       ),
       // Save the file
       TaskEither_exports2.chainW(({ extension, bytes }) => {
-        const filename = createFilename(input.filenameTemplate);
+        const filename = createFilename(input.filenameTemplate, getFormValues());
         return pipe2(
           fileService.saveFile(`${filename}.${extension}`, input.saveLocation, bytes.buffer),
           TaskEither_exports2.map((file) => new FileProxy(file))
@@ -9453,7 +9546,7 @@ var LOGICAL_SEARCH_INVALID_QUERY_FOR_KEY = (key) => `Invalid value for key ${key
 var PATTERN_LENGTH_TOO_LARGE = (max3) => `Pattern length exceeds max of ${max3}.`;
 var MISSING_KEY_PROPERTY = (name) => `Missing ${name} property in key`;
 var INVALID_KEY_WEIGHT_VALUE = (key) => `Property 'weight' in key '${key}' must be a positive integer`;
-var hasOwn = Object.prototype.hasOwnProperty;
+var hasOwn2 = Object.prototype.hasOwnProperty;
 var KeyStore = class {
   constructor(keys) {
     this._keys = [];
@@ -9491,12 +9584,12 @@ function createKey(key) {
     path = createKeyPath(key);
     id = createKeyId(key);
   } else {
-    if (!hasOwn.call(key, "name")) {
+    if (!hasOwn2.call(key, "name")) {
       throw new Error(MISSING_KEY_PROPERTY("name"));
     }
     const name = key.name;
     src = name;
-    if (hasOwn.call(key, "weight")) {
+    if (hasOwn2.call(key, "weight")) {
       weight = key.weight;
       if (weight <= 0) {
         throw new Error(INVALID_KEY_WEIGHT_VALUE(name));
@@ -11653,7 +11746,8 @@ var InputDataviewSourceSchema = object({
 });
 var InputBasicSchema = object({
   type: InputBasicTypeSchema,
-  hidden: optional(boolean(), false)
+  hidden: optional(boolean(), false),
+  placeholder: optional(string())
 });
 var InputSelectFixedSchema = object({
   type: literal("select"),
@@ -12026,13 +12120,19 @@ function create_default_slot3(ctx) {
       textarea = element("textarea");
       attr(textarea, "name", textarea_name_value = /*field*/
       ctx[0].name);
+      attr(
+        textarea,
+        "placeholder",
+        /*placeholder*/
+        ctx[3]
+      );
     },
     m(target, anchor) {
       insert(target, textarea, anchor);
       set_input_value(
         textarea,
         /*$value*/
-        ctx[3]
+        ctx[4]
       );
       if (!mounted) {
         dispose = [
@@ -12040,10 +12140,10 @@ function create_default_slot3(ctx) {
             textarea,
             "input",
             /*textarea_input_handler*/
-            ctx[5]
+            ctx[6]
           ),
           action_destroyer(customizeTextArea_action = /*customizeTextArea*/
-          ctx[4].call(null, textarea))
+          ctx[5].call(null, textarea))
         ];
         mounted = true;
       }
@@ -12054,12 +12154,21 @@ function create_default_slot3(ctx) {
       ctx2[0].name)) {
         attr(textarea, "name", textarea_name_value);
       }
-      if (dirty & /*$value*/
+      if (dirty & /*placeholder*/
       8) {
+        attr(
+          textarea,
+          "placeholder",
+          /*placeholder*/
+          ctx2[3]
+        );
+      }
+      if (dirty & /*$value*/
+      16) {
         set_input_value(
           textarea,
           /*$value*/
-          ctx2[3]
+          ctx2[4]
         );
       }
     },
@@ -12126,8 +12235,8 @@ function create_fragment12(ctx) {
       1)
         obsidianinputwrapper_changes.description = /*field*/
         ctx2[0].description;
-      if (dirty & /*$$scope, field, $value*/
-      73) {
+      if (dirty & /*$$scope, field, placeholder, $value*/
+      153) {
         obsidianinputwrapper_changes.$$scope = { dirty, ctx: ctx2 };
       }
       obsidianinputwrapper.$set(obsidianinputwrapper_changes);
@@ -12148,12 +12257,13 @@ function create_fragment12(ctx) {
   };
 }
 function instance12($$self, $$props, $$invalidate) {
-  let $value, $$unsubscribe_value = noop, $$subscribe_value = () => ($$unsubscribe_value(), $$unsubscribe_value = subscribe(value, ($$value) => $$invalidate(3, $value = $$value)), value);
+  let $value, $$unsubscribe_value = noop, $$subscribe_value = () => ($$unsubscribe_value(), $$unsubscribe_value = subscribe(value, ($$value) => $$invalidate(4, $value = $$value)), value);
   $$self.$$.on_destroy.push(() => $$unsubscribe_value());
   let { field } = $$props;
   let { value } = $$props;
   $$subscribe_value();
   let { errors } = $$props;
+  let { placeholder: placeholder2 = "" } = $$props;
   function customizeTextArea(el) {
     if (import_obsidian10.Platform.isIosApp)
       el.style.width = "100%";
@@ -12172,13 +12282,28 @@ function instance12($$self, $$props, $$invalidate) {
       $$subscribe_value($$invalidate(1, value = $$props2.value));
     if ("errors" in $$props2)
       $$invalidate(2, errors = $$props2.errors);
+    if ("placeholder" in $$props2)
+      $$invalidate(3, placeholder2 = $$props2.placeholder);
   };
-  return [field, value, errors, $value, customizeTextArea, textarea_input_handler];
+  return [
+    field,
+    value,
+    errors,
+    placeholder2,
+    $value,
+    customizeTextArea,
+    textarea_input_handler
+  ];
 }
 var InputTextArea = class extends SvelteComponent {
   constructor(options) {
     super();
-    init4(this, options, instance12, create_fragment12, safe_not_equal, { field: 0, value: 1, errors: 2 });
+    init4(this, options, instance12, create_fragment12, safe_not_equal, {
+      field: 0,
+      value: 1,
+      errors: 2,
+      placeholder: 3
+    });
   }
 };
 var InputTextArea_default = InputTextArea;
@@ -13022,6 +13147,10 @@ function get_if_ctx(ctx) {
     input: (
       /*definition*/
       child_ctx[0].input
+    ),
+    getFormValues: () => (
+      /*formEngine*/
+      child_ctx[1].getValues()
     )
   });
   child_ctx[14] = constants_0;
@@ -13450,8 +13579,8 @@ function create_if_block_10(ctx) {
       1)
         obsidianinputwrapper_changes.required = /*definition*/
         ctx2[0].isRequired;
-      if (dirty & /*$$scope, definition, fileService, $value*/
-      66305) {
+      if (dirty & /*$$scope, definition, fileService, formEngine, $value*/
+      66307) {
         obsidianinputwrapper_changes.$$scope = { dirty, ctx: ctx2 };
       }
       obsidianinputwrapper.$set(obsidianinputwrapper_changes);
@@ -13596,6 +13725,7 @@ function create_if_block_8(ctx) {
   };
 }
 function create_if_block_7(ctx) {
+  var _a;
   let inputtextarea;
   let current;
   inputtextarea = new InputTextArea_default({
@@ -13611,6 +13741,10 @@ function create_if_block_7(ctx) {
       errors: (
         /*errors*/
         ctx[6]
+      ),
+      placeholder: (
+        /*definition*/
+        (_a = ctx[0].input.placeholder) != null ? _a : ""
       )
     }
   });
@@ -13623,6 +13757,7 @@ function create_if_block_7(ctx) {
       current = true;
     },
     p(ctx2, dirty) {
+      var _a2;
       const inputtextarea_changes = {};
       if (dirty & /*definition*/
       1)
@@ -13636,6 +13771,10 @@ function create_if_block_7(ctx) {
       64)
         inputtextarea_changes.errors = /*errors*/
         ctx2[6];
+      if (dirty & /*definition*/
+      1)
+        inputtextarea_changes.placeholder = /*definition*/
+        (_a2 = ctx2[0].input.placeholder) != null ? _a2 : "";
       inputtextarea.$set(inputtextarea_changes);
     },
     i(local) {
@@ -14000,6 +14139,7 @@ function create_if_block_22(ctx) {
   };
 }
 function create_else_block_1(ctx) {
+  var _a;
   let inputfield;
   let current;
   inputfield = new InputField_default({
@@ -14015,6 +14155,10 @@ function create_else_block_1(ctx) {
       inputType: (
         /*definition*/
         ctx[0].input.type
+      ),
+      placeholder: (
+        /*definition*/
+        (_a = ctx[0].input.placeholder) != null ? _a : ""
       )
     }
   });
@@ -14027,6 +14171,7 @@ function create_else_block_1(ctx) {
       current = true;
     },
     p(ctx2, dirty) {
+      var _a2;
       const inputfield_changes = {};
       if (dirty & /*definition*/
       1)
@@ -14040,6 +14185,10 @@ function create_else_block_1(ctx) {
       1)
         inputfield_changes.inputType = /*definition*/
         ctx2[0].input.type;
+      if (dirty & /*definition*/
+      1)
+        inputfield_changes.placeholder = /*definition*/
+        (_a2 = ctx2[0].input.placeholder) != null ? _a2 : "";
       inputfield.$set(inputfield_changes);
     },
     i(local) {
@@ -14494,8 +14643,8 @@ function create_if_block_11(ctx) {
       1)
         imageinput_changes.id = /*definition*/
         ctx2[0].name;
-      if (dirty & /*fileService, definition*/
-      257)
+      if (dirty & /*fileService, definition, formEngine*/
+      259)
         imageinput_changes.model = /*imageModel*/
         ctx2[14];
       if (!updating_value && dirty & /*$value*/
@@ -15061,1782 +15210,10 @@ var FormModal = class extends SvelteComponent {
 var FormModal_default = FormModal;
 
 // src/core/FormResult.ts
-var import_obsidian12 = require("obsidian");
-
-// src/core/ResultValue.ts
-function _toBulletList(value) {
-  if (Array.isArray(value)) {
-    return value.map((v) => `- ${v}`).join("\n");
-  }
-  return Object.entries(value).map(([key, value2]) => `- ${key}: ${value2}`).join("\n");
-}
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-function deepMap(value, fn, iterations = 0) {
-  if (iterations > 10) {
-    return fn(value);
-  }
-  if (Array.isArray(value)) {
-    return value.map((v) => deepMap(v, fn, iterations + 1));
-  }
-  if (isRecord(value)) {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, value2]) => [key, deepMap(value2, fn, iterations + 1)])
-    );
-  }
-  return fn(value);
-}
-var ResultValue = class {
-  constructor(value, name, notify2 = notify2) {
-    this.value = value;
-    this.name = name;
-    this.notify = notify2;
-    /** Alias for `toDataview` */
-    this.toDv = this.toDataview;
-    /** Alias for `toBulletList` */
-    this.toBullets = this.toBulletList;
-  }
-  static from(value, name, notify2 = notifyError) {
-    return new ResultValue(value, name, notify2);
-  }
-  /**
-   * Returns the value as a string.
-   * If the value is an array, it will be joined with a comma.
-   * If the value is an object, it will be stringified.
-   * This is convenient because it is the default method called automatically
-   * when the value needs to be rendered as a string, so you can just drop
-   * the value directly into a template without having to call this method.
-   * @returns string
-   */
-  toString() {
-    switch (typeof this.value) {
-      case "string":
-        return this.value;
-      case "number":
-      case "boolean":
-        return this.value.toString();
-      case "object":
-        if (Array.isArray(this.value)) {
-          return this.value.join(", ");
-        }
-        return JSON.stringify(this.value);
-      default:
-        return "";
-    }
-  }
-  /**
-   * Returns the value as a bullet list.
-   * If the value is empty or undefined, it will return an empty string.
-   * If the value is a single value, it will return as a single item bullet list.
-   * If the value is an array, it will return a bullet list with each item in the array.
-   * If the value is an object, it will return a bullet list with each key/value pair in the object.
-   * @returns string
-   */
-  toBulletList() {
-    switch (typeof this.value) {
-      case "boolean":
-      case "number":
-      case "string":
-        return `- ${this.value}`;
-      case "object": {
-        const value = this.value;
-        if (value == null)
-          return "";
-        if (value instanceof FileProxy) {
-          return `- ${value.name}`;
-        }
-        if (Array.isArray(value)) {
-          return _toBulletList(value);
-        }
-        if (isRecord(value)) {
-          return _toBulletList(value);
-        }
-        return `- ${JSON.stringify(value)}`;
-      }
-      default:
-        return "";
-    }
-  }
-  /**
-   * Converts the value to a dataview property using the field name as the key.
-   * If the value is empty or undefined, it will return an empty string and not render anything.
-   */
-  toDataview() {
-    const value = this.value;
-    if (value === void 0)
-      return "";
-    if (Array.isArray(value)) {
-      return `[${this.name}:: ${JSON.stringify(value).slice(1, -1)}]`;
-    }
-    return `[${this.name}:: ${this.toString()}]`;
-  }
-  /**
-   * Transforms the contained value using the provided function.
-   * If the value is undefined or null the function will not be called
-   * and the result will be the same as the original.
-   * This is useful if you want to apply somme modifications to the value
-   * before rendering it, for example if none of the existing format methods suit your needs.
-   * @param {function} fn the function to transform the values
-   * @returns a new FormValue with the transformed value
-   **/
-  map(fn) {
-    const safeFn = Either_exports.tryCatchK(fn, ensureError);
-    const unchanged = () => this;
-    return pipe2(
-      this.value,
-      Option_exports.fromNullable,
-      Option_exports.map(safeFn),
-      Option_exports.fold(
-        unchanged,
-        (v) => pipe2(
-          v,
-          Either_exports.fold(
-            (e) => {
-              this.notify("Error in map of " + this.name)(e.message);
-              return unchanged();
-            },
-            (v2) => ResultValue.from(v2, this.name, this.notify)
-          )
-        )
-      )
-    );
-  }
-  /**
-   * Convenient getter to get the value as bullets, so you don't need to call `toBulletList` manually.
-   * example:
-   * ```ts
-   *  result.getValue("myField").bullets;
-   * ```
-   */
-  get bullets() {
-    return this.toBulletList();
-  }
-  /**
-   * getter that returns all the string values uppercased.
-   * If the value is an array, it will return an array with all the strings uppercased.
-   * The usage of map is important for safety and method chaining.
-   */
-  get upper() {
-    if (this.value instanceof FileProxy) {
-      return new ResultValue(this.value.name.toLocaleUpperCase(), this.name, this.notify);
-    }
-    return this.map(
-      (v) => deepMap(v, (it) => typeof it === "string" ? it.toLocaleUpperCase() : it)
-    );
-  }
-  /**
-   * getter that returns all the string values lowercased.
-   * If the value is an array, it will return an array with all the strings lowercased.
-   * If the value is an object, it will return an object with all the string values lowercased.
-   * The usage of map is important for safety and method chaining.
-   * @returns FormValue
-   */
-  get lower() {
-    if (this.value instanceof FileProxy) {
-      return new ResultValue(this.value.name.toLocaleLowerCase(), this.name, this.notify);
-    }
-    return this.map(
-      (v) => deepMap(v, (it) => typeof it === "string" ? it.toLocaleLowerCase() : it)
-    );
-  }
-  /**
-   * getter that returns all the string values trimmed.
-   * */
-  get trimmed() {
-    if (this.value instanceof FileProxy) {
-      return new ResultValue(this.value.name.trim(), this.name, this.notify);
-    }
-    return this.map((v) => deepMap(v, (it) => typeof it === "string" ? it.trim() : it));
-  }
-  /**
-   * renders the value as a markdown link.
-   * If the value is a string, it will be rendered as a markdown link.
-   * If the value is a FileProxy (right now just used for images), it will be rendered as an embedded link.
-   * Any other type of value will be rendered as an empty string.
-   */
-  get link() {
-    switch (true) {
-      case typeof this.value === "string":
-        return `[[${this.value}]]`;
-      case this.value instanceof FileProxy:
-        return `![[${this.value.path}]]`;
-      default:
-        return "";
-    }
-  }
-};
-
-// src/core/objectSelect.ts
-var KeysSchema = array2(coerce(string(), String));
-var PickOmitSchema = object({
-  pick: optional(KeysSchema),
-  omit: optional(KeysSchema)
-});
-function picKeys(obj) {
-  return (keys) => pipe2(
-    obj,
-    filterWithIndex3((k) => keys.includes(k))
-  );
-}
-function omitKeys(obj) {
-  return (keys) => pipe2(
-    obj,
-    filterWithIndex3((k) => !keys.includes(k))
-  );
-}
-function objectSelect(obj, opts) {
-  return pipe2(
-    parse2(PickOmitSchema, opts, { abortEarly: true }),
-    Either_exports.map(
-      (opts2) => {
-        const picked = pipe2(
-          fromNullable2(opts2.pick),
-          flatMap3(fromArray),
-          map4(picKeys(obj)),
-          getOrElse2(() => obj)
-        );
-        return pipe2(
-          fromNullable2(opts2.omit),
-          flatMap3(fromArray),
-          map4(omitKeys(picked)),
-          getOrElse2(() => picked)
-        );
-      }
-    ),
-    Either_exports.getOrElse(() => obj)
-  );
-}
-
-// src/core/FormResult.ts
-function isPrimitive(value) {
-  return typeof value === "string" || typeof value === "boolean" || typeof value === "number";
-}
-function isPrimitiveArray(value) {
-  return Array.isArray(value) && value.every(isPrimitive);
-}
-var FormResult = class {
-  constructor(data, status) {
-    this.data = data;
-    this.status = status;
-    // alias
-    this.getV = this.getValue;
-    /* == Aliases ==*/
-    /** just an alias for `asFrontmatterString` */
-    this.asFrontmatter = this.asFrontmatterString;
-    /** just an alias for `asFrontmatterString` */
-    this.asYaml = this.asFrontmatterString;
-    /** just an alias for `asDataviewProperties` */
-    this.asDataview = this.asDataviewProperties;
-    /** just an alias for `asDataviewProperties` */
-    this.asDv = this.asDataviewProperties;
-  }
-  static make(data, status) {
-    return new Proxy(new FormResult(data, status), {
-      get(target, key, receiver) {
-        if (key in target || typeof key !== "string") {
-          return Reflect.get(target, key, receiver);
-        }
-        return target.getValue(key);
-      }
-    });
-  }
-  /**
-   * Transform  the current data into a frontmatter string, which is expected
-   * to be enclosed in `---` when used in a markdown file.
-   * This method does not add the enclosing `---` to the string,
-   * so you can put it anywhere inside the frontmatter.
-   * @param {Object} [options] an options object describing what options to pick or omit
-   * @param {string[]} [options.pick] an array of key names to pick from the data
-   * @param {string[]} [options.omit] an array of key names to omit from the data
-   * @returns the data formatted as a frontmatter string
-   */
-  asFrontmatterString(options) {
-    const data = objectSelect(this.data, options);
-    return (0, import_obsidian12.stringifyYaml)(data);
-  }
-  /**
-   * Return the current data as a block of dataview properties
-   * @param {Object} [options] an options object describing what options to pick or omit
-   * @param {string[]} [options.pick] an array of key names to pick from the data
-   * @param {string[]} [options.omit] an array of key names to omit from the data
-   * @returns string
-   */
-  asDataviewProperties(options) {
-    const data = objectSelect(this.data, options);
-    return Object.entries(data).map(
-      ([key, value]) => `${key}:: ${Array.isArray(value) ? value.map((v) => JSON.stringify(v)) : value}`
-    ).join("\n");
-  }
-  /**
-  Returns a copy of the data contained on this result.
-  */
-  getData() {
-    return { ...this.data };
-  }
-  /**
-   * Returns the data formatted as a string matching the provided
-   * template.
-   */
-  asString(template) {
-    let result2 = template;
-    for (const [key, value] of Object.entries(this.data)) {
-      result2 = result2.replace(new RegExp(`{{${key}}}`, "g"), value + "");
-    }
-    return result2;
-  }
-  /**
-   * Gets a single value from the data.
-   * It takes an optiional mapping function thatt can be used to transform the value.
-   * The function will only be called if the value exists.
-   * @param {string} key the key to get the value from
-   * @param {function} [mapFn] a function to transform the value
-   * @returns the value transformed by the function if it was provided, the value or empty string if it doesn't exist
-   */
-  get(key, mapFn) {
-    const value = this.data[key];
-    if (value === void 0) {
-      return "";
-    }
-    if (mapFn) {
-      return mapFn(value);
-    }
-    if (typeof value === "object") {
-      return JSON.stringify(value);
-    }
-    return value;
-  }
-  getValue(key) {
-    return ResultValue.from(this.data[key], key);
-  }
-};
-
-// src/core/formDataFromFormDefaults.ts
-function formDataFromFormDefaults(fields, values) {
-  const result2 = {};
-  const invalidKeys = [];
-  for (const [key, value] of Object.entries(values)) {
-    if (Array.isArray(value) && isPrimitiveArray(value)) {
-      result2[key] = value;
-    } else if (isPrimitive(value)) {
-      result2[key] = value;
-    } else {
-      invalidKeys.push(key);
-    }
-  }
-  if (invalidKeys.length > 0) {
-    log_error(new ModalFormError(`Invalid keys in form options: ${invalidKeys.join(", ")}`));
-  }
-  return pipe2(
-    fields,
-    Array_exports.map((field) => {
-      return pipe2(
-        result2[field.name],
-        fromNullable2,
-        match4(() => field.input.type === "toggle" ? some3(false) : none2, some3),
-        map4((value) => [field.name, value])
-      );
-    }),
-    Array_exports.compact,
-    fromEntries
-  );
-}
-
-// src/core/input/index.ts
-var input_exports = {};
-__export(input_exports, {
-  ConditionEq: () => ConditionEq,
-  ConditionSchema: () => ConditionSchema,
-  FileInputSchema: () => FileInputSchema,
-  ImageInputSchema: () => ImageInputSchema,
-  InputBasicSchema: () => InputBasicSchema,
-  InputDataviewSourceSchema: () => InputDataviewSourceSchema,
-  InputFolderSchema: () => InputFolderSchema,
-  InputNoteFromFolderSchema: () => InputNoteFromFolderSchema,
-  InputSelectFixedSchema: () => InputSelectFixedSchema,
-  InputSliderSchema: () => InputSliderSchema,
-  InputTagSchema: () => InputTagSchema,
-  InputTypeSchema: () => InputTypeSchema,
-  InputTypeToParserMap: () => InputTypeToParserMap,
-  MultiselectSchema: () => MultiselectSchema,
-  SelectFromNotesSchema: () => SelectFromNotesSchema,
-  allowsUnknownValues: () => allowsUnknownValues,
-  availableConditionsForInput: () => availableConditionsForInput,
-  canAllowUnknownValues: () => canAllowUnknownValues,
-  getMultiselectNoteFolders: () => getMultiselectNoteFolders,
-  isBasicInputType: () => isBasicInputType,
-  nonEmptyString: () => nonEmptyString,
-  requiresListOfStrings: () => requiresListOfStrings,
-  valueMeetsCondition: () => valueMeetsCondition
-});
-
-// src/core/input/dependentFields.ts
-var isSet = object({ dependencyName: string(), type: literal("isSet") });
-var booleanValue = object({
-  dependencyName: string(),
-  type: literal("boolean"),
-  value: boolean()
-});
-var startsWith2 = object({
-  dependencyName: string(),
-  type: enumType(["startsWith", "endsWith", "isExactly", "contains"]),
-  value: string()
-});
-var above = object({
-  dependencyName: string(),
-  type: enumType(["above", "aboveOrEqual", "below", "belowOrEqual", "exactly"]),
-  value: number()
-});
-var ConditionSchema = union4([isSet, booleanValue, startsWith2, above]);
-var ConditionEq = struct({
-  dependencyName: string_exports.Eq,
-  type: string_exports.Eq,
-  value: string_exports.Eq
-});
-function availableConditionsForInput(input) {
-  switch (input.type) {
-    case "text":
-    case "textarea":
-    case "email":
-    case "folder":
-    case "note":
-    case "tel":
-      return ["isSet", "startsWith", "endsWith", "isExactly", "contains"];
-    case "slider":
-    case "number":
-      return ["isSet", "above", "aboveOrEqual", "below", "belowOrEqual", "exactly"];
-    case "toggle":
-      return ["boolean"];
-    case "date":
-    case "time":
-    case "datetime":
-      return ["isSet"];
-    case "select":
-      return ["startsWith", "endsWith", "isExactly", "contains"];
-    case "multiselect":
-    case "tag":
-    case "dataview":
-    case "document_block":
-    case "markdown_block":
-      return [];
-    case "image":
-    case "file":
-      return ["isSet"];
-    default:
-      return absurd(input);
-  }
-}
-function processIsSet(_condition, value) {
-  if (value === null || value === void 0) {
-    return false;
-  }
-  if (typeof value === "string") {
-    return value !== "";
-  }
-  return true;
-}
-function processStringCondition(condition, value) {
-  if (typeof value !== "string") {
-    return false;
-  }
-  switch (condition.type) {
-    case "startsWith":
-      return value.startsWith(condition.value);
-    case "contains":
-      return value.includes(condition.value);
-    case "endsWith":
-      return value.endsWith(condition.value);
-    case "isExactly":
-      return value === condition.value;
-    default:
-      return absurd(condition.type);
-  }
-}
-function processNumberCondition(condition, value) {
-  if (typeof value !== "number") {
-    return false;
-  }
-  switch (condition.type) {
-    case "above":
-      return value > condition.value;
-    case "below":
-      return value < condition.value;
-    case "aboveOrEqual":
-      return value >= condition.value;
-    case "belowOrEqual":
-      return value <= condition.value;
-    case "exactly":
-      return value === condition.value;
-    default:
-      return absurd(condition.type);
-  }
-}
-function valueMeetsCondition(condition, value) {
-  switch (condition.type) {
-    case "isSet":
-      return processIsSet(condition, value);
-    case "startsWith":
-    case "contains":
-    case "endsWith":
-    case "isExactly":
-      return processStringCondition(condition, value);
-    case "above":
-    case "below":
-    case "aboveOrEqual":
-    case "belowOrEqual":
-    case "exactly":
-      return processNumberCondition(condition, value);
-    case "boolean":
-      return value === condition.value;
-    default:
-      return absurd(condition);
-  }
-}
-
-// src/store/formEngine.ts
-function requiredRule(fieldName, message) {
-  return { tag: "required", message: message != null ? message : `'${fieldName}' is required` };
-}
-function FieldFailed(field, failedRule) {
-  return { ...field, rules: failedRule, errors: [failedRule.message] };
-}
-function nonEmptyValue(s) {
-  switch (typeof s) {
-    case "string":
-      return s.length > 0 ? some3(s) : none2;
-    case "number":
-    case "boolean":
-      return some3(s);
-    case "object":
-      return Array.isArray(s) ? s.length > 0 ? some3(s) : none2 : none2;
-    default:
-      return absurd(s);
-  }
-}
-function parseField(field) {
-  if (!field.rules)
-    return right3(field);
-  const rule = field.rules;
-  switch (rule.tag) {
-    case "required":
-      return pipe2(
-        field.value,
-        chain3(nonEmptyValue),
-        match4(
-          () => left3(FieldFailed(field, rule)),
-          (value) => right3(field)
-        )
-      );
-    default:
-      return absurd(rule.tag);
-  }
-}
-function parseForm(fields) {
-  const { right: ok, left: failed } = pipe2(
-    fields,
-    Object.values,
-    map2(parseField),
-    separate
-  );
-  if (failed.length > 0)
-    return left3(failed);
-  return right3(
-    pipe2(
-      ok,
-      map2(
-        (field) => pipe2(
-          field.value,
-          map4((value) => [field.name, value])
-        )
-      ),
-      compact,
-      fromEntries
-    )
-  );
-}
-function makeFormEngine({
-  onSubmit,
-  onCancel,
-  defaultValues = {},
-  logger: l = logger
-}) {
-  const formStore = writable({ fields: {}, status: "draft" });
-  function setFormField({ name, input }) {
-    const isNumericField = (input == null ? void 0 : input.type) === "number" || (input == null ? void 0 : input.type) === "slider";
-    function coerceValue(value) {
-      if (isNumericField && typeof value === "string" && value !== "") {
-        const num = Number(value);
-        if (!isNaN(num))
-          return num;
-      }
-      return value;
-    }
-    function initField(errors2 = [], rules) {
-      const defaultValue = defaultValues[name];
-      formStore.update((form) => {
-        return {
-          ...form,
-          fields: {
-            ...form.fields,
-            [name]: {
-              value: pipe2(
-                fromNullable2(defaultValue),
-                map4(coerceValue)
-              ),
-              name,
-              errors: errors2,
-              rules
-            }
-          }
-        };
-      });
-    }
-    function setValue(value) {
-      formStore.update((form) => {
-        const field = form.fields[name];
-        if (!field) {
-          l.error(new Error(`Field ${name} does not exist`));
-          return form;
-        }
-        return {
-          ...form,
-          fields: {
-            ...form.fields,
-            [name]: { ...field, value: some3(coerceValue(value)), errors: [] }
-          }
-        };
-      });
-    }
-    return { initField, setValue };
-  }
-  function setErrors(failedFields) {
-    formStore.update((form) => {
-      return pipe2(
-        failedFields,
-        reduce3(form, (form2, field) => {
-          return {
-            ...form2,
-            fields: { ...form2.fields, [field.name]: field }
-          };
-        })
-      );
-    });
-  }
-  const errors = derived(
-    formStore,
-    ({ fields }) => pipe2(
-      fields,
-      toEntries,
-      filterMap(([_, f]) => f.errors.length > 0 ? some3(f.errors) : none2),
-      flatten
-    )
-  );
-  return {
-    subscribe: formStore.subscribe,
-    errors,
-    isValid: derived(
-      formStore,
-      ({ fields }) => pipe2(
-        fields,
-        toEntries,
-        some2(([_, f]) => f.errors.length > 0),
-        (x) => !x
-      )
-    ),
-    triggerSubmit() {
-      formStore.update((form) => ({ ...form, status: "submitted" }));
-      const formState = get_store_value(formStore);
-      pipe2(
-        formState.fields,
-        parseForm,
-        match3(setErrors, onSubmit)
-      );
-    },
-    triggerCancel() {
-      formStore.update((form) => ({ ...form, status: "cancelled" }));
-      onCancel == null ? void 0 : onCancel();
-    },
-    addField(field) {
-      l.debug("Adding field", field.name);
-      const { initField: setField, setValue } = setFormField(field);
-      setField([], field.isRequired ? requiredRule(field.label || field.name) : void 0);
-      const fieldStore = derived(formStore, ({ fields }) => fields[field.name]);
-      const fieldValueStore = {
-        subscribe(cb) {
-          return fieldStore.subscribe(
-            (x) => pipe2(
-              x,
-              fromNullable2,
-              chain3((x2) => x2.value),
-              map4(cb)
-            )
-          );
-        },
-        set(value) {
-          setValue(value);
-        },
-        update: (updater) => {
-          formStore.update((form) => {
-            const current = form.fields[field.name];
-            if (!current) {
-              console.error(new Error(`Field ${field.name} does not exist`));
-              return form;
-            }
-            const newValue = pipe2(
-              // fuck prettier
-              current.value,
-              input_exports.requiresListOfStrings(field.input) ? match4(() => of5(updater([])), flow2(updater, of5)) : map4(updater)
-            );
-            return {
-              ...form,
-              fields: {
-                ...form.fields,
-                [field.name]: {
-                  ...current,
-                  value: newValue,
-                  errors: []
-                }
-              }
-            };
-          });
-        }
-      };
-      const isVisible = derived(formStore, ($form) => {
-        l.debug(
-          "condition",
-          field.name,
-          field.condition && $form.fields[field.condition.dependencyName]
-        );
-        if (isBasicInputType(field.input)) {
-          if (field.input.hidden) {
-            return of4(false);
-          }
-        }
-        if (field.isRequired)
-          return of4(true);
-        const condition = field.condition;
-        if (condition === void 0)
-          return of4(true);
-        return pipe2(
-          $form.fields[condition.dependencyName],
-          fromNullable(
-            `Field '${condition.dependencyName}' which is a dependency of '${field.name}' does not exist`
-          ),
-          map3((f) => valueMeetsCondition(condition, toUndefined(f.value)))
-        );
-      });
-      return {
-        value: fieldValueStore,
-        isVisible,
-        errors: derived(formStore, ({ fields }) => {
-          var _a, _b;
-          return (_b = (_a = fields[field.name]) == null ? void 0 : _a.errors) != null ? _b : [];
-        })
-      };
-    }
-  };
-}
-
-// src/FormModal.ts
-var notify = throttle(
-  (msg) => log_notice("\u26A0\uFE0F  The form has errors \u26A0\uFE0F", msg.join("\n"), "notice-warning"),
-  2e3
-);
-var FormModal2 = class extends import_obsidian13.Modal {
-  constructor(app, modalDefinition, onSubmit, options) {
-    var _a;
-    super(app);
-    this.modalDefinition = modalDefinition;
-    this.onSubmit = onSubmit;
-    this.svelteComponents = [];
-    this.subscriptions = [];
-    this.hasBeenHandled = false;
-    this.initialFormValues = formDataFromFormDefaults(
-      modalDefinition.fields,
-      (_a = options == null ? void 0 : options.values) != null ? _a : {}
-    );
-    this.formEngine = makeFormEngine({
-      onSubmit: (result2) => {
-        this.hasBeenHandled = true;
-        this.onSubmit(FormResult.make(result2, "ok"));
-        super.close();
-      },
-      onCancel: () => {
-        this.hasBeenHandled = true;
-        this.onSubmit(FormResult.make({}, "cancelled"));
-        super.close();
-      },
-      defaultValues: this.initialFormValues
-    });
-  }
-  // Override the close method to handle X button and outside clicks
-  close() {
-    if (!this.hasBeenHandled) {
-      this.hasBeenHandled = true;
-      this.onSubmit(FormResult.make({}, "cancelled"));
-    }
-    super.close();
-  }
-  onOpen() {
-    const { contentEl } = this;
-    contentEl.addClass("modal-form");
-    if (this.modalDefinition.customClassname)
-      contentEl.addClass(this.modalDefinition.customClassname);
-    contentEl.createEl("h1", { text: this.modalDefinition.title });
-    this.svelteComponents.push(
-      new FormModal_default({
-        target: contentEl,
-        props: {
-          formEngine: this.formEngine,
-          fields: this.modalDefinition.fields,
-          app: this.app,
-          reportFormErrors: notify
-        }
-      })
-    );
-    const buttons = new import_obsidian13.Setting(contentEl).addButton(
-      (btn) => btn.setButtonText("Cancel").onClick(this.formEngine.triggerCancel)
-    );
-    buttons.addButton(
-      (btn) => btn.setButtonText("Submit").setCta().onClick(this.formEngine.triggerSubmit)
-    );
-    const submitEnterCallback = (evt) => {
-      if ((evt.ctrlKey || evt.metaKey) && evt.key === "Enter") {
-        evt.preventDefault();
-        this.formEngine.triggerSubmit();
-      }
-    };
-    const cancelEscapeCallback = (evt) => {
-      if (!(evt.ctrlKey || evt.metaKey) && evt.key === "Escape") {
-        evt.preventDefault();
-        this.formEngine.triggerCancel();
-      }
-    };
-    contentEl.addEventListener("keydown", submitEnterCallback);
-    contentEl.addEventListener("keydown", cancelEscapeCallback);
-  }
-  onClose() {
-    const { contentEl } = this;
-    this.svelteComponents.forEach((component) => component.$destroy());
-    this.subscriptions.forEach((subscription) => subscription());
-    contentEl.empty();
-    this.initialFormValues = {};
-  }
-};
-
-// src/core/findInputDefinitionSchema.ts
-function stringifyIssues(error2) {
-  return error2.issues.map(
-    (issue) => {
-      var _a;
-      return `${(_a = issue.path) == null ? void 0 : _a.map((i) => i.key).join(".")}: ${issue.message} got ${issue.input}`;
-    }
-  );
-}
-var InvalidInputTypeError = class {
-  constructor(field, inputType2) {
-    this.field = field;
-    this.inputType = inputType2;
-    this.path = "input.type";
-  }
-  toString() {
-    return `InvalidInputTypeError: ${this.getFieldErrors()[0]}`;
-  }
-  getFieldErrors() {
-    return [`"input.type" is invalid, got: ${JSON.stringify(this.inputType)}`];
-  }
-};
-InvalidInputTypeError._tag = "InvalidInputTypeError";
-var InvalidInputError = class {
-  constructor(field, error2) {
-    this.field = field;
-    this.error = error2;
-    var _a, _b;
-    this.path = (_b = (_a = error2.issues[0].path) == null ? void 0 : _a.map((i) => i.key).join(".")) != null ? _b : "";
-  }
-  toString() {
-    return `InvalidInputError: ${stringifyIssues(this.error).join(", ")}`;
-  }
-  getFieldErrors() {
-    return stringifyIssues(this.error);
-  }
-};
-InvalidInputError._tag = "InvalidInputError";
-var _InvalidFieldError = class {
-  constructor(field, error2) {
-    this.field = field;
-    this.error = error2;
-    var _a, _b;
-    this.path = (_b = (_a = error2.issues[0].path) == null ? void 0 : _a.map((i) => i.key).join(".")) != null ? _b : "";
-  }
-  toString() {
-    return `InvalidFieldError: ${stringifyIssues(this.error).join(", ")}`;
-  }
-  toArrayOfStrings() {
-    return this.getFieldErrors();
-  }
-  getFieldErrors() {
-    return stringifyIssues(this.error);
-  }
-  static of(field) {
-    return (error2) => new _InvalidFieldError(field, error2);
-  }
-};
-var InvalidFieldError = _InvalidFieldError;
-InvalidFieldError._tag = "InvalidFieldError";
-function isValidInputType(input) {
-  return "string" === typeof input && input in InputTypeToParserMap;
-}
-function findInputDefinitionSchema(fieldDefinition) {
-  return pipe2(
-    parse2(FieldMinimalSchema, fieldDefinition),
-    mapLeft(InvalidFieldError.of(fieldDefinition)),
-    chainW((field) => {
-      const type = field.input.type;
-      if (isValidInputType(type))
-        return right3([field, InputTypeToParserMap[type]]);
-      else
-        return left3(new InvalidInputTypeError(field, type));
-    })
-  );
-}
-function findFieldErrors(fields) {
-  return pipe2(
-    fields,
-    Array_exports.partitionMap((fieldUnparsed) => {
-      return pipe2(
-        findInputDefinitionSchema(fieldUnparsed),
-        chainW(
-          ([field, parser]) => pipe2(
-            parser(field.input),
-            bimap(
-              (error2) => new InvalidInputError(field, error2),
-              () => field
-            )
-          )
-        )
-      );
-    })
-    // Separated.left,
-  );
-}
-
-// src/core/template/templateSchema.ts
-var TemplateTextSchema = object({
-  _tag: literal("text"),
-  value: string()
-});
-var upper = transform(enumType(["upper", "uppercase"]), (_) => "upper");
-var transformations = union4([
-  upper,
-  literal("lower"),
-  literal("trim"),
-  literal("stringify")
-]);
-var TemplateVariableSchema = object({
-  _tag: literal("variable"),
-  value: string(),
-  transformation: optional(transformations)
-});
-var FrontmatterCommandSchema = object({
-  _tag: literal("frontmatter-command"),
-  pick: array2(string()),
-  omit: array2(string())
-});
-var ParsedTemplateSchema = array2(
-  union4([TemplateTextSchema, TemplateVariableSchema, FrontmatterCommandSchema])
-);
-
-// src/core/formDefinitionSchema.ts
-var FieldDefinitionSchema = object({
-  name: nonEmptyString("field name"),
-  label: optional(string()),
-  description: string(),
-  isRequired: optional(boolean()),
-  condition: optional(input_exports.ConditionSchema),
-  input: InputTypeSchema
-});
-var FieldMinimalSchema = passthrough(
-  merge([FieldDefinitionSchema, object({ input: passthrough(object({ type: string() })) })])
-);
-var FieldListSchema = array2(FieldDefinitionSchema);
-var FormDefinitionBasicSchema = object({
-  title: nonEmptyString("form title"),
-  name: nonEmptyString("form name"),
-  customClassname: optional(string()),
-  fields: array2(unknown())
-});
-var FormDefinitionV1Schema = merge([
-  FormDefinitionBasicSchema,
-  object({
-    version: literal("1"),
-    fields: FieldListSchema,
-    template: optional(
-      object({
-        createInsertCommand: optional(boolean(), () => false),
-        createNoteCommand: optional(boolean(), () => false),
-        parsedTemplate: ParsedTemplateSchema
-      })
-    )
-  })
-]);
-var FormDefinitionLatestSchema = FormDefinitionV1Schema;
-var MigrationError = class {
-  constructor(form, error2) {
-    this.form = form;
-    this.error = error2;
-    this.name = form.name;
-  }
-  toString() {
-    return `MigrationError: 
-            ${this.error.message}
-            ${this.error.issues.map((issue) => issue.message).join(", ")}`;
-  }
-  toArrayOfStrings() {
-    return stringifyIssues(this.error);
-  }
-  // This allows to store the error in the settings, along with the rest of the forms and
-  // have save all the data in one go transparently.
-  // This is required so we don't lose the form, even if it is invalid
-  toJSON() {
-    return this.form;
-  }
-  get fieldErrors() {
-    return findFieldErrors(this.form.fields);
-  }
-};
-MigrationError._tag = "MigrationError";
-var InvalidData = class {
-  constructor(data, error2) {
-    this.data = data;
-    this.error = error2;
-  }
-  toString() {
-    return `InvalidData: ${stringifyIssues(this.error).join(", ")}`;
-  }
-  toArrayOfStrings() {
-    return stringifyIssues(this.error);
-  }
-};
-InvalidData._tag = "InvalidData";
-function fromV0toV1(data) {
-  return pipe2(
-    parse2(FormDefinitionV1Schema, { ...data, version: "1" }),
-    getOrElseW((error2) => new MigrationError(data, error2))
-  );
-}
-function migrateToLatest(data) {
-  return pipe2(
-    // first try a quick one with the latest schema
-    parse2(FormDefinitionLatestSchema, data, { abortEarly: true }),
-    orElse(
-      () => pipe2(
-        parse2(FormDefinitionBasicSchema, data, { abortEarly: false }),
-        mapLeft((error2) => new InvalidData(data, error2)),
-        map3(fromV0toV1)
-      )
-    )
-  );
-}
-function formNeedsMigration(data) {
-  return !is(FormDefinitionLatestSchema, data);
-}
-
-// src/core/formDefinition.ts
-var InputTypeReadable = {
-  text: "Text",
-  number: "Number",
-  tag: "Tags",
-  email: "Email",
-  tel: "Phone",
-  date: "Date",
-  time: "Time",
-  datetime: "DateTime",
-  textarea: "Text area",
-  toggle: "Toggle",
-  note: "Note",
-  folder: "Folder",
-  slider: "Slider",
-  select: "Select",
-  dataview: "Dataview",
-  multiselect: "Multiselect",
-  document_block: "Document block",
-  markdown_block: "Markdown block",
-  image: "Image",
-  file: "File"
-};
-function validateFields(fields) {
-  const result2 = safeParse(FieldListSchema, fields);
-  if (result2.success) {
-    return [];
-  }
-  return result2.issues.map((issue) => {
-    var _a, _b, _c, _d;
-    return {
-      message: issue.message,
-      path: (_a = issue.path) == null ? void 0 : _a.map((item2) => item2.key).join("."),
-      index: (_d = (_c = (_b = issue.path) == null ? void 0 : _b[0]) == null ? void 0 : _c.key) != null ? _d : 0
-    };
-  });
-}
-function isValidFormDefinition(input) {
-  if (!is(FormDefinitionBasicSchema, input)) {
-    return false;
-  }
-  const fieldsAreValid = is(FieldListSchema, input.fields);
-  if (!fieldsAreValid) {
-    return false;
-  }
-  return true;
-}
-function duplicateForm(formName, forms) {
-  return pipe2(
-    forms,
-    Array_exports.findFirstMap((f) => {
-      if (f instanceof MigrationError) {
-        return Option_exports.none;
-      }
-      if (f.name === formName) {
-        return Option_exports.some(f);
-      }
-      return Option_exports.none;
-    }),
-    Option_exports.map((f) => {
-      let newName = f.name + "-copy";
-      let i = 1;
-      while (forms.some((f2) => f2.name === newName)) {
-        newName = f.name + "-copy-" + i;
-        i++;
-      }
-      return { ...f, name: newName };
-    }),
-    Option_exports.map((f) => {
-      return [...forms, f];
-    }),
-    Option_exports.getOrElse(() => forms)
-  );
-}
-
-// src/core/FormBuilder.ts
-var FormBuilder = class {
-  constructor({ name, fields, title, version }, reporter) {
-    this.reporter = reporter;
-    this.addField = ({ name, label, description, required }, input) => {
-      const textField = {
-        name,
-        label,
-        description: description || "",
-        isRequired: required,
-        input
-      };
-      return new FormBuilder(
-        {
-          ...this.definition,
-          fields: [...this.definition.fields, textField]
-        },
-        this.reporter
-      );
-    };
-    this.addTextField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "text", hidden: Boolean(hidden) });
-    this.text = this.addTextField;
-    this.addNumberField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "number", hidden: Boolean(hidden) });
-    this.addDateField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "date", hidden: Boolean(hidden) });
-    this.addTimeField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "time", hidden: Boolean(hidden) });
-    this.addDateTimeField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "datetime", hidden: Boolean(hidden) });
-    this.addTextareaField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "textarea", hidden: Boolean(hidden) });
-    this.addToggleField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "toggle", hidden: Boolean(hidden) });
-    this.addEmailField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "email", hidden: Boolean(hidden) });
-    this.addTelField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "tel", hidden: Boolean(hidden) });
-    this.addNoteField = ({ name, label, description, required, folder }) => this.addField({ name, label, description, required }, { type: "note", folder });
-    this.addFolderField = ({
-      name,
-      label,
-      description,
-      required,
-      parentFolder
-    }) => this.addField({ name, label, description, required }, { type: "folder", parentFolder });
-    this.addSliderField = ({
-      name,
-      label,
-      description,
-      required,
-      min: min3,
-      max: max3
-    }) => this.addField({ name, label, description, required }, { type: "slider", min: min3 != null ? min3 : 0, max: max3 });
-    this.addTagField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "tag", hidden: Boolean(hidden) });
-    this.addSelectField = ({
-      name,
-      label,
-      description,
-      required,
-      options
-    }) => this.addField(
-      { name, label, description, required },
-      {
-        type: "select",
-        source: "fixed",
-        options: options.map((o) => typeof o === "string" ? { value: o, label: o } : o)
-      }
-    );
-    this.addDataviewField = ({ name, label, description, required, query }) => this.addField({ name, label, description, required }, { type: "dataview", query });
-    this.addMultiselectField = ({
-      name,
-      label,
-      description,
-      required,
-      allowUnknownValues,
-      options
-    }) => this.addField(
-      { name, label, description, required },
-      {
-        type: "multiselect",
-        source: "fixed",
-        multi_select_options: options,
-        allowUnknownValues: Boolean(allowUnknownValues)
-      }
-    );
-    this.addMultiselectNotesField = ({
-      name,
-      label,
-      description,
-      required,
-      folder,
-      folders
-    }) => this.addField(
-      { name, label, description, required },
-      {
-        type: "multiselect",
-        source: "notes",
-        folder,
-        ...folders != null && folders.length > 0 ? { folders } : {}
-      }
-    );
-    this.addDocumentBlockField = ({ name, label, description, required, body }) => this.addField({ name, label, description, required }, { type: "document_block", body });
-    this.addMarkdownBlockField = ({ name, label, description, required, body }) => this.addField({ name, label, description, required }, { type: "markdown_block", body });
-    this.addImageField = ({
-      name,
-      label,
-      description,
-      required,
-      filenameTemplate,
-      saveLocation
-    }) => this.addField(
-      { name, label, description, required },
-      { type: "image", filenameTemplate, saveLocation }
-    );
-    this.addFileField = ({
-      name,
-      label,
-      description,
-      required,
-      folder,
-      allowedExtensions
-    }) => this.addField({ name, label, description, required }, { type: "file", folder, allowedExtensions });
-    this.number = this.addNumberField;
-    this.date = this.addDateField;
-    this.time = this.addTimeField;
-    this.datetime = this.addDateTimeField;
-    this.textarea = this.addTextareaField;
-    this.toggle = this.addToggleField;
-    this.email = this.addEmailField;
-    this.tel = this.addTelField;
-    this.note = this.addNoteField;
-    this.folder = this.addFolderField;
-    this.slider = this.addSliderField;
-    this.tag = this.addTagField;
-    this.select = this.addSelectField;
-    this.dataview = this.addDataviewField;
-    this.multiselect = this.addMultiselectField;
-    this.document_block = this.addDocumentBlockField;
-    this.markdown_block = this.addMarkdownBlockField;
-    this.image = this.addImageField;
-    this.file = this.addFileField;
-    this.build = () => {
-      const fieldsValidation = validateFields(this.definition.fields);
-      if (fieldsValidation.length > 0) {
-        this.reporter(
-          "\u{1F6A7} Error building form \u{1F6A7}",
-          fieldsValidation.map((x) => `${x.path}: ${x.message}`).join("\n")
-        );
-      }
-      return this.definition;
-    };
-    this.definition = { name, fields, title, version };
-  }
-};
-var makeBuilder = (reporter) => function createBuilder(name, title, fields = []) {
-  return new FormBuilder({ name, title: title || name, fields, version: "1" }, reporter);
-};
-
-// src/exampleModalDefinition.ts
-var exampleModalDefinition = {
-  title: "Example form",
-  name: "example-form",
-  version: "1",
-  fields: [
-    {
-      name: "name",
-      label: "Name",
-      description: "It is named how?",
-      isRequired: true,
-      input: { type: "text", hidden: false }
-    },
-    {
-      name: "age",
-      label: "Age",
-      description: "How old",
-      isRequired: true,
-      input: { type: "number", hidden: false }
-    },
-    {
-      name: "dateOfBirth",
-      label: "Date of Birth",
-      description: "When were you born?",
-      input: { type: "date", hidden: false }
-    },
-    {
-      name: "timeOfDay",
-      label: "Time of day",
-      description: "The time you can do this",
-      input: { type: "time", hidden: false }
-    },
-    {
-      name: "is_family",
-      label: "Is family",
-      description: "If it is part of the family",
-      input: { type: "toggle", hidden: false }
-    },
-    {
-      name: "favorite_book",
-      label: "Favorite book",
-      description: "Pick one",
-      input: { type: "note", folder: "Books" }
-    },
-    {
-      name: "folder",
-      label: "The destination folder",
-      description: "It offers auto-completion to existing folders",
-      input: { type: "folder" }
-    },
-    {
-      name: "multi_example",
-      label: "Multi select folder",
-      description: "Allows to pick many notes from a folder",
-      input: { type: "multiselect", source: "notes", folder: "Books" }
-    },
-    {
-      name: "multi_example_folders",
-      label: "Multi select multiple folders",
-      description: "Allows to pick many notes from multiple folders",
-      input: {
-        type: "multiselect",
-        source: "notes",
-        folder: "Books",
-        folders: ["People"]
-      }
-    },
-    {
-      name: "multi_example_2",
-      label: "Multi select fixed",
-      description: "Allows to pick many notes from a fixed list",
-      input: {
-        type: "multiselect",
-        source: "fixed",
-        allowUnknownValues: false,
-        multi_select_options: [
-          "Android",
-          "iOS",
-          "Windows",
-          "MacOS",
-          "Linux",
-          "Solaris",
-          "MS2"
-        ]
-      }
-    },
-    {
-      name: "multi_select_dataview",
-      label: "Multi select dataview",
-      description: "Allows to pick several values from a dv query",
-      input: {
-        type: "multiselect",
-        source: "dataview",
-        query: 'dv.pages("#person").map(p => p.file.name)',
-        allowUnknownValues: true
-      }
-    },
-    {
-      name: "best_fried",
-      label: "Best friend",
-      description: "Select of type note from a folder",
-      input: {
-        type: "select",
-        source: "notes",
-        folder: "People"
-      }
-    },
-    {
-      name: "dataview_example",
-      label: "Dataview example",
-      description: "Only people matching the dataview query will be shown",
-      input: {
-        type: "dataview",
-        query: 'dv.pages("#person").filter(p => p.age < 30).map(p => p.file.name)'
-      }
-    },
-    {
-      name: "friendship_level",
-      label: "Friendship level",
-      description: "How good friends are you?",
-      input: {
-        type: "slider",
-        min: 0,
-        max: 10
-      }
-    },
-    {
-      name: "favorite_meal",
-      label: "Favorite meal",
-      description: "Pick one option",
-      input: {
-        type: "select",
-        source: "fixed",
-        options: [
-          { value: "pizza", label: "\u{1F355} Pizza" },
-          { value: "pasta", label: "\u{1F35D} Pasta" },
-          { value: "burger", label: "\u{1F354} Burger" },
-          { value: "salad", label: "\u{1F957} Salad" },
-          { value: "steak", label: "\u{1F969} Steak" },
-          { value: "sushi", label: "\u{1F363} Sushi" },
-          { value: "ramen", label: "\u{1F35C} Ramen" },
-          { value: "tacos", label: "\u{1F32E} Tacos" },
-          { value: "fish", label: "\u{1F41F} Fish" },
-          { value: "chicken", label: "\u{1F357} Chicken" }
-        ]
-      }
-    },
-    {
-      name: "some notes",
-      label: "Multi line notes",
-      description: "Put your thoughts here",
-      input: {
-        type: "textarea",
-        hidden: false
-      }
-    },
-    {
-      name: "hidden_field",
-      label: "This field is hidden",
-      description: "It is useful for internal data",
-      input: { type: "text", hidden: true }
-    },
-    {
-      name: "Tags",
-      description: "Tags input example",
-      input: { type: "tag", hidden: false }
-    },
-    {
-      name: "profile_picture",
-      label: "Profile Picture",
-      description: "Upload a profile picture. It will be saved in the attachments folder with the current date.",
-      input: {
-        type: "image",
-        saveLocation: "attachments/profile_pictures",
-        filenameTemplate: "profile-{{datetime}}.png"
-      }
-    },
-    {
-      name: "pdf",
-      description: "PDF example",
-      input: {
-        type: "file",
-        folder: "attachments/pdfs",
-        allowedExtensions: ["pdf"]
-      }
-    },
-    {
-      name: "document",
-      description: "Document block example",
-      input: {
-        type: "document_block",
-        body: "return `Hello ${form.name}!<br> Your best friend is <b>${form.best_fried}</b>`"
-      }
-    }
-  ]
-};
-
-// src/API.ts
-function isPickOption(opts) {
-  return "pick" in opts && Array.isArray(opts.pick);
-}
-function isOmitOption(opts) {
-  return "omit" in opts && Array.isArray(opts.omit);
-}
-var API = class {
-  /**
-   * Constructor for the API class
-   * @param {App} app - The application instance
-   * @param {typeof ModalFormPlugin} plugin - The plugin instance
-   */
-  constructor(app, plugin) {
-    this.app = app;
-    this.plugin = plugin;
-    /**
-     * What this plugin considers its standard library
-     * Because it is bundled with the plugin anyway, I think
-     * it makes sense to expose it to the user
-     */
-    this.std = std_exports;
-    this.util = {
-      getAliases: flow2(
-        (name) => resolve_tfile(name, this.app),
-        Either_exports.map((f) => this.app.metadataCache.getCache(f.path)),
-        Either_exports.chainW(Either_exports.fromNullable(new Error("No cache found"))),
-        Either_exports.map((tf) => (0, import_obsidian14.parseFrontMatterAliases)(tf.frontmatter)),
-        Either_exports.match(
-          () => [],
-          (aliases) => aliases
-        )
-      ),
-      getFile: flow2(
-        resolve_tfile,
-        Either_exports.map((f) => enrich_tfile(f, this.app))
-      )
-    };
-    this.builder = makeBuilder((title, message) => log_notice(message, title));
-  }
-  /**
-   * Opens a modal form with the provided form definition
-   * @param {FormDefinition} formDefinition - The form definition to use
-   * @returns {Promise<FormResult>} - A promise that resolves with the form result
-   */
-  openModalForm(formDefinition, options) {
-    return new Promise((resolve) => {
-      new FormModal2(this.app, formDefinition, resolve, options).open();
-    });
-  }
-  exampleForm(options) {
-    return this.openModalForm(exampleModalDefinition, options);
-  }
-  getFormByName(name) {
-    var _a;
-    const form = (_a = this.plugin.settings) == null ? void 0 : _a.formDefinitions.find((form2) => form2.name === name);
-    if (form instanceof MigrationError) {
-      log_notice(
-        "\u{1F6AB} The form you tried to load has an invalid format",
-        `The form "${name}" has an invalid format.We tried to automatically convert it but it failed, please fix it manually in the forms manager.
-            `
-      );
-      return void 0;
-    } else {
-      return form;
-    }
-  }
-  /**
-   * Opens a named form
-   * @param {string} name - The name of the form to open
-   * @returns {Promise<FormResult>} - A promise that resolves with the form result
-   * @throws {ModalFormError} - Throws an error if the form definition is not found
-   */
-  namedForm(name, options) {
-    const formDefinition = this.getFormByName(name);
-    if (formDefinition) {
-      return this.openModalForm(formDefinition, options);
-    } else {
-      const error2 = new ModalFormError(`Form definition ${name} not found`);
-      log_error(error2);
-      return Promise.reject(error2);
-    }
-  }
-  /**
-   * Opens a named form, limiting/filtering the fields included
-   * @param {string} name - The name of the form to open
-   * @param {limitOptions} limitOpts - The options to apply when filtering fields
-   * @param {FormOptions} formOpts - Form options to use when opening the form once filtered
-   * @returns {Promise<FormResult>} - A promise that resolves with the form result
-   * @throws {ModalFormError} - Throws an error if the form definition is not found
-   */
-  limitedForm(name, limitOpts, formOpts) {
-    const formDefinition = this.getFormByName(name);
-    let newFormDefinition;
-    if (formDefinition) {
-      if (isOmitOption(limitOpts)) {
-        const omit = limitOpts.omit;
-        newFormDefinition = {
-          ...formDefinition,
-          fields: formDefinition.fields.filter((field) => !omit.includes(field.name))
-        };
-      } else if (isPickOption(limitOpts)) {
-        newFormDefinition = {
-          ...formDefinition,
-          fields: formDefinition.fields.filter(
-            (field) => limitOpts.pick.includes(field.name)
-          )
-        };
-      } else {
-        throw new ModalFormError(
-          "Invalid limit options provided to limitedForm",
-          `GOT: ${JSON.stringify(limitOpts)}`
-        );
-      }
-      return this.openModalForm(newFormDefinition, formOpts);
-    } else {
-      const error2 = new ModalFormError(`Form definition ${name} not found`);
-      log_error(error2);
-      return Promise.reject(error2);
-    }
-  }
-  /**
-   * Opens a form with the provided form reference
-   * @param {string | FormDefinition} formReference - The form reference, either a form name of an existing form or an inline form definition
-   * @returns {Promise<FormResult>} - A promise that resolves with the form result
-   * @throws {ModalFormError} - Throws an error if the form reference is not found
-   */
-  openForm(formReference, options) {
-    if (typeof formReference === "string") {
-      return this.namedForm(formReference, options);
-    } else {
-      return this.openModalForm(formReference, options);
-    }
-  }
-  openInTemplateBuilder(name) {
-    const form = this.getFormByName(name);
-    if (form) {
-      this.plugin.openTemplateBuilder({ formDefinition: form });
-    }
-  }
-};
-
-// src/ModalFormSettingTab.ts
-var import_obsidian15 = require("obsidian");
-
-// src/core/settings.ts
-var OpenPositionSchema = enumType(["left", "right", "mainView"]);
-function isValidOpenPosition(position) {
-  return is(OpenPositionSchema, position);
-}
-var ModalFormSettingsSchema = object({
-  editorPosition: optional(OpenPositionSchema, "right"),
-  attachShortcutToGlobalWindow: optional(boolean(), false),
-  globalNamespace: optional(enumType(["MF", "ModalForm"]), "MF"),
-  formDefinitions: array2(unknown())
-});
-function getDefaultSettings() {
-  return {
-    editorPosition: "right",
-    attachShortcutToGlobalWindow: false,
-    globalNamespace: "MF",
-    formDefinitions: []
-  };
-}
-var NullSettingsError = class {
-  constructor() {
-    this._tag = "NullSettingsError";
-  }
-};
-function parseSettings(maybeSettings) {
-  return pipe2(
-    maybeSettings,
-    fromNullable(new NullSettingsError()),
-    chainW((s) => parse2(ModalFormSettingsSchema, { ...getDefaultSettings(), ...s }))
-  );
-}
-
-// src/ModalFormSettingTab.ts
-var ModalFormSettingTab = class extends import_obsidian15.PluginSettingTab {
-  constructor(app, plugin) {
-    super(app, plugin);
-    this.plugin = plugin;
-  }
-  async display() {
-    const { containerEl, plugin } = this;
-    containerEl.empty();
-    containerEl.createEl("a", {
-      text: "Modal Form documentation",
-      cls: "nav-link",
-      href: "https://github.com/danielo515/obsidian-modal-form"
-    });
-    const settings2 = await plugin.getSettings();
-    new import_obsidian15.Setting(containerEl).setName("Editor position").setDesc("Where the form editor will be opened. In mobile it will always be main view.").addDropdown((component) => {
-      component.addOptions({
-        left: "Left",
-        right: "Right",
-        mainView: "Main View"
-      }).setValue(settings2.editorPosition).onChange(async (value) => {
-        if (isValidOpenPosition(value)) {
-          await this.plugin.setEditorPosition(value);
-        }
-      });
-    });
-    new import_obsidian15.Setting(containerEl).setName("Attach Modal-Form Shortcut to Global Window").setDesc(
-      "Enable or disable attaching a modal-form shortcut to the global window. If you enable this you will be able to access the API using the global variable `MF`. Enabling is immediate, disabling requires a restart."
-    ).addToggle((component) => {
-      component.setValue(settings2.attachShortcutToGlobalWindow).onChange(async (value) => {
-        await this.plugin.setAttachShortcutToGlobalWindow(value);
-      });
-    });
-  }
-};
-
-// src/views/EditFormView.ts
-var import_obsidian23 = require("obsidian");
-
-// src/store/SettngsStore.ts
-var settings = writable({ ...getDefaultSettings() });
-var formsStore = derived(
-  settings,
-  ($settings) => pipe2(
-    $settings.formDefinitions,
-    Array_exports.filter((form) => !(form instanceof MigrationError))
-  )
-);
-var { subscribe: subscribe2, update: update2, set } = settings;
-var invalidFormsStore = derived(settings, ($settings) => {
-  return pipe2(
-    $settings.formDefinitions,
-    Array_exports.filter((form) => form instanceof MigrationError)
-  );
-});
-var settingsStore = {
-  subscribe: subscribe2,
-  set,
-  updateForm(name, form) {
-    let edited = false;
-    update2((s) => {
-      const forms = s.formDefinitions.map((f) => {
-        if (f.name === name) {
-          edited = true;
-          return form;
-        }
-        return f;
-      });
-      return { ...s, formDefinitions: edited ? forms : [...s.formDefinitions, form] };
-    });
-  },
-  addNewForm(form) {
-    update2((s) => {
-      const forms = [...s.formDefinitions, form];
-      return { ...s, formDefinitions: forms };
-    });
-  },
-  removeForm(name) {
-    update2((s) => {
-      const forms = s.formDefinitions.filter((f) => f.name !== name);
-      return { ...s, formDefinitions: forms };
-    });
-  },
-  duplicateForm(formName) {
-    update2((s) => {
-      return { ...s, formDefinitions: duplicateForm(formName, s.formDefinitions) };
-    });
-  }
-};
-
-// src/views/FormBuilder.svelte
-var import_obsidian22 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 
 // src/core/template/templateParser.ts
-var import_obsidian16 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 
 // node_modules/parser-ts/es6/ParseResult.js
 var __assign = function() {
@@ -17219,7 +15596,7 @@ var unicodeLetter = expected(sat(isUnicodeLetter), "an unicode letter");
 var isUpper = function(c) {
   return isLetter(c) && c === c.toUpperCase();
 };
-var upper2 = expected(sat(isUpper), "an upper case letter");
+var upper = expected(sat(isUpper), "an upper case letter");
 var isLower = function(c) {
   return isLetter(c) && c === c.toLowerCase();
 };
@@ -17309,6 +15686,35 @@ function run2(string3) {
     return p(stream(string3.split("")));
   };
 }
+
+// src/core/template/templateSchema.ts
+var TemplateTextSchema = object({
+  _tag: literal("text"),
+  value: string()
+});
+var upper2 = transform(enumType(["upper", "uppercase"]), (_) => "upper");
+var transformations = union4([
+  upper2,
+  literal("lower"),
+  literal("trim"),
+  literal("stringify"),
+  literal("capitalize"),
+  literal("slug"),
+  literal("snake")
+]);
+var TemplateVariableSchema = object({
+  _tag: literal("variable"),
+  value: string(),
+  transformation: optional(transformations)
+});
+var FrontmatterCommandSchema = object({
+  _tag: literal("frontmatter-command"),
+  pick: array2(string()),
+  omit: array2(string())
+});
+var ParsedTemplateSchema = array2(
+  union4([TemplateTextSchema, TemplateVariableSchema, FrontmatterCommandSchema])
+);
 
 // src/core/template/templateParser.ts
 function TemplateText(value) {
@@ -17436,10 +15842,12 @@ function tokenToString(token) {
       return token.value;
     case "variable":
       return `{{${token.value}${token.transformation ? `|${token.transformation}` : ""}}}`;
-    case "frontmatter-command":
-      return `{{# frontmatter pick: ${token.pick.join(", ")}, omit: ${token.omit.join(
-        ", "
-      )} #}}`;
+    case "frontmatter-command": {
+      const parts = ["frontmatter"];
+      if (token.pick.length > 0)
+        parts.push(`pick: ${token.pick.join(", ")}`);
+      return `{# ${parts.join(" ")} #}`;
+    }
     default:
       return absurd(tag);
   }
@@ -17474,8 +15882,25 @@ function asFrontmatterString(data) {
       return pick.includes(key) ? Option_exports.some(value) : Option_exports.none;
     }),
     filterMapWithIndex3((key, value) => !omit.includes(key) ? Option_exports.some(value) : Option_exports.none),
-    import_obsidian16.stringifyYaml
+    // stringifyYaml renders an empty object as the literal "{}",
+    // which is invalid when embedded inside a frontmatter block
+    (selected) => Object.keys(selected).length === 0 ? "" : (0, import_obsidian12.stringifyYaml)(selected)
   );
+}
+function toSlug(value) {
+  return value.toLocaleLowerCase().replace(/[\s_]+/g, "-").replace(/[^\p{L}\p{N}-]+/gu, "").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+}
+function toSnake(value) {
+  return value.toLocaleLowerCase().replace(/[\s-]+/g, "_").replace(/[^\p{L}\p{N}_]+/gu, "").replace(/_+/g, "_").replace(/^_+|_+$/g, "");
+}
+function applyPerString(fn) {
+  return (v) => {
+    if (Array.isArray(v))
+      return v.map((item2) => fn(String(item2))).join(",");
+    if (v instanceof FileProxy)
+      return fn(v.name);
+    return fn(String(v));
+  };
 }
 function executeTransformation(transformation2) {
   return (value) => {
@@ -17491,10 +15916,26 @@ function executeTransformation(transformation2) {
         return JSON.stringify(value);
       case "trim":
         return String(value).trim();
+      case "capitalize": {
+        const str = String(value);
+        const first2 = str.charAt(0).toUpperCase();
+        return first2 + str.slice(1);
+      }
+      case "slug":
+        return applyPerString(toSlug)(value);
+      case "snake":
+        return applyPerString(toSnake)(value);
       default:
         return absurd(transformation2);
     }
   };
+}
+function applyTransformation(name, value) {
+  const transformation2 = name ? pipe2(
+    parse2(transformations, name),
+    fold(constUndefined, identity)
+  ) : void 0;
+  return executeTransformation(transformation2)(value);
 }
 function executeTemplate(parsedTemplate, formData) {
   const toFrontmatter = asFrontmatterString(formData);
@@ -17518,6 +15959,1841 @@ function executeTemplate(parsedTemplate, formData) {
     foldMap3(Monoid)(String)
   );
 }
+
+// src/core/ResultValue.ts
+function _toBulletList(value) {
+  if (Array.isArray(value)) {
+    return value.map((v) => `- ${v}`).join("\n");
+  }
+  return Object.entries(value).map(([key, value2]) => `- ${key}: ${value2}`).join("\n");
+}
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function deepMap(value, fn, iterations = 0) {
+  if (iterations > 10) {
+    return fn(value);
+  }
+  if (Array.isArray(value)) {
+    return value.map((v) => deepMap(v, fn, iterations + 1));
+  }
+  if (isRecord(value)) {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, value2]) => [key, deepMap(value2, fn, iterations + 1)])
+    );
+  }
+  return fn(value);
+}
+var ResultValue = class {
+  constructor(value, name, notify2 = notify2) {
+    this.value = value;
+    this.name = name;
+    this.notify = notify2;
+    /** Alias for `toDataview` */
+    this.toDv = this.toDataview;
+    /** Alias for `toBulletList` */
+    this.toBullets = this.toBulletList;
+  }
+  static from(value, name, notify2 = notifyError) {
+    return new ResultValue(value, name, notify2);
+  }
+  /**
+   * Returns the value as a string.
+   * If the value is an array, it will be joined with a comma.
+   * If the value is an object, it will be stringified.
+   * This is convenient because it is the default method called automatically
+   * when the value needs to be rendered as a string, so you can just drop
+   * the value directly into a template without having to call this method.
+   * @returns string
+   */
+  toString() {
+    switch (typeof this.value) {
+      case "string":
+        return this.value;
+      case "number":
+      case "boolean":
+        return this.value.toString();
+      case "object":
+        if (Array.isArray(this.value)) {
+          return this.value.join(", ");
+        }
+        return JSON.stringify(this.value);
+      default:
+        return "";
+    }
+  }
+  /**
+   * Returns the value as a bullet list.
+   * If the value is empty or undefined, it will return an empty string.
+   * If the value is a single value, it will return as a single item bullet list.
+   * If the value is an array, it will return a bullet list with each item in the array.
+   * If the value is an object, it will return a bullet list with each key/value pair in the object.
+   * @returns string
+   */
+  toBulletList() {
+    switch (typeof this.value) {
+      case "boolean":
+      case "number":
+      case "string":
+        return `- ${this.value}`;
+      case "object": {
+        const value = this.value;
+        if (value == null)
+          return "";
+        if (value instanceof FileProxy) {
+          return `- ${value.name}`;
+        }
+        if (Array.isArray(value)) {
+          return _toBulletList(value);
+        }
+        if (isRecord(value)) {
+          return _toBulletList(value);
+        }
+        return `- ${JSON.stringify(value)}`;
+      }
+      default:
+        return "";
+    }
+  }
+  /**
+   * Converts the value to a dataview property using the field name as the key.
+   * If the value is empty or undefined, it will return an empty string and not render anything.
+   */
+  toDataview() {
+    const value = this.value;
+    if (value === void 0)
+      return "";
+    if (Array.isArray(value)) {
+      return `[${this.name}:: ${JSON.stringify(value).slice(1, -1)}]`;
+    }
+    return `[${this.name}:: ${this.toString()}]`;
+  }
+  /**
+   * Transforms the contained value using the provided function.
+   * If the value is undefined or null the function will not be called
+   * and the result will be the same as the original.
+   * This is useful if you want to apply somme modifications to the value
+   * before rendering it, for example if none of the existing format methods suit your needs.
+   * @param {function} fn the function to transform the values
+   * @returns a new FormValue with the transformed value
+   **/
+  map(fn) {
+    const safeFn = Either_exports.tryCatchK(fn, ensureError);
+    const unchanged = () => this;
+    return pipe2(
+      this.value,
+      Option_exports.fromNullable,
+      Option_exports.map(safeFn),
+      Option_exports.fold(
+        unchanged,
+        (v) => pipe2(
+          v,
+          Either_exports.fold(
+            (e) => {
+              this.notify("Error in map of " + this.name)(e.message);
+              return unchanged();
+            },
+            (v2) => ResultValue.from(v2, this.name, this.notify)
+          )
+        )
+      )
+    );
+  }
+  /**
+   * Convenient getter to get the value as bullets, so you don't need to call `toBulletList` manually.
+   * example:
+   * ```ts
+   *  result.getValue("myField").bullets;
+   * ```
+   */
+  get bullets() {
+    return this.toBulletList();
+  }
+  /**
+   * getter that returns all the string values uppercased.
+   * If the value is an array, it will return an array with all the strings uppercased.
+   * The usage of map is important for safety and method chaining.
+   */
+  get upper() {
+    if (this.value instanceof FileProxy) {
+      return new ResultValue(this.value.name.toLocaleUpperCase(), this.name, this.notify);
+    }
+    return this.map(
+      (v) => deepMap(v, (it) => typeof it === "string" ? it.toLocaleUpperCase() : it)
+    );
+  }
+  /**
+   * getter that returns all the string values lowercased.
+   * If the value is an array, it will return an array with all the strings lowercased.
+   * If the value is an object, it will return an object with all the string values lowercased.
+   * The usage of map is important for safety and method chaining.
+   * @returns FormValue
+   */
+  get lower() {
+    if (this.value instanceof FileProxy) {
+      return new ResultValue(this.value.name.toLocaleLowerCase(), this.name, this.notify);
+    }
+    return this.map(
+      (v) => deepMap(v, (it) => typeof it === "string" ? it.toLocaleLowerCase() : it)
+    );
+  }
+  /**
+   * getter that returns all the string values trimmed.
+   * */
+  get trimmed() {
+    if (this.value instanceof FileProxy) {
+      return new ResultValue(this.value.name.trim(), this.name, this.notify);
+    }
+    return this.map((v) => deepMap(v, (it) => typeof it === "string" ? it.trim() : it));
+  }
+  /**
+   * getter that returns the value with the first character uppercased.
+   * Strings nested in arrays/objects are capitalized individually; non-string
+   * values are returned unchanged. Empty strings stay empty.
+   */
+  get capitalized() {
+    const cap = (s) => s.length === 0 ? s : s.charAt(0).toLocaleUpperCase() + s.slice(1);
+    if (this.value instanceof FileProxy) {
+      return new ResultValue(cap(this.value.name), this.name, this.notify);
+    }
+    return this.map((v) => deepMap(v, (it) => typeof it === "string" ? cap(it) : it));
+  }
+  /**
+   * getter that returns the value converted to a URL/filename-friendly slug.
+   * Strings nested in arrays/objects are slugified individually; non-string
+   * values are returned unchanged. `FileProxy` values are slugified from the
+   * file name so `result.getValue('image').slug` can drive filename
+   * generation.
+   */
+  get slug() {
+    if (this.value instanceof FileProxy) {
+      return new ResultValue(toSlug(this.value.name), this.name, this.notify);
+    }
+    return this.map((v) => deepMap(v, (it) => typeof it === "string" ? toSlug(it) : it));
+  }
+  /**
+   * getter that returns the value converted to snake_case. Same shape as
+   * `slug` but uses underscores instead of dashes so the result is safe to
+   * use as a variable name, YAML key, or database column. Strings nested in
+   * arrays/objects are converted individually; non-string values are
+   * returned unchanged. `FileProxy` values are converted from the file
+   * name.
+   */
+  get snake() {
+    if (this.value instanceof FileProxy) {
+      return new ResultValue(toSnake(this.value.name), this.name, this.notify);
+    }
+    return this.map((v) => deepMap(v, (it) => typeof it === "string" ? toSnake(it) : it));
+  }
+  /**
+   * renders the value as a markdown link.
+   * If the value is a string, it will be rendered as a markdown link.
+   * If the value is a FileProxy (right now just used for images), it will be rendered as an embedded link.
+   * Any other type of value will be rendered as an empty string.
+   */
+  get link() {
+    switch (true) {
+      case typeof this.value === "string":
+        return `[[${this.value}]]`;
+      case this.value instanceof FileProxy:
+        return `![[${this.value.path}]]`;
+      default:
+        return "";
+    }
+  }
+};
+
+// src/core/objectSelect.ts
+var KeysSchema = array2(coerce(string(), String));
+var PickOmitSchema = object({
+  pick: optional(KeysSchema),
+  omit: optional(KeysSchema)
+});
+function picKeys(obj) {
+  return (keys) => pipe2(
+    obj,
+    filterWithIndex3((k) => keys.includes(k))
+  );
+}
+function omitKeys(obj) {
+  return (keys) => pipe2(
+    obj,
+    filterWithIndex3((k) => !keys.includes(k))
+  );
+}
+function objectSelect(obj, opts) {
+  return pipe2(
+    parse2(PickOmitSchema, opts, { abortEarly: true }),
+    Either_exports.map(
+      (opts2) => {
+        const picked = pipe2(
+          fromNullable2(opts2.pick),
+          flatMap3(fromArray),
+          map4(picKeys(obj)),
+          getOrElse2(() => obj)
+        );
+        return pipe2(
+          fromNullable2(opts2.omit),
+          flatMap3(fromArray),
+          map4(omitKeys(picked)),
+          getOrElse2(() => picked)
+        );
+      }
+    ),
+    Either_exports.getOrElse(() => obj)
+  );
+}
+
+// src/core/FormResult.ts
+var FormResult = class {
+  constructor(data, status) {
+    this.data = data;
+    this.status = status;
+    // alias
+    this.getV = this.getValue;
+    /* == Aliases ==*/
+    /** just an alias for `asFrontmatterString` */
+    this.asFrontmatter = this.asFrontmatterString;
+    /** just an alias for `asFrontmatterString` */
+    this.asYaml = this.asFrontmatterString;
+    /** just an alias for `asDataviewProperties` */
+    this.asDataview = this.asDataviewProperties;
+    /** just an alias for `asDataviewProperties` */
+    this.asDv = this.asDataviewProperties;
+  }
+  static make(data, status) {
+    return new Proxy(new FormResult(data, status), {
+      get(target, key, receiver) {
+        if (key in target || typeof key !== "string") {
+          return Reflect.get(target, key, receiver);
+        }
+        return target.getValue(key);
+      }
+    });
+  }
+  /**
+   * Transform  the current data into a frontmatter string, which is expected
+   * to be enclosed in `---` when used in a markdown file.
+   * This method does not add the enclosing `---` to the string,
+   * so you can put it anywhere inside the frontmatter.
+   * @param {Object} [options] an options object describing what options to pick or omit
+   * @param {string[]} [options.pick] an array of key names to pick from the data
+   * @param {string[]} [options.omit] an array of key names to omit from the data
+   * @returns the data formatted as a frontmatter string
+   */
+  asFrontmatterString(options) {
+    const data = objectSelect(this.data, options);
+    if (Object.keys(data).length === 0) {
+      return "";
+    }
+    return (0, import_obsidian13.stringifyYaml)(data);
+  }
+  /**
+   * Return the current data as a block of dataview properties
+   * @param {Object} [options] an options object describing what options to pick or omit
+   * @param {string[]} [options.pick] an array of key names to pick from the data
+   * @param {string[]} [options.omit] an array of key names to omit from the data
+   * @returns string
+   */
+  asDataviewProperties(options) {
+    const data = objectSelect(this.data, options);
+    return Object.entries(data).map(
+      ([key, value]) => `${key}:: ${Array.isArray(value) ? value.map((v) => JSON.stringify(v)) : value}`
+    ).join("\n");
+  }
+  /**
+  Returns a copy of the data contained on this result.
+  */
+  getData() {
+    return { ...this.data };
+  }
+  /**
+   * Returns the data formatted as a string matching the provided
+   * template.
+   *
+   * Variables use the `{{ key }}` syntax. Optional whitespace is allowed
+   * around the key, and a transformation can be applied with `|`, e.g.
+   * `{{ key | upper }}`. Supported transformations match the ones used by
+   * form templates: `upper`, `lower`, `trim`, `stringify`, `capitalize`.
+   * Unknown keys are left untouched (the literal `{{ key }}` stays in the
+   * output) so users can spot typos easily.
+   */
+  asString(template) {
+    return template.replace(
+      /\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g,
+      (match7, key, transformationName) => {
+        const value = this.data[key];
+        if (value === void 0) {
+          return match7;
+        }
+        return applyTransformation(transformationName, value);
+      }
+    );
+  }
+  /**
+   * Gets a single value from the data.
+   * It takes an optiional mapping function thatt can be used to transform the value.
+   * The function will only be called if the value exists.
+   * @param {string} key the key to get the value from
+   * @param {function} [mapFn] a function to transform the value
+   * @returns the value transformed by the function if it was provided, the value or empty string if it doesn't exist
+   */
+  get(key, mapFn) {
+    const value = this.data[key];
+    if (value === void 0) {
+      return "";
+    }
+    if (mapFn) {
+      return mapFn(value);
+    }
+    if (typeof value === "object") {
+      return JSON.stringify(value);
+    }
+    return value;
+  }
+  getValue(key) {
+    return ResultValue.from(this.data[key], key);
+  }
+};
+
+// src/core/formResultTypes.ts
+function isPrimitive(value) {
+  return typeof value === "string" || typeof value === "boolean" || typeof value === "number";
+}
+function isPrimitiveArray(value) {
+  return Array.isArray(value) && value.every(isPrimitive);
+}
+
+// src/core/formDataFromFormDefaults.ts
+function formDataFromFormDefaults(fields, values) {
+  const result2 = {};
+  const invalidKeys = [];
+  for (const [key, value] of Object.entries(values)) {
+    if (Array.isArray(value) && isPrimitiveArray(value)) {
+      result2[key] = value;
+    } else if (isPrimitive(value)) {
+      result2[key] = value;
+    } else {
+      invalidKeys.push(key);
+    }
+  }
+  if (invalidKeys.length > 0) {
+    log_error(new ModalFormError(`Invalid keys in form options: ${invalidKeys.join(", ")}`));
+  }
+  return pipe2(
+    fields,
+    Array_exports.map((field) => {
+      return pipe2(
+        result2[field.name],
+        fromNullable2,
+        match4(() => field.input.type === "toggle" ? some3(false) : none2, some3),
+        map4((value) => [field.name, value])
+      );
+    }),
+    Array_exports.compact,
+    fromEntries
+  );
+}
+
+// src/core/input/index.ts
+var input_exports = {};
+__export(input_exports, {
+  ConditionEq: () => ConditionEq,
+  ConditionSchema: () => ConditionSchema,
+  FileInputSchema: () => FileInputSchema,
+  ImageInputSchema: () => ImageInputSchema,
+  InputBasicSchema: () => InputBasicSchema,
+  InputDataviewSourceSchema: () => InputDataviewSourceSchema,
+  InputFolderSchema: () => InputFolderSchema,
+  InputNoteFromFolderSchema: () => InputNoteFromFolderSchema,
+  InputSelectFixedSchema: () => InputSelectFixedSchema,
+  InputSliderSchema: () => InputSliderSchema,
+  InputTagSchema: () => InputTagSchema,
+  InputTypeSchema: () => InputTypeSchema,
+  InputTypeToParserMap: () => InputTypeToParserMap,
+  MultiselectSchema: () => MultiselectSchema,
+  SelectFromNotesSchema: () => SelectFromNotesSchema,
+  allowsUnknownValues: () => allowsUnknownValues,
+  availableConditionsForInput: () => availableConditionsForInput,
+  canAllowUnknownValues: () => canAllowUnknownValues,
+  getMultiselectNoteFolders: () => getMultiselectNoteFolders,
+  isBasicInputType: () => isBasicInputType,
+  nonEmptyString: () => nonEmptyString,
+  requiresListOfStrings: () => requiresListOfStrings,
+  valueMeetsCondition: () => valueMeetsCondition
+});
+
+// src/core/input/dependentFields.ts
+var isSet = object({ dependencyName: string(), type: literal("isSet") });
+var booleanValue = object({
+  dependencyName: string(),
+  type: literal("boolean"),
+  value: boolean()
+});
+var startsWith2 = object({
+  dependencyName: string(),
+  type: enumType(["startsWith", "endsWith", "isExactly", "contains"]),
+  value: string()
+});
+var above = object({
+  dependencyName: string(),
+  type: enumType(["above", "aboveOrEqual", "below", "belowOrEqual", "exactly"]),
+  value: number()
+});
+var ConditionSchema = union4([isSet, booleanValue, startsWith2, above]);
+var ConditionEq = struct({
+  dependencyName: string_exports.Eq,
+  type: string_exports.Eq,
+  value: string_exports.Eq
+});
+function availableConditionsForInput(input) {
+  switch (input.type) {
+    case "text":
+    case "textarea":
+    case "email":
+    case "folder":
+    case "note":
+    case "tel":
+      return ["isSet", "startsWith", "endsWith", "isExactly", "contains"];
+    case "slider":
+    case "number":
+      return ["isSet", "above", "aboveOrEqual", "below", "belowOrEqual", "exactly"];
+    case "toggle":
+      return ["boolean"];
+    case "date":
+    case "time":
+    case "datetime":
+      return ["isSet"];
+    case "select":
+      return ["startsWith", "endsWith", "isExactly", "contains"];
+    case "multiselect":
+    case "tag":
+    case "dataview":
+    case "document_block":
+    case "markdown_block":
+      return [];
+    case "image":
+    case "file":
+      return ["isSet"];
+    default:
+      return absurd(input);
+  }
+}
+function processIsSet(_condition, value) {
+  if (value === null || value === void 0) {
+    return false;
+  }
+  if (typeof value === "string") {
+    return value !== "";
+  }
+  return true;
+}
+function processStringCondition(condition, value) {
+  if (typeof value !== "string") {
+    return false;
+  }
+  switch (condition.type) {
+    case "startsWith":
+      return value.startsWith(condition.value);
+    case "contains":
+      return value.includes(condition.value);
+    case "endsWith":
+      return value.endsWith(condition.value);
+    case "isExactly":
+      return value === condition.value;
+    default:
+      return absurd(condition.type);
+  }
+}
+function processNumberCondition(condition, value) {
+  if (typeof value !== "number") {
+    return false;
+  }
+  switch (condition.type) {
+    case "above":
+      return value > condition.value;
+    case "below":
+      return value < condition.value;
+    case "aboveOrEqual":
+      return value >= condition.value;
+    case "belowOrEqual":
+      return value <= condition.value;
+    case "exactly":
+      return value === condition.value;
+    default:
+      return absurd(condition.type);
+  }
+}
+function valueMeetsCondition(condition, value) {
+  switch (condition.type) {
+    case "isSet":
+      return processIsSet(condition, value);
+    case "startsWith":
+    case "contains":
+    case "endsWith":
+    case "isExactly":
+      return processStringCondition(condition, value);
+    case "above":
+    case "below":
+    case "aboveOrEqual":
+    case "belowOrEqual":
+    case "exactly":
+      return processNumberCondition(condition, value);
+    case "boolean":
+      return value === condition.value;
+    default:
+      return absurd(condition);
+  }
+}
+
+// src/store/formEngine.ts
+function requiredRule(fieldName2, message) {
+  return { tag: "required", message: message != null ? message : `'${fieldName2}' is required` };
+}
+function FieldFailed(field, failedRule) {
+  return { ...field, rules: failedRule, errors: [failedRule.message] };
+}
+function nonEmptyValue(s) {
+  switch (typeof s) {
+    case "string":
+      return s.length > 0 ? some3(s) : none2;
+    case "number":
+    case "boolean":
+      return some3(s);
+    case "object":
+      return Array.isArray(s) ? s.length > 0 ? some3(s) : none2 : none2;
+    default:
+      return absurd(s);
+  }
+}
+function parseField(field) {
+  if (!field.rules)
+    return right3(field);
+  const rule = field.rules;
+  switch (rule.tag) {
+    case "required":
+      return pipe2(
+        field.value,
+        chain3(nonEmptyValue),
+        match4(
+          () => left3(FieldFailed(field, rule)),
+          (value) => right3(field)
+        )
+      );
+    default:
+      return absurd(rule.tag);
+  }
+}
+function parseForm(fields) {
+  const { right: ok, left: failed } = pipe2(
+    fields,
+    Object.values,
+    map2(parseField),
+    separate
+  );
+  if (failed.length > 0)
+    return left3(failed);
+  return right3(
+    pipe2(
+      ok,
+      map2(
+        (field) => pipe2(
+          field.value,
+          map4((value) => [field.name, value])
+        )
+      ),
+      compact,
+      fromEntries
+    )
+  );
+}
+function makeFormEngine({
+  onSubmit,
+  onCancel,
+  defaultValues = {},
+  logger: l = logger
+}) {
+  const formStore = writable({ fields: {}, status: "draft" });
+  function setFormField({ name, input }) {
+    const isNumericField = (input == null ? void 0 : input.type) === "number" || (input == null ? void 0 : input.type) === "slider";
+    function coerceValue(value) {
+      if (isNumericField && typeof value === "string" && value !== "") {
+        const num = Number(value);
+        if (!isNaN(num))
+          return num;
+      }
+      return value;
+    }
+    function initField(errors2 = [], rules) {
+      const defaultValue = defaultValues[name];
+      formStore.update((form) => {
+        return {
+          ...form,
+          fields: {
+            ...form.fields,
+            [name]: {
+              value: pipe2(
+                fromNullable2(defaultValue),
+                map4(coerceValue)
+              ),
+              name,
+              errors: errors2,
+              rules
+            }
+          }
+        };
+      });
+    }
+    function setValue(value) {
+      formStore.update((form) => {
+        const field = form.fields[name];
+        if (!field) {
+          l.error(new Error(`Field ${name} does not exist`));
+          return form;
+        }
+        return {
+          ...form,
+          fields: {
+            ...form.fields,
+            [name]: { ...field, value: some3(coerceValue(value)), errors: [] }
+          }
+        };
+      });
+    }
+    return { initField, setValue };
+  }
+  function setErrors(failedFields) {
+    formStore.update((form) => {
+      return pipe2(
+        failedFields,
+        reduce3(form, (form2, field) => {
+          return {
+            ...form2,
+            fields: { ...form2.fields, [field.name]: field }
+          };
+        })
+      );
+    });
+  }
+  const errors = derived(
+    formStore,
+    ({ fields }) => pipe2(
+      fields,
+      toEntries,
+      filterMap(([_, f]) => f.errors.length > 0 ? some3(f.errors) : none2),
+      flatten
+    )
+  );
+  return {
+    subscribe: formStore.subscribe,
+    errors,
+    getValues() {
+      return pipe2(
+        get_store_value(formStore).fields,
+        filterMap5((field) => field.value)
+      );
+    },
+    isValid: derived(
+      formStore,
+      ({ fields }) => pipe2(
+        fields,
+        toEntries,
+        some2(([_, f]) => f.errors.length > 0),
+        (x) => !x
+      )
+    ),
+    triggerSubmit() {
+      formStore.update((form) => ({ ...form, status: "submitted" }));
+      const formState = get_store_value(formStore);
+      pipe2(
+        formState.fields,
+        parseForm,
+        match3(setErrors, onSubmit)
+      );
+    },
+    triggerCancel() {
+      formStore.update((form) => ({ ...form, status: "cancelled" }));
+      onCancel == null ? void 0 : onCancel();
+    },
+    addField(field) {
+      l.debug("Adding field", field.name);
+      const { initField: setField, setValue } = setFormField(field);
+      setField([], field.isRequired ? requiredRule(field.label || field.name) : void 0);
+      const fieldStore = derived(formStore, ({ fields }) => fields[field.name]);
+      const fieldValueStore = {
+        subscribe(cb) {
+          return fieldStore.subscribe(
+            (x) => pipe2(
+              x,
+              fromNullable2,
+              chain3((x2) => x2.value),
+              map4(cb)
+            )
+          );
+        },
+        set(value) {
+          setValue(value);
+        },
+        update: (updater) => {
+          formStore.update((form) => {
+            const current = form.fields[field.name];
+            if (!current) {
+              console.error(new Error(`Field ${field.name} does not exist`));
+              return form;
+            }
+            const newValue = pipe2(
+              // fuck prettier
+              current.value,
+              input_exports.requiresListOfStrings(field.input) ? match4(() => of5(updater([])), flow2(updater, of5)) : map4(updater)
+            );
+            return {
+              ...form,
+              fields: {
+                ...form.fields,
+                [field.name]: {
+                  ...current,
+                  value: newValue,
+                  errors: []
+                }
+              }
+            };
+          });
+        }
+      };
+      const isVisible = derived(formStore, ($form) => {
+        l.debug(
+          "condition",
+          field.name,
+          field.condition && $form.fields[field.condition.dependencyName]
+        );
+        if (isBasicInputType(field.input)) {
+          if (field.input.hidden) {
+            return of4(false);
+          }
+        }
+        if (field.isRequired)
+          return of4(true);
+        const condition = field.condition;
+        if (condition === void 0)
+          return of4(true);
+        return pipe2(
+          $form.fields[condition.dependencyName],
+          fromNullable(
+            `Field '${condition.dependencyName}' which is a dependency of '${field.name}' does not exist`
+          ),
+          map3((f) => valueMeetsCondition(condition, toUndefined(f.value)))
+        );
+      });
+      return {
+        value: fieldValueStore,
+        isVisible,
+        errors: derived(formStore, ({ fields }) => {
+          var _a, _b;
+          return (_b = (_a = fields[field.name]) == null ? void 0 : _a.errors) != null ? _b : [];
+        })
+      };
+    }
+  };
+}
+
+// src/FormModal.ts
+var notify = throttle(
+  (msg) => log_notice("\u26A0\uFE0F  The form has errors \u26A0\uFE0F", msg.join("\n"), "notice-warning"),
+  2e3
+);
+var FormModal2 = class extends import_obsidian14.Modal {
+  constructor(app, modalDefinition, onSubmit, options) {
+    var _a;
+    super(app);
+    this.modalDefinition = modalDefinition;
+    this.onSubmit = onSubmit;
+    this.svelteComponents = [];
+    this.subscriptions = [];
+    this.hasBeenHandled = false;
+    this.initialFormValues = formDataFromFormDefaults(
+      modalDefinition.fields,
+      (_a = options == null ? void 0 : options.values) != null ? _a : {}
+    );
+    this.formEngine = makeFormEngine({
+      onSubmit: (result2) => {
+        this.hasBeenHandled = true;
+        this.onSubmit(FormResult.make(result2, "ok"));
+        super.close();
+      },
+      onCancel: () => {
+        this.hasBeenHandled = true;
+        this.onSubmit(FormResult.make({}, "cancelled"));
+        super.close();
+      },
+      defaultValues: this.initialFormValues
+    });
+  }
+  // Override the close method to handle X button and outside clicks
+  close() {
+    if (!this.hasBeenHandled) {
+      this.hasBeenHandled = true;
+      this.onSubmit(FormResult.make({}, "cancelled"));
+    }
+    super.close();
+  }
+  onOpen() {
+    const { contentEl } = this;
+    contentEl.addClass("modal-form");
+    if (this.modalDefinition.customClassname)
+      contentEl.addClass(this.modalDefinition.customClassname);
+    contentEl.createEl("h1", { text: this.modalDefinition.title });
+    this.svelteComponents.push(
+      new FormModal_default({
+        target: contentEl,
+        props: {
+          formEngine: this.formEngine,
+          fields: this.modalDefinition.fields,
+          app: this.app,
+          reportFormErrors: notify
+        }
+      })
+    );
+    const buttons = new import_obsidian14.Setting(contentEl).addButton(
+      (btn) => btn.setButtonText("Cancel").onClick(this.formEngine.triggerCancel)
+    );
+    buttons.addButton(
+      (btn) => btn.setButtonText("Submit").setCta().onClick(this.formEngine.triggerSubmit)
+    );
+    const submitEnterCallback = (evt) => {
+      if ((evt.ctrlKey || evt.metaKey) && evt.key === "Enter") {
+        evt.preventDefault();
+        this.formEngine.triggerSubmit();
+      }
+    };
+    const cancelEscapeCallback = (evt) => {
+      if (!(evt.ctrlKey || evt.metaKey) && evt.key === "Escape") {
+        evt.preventDefault();
+        this.formEngine.triggerCancel();
+      }
+    };
+    contentEl.addEventListener("keydown", submitEnterCallback);
+    contentEl.addEventListener("keydown", cancelEscapeCallback);
+  }
+  onClose() {
+    const { contentEl } = this;
+    this.svelteComponents.forEach((component) => component.$destroy());
+    this.subscriptions.forEach((subscription) => subscription());
+    contentEl.empty();
+    this.initialFormValues = {};
+  }
+};
+
+// src/core/findInputDefinitionSchema.ts
+function stringifyIssues(error2) {
+  return error2.issues.map(
+    (issue) => {
+      var _a;
+      return `${(_a = issue.path) == null ? void 0 : _a.map((i) => i.key).join(".")}: ${issue.message} got ${issue.input}`;
+    }
+  );
+}
+var InvalidInputTypeError = class {
+  constructor(field, inputType2) {
+    this.field = field;
+    this.inputType = inputType2;
+    this.path = "input.type";
+  }
+  toString() {
+    return `InvalidInputTypeError: ${this.getFieldErrors()[0]}`;
+  }
+  getFieldErrors() {
+    return [`"input.type" is invalid, got: ${JSON.stringify(this.inputType)}`];
+  }
+};
+InvalidInputTypeError._tag = "InvalidInputTypeError";
+var InvalidInputError = class {
+  constructor(field, error2) {
+    this.field = field;
+    this.error = error2;
+    var _a, _b;
+    this.path = (_b = (_a = error2.issues[0].path) == null ? void 0 : _a.map((i) => i.key).join(".")) != null ? _b : "";
+  }
+  toString() {
+    return `InvalidInputError: ${stringifyIssues(this.error).join(", ")}`;
+  }
+  getFieldErrors() {
+    return stringifyIssues(this.error);
+  }
+};
+InvalidInputError._tag = "InvalidInputError";
+var _InvalidFieldError = class {
+  constructor(field, error2) {
+    this.field = field;
+    this.error = error2;
+    var _a, _b;
+    this.path = (_b = (_a = error2.issues[0].path) == null ? void 0 : _a.map((i) => i.key).join(".")) != null ? _b : "";
+  }
+  toString() {
+    return `InvalidFieldError: ${stringifyIssues(this.error).join(", ")}`;
+  }
+  toArrayOfStrings() {
+    return this.getFieldErrors();
+  }
+  getFieldErrors() {
+    return stringifyIssues(this.error);
+  }
+  static of(field) {
+    return (error2) => new _InvalidFieldError(field, error2);
+  }
+};
+var InvalidFieldError = _InvalidFieldError;
+InvalidFieldError._tag = "InvalidFieldError";
+function isValidInputType(input) {
+  return "string" === typeof input && input in InputTypeToParserMap;
+}
+function findInputDefinitionSchema(fieldDefinition) {
+  return pipe2(
+    parse2(FieldMinimalSchema, fieldDefinition),
+    mapLeft(InvalidFieldError.of(fieldDefinition)),
+    chainW((field) => {
+      const type = field.input.type;
+      if (isValidInputType(type))
+        return right3([field, InputTypeToParserMap[type]]);
+      else
+        return left3(new InvalidInputTypeError(field, type));
+    })
+  );
+}
+function findFieldErrors(fields) {
+  return pipe2(
+    fields,
+    Array_exports.partitionMap((fieldUnparsed) => {
+      return pipe2(
+        findInputDefinitionSchema(fieldUnparsed),
+        chainW(
+          ([field, parser]) => pipe2(
+            parser(field.input),
+            bimap(
+              (error2) => new InvalidInputError(field, error2),
+              () => field
+            )
+          )
+        )
+      );
+    })
+    // Separated.left,
+  );
+}
+
+// src/core/formDefinitionSchema.ts
+var FieldDefinitionSchema = object({
+  name: nonEmptyString("field name"),
+  label: optional(string()),
+  description: string(),
+  isRequired: optional(boolean()),
+  condition: optional(input_exports.ConditionSchema),
+  input: InputTypeSchema
+});
+var FieldMinimalSchema = passthrough(
+  merge([FieldDefinitionSchema, object({ input: passthrough(object({ type: string() })) })])
+);
+var FieldListSchema = array2(FieldDefinitionSchema);
+var FormDefinitionBasicSchema = object({
+  title: nonEmptyString("form title"),
+  name: nonEmptyString("form name"),
+  customClassname: optional(string()),
+  fields: array2(unknown())
+});
+var FormDefinitionV1Schema = merge([
+  FormDefinitionBasicSchema,
+  object({
+    version: literal("1"),
+    fields: FieldListSchema,
+    template: optional(
+      object({
+        createInsertCommand: optional(boolean(), () => false),
+        createNoteCommand: optional(boolean(), () => false),
+        parsedTemplate: ParsedTemplateSchema
+      })
+    )
+  })
+]);
+var FormDefinitionLatestSchema = FormDefinitionV1Schema;
+var MigrationError = class {
+  constructor(form, error2) {
+    this.form = form;
+    this.error = error2;
+    this.name = form.name;
+  }
+  toString() {
+    return `MigrationError: 
+            ${this.error.message}
+            ${this.error.issues.map((issue) => issue.message).join(", ")}`;
+  }
+  toArrayOfStrings() {
+    return stringifyIssues(this.error);
+  }
+  // This allows to store the error in the settings, along with the rest of the forms and
+  // have save all the data in one go transparently.
+  // This is required so we don't lose the form, even if it is invalid
+  toJSON() {
+    return this.form;
+  }
+  get fieldErrors() {
+    return findFieldErrors(this.form.fields);
+  }
+};
+MigrationError._tag = "MigrationError";
+var InvalidData = class {
+  constructor(data, error2) {
+    this.data = data;
+    this.error = error2;
+  }
+  toString() {
+    return `InvalidData: ${stringifyIssues(this.error).join(", ")}`;
+  }
+  toArrayOfStrings() {
+    return stringifyIssues(this.error);
+  }
+};
+InvalidData._tag = "InvalidData";
+function fromV0toV1(data) {
+  return pipe2(
+    parse2(FormDefinitionV1Schema, { ...data, version: "1" }),
+    getOrElseW((error2) => new MigrationError(data, error2))
+  );
+}
+function migrateToLatest(data) {
+  return pipe2(
+    // first try a quick one with the latest schema
+    parse2(FormDefinitionLatestSchema, data, { abortEarly: true }),
+    orElse(
+      () => pipe2(
+        parse2(FormDefinitionBasicSchema, data, { abortEarly: false }),
+        mapLeft((error2) => new InvalidData(data, error2)),
+        map3(fromV0toV1)
+      )
+    )
+  );
+}
+function formNeedsMigration(data) {
+  return !is(FormDefinitionLatestSchema, data);
+}
+
+// src/core/formDefinition.ts
+var InputTypeReadable = {
+  text: "Text",
+  number: "Number",
+  tag: "Tags",
+  email: "Email",
+  tel: "Phone",
+  date: "Date",
+  time: "Time",
+  datetime: "DateTime",
+  textarea: "Text area",
+  toggle: "Toggle",
+  note: "Note",
+  folder: "Folder",
+  slider: "Slider",
+  select: "Select",
+  dataview: "Dataview",
+  multiselect: "Multiselect",
+  document_block: "Document block",
+  markdown_block: "Markdown block",
+  image: "Image",
+  file: "File"
+};
+function inputUsesPlaceholder(type) {
+  switch (type) {
+    case "text":
+    case "textarea":
+    case "number":
+    case "email":
+    case "tel":
+      return true;
+    default:
+      return false;
+  }
+}
+function validateFields(fields) {
+  const result2 = safeParse(FieldListSchema, fields);
+  if (result2.success) {
+    return [];
+  }
+  return result2.issues.map((issue) => {
+    var _a, _b, _c, _d;
+    return {
+      message: issue.message,
+      path: (_a = issue.path) == null ? void 0 : _a.map((item2) => item2.key).join("."),
+      index: (_d = (_c = (_b = issue.path) == null ? void 0 : _b[0]) == null ? void 0 : _c.key) != null ? _d : 0
+    };
+  });
+}
+function isValidFormDefinition(input) {
+  if (!is(FormDefinitionBasicSchema, input)) {
+    return false;
+  }
+  const fieldsAreValid = is(FieldListSchema, input.fields);
+  if (!fieldsAreValid) {
+    return false;
+  }
+  return true;
+}
+function duplicateForm(formName, forms) {
+  return pipe2(
+    forms,
+    Array_exports.findFirstMap((f) => {
+      if (f instanceof MigrationError) {
+        return Option_exports.none;
+      }
+      if (f.name === formName) {
+        return Option_exports.some(f);
+      }
+      return Option_exports.none;
+    }),
+    Option_exports.map((f) => {
+      let newName = f.name + "-copy";
+      let i = 1;
+      while (forms.some((f2) => f2.name === newName)) {
+        newName = f.name + "-copy-" + i;
+        i++;
+      }
+      return { ...f, name: newName };
+    }),
+    Option_exports.map((f) => {
+      return [...forms, f];
+    }),
+    Option_exports.getOrElse(() => forms)
+  );
+}
+
+// src/core/FormBuilder.ts
+var FormBuilder = class {
+  constructor({ name, fields, title, version }, reporter) {
+    this.reporter = reporter;
+    this.addField = ({ name, label, description, required }, input) => {
+      const textField = {
+        name,
+        label,
+        description: description || "",
+        isRequired: required,
+        input
+      };
+      return new FormBuilder(
+        {
+          ...this.definition,
+          fields: [...this.definition.fields, textField]
+        },
+        this.reporter
+      );
+    };
+    this.addTextField = ({ name, label, description, required, hidden, placeholder: placeholder2 }) => this.addField(
+      { name, label, description, required },
+      { type: "text", hidden: Boolean(hidden), ...placeholder2 ? { placeholder: placeholder2 } : {} }
+    );
+    this.text = this.addTextField;
+    this.addNumberField = ({ name, label, description, required, hidden, placeholder: placeholder2 }) => this.addField(
+      { name, label, description, required },
+      { type: "number", hidden: Boolean(hidden), ...placeholder2 ? { placeholder: placeholder2 } : {} }
+    );
+    this.addDateField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "date", hidden: Boolean(hidden) });
+    this.addTimeField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "time", hidden: Boolean(hidden) });
+    this.addDateTimeField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "datetime", hidden: Boolean(hidden) });
+    this.addTextareaField = ({ name, label, description, required, hidden, placeholder: placeholder2 }) => this.addField(
+      { name, label, description, required },
+      { type: "textarea", hidden: Boolean(hidden), ...placeholder2 ? { placeholder: placeholder2 } : {} }
+    );
+    this.addToggleField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "toggle", hidden: Boolean(hidden) });
+    this.addEmailField = ({ name, label, description, required, hidden, placeholder: placeholder2 }) => this.addField(
+      { name, label, description, required },
+      { type: "email", hidden: Boolean(hidden), ...placeholder2 ? { placeholder: placeholder2 } : {} }
+    );
+    this.addTelField = ({ name, label, description, required, hidden, placeholder: placeholder2 }) => this.addField(
+      { name, label, description, required },
+      { type: "tel", hidden: Boolean(hidden), ...placeholder2 ? { placeholder: placeholder2 } : {} }
+    );
+    this.addNoteField = ({ name, label, description, required, folder }) => this.addField({ name, label, description, required }, { type: "note", folder });
+    this.addFolderField = ({
+      name,
+      label,
+      description,
+      required,
+      parentFolder
+    }) => this.addField({ name, label, description, required }, { type: "folder", parentFolder });
+    this.addSliderField = ({
+      name,
+      label,
+      description,
+      required,
+      min: min3,
+      max: max3
+    }) => this.addField({ name, label, description, required }, { type: "slider", min: min3 != null ? min3 : 0, max: max3 });
+    this.addTagField = ({ name, label, description, required, hidden }) => this.addField({ name, label, description, required }, { type: "tag", hidden: Boolean(hidden) });
+    this.addSelectField = ({
+      name,
+      label,
+      description,
+      required,
+      options
+    }) => this.addField(
+      { name, label, description, required },
+      {
+        type: "select",
+        source: "fixed",
+        options: options.map((o) => typeof o === "string" ? { value: o, label: o } : o)
+      }
+    );
+    this.addDataviewField = ({ name, label, description, required, query }) => this.addField({ name, label, description, required }, { type: "dataview", query });
+    this.addMultiselectField = ({
+      name,
+      label,
+      description,
+      required,
+      allowUnknownValues,
+      options
+    }) => this.addField(
+      { name, label, description, required },
+      {
+        type: "multiselect",
+        source: "fixed",
+        multi_select_options: options,
+        allowUnknownValues: Boolean(allowUnknownValues)
+      }
+    );
+    this.addMultiselectNotesField = ({
+      name,
+      label,
+      description,
+      required,
+      folder,
+      folders
+    }) => this.addField(
+      { name, label, description, required },
+      {
+        type: "multiselect",
+        source: "notes",
+        folder,
+        ...folders != null && folders.length > 0 ? { folders } : {}
+      }
+    );
+    this.addDocumentBlockField = ({ name, label, description, required, body }) => this.addField({ name, label, description, required }, { type: "document_block", body });
+    this.addMarkdownBlockField = ({ name, label, description, required, body }) => this.addField({ name, label, description, required }, { type: "markdown_block", body });
+    this.addImageField = ({
+      name,
+      label,
+      description,
+      required,
+      filenameTemplate,
+      saveLocation
+    }) => this.addField(
+      { name, label, description, required },
+      { type: "image", filenameTemplate, saveLocation }
+    );
+    this.addFileField = ({
+      name,
+      label,
+      description,
+      required,
+      folder,
+      allowedExtensions
+    }) => this.addField({ name, label, description, required }, { type: "file", folder, allowedExtensions });
+    this.number = this.addNumberField;
+    this.date = this.addDateField;
+    this.time = this.addTimeField;
+    this.datetime = this.addDateTimeField;
+    this.textarea = this.addTextareaField;
+    this.toggle = this.addToggleField;
+    this.email = this.addEmailField;
+    this.tel = this.addTelField;
+    this.note = this.addNoteField;
+    this.folder = this.addFolderField;
+    this.slider = this.addSliderField;
+    this.tag = this.addTagField;
+    this.select = this.addSelectField;
+    this.dataview = this.addDataviewField;
+    this.multiselect = this.addMultiselectField;
+    this.document_block = this.addDocumentBlockField;
+    this.markdown_block = this.addMarkdownBlockField;
+    this.image = this.addImageField;
+    this.file = this.addFileField;
+    this.build = () => {
+      const fieldsValidation = validateFields(this.definition.fields);
+      if (fieldsValidation.length > 0) {
+        this.reporter(
+          "\u{1F6A7} Error building form \u{1F6A7}",
+          fieldsValidation.map((x) => `${x.path}: ${x.message}`).join("\n")
+        );
+      }
+      return this.definition;
+    };
+    this.definition = { name, fields, title, version };
+  }
+};
+var makeBuilder = (reporter) => function createBuilder(name, title, fields = []) {
+  return new FormBuilder({ name, title: title || name, fields, version: "1" }, reporter);
+};
+
+// src/exampleModalDefinition.ts
+var exampleModalDefinition = {
+  title: "Example form",
+  name: "example-form",
+  version: "1",
+  fields: [
+    {
+      name: "name",
+      label: "Name",
+      description: "It is named how?",
+      isRequired: true,
+      input: { type: "text", hidden: false }
+    },
+    {
+      name: "age",
+      label: "Age",
+      description: "How old",
+      isRequired: true,
+      input: { type: "number", hidden: false }
+    },
+    {
+      name: "dateOfBirth",
+      label: "Date of Birth",
+      description: "When were you born?",
+      input: { type: "date", hidden: false }
+    },
+    {
+      name: "timeOfDay",
+      label: "Time of day",
+      description: "The time you can do this",
+      input: { type: "time", hidden: false }
+    },
+    {
+      name: "is_family",
+      label: "Is family",
+      description: "If it is part of the family",
+      input: { type: "toggle", hidden: false }
+    },
+    {
+      name: "favorite_book",
+      label: "Favorite book",
+      description: "Pick one",
+      input: { type: "note", folder: "Books" }
+    },
+    {
+      name: "folder",
+      label: "The destination folder",
+      description: "It offers auto-completion to existing folders",
+      input: { type: "folder" }
+    },
+    {
+      name: "multi_example",
+      label: "Multi select folder",
+      description: "Allows to pick many notes from a folder",
+      input: { type: "multiselect", source: "notes", folder: "Books" }
+    },
+    {
+      name: "multi_example_folders",
+      label: "Multi select multiple folders",
+      description: "Allows to pick many notes from multiple folders",
+      input: {
+        type: "multiselect",
+        source: "notes",
+        folder: "Books",
+        folders: ["People"]
+      }
+    },
+    {
+      name: "multi_example_2",
+      label: "Multi select fixed",
+      description: "Allows to pick many notes from a fixed list",
+      input: {
+        type: "multiselect",
+        source: "fixed",
+        allowUnknownValues: false,
+        multi_select_options: [
+          "Android",
+          "iOS",
+          "Windows",
+          "MacOS",
+          "Linux",
+          "Solaris",
+          "MS2"
+        ]
+      }
+    },
+    {
+      name: "multi_select_dataview",
+      label: "Multi select dataview",
+      description: "Allows to pick several values from a dv query",
+      input: {
+        type: "multiselect",
+        source: "dataview",
+        query: 'dv.pages("#person").map(p => p.file.name)',
+        allowUnknownValues: true
+      }
+    },
+    {
+      name: "best_fried",
+      label: "Best friend",
+      description: "Select of type note from a folder",
+      input: {
+        type: "select",
+        source: "notes",
+        folder: "People"
+      }
+    },
+    {
+      name: "dataview_example",
+      label: "Dataview example",
+      description: "Only people matching the dataview query will be shown",
+      input: {
+        type: "dataview",
+        query: 'dv.pages("#person").filter(p => p.age < 30).map(p => p.file.name)'
+      }
+    },
+    {
+      name: "friendship_level",
+      label: "Friendship level",
+      description: "How good friends are you?",
+      input: {
+        type: "slider",
+        min: 0,
+        max: 10
+      }
+    },
+    {
+      name: "favorite_meal",
+      label: "Favorite meal",
+      description: "Pick one option",
+      input: {
+        type: "select",
+        source: "fixed",
+        options: [
+          { value: "pizza", label: "\u{1F355} Pizza" },
+          { value: "pasta", label: "\u{1F35D} Pasta" },
+          { value: "burger", label: "\u{1F354} Burger" },
+          { value: "salad", label: "\u{1F957} Salad" },
+          { value: "steak", label: "\u{1F969} Steak" },
+          { value: "sushi", label: "\u{1F363} Sushi" },
+          { value: "ramen", label: "\u{1F35C} Ramen" },
+          { value: "tacos", label: "\u{1F32E} Tacos" },
+          { value: "fish", label: "\u{1F41F} Fish" },
+          { value: "chicken", label: "\u{1F357} Chicken" }
+        ]
+      }
+    },
+    {
+      name: "some notes",
+      label: "Multi line notes",
+      description: "Put your thoughts here",
+      input: {
+        type: "textarea",
+        hidden: false
+      }
+    },
+    {
+      name: "hidden_field",
+      label: "This field is hidden",
+      description: "It is useful for internal data",
+      input: { type: "text", hidden: true }
+    },
+    {
+      name: "Tags",
+      description: "Tags input example",
+      input: { type: "tag", hidden: false }
+    },
+    {
+      name: "profile_picture",
+      label: "Profile Picture",
+      description: "Upload a profile picture. It will be saved in the attachments folder with the current date.",
+      input: {
+        type: "image",
+        saveLocation: "attachments/profile_pictures",
+        filenameTemplate: "profile-{{datetime}}.png"
+      }
+    },
+    {
+      name: "pdf",
+      description: "PDF example",
+      input: {
+        type: "file",
+        folder: "attachments/pdfs",
+        allowedExtensions: ["pdf"]
+      }
+    },
+    {
+      name: "document",
+      description: "Document block example",
+      input: {
+        type: "document_block",
+        body: "return `Hello ${form.name}!<br> Your best friend is <b>${form.best_fried}</b>`"
+      }
+    }
+  ]
+};
+
+// src/API.ts
+function isPickOption(opts) {
+  return "pick" in opts && Array.isArray(opts.pick);
+}
+function isOmitOption(opts) {
+  return "omit" in opts && Array.isArray(opts.omit);
+}
+var API = class {
+  /**
+   * Constructor for the API class
+   * @param {App} app - The application instance
+   * @param {typeof ModalFormPlugin} plugin - The plugin instance
+   */
+  constructor(app, plugin) {
+    this.app = app;
+    this.plugin = plugin;
+    /**
+     * What this plugin considers its standard library
+     * Because it is bundled with the plugin anyway, I think
+     * it makes sense to expose it to the user
+     */
+    this.std = std_exports;
+    this.util = {
+      getAliases: flow2(
+        (name) => resolve_tfile(name, this.app),
+        Either_exports.map((f) => this.app.metadataCache.getCache(f.path)),
+        Either_exports.chainW(Either_exports.fromNullable(new Error("No cache found"))),
+        Either_exports.map((tf) => (0, import_obsidian15.parseFrontMatterAliases)(tf.frontmatter)),
+        Either_exports.match(
+          () => [],
+          (aliases) => aliases
+        )
+      ),
+      getFile: flow2(
+        resolve_tfile,
+        Either_exports.map((f) => enrich_tfile(f, this.app))
+      )
+    };
+    this.builder = makeBuilder((title, message) => log_notice(message, title));
+  }
+  /**
+   * Opens a modal form with the provided form definition
+   * @param {FormDefinition} formDefinition - The form definition to use
+   * @returns {Promise<FormResult>} - A promise that resolves with the form result
+   */
+  openModalForm(formDefinition, options) {
+    return new Promise((resolve) => {
+      new FormModal2(this.app, formDefinition, resolve, options).open();
+    });
+  }
+  exampleForm(options) {
+    return this.openModalForm(exampleModalDefinition, options);
+  }
+  getFormByName(name) {
+    var _a;
+    const form = (_a = this.plugin.settings) == null ? void 0 : _a.formDefinitions.find((form2) => form2.name === name);
+    if (form instanceof MigrationError) {
+      log_notice(
+        "\u{1F6AB} The form you tried to load has an invalid format",
+        `The form "${name}" has an invalid format.We tried to automatically convert it but it failed, please fix it manually in the forms manager.
+            `
+      );
+      return void 0;
+    } else {
+      return form;
+    }
+  }
+  /**
+   * Opens a named form
+   * @param {string} name - The name of the form to open
+   * @returns {Promise<FormResult>} - A promise that resolves with the form result
+   * @throws {ModalFormError} - Throws an error if the form definition is not found
+   */
+  namedForm(name, options) {
+    const formDefinition = this.getFormByName(name);
+    if (formDefinition) {
+      return this.openModalForm(formDefinition, options);
+    } else {
+      const error2 = new ModalFormError(`Form definition ${name} not found`);
+      log_error(error2);
+      return Promise.reject(error2);
+    }
+  }
+  /**
+   * Opens a named form, limiting/filtering the fields included
+   * @param {string} name - The name of the form to open
+   * @param {limitOptions} limitOpts - The options to apply when filtering fields
+   * @param {FormOptions} formOpts - Form options to use when opening the form once filtered
+   * @returns {Promise<FormResult>} - A promise that resolves with the form result
+   * @throws {ModalFormError} - Throws an error if the form definition is not found
+   */
+  limitedForm(name, limitOpts, formOpts) {
+    const formDefinition = this.getFormByName(name);
+    let newFormDefinition;
+    if (formDefinition) {
+      if (isOmitOption(limitOpts)) {
+        const omit = limitOpts.omit;
+        newFormDefinition = {
+          ...formDefinition,
+          fields: formDefinition.fields.filter((field) => !omit.includes(field.name))
+        };
+      } else if (isPickOption(limitOpts)) {
+        newFormDefinition = {
+          ...formDefinition,
+          fields: formDefinition.fields.filter(
+            (field) => limitOpts.pick.includes(field.name)
+          )
+        };
+      } else {
+        throw new ModalFormError(
+          "Invalid limit options provided to limitedForm",
+          `GOT: ${JSON.stringify(limitOpts)}`
+        );
+      }
+      return this.openModalForm(newFormDefinition, formOpts);
+    } else {
+      const error2 = new ModalFormError(`Form definition ${name} not found`);
+      log_error(error2);
+      return Promise.reject(error2);
+    }
+  }
+  /**
+   * Opens a form with the provided form reference
+   * @param {string | FormDefinition} formReference - The form reference, either a form name of an existing form or an inline form definition
+   * @returns {Promise<FormResult>} - A promise that resolves with the form result
+   * @throws {ModalFormError} - Throws an error if the form reference is not found
+   */
+  openForm(formReference, options) {
+    if (typeof formReference === "string") {
+      return this.namedForm(formReference, options);
+    } else {
+      return this.openModalForm(formReference, options);
+    }
+  }
+  openInTemplateBuilder(name) {
+    const form = this.getFormByName(name);
+    if (form) {
+      this.plugin.openTemplateBuilder({ formDefinition: form });
+    }
+  }
+};
+
+// src/ModalFormSettingTab.ts
+var import_obsidian16 = require("obsidian");
+
+// src/core/settings.ts
+var OpenPositionSchema = enumType(["left", "right", "mainView"]);
+function isValidOpenPosition(position) {
+  return is(OpenPositionSchema, position);
+}
+var ModalFormSettingsSchema = object({
+  editorPosition: optional(OpenPositionSchema, "right"),
+  attachShortcutToGlobalWindow: optional(boolean(), false),
+  globalNamespace: optional(enumType(["MF", "ModalForm"]), "MF"),
+  formDefinitions: array2(unknown())
+});
+function getDefaultSettings() {
+  return {
+    editorPosition: "right",
+    attachShortcutToGlobalWindow: false,
+    globalNamespace: "MF",
+    formDefinitions: []
+  };
+}
+var NullSettingsError = class {
+  constructor() {
+    this._tag = "NullSettingsError";
+  }
+};
+function parseSettings(maybeSettings) {
+  return pipe2(
+    maybeSettings,
+    fromNullable(new NullSettingsError()),
+    chainW((s) => parse2(ModalFormSettingsSchema, { ...getDefaultSettings(), ...s }))
+  );
+}
+
+// src/ModalFormSettingTab.ts
+var ModalFormSettingTab = class extends import_obsidian16.PluginSettingTab {
+  constructor(app, plugin) {
+    super(app, plugin);
+    this.plugin = plugin;
+  }
+  async display() {
+    const { containerEl, plugin } = this;
+    containerEl.empty();
+    containerEl.createEl("a", {
+      text: "Modal Form documentation",
+      cls: "nav-link",
+      href: "https://github.com/danielo515/obsidian-modal-form"
+    });
+    const settings2 = await plugin.getSettings();
+    new import_obsidian16.Setting(containerEl).setName("Editor position").setDesc("Where the form editor will be opened. In mobile it will always be main view.").addDropdown((component) => {
+      component.addOptions({
+        left: "Left",
+        right: "Right",
+        mainView: "Main View"
+      }).setValue(settings2.editorPosition).onChange(async (value) => {
+        if (isValidOpenPosition(value)) {
+          await this.plugin.setEditorPosition(value);
+        }
+      });
+    });
+    new import_obsidian16.Setting(containerEl).setName("Attach Modal-Form Shortcut to Global Window").setDesc(
+      "Enable or disable attaching a modal-form shortcut to the global window. If you enable this you will be able to access the API using the global variable `MF`. Enabling is immediate, disabling requires a restart."
+    ).addToggle((component) => {
+      component.setValue(settings2.attachShortcutToGlobalWindow).onChange(async (value) => {
+        await this.plugin.setAttachShortcutToGlobalWindow(value);
+      });
+    });
+  }
+};
+
+// src/views/EditFormView.ts
+var import_obsidian23 = require("obsidian");
+
+// src/store/SettngsStore.ts
+var settings = writable({ ...getDefaultSettings() });
+var formsStore = derived(
+  settings,
+  ($settings) => pipe2(
+    $settings.formDefinitions,
+    Array_exports.filter((form) => !(form instanceof MigrationError))
+  )
+);
+var { subscribe: subscribe2, update: update2, set } = settings;
+var invalidFormsStore = derived(settings, ($settings) => {
+  return pipe2(
+    $settings.formDefinitions,
+    Array_exports.filter((form) => form instanceof MigrationError)
+  );
+});
+var settingsStore = {
+  subscribe: subscribe2,
+  set,
+  updateForm(name, form) {
+    let edited = false;
+    update2((s) => {
+      const forms = s.formDefinitions.map((f) => {
+        if (f.name === name) {
+          edited = true;
+          return form;
+        }
+        return f;
+      });
+      return { ...s, formDefinitions: edited ? forms : [...s.formDefinitions, form] };
+    });
+  },
+  addNewForm(form) {
+    update2((s) => {
+      const forms = [...s.formDefinitions, form];
+      return { ...s, formDefinitions: forms };
+    });
+  },
+  removeForm(name) {
+    update2((s) => {
+      const forms = s.formDefinitions.filter((f) => f.name !== name);
+      return { ...s, formDefinitions: forms };
+    });
+  },
+  duplicateForm(formName) {
+    update2((s) => {
+      return { ...s, formDefinitions: duplicateForm(formName, s.formDefinitions) };
+    });
+  }
+};
+
+// src/views/FormBuilder.svelte
+var import_obsidian22 = require("obsidian");
 
 // node_modules/svelte/src/runtime/easing/index.js
 function cubicOut(t) {
@@ -20698,9 +20974,21 @@ function create_default_slot11(ctx) {
   let code2;
   let t9;
   let t10;
+  let li3;
   let code3;
-  let t14;
+  let t12;
+  let t13;
   let code4;
+  let t17;
+  let code5;
+  let t19;
+  let br;
+  let t20;
+  let code6;
+  let t22;
+  let code7;
+  let t24;
+  let code8;
   let mounted;
   let dispose;
   return {
@@ -20724,21 +21012,41 @@ function create_default_slot11(ctx) {
       code2 = element("code");
       code2.textContent = `${datetime}`;
       t9 = text(" - Current date and time (YYYY-MM-DD-HH-mm-ss)");
-      t10 = text("\n            Example:");
+      t10 = space();
+      li3 = element("li");
       code3 = element("code");
-      code3.textContent = `screenshot-${datetime}.png`;
-      t14 = text(" will create:\n            ");
+      code3.textContent = `${fieldName}`;
+      t12 = text(" - The value of any other field of this form, using its\n                    name. Multi valued fields are joined with a dash, and fields left empty resolve\n                    to an empty text.");
+      t13 = text("\n            Example:");
       code4 = element("code");
-      code4.textContent = "screenshot-2024-12-08-19-29-52.png";
+      code4.textContent = `screenshot-${datetime}.png`;
+      t17 = text(" will create:\n            ");
+      code5 = element("code");
+      code5.textContent = "screenshot-2024-12-08-19-29-52.png";
+      t19 = space();
+      br = element("br");
+      t20 = text("\n            Example: if this form has a ");
+      code6 = element("code");
+      code6.textContent = "name";
+      t22 = text(" field,\n            ");
+      code7 = element("code");
+      code7.textContent = `${fieldNameExample}`;
+      t24 = text(" will create:\n            ");
+      code8 = element("code");
+      code8.textContent = "Jane Doe - new member.png";
       attr(input, "type", "text");
       attr(input, "placeholder", input_placeholder_value = "image-" + { datetime } + ".png");
       attr(input, "class", "form-control");
       attr(code0, "class", "svelte-1kbiial");
       attr(code1, "class", "svelte-1kbiial");
       attr(code2, "class", "svelte-1kbiial");
-      attr(ul, "class", "svelte-1kbiial");
       attr(code3, "class", "svelte-1kbiial");
+      attr(ul, "class", "svelte-1kbiial");
       attr(code4, "class", "svelte-1kbiial");
+      attr(code5, "class", "svelte-1kbiial");
+      attr(code6, "class", "svelte-1kbiial");
+      attr(code7, "class", "svelte-1kbiial");
+      attr(code8, "class", "svelte-1kbiial");
       attr(div, "class", "modal-form-hint");
     },
     m(target, anchor) {
@@ -20763,10 +21071,22 @@ function create_default_slot11(ctx) {
       append5(ul, li2);
       append5(li2, code2);
       append5(li2, t9);
-      append5(div, t10);
-      append5(div, code3);
-      append5(div, t14);
+      append5(ul, t10);
+      append5(ul, li3);
+      append5(li3, code3);
+      append5(li3, t12);
+      append5(div, t13);
       append5(div, code4);
+      append5(div, t17);
+      append5(div, code5);
+      append5(div, t19);
+      append5(div, br);
+      append5(div, t20);
+      append5(div, code6);
+      append5(div, t22);
+      append5(div, code7);
+      append5(div, t24);
+      append5(div, code8);
       if (!mounted) {
         dispose = [
           listen(
@@ -20898,6 +21218,8 @@ function create_fragment28(ctx) {
 var date = "{{date}}";
 var time = "{{time}}";
 var datetime = "{{datetime}}";
+var fieldName = "{{fieldName}}";
+var fieldNameExample = "{{name}} - new member";
 function instance28($$self, $$props, $$invalidate) {
   let id;
   let { index } = $$props;
@@ -23747,35 +24069,42 @@ function add_css16(target) {
 }
 function get_each_context9(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[53] = list[i];
-  child_ctx[56] = list;
-  child_ctx[57] = i;
+  child_ctx[54] = list[i];
+  child_ctx[57] = list;
+  child_ctx[58] = i;
   const constants_0 = `desc_${/*index*/
-  child_ctx[57]}`;
-  child_ctx[54] = constants_0;
+  child_ctx[58]}`;
+  child_ctx[55] = constants_0;
   const constants_1 = `delete_${/*index*/
-  child_ctx[57]}`;
-  child_ctx[55] = constants_1;
+  child_ctx[58]}`;
+  child_ctx[56] = constants_1;
   return child_ctx;
 }
 function get_if_ctx2(ctx) {
   const child_ctx = ctx.slice();
   const constants_0 = `min_${/*index*/
-  child_ctx[57]}`;
-  child_ctx[58] = constants_0;
+  child_ctx[58]}`;
+  child_ctx[59] = constants_0;
   const constants_1 = `max_${/*index*/
-  child_ctx[57]}`;
-  child_ctx[59] = constants_1;
+  child_ctx[58]}`;
+  child_ctx[60] = constants_1;
+  return child_ctx;
+}
+function get_if_ctx_12(ctx) {
+  const child_ctx = ctx.slice();
+  const constants_0 = `placeholder_${/*index*/
+  child_ctx[58]}`;
+  child_ctx[61] = constants_0;
   return child_ctx;
 }
 function get_each_context_15(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[60] = list[i];
+  child_ctx[62] = list[i];
   return child_ctx;
 }
 function get_each_context_22(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[63] = list[i];
+  child_ctx[65] = list[i];
   return child_ctx;
 }
 function create_else_block7(ctx) {
@@ -23819,7 +24148,7 @@ function create_else_block7(ctx) {
   let dispose;
   let if_block = (
     /*errors*/
-    ctx[8].length > 0 && create_if_block_133(ctx)
+    ctx[8].length > 0 && create_if_block_143(ctx)
   );
   let each_value = ensure_array_like(
     /*definition*/
@@ -24003,7 +24332,7 @@ function create_else_block7(ctx) {
             button0,
             "click",
             /*click_handler_5*/
-            ctx[51]
+            ctx[52]
           ),
           listen(
             button1,
@@ -24062,7 +24391,7 @@ function create_else_block7(ctx) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_133(ctx);
+          if_block = create_if_block_143(ctx);
           if_block.c();
           if_block.m(fieldset0, null);
         }
@@ -24244,7 +24573,7 @@ function create_if_block15(ctx) {
     }
   };
 }
-function create_if_block_133(ctx) {
+function create_if_block_143(ctx) {
   let div;
   let h3;
   let t2;
@@ -24314,11 +24643,11 @@ function create_if_block_133(ctx) {
     }
   };
 }
-function create_if_block_143(ctx) {
+function create_if_block_152(ctx) {
   let t0;
   let t1_value = (
     /*error*/
-    ctx[63].path + ""
+    ctx[65].path + ""
   );
   let t1;
   return {
@@ -24333,7 +24662,7 @@ function create_if_block_143(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*errors*/
       256 && t1_value !== (t1_value = /*error*/
-      ctx2[63].path + ""))
+      ctx2[65].path + ""))
         set_data(t1, t1_value);
     },
     d(detaching) {
@@ -24348,7 +24677,7 @@ function create_each_block_22(ctx) {
   let li;
   let t0_value = (
     /*error*/
-    ctx[63].message + ""
+    ctx[65].message + ""
   );
   let t0;
   let t1;
@@ -24359,14 +24688,14 @@ function create_each_block_22(ctx) {
   let dispose;
   let if_block = (
     /*error*/
-    ctx[63].path && create_if_block_143(ctx)
+    ctx[65].path && create_if_block_152(ctx)
   );
   function click_handler() {
     return (
       /*click_handler*/
       ctx[21](
         /*error*/
-        ctx[63]
+        ctx[65]
       )
     );
   }
@@ -24402,16 +24731,16 @@ function create_each_block_22(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*errors*/
       256 && t0_value !== (t0_value = /*error*/
-      ctx[63].message + ""))
+      ctx[65].message + ""))
         set_data(t0, t0_value);
       if (
         /*error*/
-        ctx[63].path
+        ctx[65].path
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_143(ctx);
+          if_block = create_if_block_152(ctx);
           if_block.c();
           if_block.m(li, t2);
         }
@@ -24447,7 +24776,7 @@ function create_else_block_2(ctx) {
     }
   };
 }
-function create_if_block_123(ctx) {
+function create_if_block_133(ctx) {
   let formrow;
   let current;
   formrow = new FormRow_default({
@@ -24455,7 +24784,7 @@ function create_if_block_123(ctx) {
       label: "Hidden field",
       tooltip: "This field will not be shown. It is a common way to pass data to the form that is not meant to be seen.",
       id: `hidden_${/*index*/
-      ctx[57]}`,
+      ctx[58]}`,
       $$slots: { default: [create_default_slot_18] },
       $$scope: { ctx }
     }
@@ -24472,7 +24801,7 @@ function create_if_block_123(ctx) {
       const formrow_changes = {};
       if (dirty[0] & /*definition*/
       1 | dirty[2] & /*$$scope*/
-      16) {
+      64) {
         formrow_changes.$$scope = { dirty, ctx: ctx2 };
       }
       formrow.$set(formrow_changes);
@@ -24500,19 +24829,19 @@ function create_default_slot_18(ctx) {
     ctx[24](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
   let toggle_props = { tabindex: (
     /*index*/
-    ctx[57]
+    ctx[58]
   ) };
   if (
     /*field*/
-    ctx[53].input.hidden !== void 0
+    ctx[54].input.hidden !== void 0
   ) {
     toggle_props.checked = /*field*/
-    ctx[53].input.hidden;
+    ctx[54].input.hidden;
   }
   toggle = new Toggle_default({ props: toggle_props });
   binding_callbacks.push(() => bind6(toggle, "checked", toggle_checked_binding));
@@ -24531,7 +24860,7 @@ function create_default_slot_18(ctx) {
       1) {
         updating_checked = true;
         toggle_changes.checked = /*field*/
-        ctx[53].input.hidden;
+        ctx[54].input.hidden;
         add_flush_callback(() => updating_checked = false);
       }
       toggle.$set(toggle_changes);
@@ -24555,7 +24884,7 @@ function create_each_block_15(ctx) {
   let option2;
   let t_value = (
     /*type*/
-    ctx[60][1] + ""
+    ctx[62][1] + ""
   );
   let t;
   let option_value_value;
@@ -24564,7 +24893,7 @@ function create_each_block_15(ctx) {
       option2 = element("option");
       t = text(t_value);
       option2.__value = option_value_value = /*type*/
-      ctx[60][0];
+      ctx[62][0];
       set_input_value(option2, option2.__value);
     },
     m(target, anchor) {
@@ -24579,10 +24908,79 @@ function create_each_block_15(ctx) {
     }
   };
 }
+function create_if_block_123(ctx) {
+  let div;
+  let label;
+  let label_for_value;
+  let t1;
+  let input_1;
+  let input_1_id_value;
+  let mounted;
+  let dispose;
+  function input_1_input_handler() {
+    ctx[27].call(
+      input_1,
+      /*each_value*/
+      ctx[57],
+      /*index*/
+      ctx[58]
+    );
+  }
+  return {
+    c() {
+      div = element("div");
+      label = element("label");
+      label.textContent = "Placeholder";
+      t1 = space();
+      input_1 = element("input");
+      attr(label, "for", label_for_value = /*placeholder_id*/
+      ctx[61]);
+      attr(input_1, "type", "text");
+      attr(input_1, "placeholder", "Shown when the field is empty");
+      attr(input_1, "id", input_1_id_value = /*placeholder_id*/
+      ctx[61]);
+      attr(div, "class", "flex column gap1 svelte-1alubwb");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append5(div, label);
+      append5(div, t1);
+      append5(div, input_1);
+      set_input_value(
+        input_1,
+        /*field*/
+        ctx[54].input.placeholder
+      );
+      if (!mounted) {
+        dispose = listen(input_1, "input", input_1_input_handler);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[0] & /*definition*/
+      1 && input_1.value !== /*field*/
+      ctx[54].input.placeholder) {
+        set_input_value(
+          input_1,
+          /*field*/
+          ctx[54].input.placeholder
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
 function create_else_block_12(ctx) {
   let t_value = absurd2(
     /*field*/
-    ctx[53].input.type
+    ctx[54].input.type
   ) + "";
   let t;
   return {
@@ -24596,7 +24994,7 @@ function create_else_block_12(ctx) {
       if (dirty[0] & /*definition*/
       1 && t_value !== (t_value = absurd2(
         /*field*/
-        ctx2[53].input.type
+        ctx2[54].input.type
       ) + ""))
         set_data(t, t_value);
     },
@@ -24625,23 +25023,23 @@ function create_if_block_102(ctx) {
   let updating_allowedExtensions;
   let current;
   function inputbuilderfile_folder_binding(value) {
-    ctx[44](
-      value,
-      /*field*/
-      ctx[53]
-    );
-  }
-  function inputbuilderfile_allowedExtensions_binding(value) {
     ctx[45](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
+    );
+  }
+  function inputbuilderfile_allowedExtensions_binding(value) {
+    ctx[46](
+      value,
+      /*field*/
+      ctx[54]
     );
   }
   let inputbuilderfile_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     notifyChange: (
       /*onChange*/
@@ -24654,17 +25052,17 @@ function create_if_block_102(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.folder !== void 0
+    ctx[54].input.folder !== void 0
   ) {
     inputbuilderfile_props.folder = /*field*/
-    ctx[53].input.folder;
+    ctx[54].input.folder;
   }
   if (
     /*field*/
-    ctx[53].input.allowedExtensions !== void 0
+    ctx[54].input.allowedExtensions !== void 0
   ) {
     inputbuilderfile_props.allowedExtensions = /*field*/
-    ctx[53].input.allowedExtensions;
+    ctx[54].input.allowedExtensions;
   }
   inputbuilderfile = new InputBuilderFile_default({ props: inputbuilderfile_props });
   binding_callbacks.push(() => bind6(inputbuilderfile, "folder", inputbuilderfile_folder_binding));
@@ -24692,14 +25090,14 @@ function create_if_block_102(ctx) {
       1) {
         updating_folder = true;
         inputbuilderfile_changes.folder = /*field*/
-        ctx[53].input.folder;
+        ctx[54].input.folder;
         add_flush_callback(() => updating_folder = false);
       }
       if (!updating_allowedExtensions && dirty[0] & /*definition*/
       1) {
         updating_allowedExtensions = true;
         inputbuilderfile_changes.allowedExtensions = /*field*/
-        ctx[53].input.allowedExtensions;
+        ctx[54].input.allowedExtensions;
         add_flush_callback(() => updating_allowedExtensions = false);
       }
       inputbuilderfile.$set(inputbuilderfile_changes);
@@ -24725,23 +25123,23 @@ function create_if_block_92(ctx) {
   let updating_filenameTemplate;
   let current;
   function inputbuilderimage_saveLocation_binding(value) {
-    ctx[42](
-      value,
-      /*field*/
-      ctx[53]
-    );
-  }
-  function inputbuilderimage_filenameTemplate_binding(value) {
     ctx[43](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
+    );
+  }
+  function inputbuilderimage_filenameTemplate_binding(value) {
+    ctx[44](
+      value,
+      /*field*/
+      ctx[54]
     );
   }
   let inputbuilderimage_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     notifyChange: (
       /*onChange*/
@@ -24754,17 +25152,17 @@ function create_if_block_92(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.saveLocation !== void 0
+    ctx[54].input.saveLocation !== void 0
   ) {
     inputbuilderimage_props.saveLocation = /*field*/
-    ctx[53].input.saveLocation;
+    ctx[54].input.saveLocation;
   }
   if (
     /*field*/
-    ctx[53].input.filenameTemplate !== void 0
+    ctx[54].input.filenameTemplate !== void 0
   ) {
     inputbuilderimage_props.filenameTemplate = /*field*/
-    ctx[53].input.filenameTemplate;
+    ctx[54].input.filenameTemplate;
   }
   inputbuilderimage = new InputBuilderImage_default({ props: inputbuilderimage_props });
   binding_callbacks.push(() => bind6(inputbuilderimage, "saveLocation", inputbuilderimage_saveLocation_binding));
@@ -24792,14 +25190,14 @@ function create_if_block_92(ctx) {
       1) {
         updating_saveLocation = true;
         inputbuilderimage_changes.saveLocation = /*field*/
-        ctx[53].input.saveLocation;
+        ctx[54].input.saveLocation;
         add_flush_callback(() => updating_saveLocation = false);
       }
       if (!updating_filenameTemplate && dirty[0] & /*definition*/
       1) {
         updating_filenameTemplate = true;
         inputbuilderimage_changes.filenameTemplate = /*field*/
-        ctx[53].input.filenameTemplate;
+        ctx[54].input.filenameTemplate;
         add_flush_callback(() => updating_filenameTemplate = false);
       }
       inputbuilderimage.$set(inputbuilderimage_changes);
@@ -24824,28 +25222,28 @@ function create_if_block_82(ctx) {
   let updating_body;
   let current;
   function inputbuilderdocumentblock_body_binding(value) {
-    ctx[41](
+    ctx[42](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
   let inputbuilderdocumentblock_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     flavour: (
       /*field*/
-      ctx[53].input.type === "document_block" ? "html" : "markdown"
+      ctx[54].input.type === "document_block" ? "html" : "markdown"
     )
   };
   if (
     /*field*/
-    ctx[53].input.body !== void 0
+    ctx[54].input.body !== void 0
   ) {
     inputbuilderdocumentblock_props.body = /*field*/
-    ctx[53].input.body;
+    ctx[54].input.body;
   }
   inputbuilderdocumentblock = new InputBuilderDocumentBlock_default({ props: inputbuilderdocumentblock_props });
   binding_callbacks.push(() => bind6(inputbuilderdocumentblock, "body", inputbuilderdocumentblock_body_binding));
@@ -24863,12 +25261,12 @@ function create_if_block_82(ctx) {
       if (dirty[0] & /*definition*/
       1)
         inputbuilderdocumentblock_changes.flavour = /*field*/
-        ctx[53].input.type === "document_block" ? "html" : "markdown";
+        ctx[54].input.type === "document_block" ? "html" : "markdown";
       if (!updating_body && dirty[0] & /*definition*/
       1) {
         updating_body = true;
         inputbuilderdocumentblock_changes.body = /*field*/
-        ctx[53].input.body;
+        ctx[54].input.body;
         add_flush_callback(() => updating_body = false);
       }
       inputbuilderdocumentblock.$set(inputbuilderdocumentblock_changes);
@@ -24893,16 +25291,16 @@ function create_if_block_73(ctx) {
   let updating_value;
   let current;
   function inputbuilderdataview_value_binding(value) {
-    ctx[40](
+    ctx[41](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
   let inputbuilderdataview_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     app: (
       /*app*/
@@ -24911,10 +25309,10 @@ function create_if_block_73(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.query !== void 0
+    ctx[54].input.query !== void 0
   ) {
     inputbuilderdataview_props.value = /*field*/
-    ctx[53].input.query;
+    ctx[54].input.query;
   }
   inputbuilderdataview = new inputBuilderDataview_default({ props: inputbuilderdataview_props });
   binding_callbacks.push(() => bind6(inputbuilderdataview, "value", inputbuilderdataview_value_binding));
@@ -24937,7 +25335,7 @@ function create_if_block_73(ctx) {
       1) {
         updating_value = true;
         inputbuilderdataview_changes.value = /*field*/
-        ctx[53].input.query;
+        ctx[54].input.query;
         add_flush_callback(() => updating_value = false);
       }
       inputbuilderdataview.$set(inputbuilderdataview_changes);
@@ -24962,16 +25360,16 @@ function create_if_block_64(ctx) {
   let updating_folder;
   let current;
   function inputfolder_folder_binding_1(value) {
-    ctx[39](
+    ctx[40](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
   let inputfolder_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     app: (
       /*app*/
@@ -24984,10 +25382,10 @@ function create_if_block_64(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.parentFolder !== void 0
+    ctx[54].input.parentFolder !== void 0
   ) {
     inputfolder_props.folder = /*field*/
-    ctx[53].input.parentFolder;
+    ctx[54].input.parentFolder;
   }
   inputfolder = new InputBuilderFolder_default({ props: inputfolder_props });
   binding_callbacks.push(() => bind6(inputfolder, "folder", inputfolder_folder_binding_1));
@@ -25014,7 +25412,7 @@ function create_if_block_64(ctx) {
       1) {
         updating_folder = true;
         inputfolder_changes.folder = /*field*/
-        ctx[53].input.parentFolder;
+        ctx[54].input.parentFolder;
         add_flush_callback(() => updating_folder = false);
       }
       inputfolder.$set(inputfolder_changes);
@@ -25039,16 +25437,16 @@ function create_if_block_55(ctx) {
   let updating_folder;
   let current;
   function inputfolder_folder_binding(value) {
-    ctx[38](
+    ctx[39](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
   let inputfolder_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     app: (
       /*app*/
@@ -25061,10 +25459,10 @@ function create_if_block_55(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.folder !== void 0
+    ctx[54].input.folder !== void 0
   ) {
     inputfolder_props.folder = /*field*/
-    ctx[53].input.folder;
+    ctx[54].input.folder;
   }
   inputfolder = new InputBuilderFolder_default({ props: inputfolder_props });
   binding_callbacks.push(() => bind6(inputfolder, "folder", inputfolder_folder_binding));
@@ -25091,7 +25489,7 @@ function create_if_block_55(ctx) {
       1) {
         updating_folder = true;
         inputfolder_changes.folder = /*field*/
-        ctx[53].input.folder;
+        ctx[54].input.folder;
         add_flush_callback(() => updating_folder = false);
       }
       inputfolder.$set(inputfolder_changes);
@@ -25128,21 +25526,21 @@ function create_if_block_45(ctx) {
   let mounted;
   let dispose;
   function input0_input_handler_2() {
-    ctx[36].call(
+    ctx[37].call(
       input0,
       /*each_value*/
-      ctx[56],
+      ctx[57],
       /*index*/
-      ctx[57]
+      ctx[58]
     );
   }
   function input1_input_handler_2() {
-    ctx[37].call(
+    ctx[38].call(
       input1,
       /*each_value*/
-      ctx[56],
+      ctx[57],
       /*index*/
-      ctx[57]
+      ctx[58]
     );
   }
   return {
@@ -25159,18 +25557,18 @@ function create_if_block_45(ctx) {
       t4 = space();
       input1 = element("input");
       attr(label0, "for", label0_for_value = /*min_id*/
-      ctx[58]);
+      ctx[59]);
       attr(input0, "type", "number");
       attr(input0, "placeholder", "0");
       attr(input0, "id", input0_id_value = /*min_id*/
-      ctx[58]);
+      ctx[59]);
       attr(div0, "class", "flex column gap1 svelte-1alubwb");
       attr(label1, "for", label1_for_value = /*max_id*/
-      ctx[59]);
+      ctx[60]);
       attr(input1, "type", "number");
       attr(input1, "placeholder", "10");
       attr(input1, "id", input1_id_value = /*max_id*/
-      ctx[59]);
+      ctx[60]);
       attr(div1, "class", "flex column gap1 svelte-1alubwb");
     },
     m(target, anchor) {
@@ -25181,7 +25579,7 @@ function create_if_block_45(ctx) {
       set_input_value(
         input0,
         /*field*/
-        ctx[53].input.min
+        ctx[54].input.min
       );
       insert(target, t2, anchor);
       insert(target, div1, anchor);
@@ -25191,7 +25589,7 @@ function create_if_block_45(ctx) {
       set_input_value(
         input1,
         /*field*/
-        ctx[53].input.max
+        ctx[54].input.max
       );
       if (!mounted) {
         dispose = [
@@ -25205,20 +25603,20 @@ function create_if_block_45(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*definition*/
       1 && to_number(input0.value) !== /*field*/
-      ctx[53].input.min) {
+      ctx[54].input.min) {
         set_input_value(
           input0,
           /*field*/
-          ctx[53].input.min
+          ctx[54].input.min
         );
       }
       if (dirty[0] & /*definition*/
       1 && to_number(input1.value) !== /*field*/
-      ctx[53].input.max) {
+      ctx[54].input.max) {
         set_input_value(
           input1,
           /*field*/
-          ctx[53].input.max
+          ctx[54].input.max
         );
       }
     },
@@ -25245,51 +25643,51 @@ function create_if_block_35(ctx) {
   let updating_allowUnknownValues;
   let current;
   function inputbuilderselect_source_binding_1(value) {
-    ctx[30](
-      value,
-      /*field*/
-      ctx[53]
-    );
-  }
-  function inputbuilderselect_options_binding_1(value) {
     ctx[31](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
-  function inputbuilderselect_folder_binding_1(value) {
+  function inputbuilderselect_options_binding_1(value) {
     ctx[32](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
-  function inputbuilderselect_folders_binding(value) {
+  function inputbuilderselect_folder_binding_1(value) {
     ctx[33](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
-  function inputbuilderselect_query_binding(value) {
+  function inputbuilderselect_folders_binding(value) {
     ctx[34](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
-  function inputbuilderselect_allowUnknownValues_binding(value) {
+  function inputbuilderselect_query_binding(value) {
     ctx[35](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
+    );
+  }
+  function inputbuilderselect_allowUnknownValues_binding(value) {
+    ctx[36](
+      value,
+      /*field*/
+      ctx[54]
     );
   }
   let inputbuilderselect_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     notifyChange: (
       /*onChange*/
@@ -25303,45 +25701,45 @@ function create_if_block_35(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.source !== void 0
+    ctx[54].input.source !== void 0
   ) {
     inputbuilderselect_props.source = /*field*/
-    ctx[53].input.source;
+    ctx[54].input.source;
   }
   if (
     /*field*/
-    ctx[53].input.multi_select_options !== void 0
+    ctx[54].input.multi_select_options !== void 0
   ) {
     inputbuilderselect_props.options = /*field*/
-    ctx[53].input.multi_select_options;
+    ctx[54].input.multi_select_options;
   }
   if (
     /*field*/
-    ctx[53].input.folder !== void 0
+    ctx[54].input.folder !== void 0
   ) {
     inputbuilderselect_props.folder = /*field*/
-    ctx[53].input.folder;
+    ctx[54].input.folder;
   }
   if (
     /*field*/
-    ctx[53].input.folders !== void 0
+    ctx[54].input.folders !== void 0
   ) {
     inputbuilderselect_props.folders = /*field*/
-    ctx[53].input.folders;
+    ctx[54].input.folders;
   }
   if (
     /*field*/
-    ctx[53].input.query !== void 0
+    ctx[54].input.query !== void 0
   ) {
     inputbuilderselect_props.query = /*field*/
-    ctx[53].input.query;
+    ctx[54].input.query;
   }
   if (
     /*field*/
-    ctx[53].input.allowUnknownValues !== void 0
+    ctx[54].input.allowUnknownValues !== void 0
   ) {
     inputbuilderselect_props.allowUnknownValues = /*field*/
-    ctx[53].input.allowUnknownValues;
+    ctx[54].input.allowUnknownValues;
   }
   inputbuilderselect = new InputBuilderSelect_default({ props: inputbuilderselect_props });
   binding_callbacks.push(() => bind6(inputbuilderselect, "source", inputbuilderselect_source_binding_1));
@@ -25373,42 +25771,42 @@ function create_if_block_35(ctx) {
       1) {
         updating_source = true;
         inputbuilderselect_changes.source = /*field*/
-        ctx[53].input.source;
+        ctx[54].input.source;
         add_flush_callback(() => updating_source = false);
       }
       if (!updating_options && dirty[0] & /*definition*/
       1) {
         updating_options = true;
         inputbuilderselect_changes.options = /*field*/
-        ctx[53].input.multi_select_options;
+        ctx[54].input.multi_select_options;
         add_flush_callback(() => updating_options = false);
       }
       if (!updating_folder && dirty[0] & /*definition*/
       1) {
         updating_folder = true;
         inputbuilderselect_changes.folder = /*field*/
-        ctx[53].input.folder;
+        ctx[54].input.folder;
         add_flush_callback(() => updating_folder = false);
       }
       if (!updating_folders && dirty[0] & /*definition*/
       1) {
         updating_folders = true;
         inputbuilderselect_changes.folders = /*field*/
-        ctx[53].input.folders;
+        ctx[54].input.folders;
         add_flush_callback(() => updating_folders = false);
       }
       if (!updating_query && dirty[0] & /*definition*/
       1) {
         updating_query = true;
         inputbuilderselect_changes.query = /*field*/
-        ctx[53].input.query;
+        ctx[54].input.query;
         add_flush_callback(() => updating_query = false);
       }
       if (!updating_allowUnknownValues && dirty[0] & /*definition*/
       1) {
         updating_allowUnknownValues = true;
         inputbuilderselect_changes.allowUnknownValues = /*field*/
-        ctx[53].input.allowUnknownValues;
+        ctx[54].input.allowUnknownValues;
         add_flush_callback(() => updating_allowUnknownValues = false);
       }
       inputbuilderselect.$set(inputbuilderselect_changes);
@@ -25435,30 +25833,30 @@ function create_if_block_25(ctx) {
   let updating_folder;
   let current;
   function inputbuilderselect_source_binding(value) {
-    ctx[27](
-      value,
-      /*field*/
-      ctx[53]
-    );
-  }
-  function inputbuilderselect_options_binding(value) {
     ctx[28](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
-  function inputbuilderselect_folder_binding(value) {
+  function inputbuilderselect_options_binding(value) {
     ctx[29](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
+    );
+  }
+  function inputbuilderselect_folder_binding(value) {
+    ctx[30](
+      value,
+      /*field*/
+      ctx[54]
     );
   }
   let inputbuilderselect_props = {
     index: (
       /*index*/
-      ctx[57]
+      ctx[58]
     ),
     notifyChange: (
       /*onChange*/
@@ -25473,24 +25871,24 @@ function create_if_block_25(ctx) {
   };
   if (
     /*field*/
-    ctx[53].input.source !== void 0
+    ctx[54].input.source !== void 0
   ) {
     inputbuilderselect_props.source = /*field*/
-    ctx[53].input.source;
+    ctx[54].input.source;
   }
   if (
     /*field*/
-    ctx[53].input.options !== void 0
+    ctx[54].input.options !== void 0
   ) {
     inputbuilderselect_props.options = /*field*/
-    ctx[53].input.options;
+    ctx[54].input.options;
   }
   if (
     /*field*/
-    ctx[53].input.folder !== void 0
+    ctx[54].input.folder !== void 0
   ) {
     inputbuilderselect_props.folder = /*field*/
-    ctx[53].input.folder;
+    ctx[54].input.folder;
   }
   inputbuilderselect = new InputBuilderSelect_default({ props: inputbuilderselect_props });
   binding_callbacks.push(() => bind6(inputbuilderselect, "source", inputbuilderselect_source_binding));
@@ -25519,21 +25917,21 @@ function create_if_block_25(ctx) {
       1) {
         updating_source = true;
         inputbuilderselect_changes.source = /*field*/
-        ctx[53].input.source;
+        ctx[54].input.source;
         add_flush_callback(() => updating_source = false);
       }
       if (!updating_options && dirty[0] & /*definition*/
       1) {
         updating_options = true;
         inputbuilderselect_changes.options = /*field*/
-        ctx[53].input.options;
+        ctx[54].input.options;
         add_flush_callback(() => updating_options = false);
       }
       if (!updating_folder && dirty[0] & /*definition*/
       1) {
         updating_folder = true;
         inputbuilderselect_changes.folder = /*field*/
-        ctx[53].input.folder;
+        ctx[54].input.folder;
         add_flush_callback(() => updating_folder = false);
       }
       inputbuilderselect.$set(inputbuilderselect_changes);
@@ -25560,7 +25958,7 @@ function create_if_block_111(ctx) {
     props: {
       label: "Required",
       id: `required_${/*index*/
-      ctx[57]}`,
+      ctx[58]}`,
       $$slots: { default: [create_default_slot14] },
       $$scope: { ctx }
     }
@@ -25577,7 +25975,7 @@ function create_if_block_111(ctx) {
       const formrow_changes = {};
       if (dirty[0] & /*definition*/
       1 | dirty[2] & /*$$scope*/
-      16) {
+      64) {
         formrow_changes.$$scope = { dirty, ctx: ctx2 };
       }
       formrow.$set(formrow_changes);
@@ -25602,22 +26000,22 @@ function create_default_slot14(ctx) {
   let updating_checked;
   let current;
   function toggle_checked_binding_1(value) {
-    ctx[46](
+    ctx[47](
       value,
       /*field*/
-      ctx[53]
+      ctx[54]
     );
   }
   let toggle_props = { tabindex: (
     /*index*/
-    ctx[57]
+    ctx[58]
   ) };
   if (
     /*field*/
-    ctx[53].isRequired !== void 0
+    ctx[54].isRequired !== void 0
   ) {
     toggle_props.checked = /*field*/
-    ctx[53].isRequired;
+    ctx[54].isRequired;
   }
   toggle = new Toggle_default({ props: toggle_props });
   binding_callbacks.push(() => bind6(toggle, "checked", toggle_checked_binding_1));
@@ -25636,7 +26034,7 @@ function create_default_slot14(ctx) {
       1) {
         updating_checked = true;
         toggle_changes.checked = /*field*/
-        ctx[53].isRequired;
+        ctx[54].isRequired;
         add_flush_callback(() => updating_checked = false);
       }
       toggle.$set(toggle_changes);
@@ -25673,9 +26071,9 @@ function create_each_block9(ctx) {
   let input1_placeholder_value;
   let input1_id_value;
   let t5;
-  let show_if_1 = isBasicInputType(
+  let show_if_2 = isBasicInputType(
     /*field*/
-    ctx[53].input
+    ctx[54].input
   );
   let t6;
   let div2;
@@ -25698,10 +26096,15 @@ function create_each_block9(ctx) {
   let select;
   let select_id_value;
   let t15;
+  let show_if_1 = inputUsesPlaceholder(
+    /*field*/
+    ctx[54].input.type
+  );
+  let t16;
   let div7;
   let current_block_type_index;
-  let if_block1;
-  let t16;
+  let if_block2;
+  let t17;
   let show_if = [
     "text",
     "email",
@@ -25714,26 +26117,26 @@ function create_each_block9(ctx) {
     "file"
   ].includes(
     /*field*/
-    ctx[53].input.type
+    ctx[54].input.type
   );
-  let t17;
-  let fieldmeta;
   let t18;
+  let fieldmeta;
+  let t19;
   let div8;
   let button0;
   let button0_disabled_value;
   let setIcon_action;
-  let t19;
+  let t20;
   let button1;
   let button1_disabled_value;
   let setIcon_action_1;
-  let t20;
+  let t21;
   let button2;
-  let t22;
+  let t23;
   let button3;
   let button3_id_value;
   let setIcon_action_2;
-  let t23;
+  let t24;
   let hr;
   let current;
   let mounted;
@@ -25742,28 +26145,28 @@ function create_each_block9(ctx) {
     ctx[22].call(
       input0,
       /*each_value*/
-      ctx[56],
+      ctx[57],
       /*index*/
-      ctx[57]
+      ctx[58]
     );
   }
   function input1_input_handler_1() {
     ctx[23].call(
       input1,
       /*each_value*/
-      ctx[56],
+      ctx[57],
       /*index*/
-      ctx[57]
+      ctx[58]
     );
   }
-  let if_block0 = show_if_1 && create_if_block_123(ctx);
+  let if_block0 = show_if_2 && create_if_block_133(ctx);
   function input2_input_handler_1() {
     ctx[25].call(
       input2,
       /*each_value*/
-      ctx[56],
+      ctx[57],
       /*index*/
-      ctx[57]
+      ctx[58]
     );
   }
   let each_value_1 = ensure_array_like(Object.entries(InputTypeReadable));
@@ -25775,11 +26178,12 @@ function create_each_block9(ctx) {
     ctx[26].call(
       select,
       /*each_value*/
-      ctx[56],
+      ctx[57],
       /*index*/
-      ctx[57]
+      ctx[58]
     );
   }
+  let if_block1 = show_if_1 && create_if_block_123(get_if_ctx_12(ctx));
   const if_block_creators = [
     create_if_block_25,
     create_if_block_35,
@@ -25797,62 +26201,62 @@ function create_each_block9(ctx) {
   function select_block_type_1(ctx2, dirty) {
     if (
       /*field*/
-      ctx2[53].input.type === "select"
+      ctx2[54].input.type === "select"
     )
       return 0;
     if (
       /*field*/
-      ctx2[53].input.type === "multiselect"
+      ctx2[54].input.type === "multiselect"
     )
       return 1;
     if (
       /*field*/
-      ctx2[53].input.type === "slider"
+      ctx2[54].input.type === "slider"
     )
       return 2;
     if (
       /*field*/
-      ctx2[53].input.type === "note"
+      ctx2[54].input.type === "note"
     )
       return 3;
     if (
       /*field*/
-      ctx2[53].input.type === "folder"
+      ctx2[54].input.type === "folder"
     )
       return 4;
     if (
       /*field*/
-      ctx2[53].input.type === "dataview"
+      ctx2[54].input.type === "dataview"
     )
       return 5;
     if (
       /*field*/
-      ctx2[53].input.type === "document_block" || /*field*/
-      ctx2[53].input.type === "markdown_block"
+      ctx2[54].input.type === "document_block" || /*field*/
+      ctx2[54].input.type === "markdown_block"
     )
       return 6;
     if (
       /*field*/
-      ctx2[53].input.type === "image"
+      ctx2[54].input.type === "image"
     )
       return 7;
     if (
       /*field*/
-      ctx2[53].input.type === "file"
+      ctx2[54].input.type === "file"
     )
       return 8;
     if (
       /*field*/
-      ctx2[53].input.type === "number" || /*field*/
-      ctx2[53].input.type === "email" || /*field*/
-      ctx2[53].input.type === "tel" || /*field*/
-      ctx2[53].input.type === "date" || /*field*/
-      ctx2[53].input.type === "time" || /*field*/
-      ctx2[53].input.type === "datetime" || /*field*/
-      ctx2[53].input.type === "toggle" || /*field*/
-      ctx2[53].input.type === "textarea" || /*field*/
-      ctx2[53].input.type === "text" || /*field*/
-      ctx2[53].input.type === "tag"
+      ctx2[54].input.type === "number" || /*field*/
+      ctx2[54].input.type === "email" || /*field*/
+      ctx2[54].input.type === "tel" || /*field*/
+      ctx2[54].input.type === "date" || /*field*/
+      ctx2[54].input.type === "time" || /*field*/
+      ctx2[54].input.type === "datetime" || /*field*/
+      ctx2[54].input.type === "toggle" || /*field*/
+      ctx2[54].input.type === "textarea" || /*field*/
+      ctx2[54].input.type === "text" || /*field*/
+      ctx2[54].input.type === "tag"
     )
       return 9;
     return 10;
@@ -25863,13 +26267,13 @@ function create_each_block9(ctx) {
     return ctx2;
   }
   current_block_type_index = select_block_type_1(ctx, [-1, -1, -1]);
-  if_block1 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](select_block_ctx(ctx, current_block_type_index));
-  let if_block2 = show_if && create_if_block_111(ctx);
+  if_block2 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](select_block_ctx(ctx, current_block_type_index));
+  let if_block3 = show_if && create_if_block_111(ctx);
   fieldmeta = new FieldMeta_default({
     props: {
       field: (
         /*field*/
-        ctx[53]
+        ctx[54]
       ),
       availableFieldsForCondition: (
         /*availableFieldsForCondition*/
@@ -25877,43 +26281,43 @@ function create_each_block9(ctx) {
       ),
       index: (
         /*index*/
-        ctx[57]
+        ctx[58]
       )
     }
   });
   function click_handler_1() {
     return (
       /*click_handler_1*/
-      ctx[47](
+      ctx[48](
         /*index*/
-        ctx[57]
+        ctx[58]
       )
     );
   }
   function click_handler_2() {
     return (
       /*click_handler_2*/
-      ctx[48](
+      ctx[49](
         /*index*/
-        ctx[57]
+        ctx[58]
       )
     );
   }
   function click_handler_3() {
     return (
       /*click_handler_3*/
-      ctx[49](
+      ctx[50](
         /*index*/
-        ctx[57]
+        ctx[58]
       )
     );
   }
   function click_handler_4() {
     return (
       /*click_handler_4*/
-      ctx[50](
+      ctx[51](
         /*index*/
-        ctx[57]
+        ctx[58]
       )
     );
   }
@@ -25938,7 +26342,7 @@ function create_each_block9(ctx) {
       div2 = element("div");
       label2 = element("label");
       label2.textContent = `delete ${/*index*/
-      ctx[57]}`;
+      ctx[58]}`;
       t9 = space();
       div6 = element("div");
       div4 = element("div");
@@ -25956,61 +26360,64 @@ function create_each_block9(ctx) {
         each_blocks[i].c();
       }
       t15 = space();
-      div7 = element("div");
-      if_block1.c();
+      if (if_block1)
+        if_block1.c();
       t16 = space();
-      if (if_block2)
-        if_block2.c();
+      div7 = element("div");
+      if_block2.c();
       t17 = space();
-      create_component(fieldmeta.$$.fragment);
+      if (if_block3)
+        if_block3.c();
       t18 = space();
+      create_component(fieldmeta.$$.fragment);
+      t19 = space();
       div8 = element("div");
       button0 = element("button");
-      t19 = space();
-      button1 = element("button");
       t20 = space();
+      button1 = element("button");
+      t21 = space();
       button2 = element("button");
       button2.textContent = "Duplicate";
-      t22 = space();
-      button3 = element("button");
       t23 = space();
+      button3 = element("button");
+      t24 = space();
       hr = element("hr");
       attr(label0, "for", label0_for_value = `name_${/*index*/
-      ctx[57]}`);
+      ctx[58]}`);
       attr(input0, "type", "text");
       attr(input0, "placeholder", "Name");
       attr(input0, "id", input0_id_value = `name_${/*index*/
-      ctx[57]}`);
+      ctx[58]}`);
       attr(div0, "class", "flex column gap1 svelte-1alubwb");
       attr(label1, "for", label1_for_value = `label_${/*index*/
-      ctx[57]}`);
+      ctx[58]}`);
       attr(input1, "type", "text");
       attr(input1, "placeholder", input1_placeholder_value = /*field*/
-      ctx[53].name);
+      ctx[54].name);
       attr(input1, "id", input1_id_value = `label_${/*index*/
-      ctx[57]}`);
+      ctx[58]}`);
       attr(div1, "class", "flex column gap1 svelte-1alubwb");
       attr(label2, "for", label2_for_value = /*delete_id*/
-      ctx[55]);
+      ctx[56]);
       set_style(label2, "visibility", "hidden");
       set_style(label2, "overflow", "hidden");
       set_style(label2, "white-space", "nowrap");
       attr(div2, "class", "flex column gap1 svelte-1alubwb");
       attr(div3, "class", "flex column md-row gap2 svelte-1alubwb");
       attr(label3, "for", label3_for_value = /*desc_id*/
-      ctx[54]);
+      ctx[55]);
       attr(input2, "type", "text");
       attr(input2, "placeholder", "Description");
       attr(input2, "id", input2_id_value = /*desc_id*/
-      ctx[54]);
+      ctx[55]);
       attr(div4, "class", "flex column gap1 svelte-1alubwb");
       attr(label4, "for", label4_for_value = `type_${/*index*/
-      ctx[57]}`);
+      ctx[58]}`);
       attr(select, "id", select_id_value = `type_${/*index*/
-      ctx[57]}`);
+      ctx[58]}`);
       if (
         /*field*/
-        ctx[53].input.type === void 0
+        ctx[54].input.type === void 0
       )
         add_render_callback(select_change_handler);
       attr(div5, "class", "flex column gap1 svelte-1alubwb");
@@ -26018,18 +26425,18 @@ function create_each_block9(ctx) {
       attr(div7, "class", "flex gap1 svelte-1alubwb");
       attr(button0, "type", "button");
       button0.disabled = button0_disabled_value = /*index*/
-      ctx[57] === 0;
+      ctx[58] === 0;
       attr(button0, "class", "svelte-1alubwb");
       attr(button1, "type", "button");
       button1.disabled = button1_disabled_value = /*index*/
-      ctx[57] === /*definition*/
+      ctx[58] === /*definition*/
       ctx[0].fields.length - 1;
       attr(button1, "class", "svelte-1alubwb");
       attr(button2, "type", "button");
       attr(button2, "class", "svelte-1alubwb");
       attr(button3, "type", "button");
       attr(button3, "id", button3_id_value = /*delete_id*/
-      ctx[55]);
+      ctx[56]);
       attr(button3, "class", "svelte-1alubwb");
       attr(div8, "class", "flex gap1 svelte-1alubwb");
     },
@@ -26042,7 +26449,7 @@ function create_each_block9(ctx) {
       set_input_value(
         input0,
         /*field*/
-        ctx[53].name
+        ctx[54].name
       );
       append5(div3, t2);
       append5(div3, div1);
@@ -26052,7 +26459,7 @@ function create_each_block9(ctx) {
       set_input_value(
         input1,
         /*field*/
-        ctx[53].label
+        ctx[54].label
       );
       append5(div3, t5);
       if (if_block0)
@@ -26069,7 +26476,7 @@ function create_each_block9(ctx) {
       set_input_value(
         input2,
         /*field*/
-        ctx[53].description
+        ctx[54].description
       );
       append5(div6, t12);
       append5(div6, div5);
@@ -26084,27 +26491,30 @@ function create_each_block9(ctx) {
       select_option(
         select,
         /*field*/
-        ctx[53].input.type,
+        ctx[54].input.type,
         true
       );
-      insert(target, t15, anchor);
+      append5(div6, t15);
+      if (if_block1)
+        if_block1.m(div6, null);
+      insert(target, t16, anchor);
       insert(target, div7, anchor);
       if_blocks[current_block_type_index].m(div7, null);
-      insert(target, t16, anchor);
-      if (if_block2)
-        if_block2.m(target, anchor);
       insert(target, t17, anchor);
-      mount_component(fieldmeta, target, anchor);
+      if (if_block3)
+        if_block3.m(target, anchor);
       insert(target, t18, anchor);
+      mount_component(fieldmeta, target, anchor);
+      insert(target, t19, anchor);
       insert(target, div8, anchor);
       append5(div8, button0);
-      append5(div8, t19);
-      append5(div8, button1);
       append5(div8, t20);
+      append5(div8, button1);
+      append5(div8, t21);
       append5(div8, button2);
-      append5(div8, t22);
+      append5(div8, t23);
       append5(div8, button3);
-      insert(target, t23, anchor);
+      insert(target, t24, anchor);
       insert(target, hr, anchor);
       current = true;
       if (!mounted) {
@@ -26115,7 +26525,7 @@ function create_each_block9(ctx) {
             null,
             div3,
             /*index*/
-            ctx[57] === /*activeFieldIndex*/
+            ctx[58] === /*activeFieldIndex*/
             ctx[6]
           )),
           listen(input2, "input", input2_input_handler_1),
@@ -26135,34 +26545,34 @@ function create_each_block9(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*definition*/
       1 && input0.value !== /*field*/
-      ctx[53].name) {
+      ctx[54].name) {
         set_input_value(
           input0,
           /*field*/
-          ctx[53].name
+          ctx[54].name
         );
       }
       if (!current || dirty[0] & /*definition*/
       1 && input1_placeholder_value !== (input1_placeholder_value = /*field*/
-      ctx[53].name)) {
+      ctx[54].name)) {
         attr(input1, "placeholder", input1_placeholder_value);
       }
       if (dirty[0] & /*definition*/
       1 && input1.value !== /*field*/
-      ctx[53].label) {
+      ctx[54].label) {
         set_input_value(
           input1,
           /*field*/
-          ctx[53].label
+          ctx[54].label
         );
       }
       if (dirty[0] & /*definition*/
       1)
-        show_if_1 = isBasicInputType(
+        show_if_2 = isBasicInputType(
           /*field*/
-          ctx[53].input
+          ctx[54].input
         );
-      if (show_if_1) {
+      if (show_if_2) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
           if (dirty[0] & /*definition*/
@@ -26170,7 +26580,7 @@ function create_each_block9(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_123(ctx);
+          if_block0 = create_if_block_133(ctx);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div3, t6);
@@ -26187,16 +26597,16 @@ function create_each_block9(ctx) {
         scrollWhenActive_action.update.call(
           null,
           /*index*/
-          ctx[57] === /*activeFieldIndex*/
+          ctx[58] === /*activeFieldIndex*/
           ctx[6]
         );
       if (dirty[0] & /*definition*/
       1 && input2.value !== /*field*/
-      ctx[53].description) {
+      ctx[54].description) {
         set_input_value(
           input2,
           /*field*/
-          ctx[53].description
+          ctx[54].description
         );
       }
       if (dirty & /*Object*/
@@ -26223,8 +26633,26 @@ function create_each_block9(ctx) {
         select_option(
           select,
           /*field*/
-          ctx[53].input.type
+          ctx[54].input.type
         );
+      }
+      if (dirty[0] & /*definition*/
+      1)
+        show_if_1 = inputUsesPlaceholder(
+          /*field*/
+          ctx[54].input.type
+        );
+      if (show_if_1) {
+        if (if_block1) {
+          if_block1.p(get_if_ctx_12(ctx), dirty);
+        } else {
+          if_block1 = create_if_block_123(get_if_ctx_12(ctx));
+          if_block1.c();
+          if_block1.m(div6, null);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type_1(ctx, dirty);
@@ -26236,15 +26664,15 @@ function create_each_block9(ctx) {
           if_blocks[previous_block_index] = null;
         });
         check_outros();
-        if_block1 = if_blocks[current_block_type_index];
-        if (!if_block1) {
-          if_block1 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](select_block_ctx(ctx, current_block_type_index));
-          if_block1.c();
+        if_block2 = if_blocks[current_block_type_index];
+        if (!if_block2) {
+          if_block2 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](select_block_ctx(ctx, current_block_type_index));
+          if_block2.c();
         } else {
-          if_block1.p(select_block_ctx(ctx, current_block_type_index), dirty);
+          if_block2.p(select_block_ctx(ctx, current_block_type_index), dirty);
         }
-        transition_in(if_block1, 1);
-        if_block1.m(div7, null);
+        transition_in(if_block2, 1);
+        if_block2.m(div7, null);
       }
       if (dirty[0] & /*definition*/
       1)
@@ -26260,25 +26688,25 @@ function create_each_block9(ctx) {
           "file"
         ].includes(
           /*field*/
-          ctx[53].input.type
+          ctx[54].input.type
         );
       if (show_if) {
-        if (if_block2) {
-          if_block2.p(ctx, dirty);
+        if (if_block3) {
+          if_block3.p(ctx, dirty);
           if (dirty[0] & /*definition*/
           1) {
-            transition_in(if_block2, 1);
+            transition_in(if_block3, 1);
           }
         } else {
-          if_block2 = create_if_block_111(ctx);
-          if_block2.c();
-          transition_in(if_block2, 1);
-          if_block2.m(t17.parentNode, t17);
+          if_block3 = create_if_block_111(ctx);
+          if_block3.c();
+          transition_in(if_block3, 1);
+          if_block3.m(t18.parentNode, t18);
         }
-      } else if (if_block2) {
+      } else if (if_block3) {
         group_outros();
-        transition_out(if_block2, 1, 1, () => {
-          if_block2 = null;
+        transition_out(if_block3, 1, 1, () => {
+          if_block3 = null;
         });
         check_outros();
       }
@@ -26286,7 +26714,7 @@ function create_each_block9(ctx) {
       if (dirty[0] & /*definition*/
       1)
         fieldmeta_changes.field = /*field*/
-        ctx[53];
+        ctx[54];
       if (dirty[0] & /*availableFieldsForCondition*/
       32)
         fieldmeta_changes.availableFieldsForCondition = /*availableFieldsForCondition*/
@@ -26294,7 +26722,7 @@ function create_each_block9(ctx) {
       fieldmeta.$set(fieldmeta_changes);
       if (!current || dirty[0] & /*definition*/
       1 && button1_disabled_value !== (button1_disabled_value = /*index*/
-      ctx[57] === /*definition*/
+      ctx[58] === /*definition*/
       ctx[0].fields.length - 1)) {
         button1.disabled = button1_disabled_value;
       }
@@ -26303,15 +26731,15 @@ function create_each_block9(ctx) {
       if (current)
         return;
       transition_in(if_block0);
-      transition_in(if_block1);
       transition_in(if_block2);
+      transition_in(if_block3);
       transition_in(fieldmeta.$$.fragment, local);
       current = true;
     },
     o(local) {
       transition_out(if_block0);
-      transition_out(if_block1);
       transition_out(if_block2);
+      transition_out(if_block3);
       transition_out(fieldmeta.$$.fragment, local);
       current = false;
     },
@@ -26320,21 +26748,23 @@ function create_each_block9(ctx) {
         detach(div3);
         detach(t9);
         detach(div6);
-        detach(t15);
-        detach(div7);
         detach(t16);
+        detach(div7);
         detach(t17);
         detach(t18);
+        detach(t19);
         detach(div8);
-        detach(t23);
+        detach(t24);
         detach(hr);
       }
       if (if_block0)
         if_block0.d();
       destroy_each(each_blocks, detaching);
+      if (if_block1)
+        if_block1.d();
       if_blocks[current_block_type_index].d();
-      if (if_block2)
-        if_block2.d(detaching);
+      if (if_block3)
+        if_block3.d(detaching);
       destroy_component(fieldmeta, detaching);
       mounted = false;
       run_all(dispose);
@@ -26583,6 +27013,10 @@ function instance33($$self, $$props, $$invalidate) {
     each_value[index].input.type = select_value(this);
     $$invalidate(0, definition);
   }
+  function input_1_input_handler(each_value, index) {
+    each_value[index].input.placeholder = this.value;
+    $$invalidate(0, definition);
+  }
   function inputbuilderselect_source_binding(value, field) {
     if ($$self.$$.not_equal(field.input.source, value)) {
       field.input.source = value;
@@ -26791,6 +27225,7 @@ function instance33($$self, $$props, $$invalidate) {
     toggle_checked_binding,
     input2_input_handler_1,
     select_change_handler,
+    input_1_input_handler,
     inputbuilderselect_source_binding,
     inputbuilderselect_options_binding,
     inputbuilderselect_folder_binding,
@@ -28767,6 +29202,19 @@ function getTemplateService(app, logger3) {
   logger3.debug("Using basic template service");
   return new BasicTemplateService(app, logger3);
 }
+function makeTemplateServiceResolver(app, logger3) {
+  let templaterService;
+  return () => {
+    if (templaterService !== void 0) {
+      return templaterService;
+    }
+    const service = getTemplateService(app, logger3);
+    if (service instanceof TemplaterService) {
+      templaterService = service;
+    }
+    return service;
+  };
+}
 
 // src/core/template/retryForm.ts
 var retryForm = {
@@ -30414,6 +30862,14 @@ var ModalFormPlugin = class extends import_obsidian34.Plugin {
     super(...arguments);
     this.unsubscribeSettingsStore = () => {
     };
+    /**
+     * Resolves the template service on every access, so we pick up Templater
+     * even when it finishes loading after us. See `makeTemplateServiceResolver`.
+     */
+    this.resolveTemplateService = () => getTemplateService(this.app, logger);
+  }
+  get templateService() {
+    return this.resolveTemplateService();
   }
   manageForms() {
     return this.activateView(MANAGE_FORMS_VIEW);
@@ -30625,7 +31081,7 @@ var ModalFormPlugin = class extends import_obsidian34.Plugin {
     });
     this.api = new API(this.app, this);
     this.attachShortcutToGlobalWindow();
-    this.templateService = getTemplateService(this.app, logger);
+    this.resolveTemplateService = makeTemplateServiceResolver(this.app, logger);
     this.registerTemplateCommands();
     this.registerView(EDIT_FORM_VIEW, (leaf) => new EditFormView(leaf, this));
     this.registerView(MANAGE_FORMS_VIEW, (leaf) => new ManageFormsView(leaf, this));

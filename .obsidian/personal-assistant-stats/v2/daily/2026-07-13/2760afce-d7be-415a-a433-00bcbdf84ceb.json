@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "date": "2026-07-13",
+  "deviceId": "2760afce-d7be-415a-a433-00bcbdf84ceb",
+  "updatedAt": "2026-07-13T21:16:13.379Z",
+  "activity": {
+    "words": 168,
+    "characters": 1259,
+    "sentences": 5,
+    "pages": 0.6,
+    "footnotes": 0,
+    "citations": 0
+  },
+  "snapshot": {
+    "totalWords": 584591,
+    "totalCharacters": 4126349,
+    "totalSentences": 23817,
+    "totalFootnotes": 14,
+    "totalCitations": 4,
+    "totalPages": 1956.4,
+    "files": 1795
+  }
+}

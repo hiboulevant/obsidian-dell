@@ -2586,85 +2586,6 @@
       "lastChecked": "2026-04-18T17:01:52.529Z"
     },
     {
-      "hash": "946cbe0d1cc7037682325475016a259b146106e84193723dd5ac7754cb352685",
-      "path": "UDobsidian/Informatique/Mots de passe/Listes des mots de passe.md",
-      "basename": "Listes des mots de passe",
-      "issues": [
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H2 A is empty",
-          "heading": {
-            "depth": 2,
-            "text": "A"
-          }
-        },
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H2 Bitward is empty",
-          "heading": {
-            "depth": 2,
-            "text": "Bitward"
-          }
-        },
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H3 Clic Santé: is empty",
-          "heading": {
-            "depth": 3,
-            "text": "Clic Santé:"
-          }
-        },
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H2 J is empty",
-          "heading": {
-            "depth": 2,
-            "text": "J"
-          }
-        },
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H2 P is empty",
-          "heading": {
-            "depth": 2,
-            "text": "P"
-          }
-        },
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H2 Q is empty",
-          "heading": {
-            "depth": 2,
-            "text": "Q"
-          }
-        },
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H4 Depan 2024!$ is empty",
-          "heading": {
-            "depth": 4,
-            "text": "Depan 2024!$"
-          }
-        }
-      ],
-      "tags": [
-        "Mots_de_passe",
-        "#bitward",
-        "#wifi",
-        "#Cibic",
-        "#prière",
-        "#bréviaire",
-        "#liturgie/des_heures",
-        "#photocopieur",
-        "#FF5582A6",
-        "#Pèlerin/Wifi",
-        "#Pèlerin/Wifi",
-        "#wifi",
-        "#Francine"
-      ],
-      "lastChecked": "2026-04-14T04:03:25.489Z"
-    },
-    {
       "hash": "8ba00ed84f9100f010bccf896236f9e7168a3709bd0fe5cdc39b02a34c369870",
       "path": "UDobsidian/Informatique/Périphériques/Clavier multilingues CF.md",
       "basename": "Clavier multilingues CF",
@@ -3185,23 +3106,6 @@
       "lastChecked": "2026-05-07T02:05:21.213Z"
     },
     {
-      "hash": "c9e95acfebeaacbeee5d2f460a003d6605dc24a523ba207b22744aa012e581ad",
-      "path": "UDobsidian/Religions/Christianisme/Icones/La transfiguration.md",
-      "basename": "La transfiguration",
-      "issues": [
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H1 La transfiguration is empty",
-          "heading": {
-            "depth": 1,
-            "text": "La transfiguration"
-          }
-        }
-      ],
-      "tags": [],
-      "lastChecked": "2026-05-07T02:05:30.099Z"
-    },
-    {
       "hash": "cc141ebe2917715f370eb0b577e5f650ae2634f590bd63a009e6387163a17a9f",
       "path": "UDobsidian/Religions/Christianisme/Bibles/Homélies/Qui perd gagne.md",
       "basename": "Qui perd gagne",
@@ -3242,30 +3146,6 @@
       ],
       "tags": [],
       "lastChecked": "2026-04-24T17:03:41.979Z"
-    },
-    {
-      "hash": "6842a2b999944747c8b2dcc0741f62ce336e850f81f5deaf57f303c2ff6b0e8c",
-      "path": "UDobsidian/Mets/Accompagnements Mets/Croustilles de tortillas à la friteuse à air chaud.md",
-      "basename": "Croustilles de tortillas à la friteuse à air chaud",
-      "issues": [
-        {
-          "type": "EMPTY_CONTENT_HEADING",
-          "title": "H1 Croustilles de tortillas à la friteuse à air chaud is empty",
-          "heading": {
-            "depth": 1,
-            "text": "Croustilles de tortillas à la friteuse à air chaud"
-          }
-        }
-      ],
-      "tags": [
-        "#Friteuse",
-        "#Hors-doeuvres",
-        "#Croustlles",
-        "Tortillas",
-        "#cuisine/erreur",
-        "#aubergine"
-      ],
-      "lastChecked": "2026-05-24T01:39:26.265Z"
     },
     {
       "hash": "0a2810088d385dadaf9196675203c6c1277e2069433fac0e2b8ca4e73f996b51",
@@ -3347,6 +3227,322 @@
       ],
       "tags": [],
       "lastChecked": "2026-06-12T03:09:01.141Z"
+    },
+    {
+      "hash": "afa3eac29317da9cc6b9bbd83b6a726aa3ec9060c27d18a07b2c688d851b17e7",
+      "path": "UDobsidian/Religions/Christianisme/Icones/La transfiguration.md",
+      "basename": "La transfiguration",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 La transfiguration is empty",
+          "heading": {
+            "depth": 1,
+            "text": "La transfiguration"
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-07-03T02:42:53.078Z"
+    },
+    {
+      "hash": "024897658e77bb3a25242652a559fe2bc7474e8986b7bec72b1b10772731f7fc",
+      "path": "UDobsidian/Religions/Christianisme/Prière/Sans titre.md",
+      "basename": "Sans titre",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Saint Gé is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Saint Gé"
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-07-03T01:56:26.211Z"
+    },
+    {
+      "hash": "c6d066c5dd1f7da9ace639b987766f138c96dd06cca249da409ee49c153edb51",
+      "path": "UDobsidian/Mets/Accompagnements Mets/Croustilles de tortillas à la friteuse à air chaud.md",
+      "basename": "Croustilles de tortillas à la friteuse à air chaud",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Croustilles de tortillas à la friteuse à air chaud is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Croustilles de tortillas à la friteuse à air chaud"
+          }
+        }
+      ],
+      "tags": [
+        "#Friteuse",
+        "#Hors-doeuvres",
+        "#Croustlles",
+        "Tortillas",
+        "#cuisine/erreur",
+        "#aubergine"
+      ],
+      "lastChecked": "2026-07-03T07:57:13.775Z"
+    },
+    {
+      "hash": "87398d9f1b5c63ff6b3eec2408e5320a2aa8cb694702662d65a323fd719e5f9d",
+      "path": "UDobsidian/Informatique/Programmation/Rust/Test commande.md",
+      "basename": "Test commande",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1  is empty",
+          "heading": {
+            "depth": 1,
+            "text": ""
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-08-16T23:05:07.499Z"
+    },
+    {
+      "hash": "6f6b20d4d2efc346cec8ad292eaa2ab7464af45aa82d821457bc76b0d90291e4",
+      "path": "UDobsidian/Informatique/Programmation/Rust/Tec.md",
+      "basename": "Tec",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Test com is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Test com"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1  is empty",
+          "heading": {
+            "depth": 1,
+            "text": ""
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-08-16T23:02:39.830Z"
+    },
+    {
+      "hash": "fd19cf981fcfb0feda2e0e23d82c7bae02dc18e7871515a2659d15519e051287",
+      "path": "NotesQ/Probème.md",
+      "basename": "Probème",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Probl is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Probl"
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-08-16T23:12:30.648Z"
+    },
+    {
+      "hash": "874ace7d1d9b25de2cc848008dea3336b303f460bdd572f93bc5be4652db184a",
+      "path": "UDobsidian/Suivi des dépannages Linux.md",
+      "basename": "Suivi des dépannages Linux",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Suivi des dépannages Linux is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Suivi des dépannages Linux"
+          }
+        }
+      ],
+      "tags": [
+        "#linux"
+      ],
+      "lastChecked": "2026-08-17T00:33:43.854Z"
+    },
+    {
+      "hash": "437bb9687c8b5124f3388fabcd78a7cb51a280998fed239e0277badd262093ce",
+      "path": "UDobsidian/Sciences sociales/Psychologie/Sens/Aphantasie.md",
+      "basename": "Aphantasie",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Aphantasie is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Aphantasie"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H3 Inviter à porter attention au rythme de la respiration. is empty",
+          "heading": {
+            "depth": 3,
+            "text": "Inviter à porter attention au rythme de la respiration."
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H3 Au soulèvement de la poitrine. is empty",
+          "heading": {
+            "depth": 3,
+            "text": "Au soulèvement de la poitrine."
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H3 Au contact des pieds avec le sol. is empty",
+          "heading": {
+            "depth": 3,
+            "text": "Au contact des pieds avec le sol."
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H3 À la tension ou au relâchement musculaire. is empty",
+          "heading": {
+            "depth": 3,
+            "text": "À la tension ou au relâchement musculaire."
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-09-21T13:42:04.859Z"
+    },
+    {
+      "hash": "53bda4a573d4db7064520b14ad6f8221501d2ecdbad6d77fa6ea59e8fc304dfc",
+      "path": "NotesQ/oxfordhealth.nhs.uk.md",
+      "basename": "oxfordhealth.nhs.uk",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 oxfordhealth.nhs.uk is empty",
+          "heading": {
+            "depth": 1,
+            "text": "oxfordhealth.nhs.uk"
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-10-03T13:58:28.862Z"
+    },
+    {
+      "hash": "946cbe0d1cc7037682325475016a259b146106e84193723dd5ac7754cb352685",
+      "path": "UDobsidian/Informatique/Mots de passe/Listes des mots de passe.md",
+      "basename": "Listes des mots de passe",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H2 A is empty",
+          "heading": {
+            "depth": 2,
+            "text": "A"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H3 Clic Santé: is empty",
+          "heading": {
+            "depth": 3,
+            "text": "Clic Santé:"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H2 J is empty",
+          "heading": {
+            "depth": 2,
+            "text": "J"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H2 N is empty",
+          "heading": {
+            "depth": 2,
+            "text": "N"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H2 P is empty",
+          "heading": {
+            "depth": 2,
+            "text": "P"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H2 Q is empty",
+          "heading": {
+            "depth": 2,
+            "text": "Q"
+          }
+        },
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H4 Depan 2024!$ is empty",
+          "heading": {
+            "depth": 4,
+            "text": "Depan 2024!$"
+          }
+        }
+      ],
+      "tags": [
+        "Mots_de_passe",
+        "#bitward",
+        "#wifi",
+        "#Cibic",
+        "#prière",
+        "#bréviaire",
+        "#liturgie/des_heures",
+        "#photocopieur",
+        "#FF5582A6",
+        "#Pèlerin/Wifi",
+        "#Pèlerin/Wifi"
+      ],
+      "lastChecked": "2026-11-03T16:12:48.112Z"
+    },
+    {
+      "hash": "14af259eaaed930e30be8da3743a725e377339f6e4800a80b982736174d641e9",
+      "path": "UDobsidian/Livres/Livres/Diaconat.md",
+      "basename": "Diaconat",
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H2 Les promesses d'un ministère is empty",
+          "heading": {
+            "depth": 2,
+            "text": "Les promesses d'un ministère"
+          }
+        }
+      ],
+      "tags": [],
+      "lastChecked": "2026-11-23T01:16:15.976Z"
+    },
+    {
+      "hash": "ffe51762c9dc6f8eebcd6ba36ddaf80358746b1c5cf70459f4d18a03dd9650dd",
+      "path": "UDobsidian/Santé/Exercices Physique/Bâton Yoga/Exercice Mouvement Diagram.md",
+      "lastChecked": "2026-11-30T03:16:21.872Z",
+      "tags": [
+        "livret",
+        "bâton/yoga"
+      ],
+      "issues": [
+        {
+          "type": "EMPTY_CONTENT_HEADING",
+          "title": "H1 Exercice Mouvement Diagram is empty",
+          "heading": {
+            "depth": 1,
+            "text": "Exercice Mouvement Diagram"
+          }
+        }
+      ],
+      "basename": "Exercice Mouvement Diagram"
     }
   ],
   "completeProperty": "",

@@ -1,4 +1,8 @@
 {
   "snippetPath": "Snippets.md",
-  "alfredSupport": true
+  "snippetTags": "",
+  "showFullPathAsPrefix": true,
+  "alfredSupport": true,
+  "useEnterToInsert": false,
+  "stripCodeBlockFormatting": true
 }

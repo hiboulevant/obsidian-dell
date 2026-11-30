@@ -275,12 +275,11 @@ var import_obsidian3 = require("obsidian");
 var path3 = __toESM(require("path"));
 
 // src/config.ts
-var ATTACHMENT_URL_REGEXP = /!\[\[((.*?)\.(\w+))(?:\s*\|\s*(?<width>\d+%?)\s*(?:[*|x]\s*(?<height>\d+%?))?)?\]\]/g;
+var ATTACHMENT_URL_REGEXP = /!\[\[((.*?)\.(\w+))(?:\s*(?<metadata>(?:\|(?<width>\d+%?)(?:[*|x](?<height>\d+%?))?|\\\|(?<escapedWidth>\d+%?)(?:[*|x](?<escapedHeight>\d+%?))?|\|[^\]]*|\\\|[^\]]*|#[^\]]*)))?\]\]/g;
 var MARKDOWN_ATTACHMENT_URL_REGEXP = /!\[(.*?)\]\(((.*?)\.(\w+))\)/g;
 var EMBED_URL_REGEXP = /!\[\[([\s\S]*?)\]\]/g;
 var EMBED_METADATA_REGEXP = /^---(?:\n|\r\n)[\s\S]*?(?:\n|\r\n)---(?:\n|\r\n)?/;
-var GFM_IMAGE_FORMAT = "![]({0})";
-var OUTGOING_LINK_REGEXP = /(?<!!)\[\[(?:[^|\]]*\|)?(?<alias>[^\]]+)\]\]/g;
+var OUTGOING_LINK_REGEXP = /(?<!!)\[\[(?<target>[^\]|]+?)(?:\\?\|(?<alias>[^\]]*))?\]\]/g;
 var DEFAULT_SETTINGS = {
   output: "output",
   attachment: "attachment",
@@ -294,6 +293,8 @@ var DEFAULT_SETTINGS = {
   relAttachPath: true,
   convertWikiLinksToMarkdown: false,
   removeYamlHeader: false,
+  lineBreakMode: "off",
+  deleteAfterExport: false,
   inlineBlockEmbeds: false,
   textExportBulletPointMap: {
     0: "\u25CF",
@@ -305,6 +306,12 @@ var DEFAULT_SETTINGS = {
   textExportCheckboxUnchecked: "\u2610",
   textExportCheckboxChecked: "\u2611"
 };
+function replaceAllLiteral(text, search, replacement) {
+  if (!search) {
+    return text;
+  }
+  return text.split(search).join(replacement);
+}
 function resolvePathVariables(pathTemplate, fileName = "", vaultName = "") {
   const now = new Date();
   const pad = (num, len = 2) => String(num).padStart(len, "0");
@@ -324,7 +331,7 @@ function resolvePathVariables(pathTemplate, fileName = "", vaultName = "") {
   };
   let result = pathTemplate;
   for (const [key, value] of Object.entries(variables)) {
-    result = result.replace(new RegExp(`{{${key}}}`, "g"), value);
+    result = replaceAllLiteral(result, `{{${key}}}`, value);
   }
   return result;
 }
@@ -358,11 +365,83 @@ async function markdownToHTML(plugin, inputFile, inputContent) {
 async function getImageLinks(markdown) {
   const imageLinks = markdown.matchAll(ATTACHMENT_URL_REGEXP);
   const markdownImageLinks = markdown.matchAll(MARKDOWN_ATTACHMENT_URL_REGEXP);
-  return Array.from(imageLinks).concat(Array.from(markdownImageLinks));
+  return Array.from(imageLinks).concat(Array.from(markdownImageLinks)).map((match) => {
+    var _a, _b, _c, _d, _e;
+    return {
+      rawImageLink: match[0],
+      imageLink: match[0].startsWith("![[") ? match[1] : match[2],
+      metadata: match[0].startsWith("![[") ? ((_a = match.groups) == null ? void 0 : _a.metadata) || "" : "",
+      width: ((_b = match.groups) == null ? void 0 : _b.width) || ((_c = match.groups) == null ? void 0 : _c.escapedWidth),
+      height: ((_d = match.groups) == null ? void 0 : _d.height) || ((_e = match.groups) == null ? void 0 : _e.escapedHeight)
+    };
+  });
 }
 async function getEmbeds(markdown) {
   const embeds = markdown.matchAll(EMBED_URL_REGEXP);
   return Array.from(embeds);
+}
+function getVerbatimLines(lines) {
+  const verbatim = new Array(lines.length).fill(false);
+  let index = 0;
+  if (lines.length > 0 && lines[0].trim() === "---") {
+    verbatim[0] = true;
+    for (index = 1; index < lines.length; index++) {
+      verbatim[index] = true;
+      if (lines[index].trim() === "---") {
+        index++;
+        break;
+      }
+    }
+  }
+  let fence = null;
+  let mathBlock = false;
+  for (; index < lines.length; index++) {
+    const trimmed = lines[index].trim();
+    if (fence !== null) {
+      verbatim[index] = true;
+      if (trimmed.startsWith(fence) && trimmed.replace(/[`~]/g, "") === "") {
+        fence = null;
+      }
+      continue;
+    }
+    if (mathBlock) {
+      verbatim[index] = true;
+      if (trimmed === "$$") {
+        mathBlock = false;
+      }
+      continue;
+    }
+    const fenceMatch = trimmed.match(/^(`{3,}|~{3,})/);
+    if (fenceMatch) {
+      fence = fenceMatch[1];
+      verbatim[index] = true;
+    } else if (trimmed === "$$") {
+      mathBlock = true;
+      verbatim[index] = true;
+    }
+  }
+  return verbatim;
+}
+function convertSoftLineBreaks(markdown, mode) {
+  const lines = markdown.split("\n");
+  const verbatim = getVerbatimLines(lines);
+  const result = [];
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    const next = lines[index + 1];
+    const isSoftBreak = next !== void 0 && line.trim() !== "" && next.trim() !== "" && !verbatim[index] && !verbatim[index + 1] && !line.includes("|") && !next.includes("|") && !/^\s*#{1,6}\s/.test(line) && !/^\s*#{1,6}\s/.test(next) && !/^\s*([-=*_]\s*){3,}$/.test(line) && !/^\s*([-=*_]\s*){3,}$/.test(next) && !/(\\|<br\s*\/?>| {2,})$/.test(line);
+    if (!isSoftBreak) {
+      result.push(line);
+    } else if (mode === "br") {
+      result.push(`${line}<br>`);
+    } else {
+      result.push(`${line.trimEnd()}\\`);
+    }
+  }
+  return result.join("\n");
+}
+function encodeLinkPath(link) {
+  return link.split("/").map((segment) => encodeURIComponent(segment)).join("/");
 }
 function getFilesWithTag(plugin, tag) {
   const normalizedTag = tag.startsWith("#") ? tag : `#${tag}`;
@@ -518,36 +597,69 @@ async function tryCreateFolder(plugin, p) {
     }
   }
 }
-async function tryCreate(plugin, p, data) {
+async function tryCreate(plugin, p, data, overwrite = true) {
   try {
     if (p.startsWith("/") || path2.win32.isAbsolute(p)) {
-      fs.writeFileSync(p, data);
+      fs.writeFileSync(p, data, { flag: overwrite ? "w" : "wx" });
     } else {
       await plugin.app.vault.create(p, data);
     }
+    return true;
   } catch (error) {
     if (!error.message.contains("file already exists")) {
       throw error;
     }
+    return false;
   }
 }
+function isSamePathAsExportTarget(plugin, file, exportedPath) {
+  var _a;
+  if (exportedPath.replace(/\\/g, "/") === file.path) {
+    return true;
+  }
+  const adapter = plugin.app.vault.adapter;
+  const basePath = (_a = adapter.getBasePath) == null ? void 0 : _a.call(adapter);
+  const sourcePath = basePath ? path2.join(basePath, file.path) : getResourceOsPath(plugin, file);
+  const targetPath = path2.isAbsolute(exportedPath) || path2.win32.isAbsolute(exportedPath) ? exportedPath : basePath ? path2.join(basePath, exportedPath) : null;
+  return targetPath !== null && path2.resolve(targetPath) === path2.resolve(sourcePath);
+}
+async function isSourceUnchanged(plugin, file, snapshot) {
+  try {
+    return await plugin.app.vault.adapter.read(file.path) === snapshot;
+  } catch (e) {
+    return false;
+  }
+}
+async function trashExportedNote(plugin, file) {
+  const fileManager = plugin.app.fileManager;
+  if (typeof (fileManager == null ? void 0 : fileManager.trashFile) === "function") {
+    await fileManager.trashFile(file);
+    return;
+  }
+  await plugin.app.vault.trash(file, true);
+}
 async function tryCopyImage(plugin, filename, contentPath) {
+  let allCopied = true;
   try {
     await plugin.app.vault.adapter.read(contentPath).then(async (content) => {
       const imageLinks = await getImageLinks(content);
       const vaultName = plugin.app.vault.getName();
       const fileNameWithoutExt = filename.replace(/\.[^/.]+$/, "");
       for (const index in imageLinks) {
-        const urlEncodedImageLink = imageLinks[index][7 - imageLinks[index].length];
-        let imageLink = decodeURI(urlEncodedImageLink).replace(/\.\.\//g, "");
-        if (imageLink.contains("|")) {
-          imageLink = imageLink.split("|")[0];
+        const urlEncodedImageLink = imageLinks[index].imageLink;
+        let imageLink = "";
+        try {
+          imageLink = decodeURIComponent(urlEncodedImageLink).replace(/\.\.\//g, "");
+        } catch (e) {
+          console.warn(`Unable to decode URI: ${urlEncodedImageLink}`);
+          imageLink = urlEncodedImageLink.replace(/\.\.\//g, "");
         }
         const fileName = path2.parse(path2.basename(imageLink)).name;
-        const imageLinkMd5 = plugin.settings.fileNameEncode ? (0, import_md5.default)(imageLink) : encodeURI(fileName);
+        const imageLinkMd5 = plugin.settings.fileNameEncode ? (0, import_md5.default)(imageLink) : fileName;
         const imageExt = path2.extname(imageLink);
         const ifile = plugin.app.metadataCache.getFirstLinkpathDest(imageLink, contentPath);
-        const filePath = ifile !== null ? ifile.path : path2.join(path2.dirname(contentPath), imageLink);
+        const imageFile = ifile || plugin.app.vault.getAbstractFileByPath(path2.join(path2.dirname(contentPath), imageLink));
+        const filePath = imageFile !== null ? imageFile.path : path2.join(path2.dirname(contentPath), imageLink);
         if (urlEncodedImageLink.startsWith("http")) {
           continue;
         }
@@ -559,13 +671,14 @@ async function tryCopyImage(plugin, filename, contentPath) {
         try {
           if (!fileExists(targetPath)) {
             if (plugin.settings.output.startsWith("/") || path2.win32.isAbsolute(plugin.settings.output)) {
-              const resourceOsPath = getResourceOsPath(plugin, ifile);
+              const resourceOsPath = getResourceOsPath(plugin, imageFile instanceof import_obsidian2.TFile ? imageFile : null);
               fs.copyFileSync(resourceOsPath, targetPath);
             } else {
               await plugin.app.vault.adapter.copy(filePath, targetPath);
             }
           }
         } catch (error) {
+          allCopied = false;
           console.error(`Failed to copy file from ${filePath} to ${targetPath}: ${error.message}`);
         }
       }
@@ -575,6 +688,7 @@ async function tryCopyImage(plugin, filename, contentPath) {
       throw error;
     }
   }
+  return allCopied;
 }
 async function getHeadingContent(plugin, filePath, heading) {
   try {
@@ -620,26 +734,42 @@ async function getHeadingContent(plugin, filePath, heading) {
     return null;
   }
 }
+function resolveEmbedFile(plugin, embedLink, filePath, currentPath) {
+  const linkpath = embedLink.split("#")[0].trim();
+  if (linkpath) {
+    const cached = plugin.app.metadataCache.getFirstLinkpathDest(linkpath, currentPath);
+    if (cached instanceof import_obsidian2.TFile) {
+      return cached;
+    }
+  }
+  const direct = plugin.app.vault.getAbstractFileByPath(filePath);
+  return direct instanceof import_obsidian2.TFile ? direct : null;
+}
+function isNoteEmbedLink(embedLink) {
+  const linkpath = embedLink.split("#")[0].trim();
+  const extension = path2.extname(linkpath).toLowerCase();
+  return extension === "" || extension === ".md";
+}
 async function getEmbedContentFromSource(plugin, embedLink, currentPath) {
   const parsed = parseEmbedLink(embedLink, currentPath);
   if (!parsed.filePath) {
     return null;
   }
   try {
-    const file = plugin.app.vault.getAbstractFileByPath(parsed.filePath);
-    if (!(file instanceof import_obsidian2.TFile)) {
+    const file = resolveEmbedFile(plugin, embedLink, parsed.filePath, currentPath);
+    if (!file || file.extension !== "md") {
       return null;
     }
     let content = await plugin.app.vault.cachedRead(file);
     if (parsed.blockId) {
-      const blockContent = await getBlockContent(plugin, parsed.filePath, parsed.blockId);
+      const blockContent = await getBlockContent(plugin, file.path, parsed.blockId);
       if (plugin.settings.removeYamlHeader && blockContent) {
         return blockContent.replace(EMBED_METADATA_REGEXP, "");
       }
       return blockContent;
     }
     if (parsed.heading) {
-      const headingContent = await getHeadingContent(plugin, parsed.filePath, parsed.heading);
+      const headingContent = await getHeadingContent(plugin, file.path, parsed.heading);
       if (plugin.settings.removeYamlHeader && headingContent) {
         return headingContent.replace(EMBED_METADATA_REGEXP, "");
       }
@@ -738,8 +868,8 @@ function parseEmbedLink(embedLink, currentPath) {
 }
 function convertMarkdownToText(plugin, markdown) {
   let text = markdown;
-  text = text.replace(/- \[ \]/g, plugin.settings.textExportCheckboxUnchecked);
-  text = text.replace(/- \[x\]/g, plugin.settings.textExportCheckboxChecked);
+  text = replaceAllLiteral(text, "- [ ]", plugin.settings.textExportCheckboxUnchecked);
+  text = replaceAllLiteral(text, "- [x]", plugin.settings.textExportCheckboxChecked);
   const lines = text.split("\n");
   const processedLines = lines.map((line) => {
     var _a;
@@ -787,6 +917,7 @@ async function tryCopyMarkdownByRead(plugin, { file, outputFormat, outputSubPath
   try {
     await plugin.app.vault.adapter.read(file.path).then(async (content) => {
       var _a;
+      const originalContent = content;
       const imageLinks = await getImageLinks(content);
       const vaultName = plugin.app.vault.getName();
       const fileNameWithoutExt = file.name.replace(/\.[^/.]+$/, "");
@@ -796,58 +927,82 @@ async function tryCopyMarkdownByRead(plugin, { file, outputFormat, outputSubPath
         await tryCreateFolder(plugin, path2.join(plugin.settings.relAttachPath ? plugin.settings.output : resolvedAttachPath, plugin.settings.includeFileName ? file.name.replace(".md", "") : "", plugin.settings.relAttachPath ? resolvedAttachPath : ""));
       }
       for (const index in imageLinks) {
-        const rawImageLink = imageLinks[index][0];
-        const urlEncodedImageLink = imageLinks[index][7 - imageLinks[index].length];
-        let imageLink = decodeURI(urlEncodedImageLink).replace(/\.\.\//g, "");
+        const rawImageLink = imageLinks[index].rawImageLink;
+        const urlEncodedImageLink = imageLinks[index].imageLink;
+        const imageMetadata = plugin.settings.GFM ? "" : imageLinks[index].metadata;
+        let imageLink = "";
+        try {
+          imageLink = decodeURIComponent(urlEncodedImageLink).replace(/\.\.\//g, "");
+        } catch (e) {
+          console.warn(`Unable to decode URI: ${urlEncodedImageLink}`);
+          imageLink = urlEncodedImageLink.replace(/\.\.\//g, "");
+        }
         if (imageLink.contains("|")) {
           imageLink = imageLink.split("|")[0];
         }
         const fileName = path2.parse(path2.basename(imageLink)).name;
-        const imageLinkMd5 = plugin.settings.fileNameEncode ? (0, import_md5.default)(imageLink) : encodeURI(fileName);
+        const imageLinkMd5 = plugin.settings.fileNameEncode ? (0, import_md5.default)(imageLink) : fileName;
         const imageExt = path2.extname(imageLink);
         const clickSubRoute = getClickSubRoute(outputSubPath);
         const baseAttachPath = plugin.settings.relAttachPath ? resolvedAttachPath : path2.join(resolvedCustomAttachPath ? resolvedCustomAttachPath : resolvedAttachPath, plugin.settings.includeFileName ? file.name.replace(".md", "") : "");
         const hashLink = path2.join(clickSubRoute, baseAttachPath, imageLinkMd5.concat(imageExt)).replace(/\\/g, "/");
+        const encodedHashLink = encodeLinkPath(hashLink);
         if (urlEncodedImageLink.startsWith("http")) {
           continue;
         }
         if (plugin.settings.displayImageAsHtml) {
-          const { width = null, height = null } = ((_a = imageLinks[index]) == null ? void 0 : _a.groups) || {};
+          const { width = null, height = null } = imageLinks[index];
           const formatSize = (value) => {
             if (!value)
               return "";
             return value.includes("%") ? value : `${value}px`;
           };
           const style = width && height ? ` style='width: ${formatSize(width)}; height: ${formatSize(height)};'` : width ? ` style='width: ${formatSize(width)};'` : height ? ` style='height: ${formatSize(height)};'` : "";
-          content = content.replace(rawImageLink, `<img src="${hashLink}"${style} />`);
+          content = replaceAllLiteral(content, rawImageLink, `<img src="${encodedHashLink}"${style} />`);
+        } else if (plugin.settings.convertWikiLinksToMarkdown && rawImageLink.startsWith("![[")) {
+          content = replaceAllLiteral(content, rawImageLink, `![](${encodedHashLink})`);
         } else if (plugin.settings.GFM) {
-          content = content.replace(rawImageLink, GFM_IMAGE_FORMAT.format(hashLink));
+          content = replaceAllLiteral(content, rawImageLink, `![](${encodedHashLink}${imageMetadata})`);
         } else {
-          content = content.replace(urlEncodedImageLink, hashLink);
+          content = replaceAllLiteral(content, rawImageLink, rawImageLink.startsWith("![[") ? `![[${hashLink}${imageMetadata}]]` : replaceAllLiteral(rawImageLink, urlEncodedImageLink, encodedHashLink));
         }
       }
       if (plugin.settings.removeOutgoingLinkBrackets) {
-        content = content.replaceAll(OUTGOING_LINK_REGEXP, "$1");
+        content = content.replaceAll(OUTGOING_LINK_REGEXP, (match, target, alias) => alias || target);
       }
       const embedMap = await getEmbedMap(plugin, content, file.path);
       const embeds = await getEmbeds(content);
-      for (const index in embeds) {
-        const embedMatch = embeds[index];
+      let contentWithEmbeds = "";
+      let copiedUpTo = 0;
+      const unresolvedEmbeds = [];
+      for (const embedMatch of embeds) {
         const fullMatch = embedMatch[0];
         const embedLink = embedMatch[1];
+        const matchStart = (_a = embedMatch.index) != null ? _a : copiedUpTo;
         let replacement = embedMap.get(embedLink);
         if (replacement === void 0 && plugin.settings.inlineBlockEmbeds) {
           const parsed = parseEmbedLink(embedLink, file.path);
           if (parsed.blockId && parsed.filePath) {
-            const blockContent = await getBlockContent(plugin, parsed.filePath, parsed.blockId);
+            const blockFile = resolveEmbedFile(plugin, embedLink, parsed.filePath, file.path);
+            const blockContent = blockFile !== null && blockFile.extension === "md" ? await getBlockContent(plugin, blockFile.path, parsed.blockId) : null;
             if (blockContent !== null) {
               replacement = "> " + blockContent.replace(/\n/g, "\n> ");
             }
           }
         }
         if (replacement !== void 0) {
-          content = content.replace(fullMatch, replacement);
+          contentWithEmbeds += content.slice(copiedUpTo, matchStart) + replacement;
+          copiedUpTo = matchStart + fullMatch.length;
+        } else if (isNoteEmbedLink(embedLink)) {
+          unresolvedEmbeds.push(fullMatch);
         }
+      }
+      content = contentWithEmbeds + content.slice(copiedUpTo);
+      if (unresolvedEmbeds.length > 0) {
+        const preview = unresolvedEmbeds.slice(0, 3).join(", ");
+        const rest = unresolvedEmbeds.length > 3 ? ` (+${unresolvedEmbeds.length - 3} more)` : "";
+        console.warn(`Markdown Export: could not inline ${unresolvedEmbeds.length} embed(s) in ${file.path}: ${unresolvedEmbeds.join(", ")}`);
+        new import_obsidian2.Notice(`Markdown Export: ${unresolvedEmbeds.length} embed(s) in ${file.name} could not be inlined, left as-is: ${preview}${rest}`, 8e3);
       }
       if (plugin.settings.convertWikiLinksToMarkdown) {
         content = content.replace(/\[\[(.*?)\]\]/g, (match, linkText) => {
@@ -855,9 +1010,11 @@ async function tryCopyMarkdownByRead(plugin, { file, outputFormat, outputSubPath
           return `[${linkText}](${encodedLink})`;
         });
       }
-      await tryCopyImage(plugin, file.name, file.path);
+      const imagesCopied = await tryCopyImage(plugin, file.name, file.path);
       const outDir = path2.join(plugin.settings.output, plugin.settings.customFileName != "" || plugin.settings.includeFileName && plugin.settings.relAttachPath ? file.name.replace(".md", "") : "", outputSubPath);
       await tryCreateFolder(plugin, outDir);
+      let exportedPath = "";
+      let exportedWritten = false;
       switch (outputFormat) {
         case "HTML" /* HTML */: {
           let filename;
@@ -868,7 +1025,8 @@ async function tryCopyMarkdownByRead(plugin, { file, outputFormat, outputSubPath
           }
           const targetFile = path2.join(outDir, filename.replace(".md", ".html"));
           const { html } = await markdownToHTML(plugin, file.path, content);
-          await tryCreate(plugin, targetFile, html);
+          exportedPath = targetFile;
+          exportedWritten = await tryCreate(plugin, targetFile, html, !plugin.settings.deleteAfterExport);
           break;
         }
         case "Markdown" /* MD */: {
@@ -879,7 +1037,9 @@ async function tryCopyMarkdownByRead(plugin, { file, outputFormat, outputSubPath
             filename = file.name;
           }
           const targetFile = path2.join(outDir, filename);
-          await tryCreate(plugin, targetFile, content);
+          const markdownContent = plugin.settings.lineBreakMode === "off" ? content : convertSoftLineBreaks(content, plugin.settings.lineBreakMode);
+          exportedPath = targetFile;
+          exportedWritten = await tryCreate(plugin, targetFile, markdownContent, !plugin.settings.deleteAfterExport);
           break;
         }
         case "Text" /* TEXT */: {
@@ -891,8 +1051,23 @@ async function tryCopyMarkdownByRead(plugin, { file, outputFormat, outputSubPath
           }
           const targetFile = path2.join(outDir, filename.replace(".md", ".txt"));
           const textContent = convertMarkdownToText(plugin, content);
-          await tryCreate(plugin, targetFile, textContent);
+          exportedPath = targetFile;
+          exportedWritten = await tryCreate(plugin, targetFile, textContent, !plugin.settings.deleteAfterExport);
           break;
+        }
+      }
+      if (plugin.settings.deleteAfterExport && file instanceof import_obsidian2.TFile && file.extension === "md" && !isSamePathAsExportTarget(plugin, file, exportedPath)) {
+        if (!exportedWritten) {
+          console.warn(`Markdown Export: ${exportedPath} already exists, so ${file.path} was kept in the vault.`);
+          new import_obsidian2.Notice(`Markdown Export: an export already exists at ${exportedPath}, so ${file.name} was kept in the vault.`, 8e3);
+        } else if (!imagesCopied) {
+          console.warn(`Markdown Export: an attachment could not be copied for ${file.path}, so the note was kept in the vault.`);
+          new import_obsidian2.Notice(`Markdown Export: an attachment of ${file.name} could not be copied, so the note was kept in the vault.`, 8e3);
+        } else if (await isSourceUnchanged(plugin, file, originalContent)) {
+          await trashExportedNote(plugin, file);
+        } else {
+          console.warn(`Markdown Export: ${file.path} changed during export, so the note was not trashed.`);
+          new import_obsidian2.Notice(`Markdown Export: ${file.name} changed during export, so it was kept in the vault.`, 8e3);
         }
       }
     });
@@ -1100,6 +1275,10 @@ var MarkdownExportSettingTab = class extends import_obsidian3.PluginSettingTab {
       this.plugin.settings.GFM = value;
       await this.plugin.saveSettings();
     }));
+    new import_obsidian3.Setting(containerEl).setName("Single Line Breaks").setDesc("Obsidian renders a single line break inside a paragraph as a new line, plain Markdown renderers do not. Choose how exported Markdown should keep those breaks. YAML headers, code blocks, math blocks and tables are left untouched.").addDropdown((dropdown) => dropdown.addOption("off", "Keep as is").addOption("br", "Append <br>").addOption("backslash", "Append trailing backslash").setValue(this.plugin.settings.lineBreakMode).onChange(async (value) => {
+      this.plugin.settings.lineBreakMode = value;
+      await this.plugin.saveSettings();
+    }));
     new import_obsidian3.Setting(containerEl).setName("Use Html tag <img /> to display image").setDesc("false default, <img /> tag will use the size specified in obsidian.").addToggle((toggle) => toggle.setValue(this.plugin.settings.displayImageAsHtml).onChange(async (value) => {
       this.plugin.settings.displayImageAsHtml = value;
       await this.plugin.saveSettings();
@@ -1132,6 +1311,27 @@ var MarkdownExportSettingTab = class extends import_obsidian3.PluginSettingTab {
       this.plugin.settings.inlineBlockEmbeds = value;
       await this.plugin.saveSettings();
     }));
+    let deleteWarningEl = null;
+    new import_obsidian3.Setting(containerEl).setName("Delete Note After Export").setDesc("Move instead of copy: after a successful export the note is removed from the vault. Deleted notes go through Obsidian's trash handling (or the system/local trash), so they stay recoverable.").addToggle((toggle) => toggle.setValue(this.plugin.settings.deleteAfterExport).onChange(async (value) => {
+      this.plugin.settings.deleteAfterExport = value;
+      await this.plugin.saveSettings();
+      if (deleteWarningEl) {
+        deleteWarningEl.style.display = value ? "" : "none";
+      }
+      if (value) {
+        const fragment = document.createDocumentFragment();
+        const warning = document.createElement("span");
+        warning.className = "markdown-export-warning";
+        warning.textContent = "\u26A0\uFE0F Danger: exported notes are deleted from your vault (moved to trash). Check the Output Path before exporting.";
+        fragment.appendChild(warning);
+        new import_obsidian3.Notice(fragment, 1e4);
+      }
+    }));
+    deleteWarningEl = containerEl.createEl("p", {
+      cls: "markdown-export-warning",
+      text: "\u26A0\uFE0F Danger: this deletes notes from your vault once they are exported. They go to the trash, but an incorrect Output Path can leave you without the originals."
+    });
+    deleteWarningEl.style.display = this.plugin.settings.deleteAfterExport ? "" : "none";
     new import_obsidian3.Setting(containerEl).setName("Remove YAML Metadata Header").setDesc("If enabled, the YAML metadata header will be removed from embedded files when exporting.").addToggle((toggle) => toggle.setValue(this.plugin.settings.removeYamlHeader).onChange(async (value) => {
       this.plugin.settings.removeYamlHeader = value;
       await this.plugin.saveSettings();

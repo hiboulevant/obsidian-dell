@@ -2,6 +2,7 @@
 tags:
   - fermeture/ubuntu
 ---
+# Fermeture de l'ordinateur
 Plusieurs solutions selon votre environnement de bureau Ubuntu Pro :
 
 ## 1. **Solution la plus simple - Raccourcis clavier**

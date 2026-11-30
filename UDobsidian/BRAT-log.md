@@ -559,23 +559,23 @@
 [[16-06-2025]] 22:18 Lmario Checking for plugin updates COMPLETED
 [[16-06-2025]] 22:19 Lmario Checking for beta theme updates STARTED
 [[16-06-2025]] 22:19 Lmario Checking for beta theme updates COMPLETED
-[[Notes Q/Activités]] 18:19 Lmario Checking for plugin updates STARTED
-[[Notes Q/Activités]] 18:19 Lmario Checking for plugin updates COMPLETED
-[[Notes Q/Activités]] 18:20 Lmario Checking for beta theme updates STARTED
-[[Notes Q/Activités]] 18:20 Lmario Checking for beta theme updates COMPLETED
-[[Notes Q/Activités]] 21:50 Lmario Checking for plugin updates STARTED
-[[Notes Q/Activités]] 21:50 Lmario Error updating plugin RavenHogWarts/obsidian-custom-sidebar-icons: GitHub API rate limit exceeded. Reset in 19 minutes.
-[[Notes Q/Activités]] 21:50 Lmario Checking for plugin updates COMPLETED
-[[Notes Q/Activités]] 21:51 Lmario Checking for beta theme updates STARTED
-[[Notes Q/Activités]] 21:51 Lmario Checking for beta theme updates COMPLETED
-[[Notes Q/Activités]] 22:30 Lmario Checking for plugin updates STARTED
-[[Notes Q/Activités]] 22:30 Lmario Checking for plugin updates COMPLETED
-[[Notes Q/Activités]] 22:31 Lmario Checking for beta theme updates STARTED
-[[Notes Q/Activités]] 22:31 Lmario Checking for beta theme updates COMPLETED
-[[Notes Q/Activités]] 22:42 Lmario Checking for plugin updates STARTED
-[[Notes Q/Activités]] 22:42 Lmario Checking for plugin updates COMPLETED
-[[Notes Q/Activités]] 22:42 Lmario Checking for beta theme updates STARTED
-[[Notes Q/Activités]] 22:42 Lmario Checking for beta theme updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 18:19 Lmario Checking for plugin updates STARTED
+[[UDobsidian/NotesQ/Activités]] 18:19 Lmario Checking for plugin updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 18:20 Lmario Checking for beta theme updates STARTED
+[[UDobsidian/NotesQ/Activités]] 18:20 Lmario Checking for beta theme updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 21:50 Lmario Checking for plugin updates STARTED
+[[UDobsidian/NotesQ/Activités]] 21:50 Lmario Error updating plugin RavenHogWarts/obsidian-custom-sidebar-icons: GitHub API rate limit exceeded. Reset in 19 minutes.
+[[UDobsidian/NotesQ/Activités]] 21:50 Lmario Checking for plugin updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 21:51 Lmario Checking for beta theme updates STARTED
+[[UDobsidian/NotesQ/Activités]] 21:51 Lmario Checking for beta theme updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 22:30 Lmario Checking for plugin updates STARTED
+[[UDobsidian/NotesQ/Activités]] 22:30 Lmario Checking for plugin updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 22:31 Lmario Checking for beta theme updates STARTED
+[[UDobsidian/NotesQ/Activités]] 22:31 Lmario Checking for beta theme updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 22:42 Lmario Checking for plugin updates STARTED
+[[UDobsidian/NotesQ/Activités]] 22:42 Lmario Checking for plugin updates COMPLETED
+[[UDobsidian/NotesQ/Activités]] 22:42 Lmario Checking for beta theme updates STARTED
+[[UDobsidian/NotesQ/Activités]] 22:42 Lmario Checking for beta theme updates COMPLETED
 [[18-06-2025]] 23:27 Lmario Checking for plugin updates STARTED
 [[18-06-2025]] 23:27 Lmario Checking for plugin updates COMPLETED
 [[18-06-2025]] 23:31 Lmario Checking for plugin updates STARTED

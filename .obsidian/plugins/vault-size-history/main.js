@@ -137443,17 +137443,12 @@ var SettingsForm = (props) => {
     plugin.saveSettings().then(() => {
     });
   }, [fileDeletionIndexEnabled]);
-  (0, import_react65.useEffect)(() => {
-    plugin.settings.fileIndexPath = fileIndexPath;
-    plugin.saveSettings().then(() => {
-    });
-  }, [fileIndexPath]);
-  (0, import_react65.useEffect)(() => {
+  const saveFileIndexRefreshInterval = () => {
     plugin.settings.fileIndexRefreshInterval = fileIndexRefreshInterval;
     plugin.saveSettings().then(() => {
       plugin.fileIndex.restartIndexing();
     });
-  }, [fileIndexRefreshInterval]);
+  };
   (0, import_react65.useEffect)(() => {
     plugin.settings.legendOrder = legendOrder;
     plugin.saveSettings().then(() => {
@@ -137524,6 +137519,15 @@ var SettingsForm = (props) => {
     setSingleMatchCategories([...DEFAULT_SETTINGS.categories.filter((c2) => !c2.alwaysApply)]);
     setMultiMatchCategories([...DEFAULT_SETTINGS.categories.filter((c2) => c2.alwaysApply)]);
   };
+  const handleNewIndexFileName = () => {
+    if (fileIndexPath.startsWith(".")) {
+      alert("File name cannot start with a dot.");
+      return;
+    }
+    plugin.settings.fileIndexPath = fileIndexPath;
+    plugin.saveSettings().then(() => {
+    });
+  };
   (0, import_react65.useEffect)(() => {
     subscribe("update", (e2) => updateCategory(e2.detail));
     subscribe("create", (e2) => createCategory(e2.detail));
@@ -137539,7 +137543,7 @@ var SettingsForm = (props) => {
     };
   }, []);
   const rebuildIndex = async () => {
-    await plugin.fileIndex.updateFileIndex(true);
+    await plugin.fileIndex.updateIndexFile(true);
   };
   const generateReport = async () => {
     const { vault, metadataCache } = obsidianApp;
@@ -137770,7 +137774,8 @@ var SettingsForm = (props) => {
             spellCheck: "false",
             placeholder: "path to file a csv file",
             value: fileIndexPath,
-            onChange: (e2) => setFileIndexPath(e2.target.value)
+            onChange: (e2) => setFileIndexPath(e2.target.value),
+            onBlur: (e2) => handleNewIndexFileName()
           }
         ) })
       ] }),
@@ -137784,7 +137789,12 @@ var SettingsForm = (props) => {
             Slider_default,
             {
               value: fileIndexRefreshInterval,
-              onChange: (_2, newValue) => setFileIndexRefreshInterval(newValue),
+              onChange: (_2, newValue) => {
+                setFileIndexRefreshInterval(newValue);
+              },
+              onChangeCommitted: (_2, newValue) => {
+                saveFileIndexRefreshInterval();
+              },
               min: 30,
               max: 3600,
               step: 30
@@ -137796,6 +137806,7 @@ var SettingsForm = (props) => {
               type: "number",
               value: fileIndexRefreshInterval,
               onChange: (event) => setFileIndexRefreshInterval(parseInt(event.target.value)),
+              onBlur: (event) => saveFileIndexRefreshInterval(),
               size: "small",
               style: { width: 60 }
             }
@@ -137872,7 +137883,8 @@ var DEFAULT_SETTINGS = {
       alwaysApply: false
     }
   ],
-  startDateBasedOn: -1
+  startDateBasedOn: -1,
+  fileIndexStartedOn: ""
 };
 var MainSettingTab = class extends import_obsidian2.PluginSettingTab {
   constructor(app, plugin) {
@@ -138077,7 +138089,7 @@ var GraphModal = class extends import_obsidian3.Modal {
       if (matchingCategories) {
         let fileCDate = new Date(file.stat.ctime);
         if (fileDataIndex[file.path]) {
-          fileCDate = fileDataIndex[file.path].creationDate;
+          fileCDate = fileDataIndex[file.path].computedDate;
         }
         try {
           if (settingDateProperty && settingDatePropertyFormat) {
@@ -138106,7 +138118,6 @@ var GraphModal = class extends import_obsidian3.Modal {
       const deletedFilePaths = Object.keys(fileDataIndex).filter(
         (filePath) => fileDataIndex[filePath].deletionDate != null
       );
-      console.log("Accounting for deleted files", deletedFilePaths);
       for (const filePath of deletedFilePaths) {
         let matchingCategories = [];
         let matchFound = false;
@@ -138127,7 +138138,7 @@ var GraphModal = class extends import_obsidian3.Modal {
           }
         }
         if (matchingCategories) {
-          const fileCDate = fileDataIndex[filePath].creationDate;
+          const fileCDate = fileDataIndex[filePath].computedDate;
           const fileDDate = fileDataIndex[filePath].deletionDate;
           for (const category of matchingCategories) {
             result.addEntry(category, fileCDate);
@@ -138220,11 +138231,11 @@ var FileIndex = class {
     this._index = {};
   }
   getFileDataIndex() {
+    this.buildIndexFromFile().then();
     return this._index;
   }
   init() {
     const thisObj = this;
-    this.initIndex().then();
     if (this.refreshInterval) {
       clearInterval(this.refreshInterval);
     }
@@ -138233,12 +138244,11 @@ var FileIndex = class {
       intervalMs = this.plugin.settings.fileIndexRefreshInterval * 1e3;
     }
     this.refreshInterval = setInterval(() => {
-      thisObj.updateFileIndex().then();
+      thisObj.updateIndexFile().then();
     }, intervalMs);
   }
   restartIndexing() {
     const thisObj = this;
-    this.initIndex().then();
     if (this.refreshInterval) {
       clearInterval(this.refreshInterval);
     }
@@ -138247,13 +138257,13 @@ var FileIndex = class {
       intervalMs = this.plugin.settings.fileIndexRefreshInterval * 1e3;
     }
     this.refreshInterval = setInterval(() => {
-      thisObj.updateFileIndex().then();
+      thisObj.updateIndexFile().then();
     }, intervalMs);
   }
   destroy() {
     clearInterval(this.refreshInterval);
   }
-  async initIndex() {
+  async buildIndexFromFile() {
     const obsidianApp = this.plugin.app;
     const fileIndexPath = this.plugin.settings.fileIndexPath;
     if (!fileIndexPath || !this.plugin.settings.fileIndexEnabled) {
@@ -138262,11 +138272,22 @@ var FileIndex = class {
     }
     let csvFile = obsidianApp.vault.getFileByPath(fileIndexPath);
     if (csvFile == null) {
-      csvFile = await obsidianApp.vault.create(fileIndexPath, "");
+      this._index = {};
+      return this._index;
     }
     let index = {};
     const indexDump = await obsidianApp.vault.read(csvFile);
+    const getSafeDate = (dateStr, dateFormat2) => {
+      if (dateStr) {
+        let momentObj = (0, import_obsidian4.moment)(dateStr, dateFormat2);
+        if (momentObj.isValid()) {
+          return momentObj.toDate();
+        }
+      }
+      return new Date();
+    };
     const dateFormat = indexDateFormat;
+    const defaultDate = new Date();
     if (indexDump) {
       import_papaparse.default.parse(indexDump, {
         complete: function(results) {
@@ -138274,14 +138295,21 @@ var FileIndex = class {
           for (let i2 = 1; i2 < data.length; i2++) {
             const row = data[i2];
             const filePath = row[0];
-            const fileDate = (0, import_obsidian4.moment)(row[1], dateFormat).toDate();
+            if (!filePath) {
+              continue;
+            }
+            const computedDate = getSafeDate(row[1], dateFormat);
             const entryProtected = row[2] == "TRUE";
-            const deletionDate = row[3] ? (0, import_obsidian4.moment)(row[3], dateFormat).toDate() : null;
+            const deletionDate = row[3] ? getSafeDate(row[3], dateFormat) : null;
+            const additionDate = row[4] ? getSafeDate(row[4], dateFormat) : null;
+            const systemCreationDate = row[5] ? getSafeDate(row[5], dateFormat) : computedDate;
             index[filePath] = {
               path: filePath,
-              creationDate: fileDate,
+              computedDate,
               isProtected: entryProtected,
-              deletionDate
+              deletionDate,
+              additionDate,
+              systemCreationDate
             };
           }
         }
@@ -138290,7 +138318,7 @@ var FileIndex = class {
     this._index = index;
     return index;
   }
-  async updateFileIndex(oneTimeExec = false) {
+  async updateIndexFile(oneTimeExec = false) {
     if (!this.plugin.settings.fileIndexEnabled && !oneTimeExec) {
       return;
     }
@@ -138299,7 +138327,6 @@ var FileIndex = class {
     let fileIndexPath = this.plugin.settings.fileIndexPath;
     if (!fileIndexPath) {
       if (!oneTimeExec) {
-        new import_obsidian4.Notice("[Vault size history] File index path not configured, cannot rebuild the index");
         return;
       }
       fileIndexPath = DEFAULT_SETTINGS.fileIndexPath;
@@ -138307,27 +138334,71 @@ var FileIndex = class {
     if (oneTimeExec) {
       new import_obsidian4.Notice("[Vault size history] Updating file index");
     }
-    let index = await this.initIndex();
+    let index = await this.buildIndexFromFile();
+    let initializationOfIndex = false;
     let csvFile = obsidianApp.vault.getFileByPath(fileIndexPath);
     if (csvFile == null) {
+      initializationOfIndex = true;
       csvFile = await obsidianApp.vault.create(fileIndexPath, "");
+      this.plugin.settings.fileIndexStartedOn = (0, import_obsidian4.moment)(new Date()).format(indexDateFormat);
+      this.plugin.saveSettings().then(() => {
+        if (oneTimeExec) {
+          new import_obsidian4.Notice("[Vault size history] Created index file at " + fileIndexPath);
+        }
+      });
+    }
+    let localIndexFileCDate = new Date(csvFile.stat.ctime);
+    if (!this.plugin.settings.fileIndexStartedOn || localIndexFileCDate < (0, import_obsidian4.moment)(this.plugin.settings.fileIndexStartedOn, indexDateFormat).toDate()) {
+      this.plugin.settings.fileIndexStartedOn = (0, import_obsidian4.moment)(localIndexFileCDate).format(indexDateFormat);
+      this.plugin.saveSettings().then();
+    } else {
+      localIndexFileCDate = (0, import_obsidian4.moment)(this.plugin.settings.fileIndexStartedOn, indexDateFormat).toDate();
     }
     const files = vault.getFiles();
     const indexedPaths = Object.keys(index);
     const obsidianCachedPaths = [];
     const updatedIndexEntries = [];
     for (const file of files) {
-      let fileCreatedDate = new Date(file.stat.ctime);
+      let resultFileCreatedDate = new Date(file.stat.ctime);
+      let resultFileAddedDate = new Date();
+      let resultComputedFileDate = resultFileAddedDate;
+      let fileIsProtected = false;
       const indexEntry = index[file.path];
-      if (indexEntry && (fileCreatedDate > indexEntry.creationDate || indexEntry.isProtected)) {
-        fileCreatedDate = indexEntry.creationDate;
+      if (initializationOfIndex) {
+        resultFileCreatedDate = new Date(file.stat.ctime);
+        resultComputedFileDate = resultFileCreatedDate;
+        resultFileAddedDate = resultFileCreatedDate;
+      } else if (indexEntry) {
+        fileIsProtected = indexEntry.isProtected;
+        if (resultFileCreatedDate > indexEntry.systemCreationDate) {
+          resultFileCreatedDate = indexEntry.systemCreationDate;
+        }
+        let indexEntryAdded = indexEntry.additionDate ? indexEntry.additionDate : resultFileCreatedDate;
+        if (indexEntryAdded < localIndexFileCDate) {
+          if (indexEntry.isProtected) {
+            resultFileAddedDate = resultFileCreatedDate;
+            resultComputedFileDate = indexEntry.computedDate;
+          } else {
+            resultFileAddedDate = resultFileCreatedDate;
+            resultComputedFileDate = resultFileCreatedDate;
+          }
+        } else {
+          resultComputedFileDate = indexEntry.computedDate;
+          resultFileAddedDate = indexEntryAdded;
+        }
+      } else {
+        resultFileCreatedDate = new Date(file.stat.ctime);
+        resultFileAddedDate = new Date();
+        resultComputedFileDate = resultFileAddedDate;
       }
       updatedIndexEntries.push(
         {
           path: file.path,
-          creationDate: fileCreatedDate,
-          isProtected: indexEntry ? indexEntry.isProtected : false,
-          deletionDate: null
+          computedDate: resultComputedFileDate,
+          isProtected: fileIsProtected,
+          deletionDate: null,
+          additionDate: resultFileAddedDate,
+          systemCreationDate: resultFileCreatedDate
         }
       );
       obsidianCachedPaths.push(file.path);
@@ -138338,6 +138409,9 @@ var FileIndex = class {
       if (!indexEntryDeletedFile.deletionDate) {
         indexEntryDeletedFile.deletionDate = new Date();
       }
+      if (!indexEntryDeletedFile.additionDate) {
+        indexEntryDeletedFile.additionDate = indexEntryDeletedFile.computedDate;
+      }
       updatedIndexEntries.push(indexEntryDeletedFile);
     }
     updatedIndexEntries.sort((a2, b) => {
@@ -138347,25 +138421,29 @@ var FileIndex = class {
         return 1;
       return 0;
     });
-    await obsidianApp.vault.modify(csvFile, '"File Path","Created Date (System)","Protect Date","Deleted Date"\r\n');
-    const newCSVContent = import_papaparse.default.unparse(updatedIndexEntries, {
-      quotes: true,
-      header: false,
-      columns: [
-        "path",
-        "creationDate",
-        "isProtected",
-        "deletionDate"
-      ]
+    const updatedSerializedEntries = updatedIndexEntries.map((entry) => {
+      const { path, computedDate, isProtected, deletionDate, additionDate, systemCreationDate } = entry;
+      return {
+        "File Path": path,
+        "Added on Date (Computed)": (0, import_obsidian4.moment)(computedDate).format(indexDateFormat),
+        "Protected": isProtected ? "TRUE" : "FALSE",
+        "Deleted on Date": deletionDate ? (0, import_obsidian4.moment)(deletionDate).format(indexDateFormat) : "",
+        "Added on Date (System)": additionDate ? (0, import_obsidian4.moment)(additionDate).format(indexDateFormat) : "",
+        "Created on Date (System)": (0, import_obsidian4.moment)(systemCreationDate).format(indexDateFormat)
+      };
     });
-    await obsidianApp.vault.append(
+    const newCSVContent = import_papaparse.default.unparse(
+      updatedSerializedEntries,
+      { quotes: true, header: true }
+    );
+    await obsidianApp.vault.modify(
       csvFile,
       newCSVContent
     );
     if (oneTimeExec) {
       new import_obsidian4.Notice("[Vault size history] Index file updated successfully");
     }
-    await this.initIndex();
+    await this.buildIndexFromFile();
   }
 };
 

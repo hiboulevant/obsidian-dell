@@ -1,4 +1,4 @@
-# Théorie triangulaire de l’[[amour]]
+# Théorie triangulaire de l’amour
 
 #théorie/triangulaire 
 

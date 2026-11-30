@@ -2,6 +2,7 @@
   "settingsVersion": 20250408,
   "booksFolder": "Livres",
   "bookProperties": {
+    "title": "title",
     "cover": "cover",
     "author": "Author",
     "published": "Published",
@@ -42,6 +43,6 @@
   "readingProgress": {
     "newEntryLocation": "bookNote"
   },
-  "previousVersion": "0.20.0",
+  "previousVersion": "0.21.3",
   "showReleaseNotes": true
 }

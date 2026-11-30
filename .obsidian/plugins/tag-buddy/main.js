@@ -30,183 +30,322 @@ module.exports = __toCommonJS(main_exports);
 var import_obsidian10 = require("obsidian");
 
 // settings.ts
-var import_obsidian = require("obsidian");
-var TBSettingsTab = class extends import_obsidian.PluginSettingTab {
-  constructor(app2, plugin) {
-    super(app2, plugin);
-    this.plugin = plugin;
-  }
-  display() {
-    let { containerEl } = this;
-    containerEl.empty();
-    function isValidTag(tag) {
-      const tagPattern = /^#[\w]+$/;
-      return tagPattern.test(tag);
-    }
-    function filterAndJoinTags(tagsString) {
-      const tagsArray = tagsString.split(", ");
-      const validTags = tagsArray.filter(isValidTag);
-      return validTags.join(", ");
-    }
-    containerEl.createEl("h3", { text: "General" });
-    new import_obsidian.Setting(containerEl).setName("Recent tags").setDesc("The most recent tags added via Tag Buddy are stored here. These will show up first in the list when adding.").addText((text) => {
-      text.setPlaceholder(this.plugin.settings.recentlyAddedTags).setValue(this.plugin.settings.recentlyAddedTags).onChange(async (value) => {
-        this.plugin.settings.recentlyAddedTags = filterAndJoinTags(value);
-        await this.plugin.saveSettings();
-      });
-    });
-    new import_obsidian.Setting(containerEl).setName("Lock recent tags").setDesc("Toggle ON to lock the recent tags list. Recent tags will not be updated. Instead, the tags above will act like a favorites list.").addToggle(
-      (toggle) => toggle.setValue(this.plugin.settings.lockRecentTags).onChange(async (value) => {
-        this.plugin.settings.lockRecentTags = value;
-        await this.plugin.saveSettings();
-      })
-    );
-    containerEl.createEl("h3", { text: "Desktop" });
-    new import_obsidian.Setting(containerEl).setName("Action when clicking a tag:").setDesc("What should happen when you click a tag?").addDropdown(
-      (opt) => opt.addOption("remove", "Remove tag").addOption("hash", "Remove hash").addOption("edit", "Edit tag").addOption("native", "Search tag").setValue(this.plugin.settings.desktopClickTag).onChange(
-        async (value) => {
-          this.plugin.settings.desktopClickTag = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Action when clicking a tag with CMD/CTRL modifier key:").setDesc("What should happen when you click a tag while holding the CMD or CTRL key?").addDropdown(
-      (opt) => opt.addOption("remove", "Remove tag").addOption("hash", "Remove hash").addOption("edit", "Edit tag").addOption("native", "Search tag").setValue(this.plugin.settings.desktopCMDClickTag).onChange(
-        async (value) => {
-          this.plugin.settings.desktopCMDClickTag = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Action when clicking a tag with OPT/ALT modifier key:").setDesc("What should happen when you click a tag while holding the OPT or ALT key?").addDropdown(
-      (opt) => opt.addOption("remove", "Remove tag").addOption("hash", "Remove hash").addOption("edit", "Edit tag").addOption("native", "Search tag").setValue(this.plugin.settings.desktopOPTClickTag).onChange(
-        async (value) => {
-          this.plugin.settings.desktopOPTClickTag = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    containerEl.createEl("h3", { text: "Mobile" });
-    new import_obsidian.Setting(containerEl).setName("Show mobile notices").setDesc("Toggle OFF to hide notices.").addToggle(
-      (toggle) => toggle.setValue(this.plugin.settings.mobileNotices).onChange(
-        async (value) => {
-          this.plugin.settings.mobileNotices = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Action when DOUBLE-TAPPING a tag:").setDesc("What should happen when you DOUBLE-TAP a tag?").addDropdown(
-      (opt) => opt.addOption("remove", "Remove tag").addOption("hash", "Remove hash").addOption("edit", "Edit tag").addOption("native", "Search tag").setValue(this.plugin.settings.mobileDoubleTapTag).onChange(
-        async (value) => {
-          this.plugin.settings.mobileDoubleTapTag = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Action when LONG-PRESSING a tag:").setDesc("What should happen when you LONG-PRESS a tag?").addDropdown(
-      (opt) => opt.addOption("remove", "Remove tag").addOption("hash", "Remove hash").addOption("edit", "Edit tag").setValue(this.plugin.settings.mobileLongPressTag).onChange(
-        async (value) => {
-          this.plugin.settings.mobileLongPressTag = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("TRIPLE-TAP non-tag, non-link text to add a tag:").setDesc("Toggle OFF to disable triple-tap.").addToggle(
-      (toggle) => toggle.setValue(this.plugin.settings.mobileTripleTapText).onChange(
-        async (value) => {
-          this.plugin.settings.mobileTripleTapText = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    containerEl.createEl("h3", { text: "Tag Summaries" });
-    new import_obsidian.Setting(containerEl).setName("Show tag summary buttons").setDesc("Toggle OFF to hide these buttons.").addToggle(
-      (toggle) => toggle.setValue(this.plugin.settings.showSummaryButtons).onChange(
-        async (value) => {
-          this.plugin.settings.showSummaryButtons = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    containerEl.createEl("h5", { text: "Tag Summaries Items" });
-    new import_obsidian.Setting(containerEl).setName("Remove tag button:").addDropdown(
-      (opt) => opt.addOption("always", "Desktop and mobile").addOption("desktop", "Only desktop").addOption("mobile", "Only mobile").addOption("hide", "Hide").setValue(this.plugin.settings.removeTagBtn).onChange(
-        async (value) => {
-          this.plugin.settings.removeTagBtn = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Copy to clipboard button:").addDropdown(
-      (opt) => opt.addOption("always", "Desktop and mobile").addOption("desktop", "Only desktop").addOption("mobile", "Only mobile").addOption("hide", "Hide").setValue(this.plugin.settings.copyToCBBtn).onChange(
-        async (value) => {
-          this.plugin.settings.copyToCBBtn = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Move to section button:").addDropdown(
-      (opt) => opt.addOption("always", "Desktop and mobile").addOption("desktop", "Only desktop").addOption("mobile", "Only mobile").addOption("hide", "Hide").setValue(this.plugin.settings.moveToSectionBtn).onChange(
-        async (value) => {
-          this.plugin.settings.moveToSectionBtn = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Copy to section button:").addDropdown(
-      (opt) => opt.addOption("always", "Desktop and mobile").addOption("desktop", "Only desktop").addOption("mobile", "Only mobile").addOption("hide", "Hide").setValue(this.plugin.settings.copyToSectionBtn).onChange(
-        async (value) => {
-          this.plugin.settings.copyToSectionBtn = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Copy link to section button:").addDropdown(
-      (opt) => opt.addOption("always", "Desktop and mobile").addOption("desktop", "Only desktop").addOption("mobile", "Only mobile").addOption("hide", "Hide").setValue(this.plugin.settings.copyLinkToSectionBtn).onChange(
-        async (value) => {
-          this.plugin.settings.copyLinkToSectionBtn = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    new import_obsidian.Setting(containerEl).setName("Copy to note button:").addDropdown(
-      (opt) => opt.addOption("always", "Desktop and mobile").addOption("desktop", "Only desktop").addOption("mobile", "Only mobile").addOption("hide", "Hide").setValue(this.plugin.settings.copyToNoteBtn).onChange(
-        async (value) => {
-          this.plugin.settings.copyToNoteBtn = value;
-          await this.plugin.saveSettings();
-        }
-      )
-    );
-    containerEl.createEl("hr");
-    containerEl.createEl("h1", { text: "Support a buddy" });
-    const donateLink = containerEl.createEl("a");
-    donateLink.setAttribute("href", "https://www.buymeacoffee.com/moremeyou");
-    const donateButton = createEl("img");
-    donateButton.setAttribute("src", "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png");
-    donateButton.setAttribute("alt", "Buy Me A Coffee");
-    donateButton.style = "height: 40px !important;width: 150px !important;";
-    donateLink.appendChild(donateButton);
-    containerEl.createEl("br");
-    containerEl.createEl("br");
-    containerEl.createEl("br");
-    new import_obsidian.Setting(containerEl).setName("Debug mode").setDesc("Output to console.").addToggle(
-      (toggle) => toggle.setValue(this.plugin.settings.debugMode).onChange(async (value) => {
-        this.plugin.settings.debugMode = value;
-        await this.plugin.saveSettings();
-      })
-    );
-  }
-};
-
-// gui.ts
-var import_obsidian6 = require("obsidian");
+var import_obsidian2 = require("obsidian");
 
 // utils.ts
-var import_obsidian2 = require("obsidian");
-function getTagElement(paragraphEl2, tagText) {
-  const els = paragraphEl2.querySelectorAll(".tag");
+var import_obsidian = require("obsidian");
+
+// userText.ts
+var SOURCE_NOTE_READING_MODE = "Open the source note in Reading Mode and try again.";
+var EDIT_BLOCKED_WRONG_NOTE_SAFETY = "Edit blocked so Tag Buddy does not change the wrong note.";
+var NOTICE_TEXT = {
+  cannotIdentifyTagLocationRefresh: "Tag Buddy: Can't identify tag location. Please refresh and try again.",
+  cannotIdentifyTagLocationTryAgain: "Tag Buddy: Can't identify tag location. Please try again.",
+  cannotIdentifyDestinationNote: "\u26A0\uFE0F Tag Buddy: Can't identify destination note.",
+  cannotFindStableTextPosition: "Tag Buddy: Can't find a stable text position. Try a different text area.",
+  cannotFindClickedWord: "Tag Buddy: Can't find clicked word. Try again.",
+  cannotIdentifyActiveNote: "Tag Buddy: Can't identify the active note. Open a Markdown note in Reading Mode and try again.",
+  cannotIdentifyEmbedSource: "Tag Buddy: Can't identify source note for this embed. Open the embedded note in Reading Mode and try again.",
+  cannotIdentifySummarySource: "Tag Buddy: Can't identify summary source note. Refresh this summary and try again.",
+  cannotIdentifySourceNoteForSummary: "\u26A0\uFE0F Tag Buddy: Can't identify source note for this summary.",
+  cannotIdentifySummaryItemSource: "Tag Buddy: Can't identify source note for this summary item. Refresh this summary and try again.",
+  cannotIdentifySummaryItemSourceShort: "\u26A0\uFE0F Tag Buddy: Can't identify source note for this summary item.",
+  cannotIdentifySummaryItemSourceText: "Tag Buddy: Can't identify source text for this summary item. Refresh this summary and try again.",
+  cannotIdentifyTagSummaryItem: "\u26A0\uFE0F Can't identify tag summary item. Please refresh this summary and try again.",
+  cannotAddTagNoText: "Tag Buddy: Can't add tag here. Try a different text area.",
+  cannotAddTagRepeatedText: "Tag Buddy: Can't safely add tag: clicked text repeats in the source note. Try a more specific text block.",
+  cannotSafelyEditChangedSource: "Tag Buddy: Can't safely edit tag: source text changed. Edit blocked.",
+  cannotSafelyEditCanvasContext: `Tag Buddy: Can't safely edit tags from Canvas yet. ${EDIT_BLOCKED_WRONG_NOTE_SAFETY} ${SOURCE_NOTE_READING_MODE}`,
+  cannotSafelyEditUnsupportedView: `Tag Buddy: Can't safely edit this tag from this non-Markdown view. ${EDIT_BLOCKED_WRONG_NOTE_SAFETY} ${SOURCE_NOTE_READING_MODE}`,
+  cannotSafelyEditUnsupportedContext: `Tag Buddy: Can't safely edit this tag here. ${EDIT_BLOCKED_WRONG_NOTE_SAFETY} ${SOURCE_NOTE_READING_MODE}`,
+  cannotSafelyEditRepeatedSummarySource: "Tag Buddy: Can't safely remove/edit tag: surrounding text repeats in the source note. Edit blocked.",
+  cannotFindTagInSourceNote: "Tag Buddy: Can't find tag in source note. Refresh and try again.",
+  cannotFindSummaryCodeBlockSourceBug: "\u26A0\uFE0F Tag Buddy: Can't find code block source. This is a BUG.",
+  cannotIdentifyFileToRename: "Tag Buddy: Can't identify file to rename.",
+  fileChangeError: "Tag Buddy: File change error.",
+  invalidTag: "Invalid tag.",
+  invalidTagFormat: "Invalid tag format.",
+  markdownRenderedTagsOutOfSync: "Tag Buddy: Markdown source and rendered tags are out of sync. Switch Reading Mode off and on, then check for tag syntax errors.",
+  noFilePathForTagSource: "Tag Buddy: No file path found. Try again, or this tag might be in an unsupported embed type.",
+  noFileForTagSource: "Tag Buddy: No file found. Try again, or this tag might be in an unsupported embed type.",
+  multipleFilesForTagSource: "Tag Buddy: Multiple files found with the same name. Can't safely edit tag.",
+  noteAlreadyExistsOverwrite: "\u26A0\uFE0F Note already exists.\nClick here to overwrite.",
+  noteUpdatedOpen: "Note updated.\n\u{1F517} Open note.",
+  refreshSummaryToSeeChanges: "Refresh this summary to see changes.",
+  refreshRenderedTagPositionsAttempt: "Tag Buddy: Tried refreshing rendered tag positions. Try again.",
+  refreshRenderedTagPositionsSuccess: "Tag Buddy: Refreshed rendered tag positions. Try again.",
+  refreshEmbeddedTagPositionsSuccess: "Tag Buddy: Refreshed embedded tag positions. Try again.",
+  refreshSummaryTagPositionsSuccess: "Tag Buddy: Refreshed summary tag positions. Try again.",
+  selectionCopiedToClipboard: "Selection copied to clipboard.",
+  summaryCopiedToClipboard: "Summary copied to clipboard.",
+  summaryNoteCreatedOpen: "Summary note created. \u{1F4DC}\n\u{1F517} Open note.",
+  taggedParagraphCopiedToClipboard: "Tagged paragraph copied to clipboard.",
+  tagSummaryFlattenedToActiveNote: "Tag summary flattened to active note.",
+  tagSummaryUpdated: "Tag Summary updated",
+  tagRemovedEmptyNote: "Tag Buddy: Tag removed. The note is empty."
+};
+var SETTINGS_TEXT = {
+  sections: {
+    general: "General",
+    desktop: "Desktop",
+    mobile: "Mobile",
+    tagSummaries: "Tag Summaries",
+    tagSummaryControls: "Tag Summary Buttons",
+    tagSummaryItems: "Tag Summary Item Buttons",
+    support: "Support a buddy"
+  },
+  recentTags: {
+    name: "Recent tags",
+    desc: "The most recent tags added via Tag Buddy are stored here. These will show up first in the list when adding."
+  },
+  lockRecentTags: {
+    name: "Lock recent tags",
+    desc: "Toggle ON to lock the recent tags list. Recent tags will not be updated. Instead, the tags above will act like a favorites list."
+  },
+  desktopClickTag: {
+    name: "Action when clicking a tag:",
+    desc: "What should happen when you click a tag?"
+  },
+  desktopCmdClickTag: {
+    name: "Action when clicking a tag with CMD/CTRL modifier key:",
+    desc: "What should happen when you click a tag while holding the CMD or CTRL key?"
+  },
+  desktopOptClickTag: {
+    name: "Action when clicking a tag with OPT/ALT modifier key:",
+    desc: "What should happen when you click a tag while holding the OPT or ALT key?"
+  },
+  mobileNotices: {
+    name: "Show mobile notices",
+    desc: "Toggle OFF to hide notices."
+  },
+  mobileDoubleTapTag: {
+    name: "Action when DOUBLE-TAPPING a tag:",
+    desc: "What should happen when you DOUBLE-TAP a tag?"
+  },
+  mobileLongPressTag: {
+    name: "Action when LONG-PRESSING a tag:",
+    desc: "What should happen when you LONG-PRESS a tag?"
+  },
+  mobileTripleTapText: {
+    name: "TRIPLE-TAP non-tag, non-link text to add a tag:",
+    desc: "Toggle OFF to disable triple-tap."
+  },
+  showSummaryTags: {
+    name: "Summary tags:",
+    desc: "Show or hide the query tags above summaries."
+  },
+  summaryActionButtons: {
+    refresh: "Refresh summary button:",
+    copySummary: "Copy summary button:",
+    createNote: "Create summary note button:",
+    flatten: "Flatten summary button:"
+  },
+  summaryButtons: {
+    removeTag: "Remove tag button:",
+    copyToClipboard: "Copy to clipboard button:",
+    moveToSection: "Move to section button:",
+    copyToSection: "Copy to section button:",
+    copyLinkToSection: "Copy link to section button:",
+    copyToNote: "Copy to note button:"
+  },
+  tagActionOptions: {
+    remove: "Remove tag",
+    hash: "Remove hash",
+    edit: "Edit tag",
+    native: "Search tag"
+  },
+  summaryButtonVisibility: {
+    always: "Desktop and mobile",
+    desktop: "Only desktop",
+    mobile: "Only mobile",
+    hide: "Hide"
+  },
+  donateAlt: "Buy Me A Coffee",
+  debugMode: {
+    name: "Debug mode",
+    desc: "Output to console."
+  }
+};
+var TAG_EDITOR_TEXT = {
+  title: "Tag Actions",
+  submit: "Submit",
+  actionOptions: {
+    rename: "Rename",
+    lower: "Convert to lower case",
+    toText: "Remove hash (#)",
+    summary: "Create summary"
+  },
+  summaryDestination: {
+    name: "Where do you want to add the tag summary?",
+    desc: "Add multiple tags above separated by a comma.",
+    top: "Top of this note",
+    end: "Bottom of this note",
+    note: "In a new note"
+  },
+  rename: {
+    newName: "New name",
+    newNameDesc: "Enter the tag with or without #. Tags can include letters, numbers, underscores (_), hyphens (-), and forward slashes (/) for nested tags."
+  },
+  scope: {
+    name: "Where to make this change?",
+    instance: "Just this instance",
+    note: "All in this note",
+    vault: "Across entire vault",
+    vaultDesc: "WARNING: There is NO UNDO for vault changes. Consider making a backup of your vault first.",
+    noteDesc: "Only tags in this note will be updated. Choose 'Across entire vault' to update this tag everywhere.",
+    instanceDesc: ""
+  }
+};
+var GUI_TEXT = {
+  titles: {
+    unselectParagraph: "Unselect this paragraph.",
+    selectParagraph: "Select this paragraph.",
+    refreshTagSummary: "Refresh tag summary",
+    flattenSummary: "Flatten summary (replaces code block).",
+    copyParagraphToClipboard: "Copy paragraph to clipboard.",
+    copySummary: "Copy summary",
+    createNoteFromSummary: "Create note from summary"
+  },
+  copyToButtonTitles: {
+    link: "Copy paragraph link.",
+    copy: "Copy paragraph.",
+    move: "Move paragraph.",
+    note: "Copy paragraph to section in note."
+  },
+  dropdown: {
+    noteTop: "Note top",
+    noteEnd: "Note end"
+  }
+};
+var TAG_SUMMARY_TEXT = {
+  emptyNoMatchesPrefix: "There are no notes with tagged paragraphs that match the tags:<br>",
+  generatedFileNamePrefix: "Tag Summary",
+  generatedTitleSuffix: "Tag Summary",
+  noTagsSpecified: "No tags specified."
+};
+function cannotSafelyEditUnsupportedTagContext(target) {
+  if (target && isCanvasTagContext(target)) {
+    return NOTICE_TEXT.cannotSafelyEditCanvasContext;
+  }
+  return NOTICE_TEXT.cannotSafelyEditUnsupportedView;
+}
+function markdownRenderedTagsOutOfSync(type) {
+  let message = "Tag Buddy: Markdown source and rendered tags are out of sync.";
+  if (type == "active") {
+    message += " Try switching Reading Mode off and on, then check for tag syntax errors or conflicts in metadata.";
+  } else if (type == "plugin-summary") {
+    message += " Refresh this summary, then check for duplicate paragraphs or tag syntax errors.";
+  } else if (type == "native-embed") {
+    message += " Refresh this note or embed, then check for tag syntax errors in the embedded note.";
+  }
+  return message + " Please report if this error persists.";
+}
+function copiedToSection(section, canLink) {
+  return "Copied to section: " + section + ". " + (canLink ? "\u{1F517}" : "");
+}
+function copiedToSectionCannotUpdateSource(section) {
+  return "Copied to section: " + section + ".\nCan't update source file.";
+}
+function copiedToSectionInNote(section, noteName) {
+  return "Copied to section: " + section + " in " + noteName + " \u{1F517}";
+}
+function copyToButtonTitle(mode) {
+  return GUI_TEXT.copyToButtonTitles[mode];
+}
+function fileReadError(errorMessage) {
+  return "Tag Buddy file read error:\n" + errorMessage;
+}
+function removedTagFromParagraphTitle(tag) {
+  return "Removed " + tag + " from paragraph.";
+}
+function sectionNotFoundPastingTop(section) {
+  return section + " not found. Pasting at top of note.";
+}
+function tagConvertedToText(tag) {
+  return "Tag Buddy: " + tag + " converted to text.";
+}
+function childTagRemovedFromParent(removedChild) {
+  return "Tag Buddy: '" + (removedChild != null ? removedChild : "") + "' removed from parent tag.";
+}
+function tagRemoved(tag) {
+  return "Tag Buddy: " + tag + " removed.";
+}
+function tagRemovedFromParagraph(tag) {
+  return tag + " removed from paragraph.\n\u{1F517} Open source note.";
+}
+function tagNoteEditingErrorBackup(errorMessage, backupFileName) {
+  return "\u26A0\uFE0F Tag/note editing error: " + errorMessage + "\n" + backupFileName + " saved to vault root.";
+}
+function tagNoteEditingErrorClipboard(errorMessage) {
+  return "\u26A0\uFE0F Tag/note editing error: " + errorMessage + "\nNote content copied to clipboard.";
+}
+function tagSummaryEmptyText(tags) {
+  return TAG_SUMMARY_TEXT.emptyNoMatchesPrefix + (tags.length > 0 ? tags.join(", ") : TAG_SUMMARY_TEXT.noTagsSpecified);
+}
+function isCanvasTagContext(target) {
+  return Boolean(target.closest(".canvas, .canvas-wrapper, .canvas-node, .canvas-node-content"));
+}
+
+// tagPatterns.ts
+var CODE_FENCE_MARKER = "```";
+var NUMBERED_LIST_LINE_PATTERN = /^\d+\./;
+var BARE_TAG_INPUT_PATTERN = /^[a-zA-Z0-9_\-\/]*[a-zA-Z_\-\/][a-zA-Z0-9_\-\/]*$/;
+var FULL_TAG_INPUT_PATTERN = /^#[a-zA-Z0-9_\-\/]*[a-zA-Z_\-\/][a-zA-Z0-9_\-\/]*$/;
+var TAG_SUMMARY_MAX_LINE_PATTERN = /^\s*max:\s*(\d+)\s*$/;
+var TAG_SUMMARY_TAGS_PREFIX_PATTERN = /^\s*tags:/;
+var TAG_SUMMARY_INCLUDE_PREFIX_PATTERN = /^\s*include:/;
+var TAG_SUMMARY_EXCLUDE_PREFIX_PATTERN = /^\s*exclude:/;
+var TAG_SUMMARY_SECTIONS_PREFIX_PATTERN = /^\s*sections?:/;
+var TAG_SUMMARY_TAG_TOKEN_PATTERN = /^#[\p{L}]+[^#]*$/u;
+var TAG_SUMMARY_BLOCK_SPLIT_PATTERN = /(?:\n\s*\n|^[*-]\s|^\d+\.\s)/m;
+function createTagSummaryTagListLinePattern(field) {
+  return new RegExp(String.raw`^\s*${field}:[\p{L}0-9_\-/# ]+$`, "gu");
+}
+function createTagSummarySectionsLinePattern() {
+  return /^\s*sections?:[\p{L}0-9_\-/#, ]+$/gu;
+}
+function createTagSummaryParagraphTagPattern() {
+  return /(^|\s)(#[^\s#.,;!?:]+)/g;
+}
+function findTagSummaryParagraphTags(source) {
+  const matches = [];
+  const pattern = createTagSummaryParagraphTagPattern();
+  let match;
+  while ((match = pattern.exec(source)) !== null) {
+    const boundary = match[1];
+    matches.push({
+      value: match[2],
+      index: match.index + boundary.length
+    });
+  }
+  return matches;
+}
+function createTagSummaryMatchedTagPattern(tag) {
+  const tagText = tag.replace("#", "\\#");
+  return new RegExp(`${tagText}(\\W|$)`, "g");
+}
+function createTagSummaryBlockLinkPattern() {
+  return /\^[\p{L}0-9_\-/^]+/gu;
+}
+function createMarkdownTagOrCodeFencePattern() {
+  return /(^|\s)(#(?=[^\s#.'’,;!?:]*[^\d\s#.'’,;!?:])[^\s#.'’,;!?:]+)(?=[.,;!?:'’\s]|$)|(^|[^`])(```)(?!`)/g;
+}
+function normalizeMarkdownTagOrCodeFenceMatch(match) {
+  var _a, _b;
+  const tagBoundary = match[1];
+  const fenceBoundary = match[3];
+  const boundary = (_a = tagBoundary != null ? tagBoundary : fenceBoundary) != null ? _a : "";
+  const value = (_b = match[2]) != null ? _b : match[4];
+  return {
+    value,
+    index: match.index + boundary.length
+  };
+}
+
+// utils.ts
+function getTagElement(paragraphEl, tagText) {
+  const els = Array.from(paragraphEl.querySelectorAll(".tag"));
   let tagElText = "";
-  let tagElHasSub;
   for (let el of els) {
     tagElText = el.innerText.trim();
     if (tagElText === tagText) {
@@ -216,7 +355,7 @@ function getTagElement(paragraphEl2, tagText) {
   return null;
 }
 function platformSettingCheck(app2, value) {
-  return value == "always" || value == "desktop" && !app2.isMobile || value == "mobile" && app2.isMobile;
+  return value == "always" || value == "desktop" && !app2.isMobile || value == "mobile" && !!app2.isMobile;
 }
 function platformSettingCheckMultiple(app2, values) {
   for (let value of values) {
@@ -228,8 +367,7 @@ function platformSettingCheckMultiple(app2, values) {
 }
 function isWordNearEnd(str, word, charDistance = 0) {
   const lastIndex = str.lastIndexOf(word);
-  if (lastIndex === -1)
-    return false;
+  if (lastIndex === -1) return false;
   const wordEndIndex = lastIndex + word.length;
   const distanceToEnd = str.length - wordEndIndex;
   return distanceToEnd === 0 || distanceToEnd <= charDistance;
@@ -252,17 +390,18 @@ function getWordObjFromString(sourceText, offset) {
   };
 }
 function getClickedTextObjFromDoc(x, y, minNodeLength = 10) {
+  var _a;
   let range, nodeText, offset;
   if (document.caretRangeFromPoint) {
     range = document.caretRangeFromPoint(x, y);
-    if (range.startContainer.nodeType === Node.TEXT_NODE) {
-      nodeText = range.startContainer.nodeValue.trim();
+    if (range && range.startContainer.nodeType === Node.TEXT_NODE) {
+      nodeText = (_a = range.startContainer.nodeValue) == null ? void 0 : _a.trim();
     } else {
       return null;
     }
     offset = range.startOffset;
   }
-  if (nodeText.length < minNodeLength) {
+  if (!nodeText || offset == null || !range || nodeText.length < minNodeLength) {
     return null;
   }
   return {
@@ -342,10 +481,11 @@ ${text}
 ${post}`;
 }
 function getListTypeFromLineNumber(fullText, lineNumber) {
+  var _a, _b, _c, _d;
   const lines = fullText.split("\n");
   if (lineNumber >= 0 && lineNumber < lines.length) {
     const line = lines[lineNumber];
-    const leadingWhitespace = line.match(/^\s*/)[0];
+    const leadingWhitespace = (_b = (_a = line.match(/^\s*/)) == null ? void 0 : _a[0]) != null ? _b : "";
     if (/^\s*-\s\[\s\]\s/.test(line)) {
       return leadingWhitespace + "- [ ] ";
     } else if (/^\s*-\s\[x\]\s/.test(line)) {
@@ -353,7 +493,7 @@ function getListTypeFromLineNumber(fullText, lineNumber) {
     } else if (/^\s*-\s/.test(line)) {
       return leadingWhitespace + "- ";
     } else if (/^\s*\d+\.\s/.test(line)) {
-      const num = parseInt(line.match(/^\s*(\d+)\./)[1], 10);
+      const num = parseInt((_d = (_c = line.match(/^\s*(\d+)\./)) == null ? void 0 : _c[1]) != null ? _d : "1", 10);
       return leadingWhitespace + `${num}. `;
     } else if (/^\s*>\s/.test(line)) {
       return leadingWhitespace + "> ";
@@ -382,12 +522,10 @@ function replaceTextInString(replaceText, sourceText, newText, all = false) {
   return sourceText.trim().replace(regex, newText.trim()).trim();
 }
 function truncateStringAtWord(str, maxChars = 16) {
-  if (str.length <= maxChars)
-    return str;
+  if (str.length <= maxChars) return str;
   let truncated = str.substr(0, maxChars);
   const lastSpace = truncated.lastIndexOf(" ");
-  if (lastSpace > 0)
-    truncated = truncated.substr(0, lastSpace);
+  if (lastSpace > 0) truncated = truncated.substr(0, lastSpace);
   return truncated;
 }
 function contentChangedTooMuch(original, modified, tag, buffer = 5) {
@@ -409,17 +547,16 @@ function fileObjFromTags(tags) {
     //currentDate.getMinutes().toString().padStart(2, '0') + '-' +
     currentDate.getSeconds().toString().padStart(2, "0")
   );
-  const fileName = `Tag Summary (${datePart} ${timePart}).md`;
+  const fileName = `${TAG_SUMMARY_TEXT.generatedFileNamePrefix} (${datePart} ${timePart}).md`;
   const titleTagsPart = tagsArray.map((tag) => tag.charAt(0).toUpperCase() + tag.slice(1)).join(" + ");
-  const title = `${titleTagsPart} Tag Summary`;
+  const title = `${titleTagsPart} ${TAG_SUMMARY_TEXT.generatedTitleSuffix}`;
   return {
     fileName,
     title
   };
 }
 function getActiveFileFolder(activeFile) {
-  if (!activeFile)
-    return null;
+  if (!activeFile) return null;
   let folderPath;
   if (activeFile.path.includes("\\") || activeFile.path.includes("/")) {
     const pathSeparator = activeFile.path.includes("\\") ? "\\" : "/";
@@ -447,25 +584,30 @@ function getTagsFromApp(app2, recentTags) {
   }
 }
 async function validateFilePath(filePath) {
-  const matchingFiles = await app.vault.getFiles().filter((file) => file.name === filePath);
+  const normalizedPath = filePath == null ? void 0 : filePath.trim();
+  if (!normalizedPath) {
+    new import_obsidian.Notice(NOTICE_TEXT.noFilePathForTagSource);
+    return null;
+  }
+  const fileFromPath = app.vault.getAbstractFileByPath(normalizedPath);
+  if (fileFromPath instanceof import_obsidian.TFile) {
+    return fileFromPath;
+  }
+  const matchingFiles = app.vault.getMarkdownFiles().filter((file) => file.name === normalizedPath);
   if (matchingFiles.length === 1) {
-    const filePath2 = matchingFiles[0].path;
-    const file = await this.app.vault.getAbstractFileByPath(filePath2);
-    return file;
+    return matchingFiles[0];
   } else if (matchingFiles.length > 1) {
-    new Notice("Tag Buddy: Multiple files found with the same name. Can't safely edit tag.");
+    new import_obsidian.Notice(NOTICE_TEXT.multipleFilesForTagSource);
     return null;
   } else {
-    new Notice("Tag Buddy: No file found. Try again, or this tag might be in an unsupported embed type.");
+    new import_obsidian.Notice(NOTICE_TEXT.noFileForTagSource);
     return null;
   }
 }
 function ctrlCmdKey(event) {
-  const isMac = import_obsidian2.Platform.isMacOS;
-  if (isMac)
-    return event.metaKey;
-  else
-    return event.ctrlKey;
+  const isMac = import_obsidian.Platform.isMacOS;
+  if (isMac) return event.metaKey;
+  else return event.ctrlKey;
 }
 function tagsInString(string, tag) {
   let regex;
@@ -489,30 +631,235 @@ function escapeRegExp(string) {
 }
 async function getEmbedFile(el) {
   let filePath = el.getAttribute("src");
+  if (!filePath) return null;
   const linkArray = filePath.split("#");
   filePath = linkArray[0].trim() + ".md";
   const file = await validateFilePath(filePath);
   return file;
 }
 function isTagValid(tag, fullTag = false) {
-  let tagPattern;
-  if (fullTag)
-    tagPattern = /^#[a-zA-Z0-9_\-\/]*[a-zA-Z_\-\/][a-zA-Z0-9_\-\/]*$/;
-  else
-    tagPattern = /^[a-zA-Z0-9_\-\/]*[a-zA-Z_\-\/][a-zA-Z0-9_\-\/]*$/;
+  const tagPattern = fullTag ? FULL_TAG_INPUT_PATTERN : BARE_TAG_INPUT_PATTERN;
   return tagPattern.test(tag);
+}
+function normalizeTagInput(tag, includeHash = true) {
+  const trimmedTag = tag == null ? void 0 : tag.toString().trim();
+  if (!trimmedTag) return null;
+  const tagText = trimmedTag.startsWith("#") ? trimmedTag.substring(1) : trimmedTag;
+  if (!isTagValid(tagText, false)) return null;
+  return includeHash ? "#" + tagText : tagText;
 }
 function extractValidTags(tagsString) {
   const potentialTags = tagsString.split(",");
-  const validTags = potentialTags.map((tag) => tag.trim()).filter((tag) => isTagValid(tag, true));
+  const validTags = potentialTags.map((tag) => normalizeTagInput(tag, true)).filter((tag) => tag != null);
   return validTags;
 }
+
+// settings.ts
+var TBSettingsTab = class extends import_obsidian2.PluginSettingTab {
+  constructor(app2, plugin) {
+    super(app2, plugin);
+    this.plugin = plugin;
+  }
+  display() {
+    let { containerEl } = this;
+    containerEl.empty();
+    function filterAndJoinTags(tagsString) {
+      const tagsArray = tagsString.split(",");
+      const validTags = tagsArray.map((tag) => normalizeTagInput(tag, true)).filter((tag) => tag != null);
+      return validTags.join(", ");
+    }
+    containerEl.createEl("h3", { text: SETTINGS_TEXT.sections.general });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.recentTags.name).setDesc(SETTINGS_TEXT.recentTags.desc).addText((text) => {
+      text.setPlaceholder(this.plugin.settings.recentlyAddedTags).setValue(this.plugin.settings.recentlyAddedTags).onChange(async (value) => {
+        this.plugin.settings.recentlyAddedTags = filterAndJoinTags(value);
+        await this.plugin.saveSettings();
+      });
+    });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.lockRecentTags.name).setDesc(SETTINGS_TEXT.lockRecentTags.desc).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.lockRecentTags).onChange(async (value) => {
+        this.plugin.settings.lockRecentTags = value;
+        await this.plugin.saveSettings();
+      })
+    );
+    containerEl.createEl("h3", { text: SETTINGS_TEXT.sections.desktop });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.desktopClickTag.name).setDesc(SETTINGS_TEXT.desktopClickTag.desc).addDropdown(
+      (opt) => opt.addOption("remove", SETTINGS_TEXT.tagActionOptions.remove).addOption("hash", SETTINGS_TEXT.tagActionOptions.hash).addOption("edit", SETTINGS_TEXT.tagActionOptions.edit).addOption("native", SETTINGS_TEXT.tagActionOptions.native).setValue(this.plugin.settings.desktopClickTag).onChange(
+        async (value) => {
+          this.plugin.settings.desktopClickTag = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.desktopCmdClickTag.name).setDesc(SETTINGS_TEXT.desktopCmdClickTag.desc).addDropdown(
+      (opt) => opt.addOption("remove", SETTINGS_TEXT.tagActionOptions.remove).addOption("hash", SETTINGS_TEXT.tagActionOptions.hash).addOption("edit", SETTINGS_TEXT.tagActionOptions.edit).addOption("native", SETTINGS_TEXT.tagActionOptions.native).setValue(this.plugin.settings.desktopCMDClickTag).onChange(
+        async (value) => {
+          this.plugin.settings.desktopCMDClickTag = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.desktopOptClickTag.name).setDesc(SETTINGS_TEXT.desktopOptClickTag.desc).addDropdown(
+      (opt) => opt.addOption("remove", SETTINGS_TEXT.tagActionOptions.remove).addOption("hash", SETTINGS_TEXT.tagActionOptions.hash).addOption("edit", SETTINGS_TEXT.tagActionOptions.edit).addOption("native", SETTINGS_TEXT.tagActionOptions.native).setValue(this.plugin.settings.desktopOPTClickTag).onChange(
+        async (value) => {
+          this.plugin.settings.desktopOPTClickTag = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    containerEl.createEl("h3", { text: SETTINGS_TEXT.sections.tagSummaries });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.showSummaryTags.name).setDesc(SETTINGS_TEXT.showSummaryTags.desc).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.showSummaryTags).onChange(
+        async (value) => {
+          this.plugin.settings.showSummaryTags = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    containerEl.createEl("h5", { text: SETTINGS_TEXT.sections.tagSummaryControls });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryActionButtons.refresh).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.summaryRefreshBtn).onChange(
+        async (value) => {
+          this.plugin.settings.summaryRefreshBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryActionButtons.copySummary).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.copySummaryBtn).onChange(
+        async (value) => {
+          this.plugin.settings.copySummaryBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryActionButtons.createNote).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.summaryNoteBtn).onChange(
+        async (value) => {
+          this.plugin.settings.summaryNoteBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryActionButtons.flatten).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.bakeSummaryBtn).onChange(
+        async (value) => {
+          this.plugin.settings.bakeSummaryBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    containerEl.createEl("h5", { text: SETTINGS_TEXT.sections.tagSummaryItems });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryButtons.removeTag).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.removeTagBtn).onChange(
+        async (value) => {
+          this.plugin.settings.removeTagBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryButtons.copyToClipboard).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.copyToCBBtn).onChange(
+        async (value) => {
+          this.plugin.settings.copyToCBBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryButtons.moveToSection).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.moveToSectionBtn).onChange(
+        async (value) => {
+          this.plugin.settings.moveToSectionBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryButtons.copyToSection).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.copyToSectionBtn).onChange(
+        async (value) => {
+          this.plugin.settings.copyToSectionBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryButtons.copyLinkToSection).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.copyLinkToSectionBtn).onChange(
+        async (value) => {
+          this.plugin.settings.copyLinkToSectionBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.summaryButtons.copyToNote).addDropdown(
+      (opt) => opt.addOption("always", SETTINGS_TEXT.summaryButtonVisibility.always).addOption("desktop", SETTINGS_TEXT.summaryButtonVisibility.desktop).addOption("mobile", SETTINGS_TEXT.summaryButtonVisibility.mobile).addOption("hide", SETTINGS_TEXT.summaryButtonVisibility.hide).setValue(this.plugin.settings.copyToNoteBtn).onChange(
+        async (value) => {
+          this.plugin.settings.copyToNoteBtn = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    containerEl.createEl("h3", { text: SETTINGS_TEXT.sections.mobile });
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.mobileNotices.name).setDesc(SETTINGS_TEXT.mobileNotices.desc).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.mobileNotices).onChange(
+        async (value) => {
+          this.plugin.settings.mobileNotices = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.mobileDoubleTapTag.name).setDesc(SETTINGS_TEXT.mobileDoubleTapTag.desc).addDropdown(
+      (opt) => opt.addOption("remove", SETTINGS_TEXT.tagActionOptions.remove).addOption("hash", SETTINGS_TEXT.tagActionOptions.hash).addOption("edit", SETTINGS_TEXT.tagActionOptions.edit).addOption("native", SETTINGS_TEXT.tagActionOptions.native).setValue(this.plugin.settings.mobileDoubleTapTag).onChange(
+        async (value) => {
+          this.plugin.settings.mobileDoubleTapTag = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.mobileLongPressTag.name).setDesc(SETTINGS_TEXT.mobileLongPressTag.desc).addDropdown(
+      (opt) => opt.addOption("remove", SETTINGS_TEXT.tagActionOptions.remove).addOption("hash", SETTINGS_TEXT.tagActionOptions.hash).addOption("edit", SETTINGS_TEXT.tagActionOptions.edit).setValue(this.plugin.settings.mobileLongPressTag).onChange(
+        async (value) => {
+          this.plugin.settings.mobileLongPressTag = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.mobileTripleTapText.name).setDesc(SETTINGS_TEXT.mobileTripleTapText.desc).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.mobileTripleTapText).onChange(
+        async (value) => {
+          this.plugin.settings.mobileTripleTapText = value;
+          await this.plugin.saveSettings();
+        }
+      )
+    );
+    containerEl.createEl("hr");
+    containerEl.createEl("h1", { text: SETTINGS_TEXT.sections.support });
+    const donateLink = containerEl.createEl("a");
+    donateLink.setAttribute("href", "https://www.buymeacoffee.com/moremeyou");
+    const donateButton = createEl("img");
+    donateButton.setAttribute("src", "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png");
+    donateButton.setAttribute("alt", SETTINGS_TEXT.donateAlt);
+    donateButton.style.cssText = "height: 40px !important;width: 150px !important;";
+    donateLink.appendChild(donateButton);
+    containerEl.createEl("br");
+    containerEl.createEl("br");
+    containerEl.createEl("br");
+    new import_obsidian2.Setting(containerEl).setName(SETTINGS_TEXT.debugMode.name).setDesc(SETTINGS_TEXT.debugMode.desc).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.debugMode).onChange(async (value) => {
+        this.plugin.settings.debugMode = value;
+        await this.plugin.saveSettings();
+      })
+    );
+  }
+};
+
+// gui.ts
+var import_obsidian6 = require("obsidian");
 
 // Modal.ts
 var import_obsidian3 = require("obsidian");
 var TagSelector = class extends import_obsidian3.FuzzySuggestModal {
   constructor(app2, plugin, event, onChooseItemCallback) {
     super(app2);
+    this.location = null;
     this.height = 215;
     this.noSelection = false;
     this.app = app2;
@@ -521,17 +868,18 @@ var TagSelector = class extends import_obsidian3.FuzzySuggestModal {
     this.onChooseItemCallback = onChooseItemCallback;
     this.inputListener = this.listenInput.bind(this);
     this.tagCache = [];
-    if (event != null)
-      this.location = { x: event.pageX, y: event.pageY };
+    if (event instanceof MouseEvent) this.location = { x: event.pageX, y: event.pageY };
   }
   onOpen() {
     this.setPlaceholder("");
     this.inputEl.addEventListener("keyup", this.inputListener);
     if (!this.app.isMobile) {
-      this.resultContainerEl.parentNode.style.width = "200px";
+      const modalEl = this.resultContainerEl.parentElement;
+      if (!modalEl || !this.location) return;
+      modalEl.style.width = "200px";
       this.resultContainerEl.style.height = "215px";
-      this.resultContainerEl.parentNode.style.left = `${this.location.x}px`;
-      this.resultContainerEl.parentNode.style.top = `${this.location.y}px`;
+      modalEl.style.left = `${this.location.x}px`;
+      modalEl.style.top = `${this.location.y}px`;
     } else {
       setTimeout(() => {
         this.inputEl.focus();
@@ -544,27 +892,28 @@ var TagSelector = class extends import_obsidian3.FuzzySuggestModal {
     super.onClose();
   }
   listenInput(event) {
+    const keyboardEvent = event;
     this.noSelection = false;
     if (!this.app.isMobile) {
       const itemsHeight = this.getSuggestions(this.inputEl.value).length * 42;
       const height = Math.min(this.height, Math.max(65, itemsHeight));
       this.resultContainerEl.style.height = `${height}px`;
     }
-    if (event.key == "Enter" && !this.noSelection) {
+    if (keyboardEvent.key == "Enter" && !this.noSelection) {
       const text = this.inputEl.value.trim();
-      const pattern = /(?=[^\d\s]+)[a-zA-Z0-9_\-\/]+/g;
-      if (pattern.test(text)) {
+      const normalizedTag = normalizeTagInput(text, false);
+      if (normalizedTag) {
         this.close();
-        this.onChooseItem(this.inputEl.value);
+        this.onChooseItem(normalizedTag);
       } else {
-        new import_obsidian3.Notice("Invalid tag.");
+        new import_obsidian3.Notice(NOTICE_TEXT.invalidTag);
       }
     }
   }
   /*getSuggestions(query: string) : string[]{
           const filteredTags = Utils.getTagsFromApp(
-              this.app, 
-              this.plugin.getRecentTags()).filter(tag => 
+              this.app,
+              this.plugin.getRecentTags()).filter(tag =>
               //tag.toLowerCase().includes(query.toLowerCase())
               query == '' ? true : tag.toLowerCase() == query.toLowerCase()
           );
@@ -602,12 +951,11 @@ var TagSelector = class extends import_obsidian3.FuzzySuggestModal {
 // TagEditorModal.ts
 var import_obsidian4 = require("obsidian");
 var TBTagEditorModal = class extends import_obsidian4.Modal {
-  //constructor(app: App, tag: String, onSubmit: (result: string) => void) {
-  constructor(app2, plugin, tag, index, filePath = null, tagEl2 = null) {
+  constructor(app2, plugin, tag, index, filePath = null, tagEl = null) {
     super(app2);
     this.settings = {
       originalTag: "",
-      originalIndex: null,
+      originalIndex: 0,
       tagEl: null,
       filePath: null,
       batchAction: "instance",
@@ -616,21 +964,21 @@ var TBTagEditorModal = class extends import_obsidian4.Modal {
       action: "rename"
     };
     this.plugin = plugin;
-    this.settings.tagEl = tagEl2;
+    this.settings.tagEl = tagEl;
     this.settings.filePath = filePath;
     this.settings.originalTag = tag;
     this.settings.originalIndex = index;
   }
   onOpen() {
-    let { contentEl, titleEl, modalEl, containerEl } = this;
-    titleEl.setText("Tag Actions");
+    const { contentEl, titleEl } = this;
+    titleEl.setText(TAG_EDITOR_TEXT.title);
     this.editDiv = createEl("div");
     this.editDiv.classList.add("tag-editor-edit-div");
     this.optionsDiv = createEl("div");
     this.optionsDiv.classList.add("tag-editor-options");
     this.input = new import_obsidian4.TextComponent(this.editDiv);
     this.input.inputEl.classList.add("tag-editor-input");
-    this.tagActionDropdown = new import_obsidian4.DropdownComponent(this.editDiv).addOption("rename", "Rename").addOption("lower", "Convert to lower case").addOption("totext", "Remove hash (#)").addOption("summary", "Create summary");
+    this.tagActionDropdown = new import_obsidian4.DropdownComponent(this.editDiv).addOption("rename", TAG_EDITOR_TEXT.actionOptions.rename).addOption("lower", TAG_EDITOR_TEXT.actionOptions.lower).addOption("totext", TAG_EDITOR_TEXT.actionOptions.toText).addOption("summary", TAG_EDITOR_TEXT.actionOptions.summary);
     this.tagActionDropdown.selectEl.classList.add("tag-editor-dropdown");
     contentEl.appendChild(this.editDiv);
     contentEl.appendChild(this.optionsDiv);
@@ -646,54 +994,53 @@ var TBTagEditorModal = class extends import_obsidian4.Modal {
         this.showEditTagOptions(value);
       }
     });
-    const submitBtn = new import_obsidian4.ButtonComponent(contentEl).setClass("tag-editor-submit").setButtonText("Submit").onClick(
-      (evt) => {
-        this.submitTagEdit();
+    new import_obsidian4.ButtonComponent(contentEl).setClass("tag-editor-submit").setButtonText(TAG_EDITOR_TEXT.submit).onClick(
+      async () => {
+        await this.submitTagEdit();
       }
     );
   }
-  submitTagEdit() {
-    const isValidTag = isTagValid(this.settings.newName.trim(), true);
+  async submitTagEdit() {
+    const normalizedNewName = normalizeTagInput(this.settings.newName, true);
+    const isValidTag = normalizedNewName != null;
     const action = this.settings.action;
     let newName = this.settings.originalTag;
     if (action == "summary") {
       const summaryTags = extractValidTags(this.input.getValue());
       if (summaryTags.length < 1) {
-        new import_obsidian4.Notice("Invalid tag format.");
+        new import_obsidian4.Notice(NOTICE_TEXT.invalidTagFormat);
       } else {
-        this.plugin.tagSummary.createCodeBlock(summaryTags, this.settings.summaryPos);
+        await this.plugin.tagSummary.createCodeBlock(summaryTags, this.settings.summaryPos);
         this.close();
       }
     } else if (action == "rename" && !isValidTag) {
-      new import_obsidian4.Notice("Invalid tag format.");
+      new import_obsidian4.Notice(NOTICE_TEXT.invalidTagFormat);
     } else {
-      if (action == "rename")
-        newName = this.settings.newName;
-      else if (action == "lower")
-        newName = this.settings.originalTag.toLowerCase();
-      else if (action == "totext")
-        newName = this.settings.originalTag.substring(1);
-      this.plugin.tagEditor.renameTag(
+      if (action == "rename" && normalizedNewName) newName = normalizedNewName;
+      else if (action == "lower") newName = this.settings.originalTag.toLowerCase();
+      else if (action == "totext") newName = this.settings.originalTag.substring(1);
+      const batchAction = this.settings.batchAction == "instance" ? this.settings.originalIndex : this.settings.batchAction;
+      await this.plugin.tagEditor.renameTag(
         this.settings.originalTag,
         newName,
-        this.settings.batchAction == "instance" ? parseInt(this.settings.originalIndex) : this.settings.batchAction,
+        batchAction,
         this.settings.filePath,
         this.settings.tagEl
-        //parseInt(this.settings.originalIndex),
-        //((this.settings.batchAction == 'instance') ? parseInt(this.settings.originalIndex) : this.settings.batchAction)
       );
       this.close();
-      setTimeout(async () => {
-        this.plugin.tagSummary.update(tagEl.closest());
-        paragraphEl.remove();
-      }, 500);
+      const summaryEl = this.settings.tagEl ? this.settings.tagEl.closest(".tag-summary-block") : null;
+      if (summaryEl) {
+        setTimeout(async () => {
+          this.plugin.tagSummary.update(summaryEl);
+        }, 500);
+      }
     }
   }
   showSummaryOptions() {
     this.optionsDiv.empty();
     this.input.setDisabled(false);
-    new import_obsidian4.Setting(this.optionsDiv).setName("Where do you want to add the tag summary?").setDesc("Add multiple tags above separated by a comma.").addDropdown(
-      (opt) => opt.addOption("top", "Top of this note").addOption("end", "Bottom of this note").addOption("note", "In a new note").onChange(
+    new import_obsidian4.Setting(this.optionsDiv).setName(TAG_EDITOR_TEXT.summaryDestination.name).setDesc(TAG_EDITOR_TEXT.summaryDestination.desc).addDropdown(
+      (opt) => opt.addOption("top", TAG_EDITOR_TEXT.summaryDestination.top).addOption("end", TAG_EDITOR_TEXT.summaryDestination.end).addOption("note", TAG_EDITOR_TEXT.summaryDestination.note).onChange(
         (value) => {
           this.settings.summaryPos = value;
         }
@@ -705,7 +1052,7 @@ var TBTagEditorModal = class extends import_obsidian4.Modal {
     this.input.setValue(this.settings.originalTag);
     this.input.setDisabled(true);
     if (editType == "rename") {
-      const newName = new import_obsidian4.Setting(this.optionsDiv).setName("New name").setDesc("Tags can include letters, numbers, underscores (_), hyphens (-), and forward slashes (/) for nested tags.").addText(
+      new import_obsidian4.Setting(this.optionsDiv).setName(TAG_EDITOR_TEXT.rename.newName).setDesc(TAG_EDITOR_TEXT.rename.newNameDesc).addText(
         (opt) => opt.setValue("").onChange(
           (value) => {
             this.settings.newName = value;
@@ -713,30 +1060,30 @@ var TBTagEditorModal = class extends import_obsidian4.Modal {
         )
       );
     }
-    const whereEditOpt = new import_obsidian4.Setting(this.optionsDiv).setName("Where to make this change?").addDropdown(
-      (opt) => opt.addOption("instance", "Just this instance").addOption("note", "All in this note").addOption("vault", "Across entire vault").onChange((value) => {
+    const whereEditOpt = new import_obsidian4.Setting(this.optionsDiv).setName(TAG_EDITOR_TEXT.scope.name).addDropdown(
+      (opt) => opt.addOption("instance", TAG_EDITOR_TEXT.scope.instance).addOption("note", TAG_EDITOR_TEXT.scope.note).addOption("vault", TAG_EDITOR_TEXT.scope.vault).onChange((value) => {
         if (value == "vault") {
-          whereEditOpt.setDesc("WARNING: There is NO UNDO for vault changes. Consider making a backup of your vault first.");
+          whereEditOpt.setDesc(TAG_EDITOR_TEXT.scope.vaultDesc);
           this.settings.batchAction = "vault";
         } else if (value == "note") {
-          whereEditOpt.setDesc("Only tags in this note will be updated. Choose 'Across entire vault' to update this tag everywhere.");
+          whereEditOpt.setDesc(TAG_EDITOR_TEXT.scope.noteDesc);
           this.settings.batchAction = "note";
         } else if (value == "instance") {
-          whereEditOpt.setDesc("");
+          whereEditOpt.setDesc(TAG_EDITOR_TEXT.scope.instanceDesc);
           this.settings.batchAction = "instance";
         }
       })
     );
   }
   onClose() {
-    let { contentEl } = this;
+    const { contentEl } = this;
     contentEl.empty();
   }
 };
 
 // FindFileModal.ts
 var import_obsidian5 = require("obsidian");
-var SelectFileModal2 = class extends import_obsidian5.SuggestModal {
+var SelectFileModal = class extends import_obsidian5.SuggestModal {
   constructor(app2, onSubmit) {
     super(app2);
     this.onSubmit = onSubmit;
@@ -769,36 +1116,24 @@ var GUI = class {
     this.app = app2;
     this.plugin = plugin;
   }
-  showTagEditor(tagEl2) {
+  showTagEditor(tagEl) {
+    var _a;
     const view = this.app.workspace.getActiveViewOfType(import_obsidian6.MarkdownView);
     const mode = view == null ? void 0 : view.getMode();
-    if (this.app.isMobile) {
-    } else {
-    }
-    const index = parseInt(tagEl2.getAttribute("md-index"));
-    const tag = tagEl2.innerText;
-    const filePath = tagEl2.getAttribute("file-source");
-    const tagContainerType = tagEl2.getAttribute("type");
+    const index = parseInt((_a = tagEl.getAttribute("md-index")) != null ? _a : "0");
+    const tag = tagEl.innerText;
+    const filePath = tagEl.getAttribute("file-source");
     if (mode == "preview") {
-      const tagEditorModal = new TBTagEditorModal(
+      new TBTagEditorModal(
         this.app,
         this.plugin,
         tag,
         index,
-        filePath,
-        tagContainerType == "plugin-summary" ? tagEl2 : null
-        //tag,
-        //index
-        //(tag)=>{
-        //	console.log(tag) 
-        //}
+        filePath != null ? filePath : void 0,
+        tagEl
       ).open();
     }
   }
-  /*isTagValid (tag:string):boolean { // including the #
-  	const tagPattern = /^#[\w]+$/;
-  	return tagPattern.test(tag);
-  }*/
   makeButton(lable, clickFn, classId = "tagsummary-button") {
     const button = createEl("button");
     (0, import_obsidian6.setIcon)(button, lable);
@@ -812,11 +1147,12 @@ var GUI = class {
   }
   makeBlockSelector(index) {
     const checkboxEl = createEl("div");
-    checkboxEl.setAttribute("index", index);
+    checkboxEl.setAttribute("index", index.toString());
     let checkedBtn;
     let uncheckedBtn;
-    const checkBox = function(bool) {
-      this.plugin.tagSummary.updateSelection(parseInt(checkboxEl.getAttribute("index")), bool);
+    const checkBox = (bool) => {
+      var _a;
+      this.plugin.tagSummary.updateSelection(parseInt((_a = checkboxEl.getAttribute("index")) != null ? _a : "0"), bool);
       if (bool) {
         uncheckedBtn.remove();
         checkboxEl.appendChild(checkedBtn);
@@ -824,60 +1160,59 @@ var GUI = class {
         checkedBtn.remove();
         checkboxEl.appendChild(uncheckedBtn);
       }
-    }.bind(this);
+    };
     checkedBtn = this.makeButton("check-square", (e) => {
       e.stopPropagation();
       checkBox(false);
     }, "tagsummary-button tagsummary-checkbox checked");
-    checkedBtn.title = "Unselect this paragraph.";
+    checkedBtn.title = GUI_TEXT.titles.unselectParagraph;
     uncheckedBtn = this.makeButton("square", (e) => {
       e.stopPropagation();
       checkBox(true);
     }, "tagsummary-button tagsummary-checkbox");
-    uncheckedBtn.title = "Select this paragraph.";
+    uncheckedBtn.title = GUI_TEXT.titles.selectParagraph;
     checkBox(false);
     return checkboxEl;
   }
-  makeRemoveTagButton(clickFn, paragraphEl2, tag) {
+  makeRemoveTagButton(clickFn, paragraphEl, tag) {
     const button = this.makeButton("list-x", (e) => {
       e.stopPropagation();
-      clickFn(e, paragraphEl2, tag);
+      clickFn(e, paragraphEl, tag);
     });
-    button.title = "Removed " + tag + " from paragraph.";
+    button.title = removedTagFromParagraphTitle(tag);
     return button;
   }
-  makeSummaryRefreshButton(summaryEl2) {
+  makeSummaryRefreshButton(summaryEl) {
     const button = this.makeButton(
       "refresh-ccw",
       (e) => {
         e.stopPropagation();
-        this.plugin.tagSummary.update(summaryEl2);
-        new import_obsidian6.Notice("Tag Summary updated");
-        setTimeout(async () => {
-        }, 10);
+        this.plugin.tagSummary.update(summaryEl);
+        new import_obsidian6.Notice(NOTICE_TEXT.tagSummaryUpdated);
       }
     );
-    button.title = "Refresh tag summary";
+    button.title = GUI_TEXT.titles.refreshTagSummary;
     return button;
   }
-  makeCopyToSection(clickFn, content, sections, tags, filePath, paragraphEl2, summaryEl2) {
+  makeCopyToSection(clickFn, content, sections, tags, filePath, paragraphEl, summaryEl) {
     const copyToEl = createEl("span");
-    const selectEl = createEl("selectEl");
+    copyToEl.setAttribute("class", "tagsummary-copy-to-controls");
+    const selectEl = createEl("span");
     let dropdown = new import_obsidian6.DropdownComponent(selectEl);
     sections.forEach((sec) => {
       dropdown.addOption(sec, truncateStringAtWord(sec, 16));
     });
-    dropdown.addOption("top", "Note top");
-    dropdown.addOption("end", "Note end");
-    selectEl.querySelector("select").className = "tagsummary-dropdown";
+    dropdown.addOption("top", GUI_TEXT.dropdown.noteTop);
+    dropdown.addOption("end", GUI_TEXT.dropdown.noteEnd);
+    dropdown.selectEl.className = "tagsummary-dropdown";
     if (platformSettingCheck(this.app, this.plugin.settings.copyToNoteBtn)) {
       copyToEl.appendChild(
         this.makeCopyToButton(
           clickFn,
           "note",
           dropdown,
-          paragraphEl2,
-          summaryEl2,
+          paragraphEl,
+          summaryEl,
           content,
           tags,
           filePath
@@ -890,8 +1225,8 @@ var GUI = class {
           clickFn,
           "link",
           dropdown,
-          paragraphEl2,
-          summaryEl2,
+          paragraphEl,
+          summaryEl,
           content,
           tags,
           filePath
@@ -904,8 +1239,8 @@ var GUI = class {
           clickFn,
           "copy",
           dropdown,
-          paragraphEl2,
-          summaryEl2,
+          paragraphEl,
+          summaryEl,
           content,
           tags,
           filePath
@@ -918,8 +1253,8 @@ var GUI = class {
           clickFn,
           "move",
           dropdown,
-          paragraphEl2,
-          summaryEl2,
+          paragraphEl,
+          summaryEl,
           content,
           tags,
           filePath
@@ -936,47 +1271,34 @@ var GUI = class {
     }
     return copyToEl;
   }
-  makeCopyToButton(clickFn, mode, dropdown, paragraphEl2, summaryEl2, content, tags, filePath) {
-    let buttonLabel;
-    if (mode == "link")
-      buttonLabel = "link";
-    else if (mode == "copy")
-      buttonLabel = "copy-plus";
-    else if (mode == "move")
-      buttonLabel = "replace";
-    else if (mode == "note")
-      buttonLabel = "file-plus-2";
+  makeCopyToButton(clickFn, mode, dropdown, paragraphEl, summaryEl, content, tags, filePath) {
+    let buttonLabel = "copy";
+    if (mode == "link") buttonLabel = "link";
+    else if (mode == "copy") buttonLabel = "copy-plus";
+    else if (mode == "move") buttonLabel = "replace";
+    else if (mode == "note") buttonLabel = "file-plus-2";
     const button = this.makeButton(buttonLabel, async (e) => {
       e.stopPropagation();
       if (mode == "note") {
-        new SelectFileModal2(this.app, (file) => {
-          clickFn(e, mode, dropdown, paragraphEl2, summaryEl2, content, tags, filePath, file);
+        new SelectFileModal(this.app, (file) => {
+          clickFn(e, mode, dropdown, paragraphEl, summaryEl, content, tags, filePath, file);
         }).open();
       } else {
-        clickFn(e, mode, dropdown, paragraphEl2, summaryEl2, content, tags, filePath);
+        clickFn(e, mode, dropdown, paragraphEl, summaryEl, content, tags, filePath);
       }
     });
-    let buttonHoverText;
-    if (mode == "link")
-      buttonHoverText = "Copy paragraph link.";
-    else if (mode == "copy")
-      buttonHoverText = "Copy paragraph.";
-    else if (mode == "move")
-      buttonHoverText = "Move paragraph.";
-    else if (mode == "note")
-      buttonHoverText = "Copy paragraph to section in note.";
-    button.title = buttonHoverText;
+    button.title = copyToButtonTitle(mode);
     return button;
   }
-  makeBakeButton(clickFn, summaryMd, summaryEl2, filePath) {
+  makeBakeButton(clickFn, summaryMd, summaryEl, filePath) {
     const button = this.makeButton(
       "stamp",
       async (e) => {
         e.stopPropagation();
-        clickFn(summaryMd, summaryEl2, filePath);
+        clickFn(summaryMd, summaryEl, filePath);
       }
     );
-    button.title = "Flatten summary (replaces code block).";
+    button.title = GUI_TEXT.titles.flattenSummary;
     return button;
   }
   makeCopyButton(clickFn, content) {
@@ -984,7 +1306,7 @@ var GUI = class {
       e.stopPropagation();
       clickFn(e, content);
     });
-    button.title = "Copy paragraph to clipboard.";
+    button.title = GUI_TEXT.titles.copyParagraphToClipboard;
     return button;
   }
   makeCopySummaryButton(summaryMd) {
@@ -993,10 +1315,10 @@ var GUI = class {
       (e) => {
         e.stopPropagation();
         navigator.clipboard.writeText(summaryMd);
-        new import_obsidian6.Notice("Summary copied to clipboard.");
+        new import_obsidian6.Notice(NOTICE_TEXT.summaryCopiedToClipboard);
       }
     );
-    button.title = "Copy summary";
+    button.title = GUI_TEXT.titles.copySummary;
     return button;
   }
   makeSummaryNoteButton(clickFn, summaryMd, tags) {
@@ -1004,34 +1326,38 @@ var GUI = class {
       "file-plus-2",
       async (e) => {
         e.stopPropagation();
-        clickFn(summaryMd, tags);
+        await clickFn(summaryMd, tags);
       }
     );
-    button.title = "Create note from summary";
+    button.title = GUI_TEXT.titles.createNoteFromSummary;
     return button;
   }
   showTagSelector(event) {
     const view = this.app.workspace.getActiveViewOfType(import_obsidian6.MarkdownView);
     const mode = view == null ? void 0 : view.getMode();
-    let pageX, pageY;
+    let pageX;
+    let pageY;
     let nodeType;
-    let deepestNode;
     let range;
     if (this.app.isMobile) {
-      const touch = event.touches[0] || event.changedTouches[0];
+      const touchEvent = event;
+      const touch = touchEvent.touches[0] || touchEvent.changedTouches[0];
       pageX = Math.round(touch.pageX);
       pageY = Math.round(touch.pageY);
       range = document.caretRangeFromPoint(pageX, pageY);
+      if (!range) return;
       nodeType = range.startContainer.nodeType;
     } else {
-      pageX = event.pageX;
-      pageY = event.pageY;
+      const mouseEvent = event;
+      pageX = mouseEvent.pageX;
+      pageY = mouseEvent.pageY;
       range = document.caretRangeFromPoint(pageX, pageY);
+      if (!range) return;
       nodeType = range.startContainer.nodeType;
     }
     if (mode == "preview") {
       if (nodeType === Node.TEXT_NODE) {
-        const tagSelector = new TagSelector(
+        new TagSelector(
           this.app,
           this.plugin,
           event,
@@ -1040,8 +1366,6 @@ var GUI = class {
               "#" + tag,
               pageX,
               pageY
-              //,
-              //{range: range, el: deepestNode}
             );
           }
         ).open();
@@ -1069,97 +1393,96 @@ var GUI = class {
 
 // TagSummary.ts
 var import_obsidian7 = require("obsidian");
-var TagSummary = class {
+var SUMMARY_CODEBLOCK_ATTRS = {
+  tags: "codeblock-tags",
+  include: "codeblock-tags-include",
+  exclude: "codeblock-tags-exclude",
+  sections: "codeblock-sections",
+  max: "codeblock-max",
+  code: "codeblock-code"
+};
+var TagSummary = class _TagSummary {
   constructor(app2, plugin) {
     this.app = app2;
     this.plugin = plugin;
   }
-  async bakeSummaryBtnHandler(summaryMd, summaryEl2, filePath) {
-    const mdSource = summaryEl2.getAttribute(
-      "codeblock-code"
-    );
+  async bakeSummaryBtnHandler(summaryMd, summaryEl, filePath) {
+    const mdSource = summaryEl.getAttribute(SUMMARY_CODEBLOCK_ATTRS.code);
     if (mdSource) {
       const file = await this.app.vault.getAbstractFileByPath(filePath);
+      if (!(file instanceof import_obsidian7.TFile)) {
+        new import_obsidian7.Notice(NOTICE_TEXT.cannotIdentifySourceNoteForSummary);
+        return;
+      }
       const fileContent = await this.app.vault.read(file);
       const newFileContent = replaceTextInString(
         mdSource,
         fileContent,
         summaryMd
       );
-      this.app.vault.modify(file, newFileContent);
-      const notice = new import_obsidian7.Notice("Tag summary flattened to active note.");
+      await this.app.vault.modify(file, newFileContent);
+      new import_obsidian7.Notice(NOTICE_TEXT.tagSummaryFlattenedToActiveNote);
     } else {
-      new import_obsidian7.Notice("\u26A0\uFE0F Tag Buddy: Can	 find code block source. This is a BUG. \u{1FAB2}");
+      new import_obsidian7.Notice(NOTICE_TEXT.cannotFindSummaryCodeBlockSourceBug);
     }
   }
-  /*public static addSummary(file: TFile, summary: HTMLElement): void {
-          if (!this.fileSummaries.has(file)) {
-              this.fileSummaries.set(file, new Set([summary]));
-          } else {
-              const summaries = this.fileSummaries.get(file);
-              summaries?.add(summary);
-          }
-      }
-  
-      // Method to retrieve an array of unique summary elements for a given file
-      public static getSummariesByFile(file: TFile): HTMLElement[] {
-          const summaries = this.fileSummaries.get(file);
-          return summaries ? Array.from(summaries) : [];
-      }*/
   copyBtnHandler(e, content) {
-    const selection = window.getSelection().toString();
-    let notice;
+    var _a, _b;
+    const selection = (_b = (_a = window.getSelection()) == null ? void 0 : _a.toString()) != null ? _b : "";
     if (selection != "") {
       navigator.clipboard.writeText(selection);
-      notice = new import_obsidian7.Notice("Selection copied to clipboard.");
+      new import_obsidian7.Notice(NOTICE_TEXT.selectionCopiedToClipboard);
     } else {
       navigator.clipboard.writeText(content);
-      notice = new import_obsidian7.Notice("Tagged paragraph copied to clipboard.");
+      new import_obsidian7.Notice(NOTICE_TEXT.taggedParagraphCopiedToClipboard);
     }
   }
-  removeTagBtnHandler(e, paragraphEl2, tag) {
-    const tagEl2 = getTagElement(paragraphEl2, tag);
-    this.plugin.tagEditor.edit(tagEl2);
+  async removeTagBtnHandler(e, paragraphEl, tag) {
+    if (!tag) {
+      new import_obsidian7.Notice(NOTICE_TEXT.cannotIdentifyTagSummaryItem);
+      return;
+    }
+    const tagEl = getTagElement(paragraphEl, tag);
+    const summaryEl = paragraphEl.closest(".tag-summary-block");
+    if (!tagEl || !summaryEl) {
+      new import_obsidian7.Notice(NOTICE_TEXT.cannotIdentifyTagSummaryItem);
+      return;
+    }
+    await this.plugin.tagEditor.edit(tagEl, e, paragraphEl, "remove", "");
     setTimeout(async () => {
       this.update(summaryEl);
     }, 800);
   }
-  async copyToBtnHandler(e, mode, dropdown, paragraphEl2, summaryEl2, content, tags, filePath, selectedFile) {
-    let newContent;
-    const selection = window.getSelection().toString();
-    if (selection == "")
-      newContent = content;
-    else
-      newContent = selection;
+  async copyToBtnHandler(e, mode, dropdown, paragraphEl, summaryEl, content, tags, filePath, selectedFile = null) {
+    var _a, _b;
+    const section = dropdown.getValue();
+    const selection = (_b = (_a = window.getSelection()) == null ? void 0 : _a.toString()) != null ? _b : "";
+    const newContent = this.buildCopyToContent(mode, content, selection, tags, filePath);
     let notice;
-    if (mode == "link") {
-      const fileName = filePath.split("/").pop().replace(/\.md$/, "");
-      newContent = "[[" + filePath + "|" + fileName + "]]";
-    }
-    if (mode != "link" && !selection) {
-      tags.forEach((tag, i) => {
-        newContent = removeTagFromString(newContent, tag).trim();
-      });
-    }
     const copySuccess = await this.copyTextToSection(
-      //this.plugin.settings.taggedParagraphCopyPrefix + 
       newContent,
-      dropdown.getValue(),
+      section,
       filePath,
       mode != "link",
       selectedFile
     );
     if (copySuccess) {
       if (mode == "note") {
+        if (!selectedFile) {
+          new import_obsidian7.Notice(NOTICE_TEXT.cannotIdentifyDestinationNote);
+          return;
+        }
         notice = new import_obsidian7.Notice(
-          "Copied to section: " + dropdown.getValue() + " in " + selectedFile.name + " \u{1F517}",
+          copiedToSectionInNote(section, selectedFile.name),
           5e3
         );
-        this.plugin.registerDomEvent(notice.noticeEl, "click", (e2) => {
-          this.app.workspace.openLinkText(selectedFile.path + "#" + dropdown.getValue(), "");
-        });
+        this.registerNoticeLinkToSection(notice, selectedFile.path, section);
       } else if (mode == "move" && !selection) {
         const file = await this.app.vault.getAbstractFileByPath(filePath.split("#")[0]);
+        if (!(file instanceof import_obsidian7.TFile)) {
+          new import_obsidian7.Notice(NOTICE_TEXT.cannotIdentifySummaryItemSourceShort);
+          return;
+        }
         let fileContent = await this.app.vault.read(file);
         fileContent = fileContent.trim();
         const newFileContent = replaceTextInString(
@@ -1168,71 +1491,55 @@ var TagSummary = class {
           newContent
         ).trim();
         if (fileContent != newFileContent) {
-          this.app.vault.modify(file, newFileContent);
-          const copiedToWhere = dropdown.getValue() == "top" ? "top of note" : dropdown.getValue() == "end" ? "end of note" : dropdown.getValue();
+          await this.app.vault.modify(file, newFileContent);
           notice = new import_obsidian7.Notice(
-            //'Moved to section: ' + dropdown.getValue() +
-            //'.\n🔗 Open source note.', 
-            "Copied to section: " + dropdown.getValue() + ". " + (dropdown.getValue() == "top" || dropdown.getValue() == "end" ? "" : "\u{1F517}"),
+            this.getCopiedToSectionNoticeText(section),
             5e3
           );
           setTimeout(async () => {
-          }, 100);
-          setTimeout(async () => {
-            this.update(summaryEl2);
+            this.update(summaryEl);
           }, 300);
-          if (dropdown.getValue() != "top" || dropdown.getValue() != "end") {
-            this.plugin.registerDomEvent(notice.noticeEl, "click", (e2) => {
-              this.app.workspace.openLinkText(this.app.workspace.getActiveFile().path + "#" + dropdown.getValue(), "");
-            });
-          }
+          this.registerNoticeLinkToActiveSection(notice, section);
         } else {
-          new import_obsidian7.Notice("Copied to section: " + dropdown.getValue() + ".\nCan't update source file.");
+          new import_obsidian7.Notice(copiedToSectionCannotUpdateSource(section));
         }
       } else if (mode == "copy" || mode == "link") {
-        notice = new import_obsidian7.Notice("Copied to section: " + dropdown.getValue() + ". " + (dropdown.getValue() == "top" || dropdown.getValue() == "end" ? "" : "\u{1F517}"));
-        this.plugin.registerDomEvent(notice.noticeEl, "click", (e2) => {
-          this.app.workspace.openLinkText(this.app.workspace.getActiveFile().path + "#" + dropdown.getValue(), "");
-        });
+        notice = new import_obsidian7.Notice(this.getCopiedToSectionNoticeText(section));
+        this.registerNoticeLinkToActiveSection(notice, section);
       }
     }
   }
   async makeSummaryBtnHandler(summaryMd, tags, code = false, incrementFile = false) {
+    var _a;
     const newNoteObj = fileObjFromTags(tags);
     let fileContent = code ? summaryMd : "## " + newNoteObj.title + "\n\n" + summaryMd;
-    const view = await this.app.workspace.getActiveViewOfType(import_obsidian7.MarkdownView);
-    const filePath = getActiveFileFolder(this.app.workspace.getActiveFile());
+    const filePath = (_a = getActiveFileFolder(this.app.workspace.getActiveFile())) != null ? _a : "";
     const fileName = filePath + newNoteObj.fileName;
     const file = this.app.vault.getAbstractFileByPath(fileName);
     let notice;
-    if (!code) {
-      tags.forEach((tag) => {
-        fileContent = replaceTextInString(tag, fileContent, tag.substring(1), true);
-      });
-    }
     if (file instanceof import_obsidian7.TFile && !incrementFile) {
-      notice = new import_obsidian7.Notice("\u26A0\uFE0F Note already exists.\nClick here to overwrite.", 8e3);
-      this.plugin.registerDomEvent(notice.noticeEl, "click", (e) => {
-        this.app.vault.modify(file, fileContent);
-        notice = new import_obsidian7.Notice("Note updated.\n\u{1F517} Open note.", 5e3);
-        this.plugin.registerDomEvent(notice.noticeEl, "click", (e2) => {
+      notice = new import_obsidian7.Notice(NOTICE_TEXT.noteAlreadyExistsOverwrite, 8e3);
+      this.plugin.registerDomEvent(notice.noticeEl, "click", async (e) => {
+        await this.app.vault.modify(file, fileContent);
+        notice = new import_obsidian7.Notice(NOTICE_TEXT.noteUpdatedOpen, 5e3);
+        this.plugin.registerDomEvent(notice.noticeEl, "click", () => {
           this.app.workspace.openLinkText(fileName, "");
         });
       });
     } else if (!file) {
-      this.app.vault.create(fileName, fileContent);
-      const notice2 = new import_obsidian7.Notice("Summary note created. \u{1F4DC}\n\u{1F517} Open note.");
-      this.plugin.registerDomEvent(notice2.noticeEl, "click", (e) => {
+      await this.app.vault.create(fileName, fileContent);
+      const notice2 = new import_obsidian7.Notice(NOTICE_TEXT.summaryNoteCreatedOpen);
+      this.plugin.registerDomEvent(notice2.noticeEl, "click", () => {
         this.app.workspace.openLinkText(newNoteObj.fileName, "");
       });
     }
   }
-  createCodeBlock(tagsArray, pos) {
+  async createCodeBlock(tagsArray, pos) {
     const codeBlockString = "```tag-summary\ntags: " + tagsArray.join(" ") + "\n```";
     if (pos == "note") {
-      this.makeSummaryBtnHandler(codeBlockString, tagsArray, true);
+      await this.makeSummaryBtnHandler(codeBlockString, tagsArray, true);
     } else {
-      this.copyTextToSection(
+      await this.copyTextToSection(
         codeBlockString,
         pos,
         "",
@@ -1241,57 +1548,22 @@ var TagSummary = class {
     }
   }
   async codeBlockProcessor(source, el, ctx) {
-    let tags = Array();
-    let include = Array();
-    let exclude = Array();
-    let sections = Array();
+    let tags = [];
+    let include = [];
+    let exclude = [];
+    let sections = [];
     let max = 50;
-    const maxPattern = /^\s*max:\s*(\d+)\s*$/;
-    let match;
     const rows = source.split("\n").filter((row) => row.length > 0);
     rows.forEach((line) => {
-      if (line.match(/^\s*tags:[\p{L}0-9_\-/# ]+$/gu)) {
-        const content = line.replace(/^\s*tags:/, "").trim();
-        let list = content.split(/\s+/).map((tag) => tag.trim());
-        list = list.filter((tag) => {
-          if (tag.match(/^#[\p{L}]+[^#]*$/u)) {
-            return true;
-          } else {
-            return false;
-          }
-        });
-        tags = list;
+      var _a, _b, _c;
+      tags = (_a = this.parseTagSummaryTagListLine(line, "tags")) != null ? _a : tags;
+      include = (_b = this.parseTagSummaryTagListLine(line, "include")) != null ? _b : include;
+      exclude = (_c = this.parseTagSummaryTagListLine(line, "exclude")) != null ? _c : exclude;
+      if (line.match(createTagSummarySectionsLinePattern())) {
+        const content = line.replace(TAG_SUMMARY_SECTIONS_PREFIX_PATTERN, "").trim();
+        sections = content.split(",").map((sec) => sec.trim());
       }
-      if (line.match(/^\s*include:[\p{L}0-9_\-/# ]+$/gu)) {
-        const content = line.replace(/^\s*include:/, "").trim();
-        let list = content.split(/\s+/).map((tag) => tag.trim());
-        list = list.filter((tag) => {
-          if (tag.match(/^#[\p{L}]+[^#]*$/u)) {
-            return true;
-          } else {
-            return false;
-          }
-        });
-        include = list;
-      }
-      if (line.match(/^\s*exclude:[\p{L}0-9_\-/# ]+$/gu)) {
-        const content = line.replace(/^\s*exclude:/, "").trim();
-        let list = content.split(/\s+/).map((tag) => tag.trim());
-        list = list.filter((tag) => {
-          if (tag.match(/^#[\p{L}]+[^#]*$/u)) {
-            return true;
-          } else {
-            return false;
-          }
-        });
-        exclude = list;
-      }
-      if (line.match(/^\s*sections:[\p{L}0-9_\-/#, ]+$/gu)) {
-        const content = line.replace(/^\s*sections:/, "").trim();
-        let list = content.split(",").map((sec) => sec.trim());
-        sections = list;
-      }
-      match = line.match(maxPattern);
+      const match = line.match(TAG_SUMMARY_MAX_LINE_PATTERN);
       if (match) {
         max = Math.min(50, Number(match[1]));
       }
@@ -1315,7 +1587,7 @@ var TagSummary = class {
         include ? include : [],
         exclude ? exclude : [],
         sections ? sections : [],
-        max ? max : [],
+        max,
         ctx.sourcePath ? ctx.sourcePath : "",
         codeBlock
       );
@@ -1324,43 +1596,27 @@ var TagSummary = class {
   createEmpty(element, tags, include, exclude, sections, max, fileCtx, mdSource) {
     const container = createEl("div");
     const textDiv = createEl("blockquote");
-    textDiv.innerHTML = "There are no notes with tagged paragraphs that match the tags:<br>" + (tags.length > 0 ? tags.join(", ") : "No tags specified.") + "<br>";
+    textDiv.setText(tagSummaryEmptyText(tags));
+    textDiv.createEl("br");
     container.appendChild(textDiv);
-    container.setAttribute(
-      "codeblock-tags",
-      tags.length > 0 ? tags.join(",") : ""
-    );
-    container.setAttribute(
-      "codeblock-tags-include",
-      include ? include.join(",") : ""
-    );
-    container.setAttribute(
-      "codeblock-tags-exclude",
-      exclude ? exclude.join(",") : ""
-    );
-    container.setAttribute(
-      "codeblock-sections",
-      sections ? sections.join(",") : ""
-    );
-    container.setAttribute(
-      "codeblock-max",
-      max
-    );
-    container.setAttribute(
-      "codeblock-code",
+    _TagSummary.writeCodeBlockAttrs(container, {
+      tags,
+      include,
+      exclude,
+      sections,
+      max,
       mdSource
-    );
+    });
     container.appendChild(this.plugin.gui.makeSummaryRefreshButton(container));
-    ;
     element.replaceWith(container);
   }
   async create(element, tags, include, exclude, sections, max, fileCtx, mdSource) {
-    const activeFile = await this.app.workspace.getActiveFile();
+    var _a;
+    const activeFile = this.app.workspace.getActiveFile();
     const validTags = tags.concat(include);
     const tempComponent = new TempComponent();
     const summaryContainer = createEl("div");
     this.selectedBlocks = [];
-    this.blocks = [];
     summaryContainer.setAttribute(
       "class",
       "tag-summary-block"
@@ -1368,13 +1624,9 @@ var TagSummary = class {
     let listFiles = this.app.vault.getMarkdownFiles();
     listFiles = listFiles.filter((file) => {
       const cache = this.app.metadataCache.getFileCache(file);
-      const tagsInFile = (0, import_obsidian7.getAllTags)(cache);
-      if (file.path.includes("_exclude"))
-        return false;
-      if (activeFile) {
-        if (activeFile.path == file.path)
-          return false;
-      }
+      const tagsInFile = cache ? (0, import_obsidian7.getAllTags)(cache) : null;
+      if (file.path.includes("_exclude")) return false;
+      if (activeFile && activeFile.path == file.path) return false;
       if (validTags.some((value) => tagsInFile == null ? void 0 : tagsInFile.includes(value))) {
         return true;
       }
@@ -1383,65 +1635,39 @@ var TagSummary = class {
     listFiles = listFiles.sort((file1, file2) => {
       return file2.stat.ctime - file1.stat.ctime;
     });
-    let listContents = await this.readFiles(listFiles);
+    const listContents = await this.readFiles(listFiles);
     let count = 0;
     let summary = "";
-    listContents.forEach((item) => {
+    for (const item of listContents) {
       const fileName = item[0].name.replace(/.md$/g, "");
       const filePath = item[0].path;
-      let listParagraphs = Array();
-      const blocks = item[1].split(/(?:\n\s*\n|(?<=^|\n)[*-]\s|(?<=^|\n)\d+\.\s)/).filter((row) => row.trim().length > 0);
-      blocks.forEach((paragraph) => {
-        let valid = false;
-        let listTags = paragraph.match(/(?<=^|\s)(#[^\s#.,;!?:]+)/g);
-        if (listTags != null && listTags.length > 0) {
-          if (!paragraph.contains("```") && !paragraph.contains("---")) {
-            valid = this.isValidText(listTags, tags, include, exclude);
-          }
-        }
-        if (valid)
-          listParagraphs.push(paragraph);
+      const blocks = item[1].split(TAG_SUMMARY_BLOCK_SPLIT_PATTERN).filter((row) => row.trim().length > 0);
+      const listParagraphs = blocks.filter((paragraph) => {
+        const listTags = findTagSummaryParagraphTags(paragraph).map((match) => match.value);
+        if (!listTags || listTags.length <= 0) return false;
+        if (paragraph.includes("```") || paragraph.includes("---")) return false;
+        return this.isValidText(listTags, tags, include, exclude);
       });
-      listParagraphs.forEach(async (paragraph) => {
-        if (count++ >= max)
-          return;
+      for (let paragraph of listParagraphs) {
+        if (count >= max) break;
+        count++;
         paragraph += "\n";
-        var regex = new RegExp();
-        var tagText = new String();
-        var tagSection = null;
-        tags.forEach((tag) => {
-          tagText = tag.replace("#", "\\#");
-          regex = new RegExp(`${tagText}(\\W|$)`, "g");
-          if (paragraph.match(regex) != null) {
-            tagSection = tag;
-          }
-        });
+        const tagSection = this.getMatchedSummaryTag(paragraph, tags);
+        const linkInfo = this.getSummaryItemLinkInfo(paragraph, filePath, fileName);
         const buttonContainer = createEl("div");
         buttonContainer.setAttribute("class", "tagsummary-buttons");
-        const paragraphEl2 = createEl("blockquote");
-        paragraphEl2.setAttribute("file-source", filePath);
-        paragraphEl2.setAttribute("index", count - 1);
-        paragraphEl2.setAttribute("class", "tag-summary-paragraph");
-        const blockLink = paragraph.match(/\^[\p{L}0-9_\-/^]+/gu);
-        const header = findClosestHeaderWithLink(paragraph);
-        let headerLink = removeTextFromString("#", header.link, true);
-        headerLink = removeTextFromString("[", headerLink, true);
-        headerLink = removeTextFromString("]", headerLink, true);
-        let link;
-        if (blockLink)
-          link = "[[" + filePath + "#" + blockLink + "|" + fileName + "]]";
-        else if (header.text != "")
-          link = "[[" + filePath + "#" + headerLink + "]]";
-        else
-          link = "[[" + filePath + "|" + fileName + "]]";
+        const paragraphEl = createEl("blockquote");
+        paragraphEl.setAttribute("file-source", filePath);
+        paragraphEl.setAttribute("index", String(count - 1));
+        paragraphEl.setAttribute("class", "tag-summary-paragraph");
         buttonContainer.appendChild(
           this.plugin.gui.makeCopyToSection(
             this.copyToBtnHandler.bind(this),
             paragraph,
             sections,
             tags,
-            blockLink ? filePath + "#" + blockLink[0] : filePath,
-            paragraphEl2,
+            linkInfo.sourcePath,
+            paragraphEl,
             summaryContainer
           )
         );
@@ -1457,82 +1683,40 @@ var TagSummary = class {
           buttonContainer.appendChild(
             this.plugin.gui.makeRemoveTagButton(
               this.removeTagBtnHandler.bind(this),
-              paragraphEl2,
-              tagSection
-              //, 
-              //(blockLink ? (filePath + '#' + blockLink[0]) : filePath)
+              paragraphEl,
+              tagSection != null ? tagSection : ""
             )
           );
         }
         const mdParagraph = paragraph;
-        paragraph = "**" + link + "**\n" + paragraph;
-        summary += paragraph + "\n";
-        paragraphEl2.setAttribute("md-source", mdParagraph);
-        blocks.push(mdParagraph);
-        await import_obsidian7.MarkdownRenderer.render(this.app, paragraph, paragraphEl2, "", tempComponent);
-        const titleEl = createEl("span");
-        titleEl.setAttribute("class", "tagsummary-item-title");
-        titleEl.appendChild(paragraphEl2.querySelector("strong").cloneNode(true));
-        paragraphEl2.appendChild(buttonContainer);
-        paragraphEl2.querySelector("strong").replaceWith(titleEl);
-        summaryContainer.appendChild(paragraphEl2);
-      });
-    });
+        const displayParagraph = this.buildSummaryDisplayMarkdown(linkInfo.summaryLink, mdParagraph);
+        summary += displayParagraph + "\n";
+        paragraphEl.setAttribute("md-source", mdParagraph);
+        await import_obsidian7.MarkdownRenderer.render(this.app, displayParagraph, paragraphEl, "", tempComponent);
+        this.decorateRenderedSummaryParagraph(paragraphEl, buttonContainer);
+        summaryContainer.appendChild(paragraphEl);
+      }
+    }
     if (summary != "") {
-      setTimeout(async () => {
-        if (this.plugin.settings.showSummaryButtons) {
-          summaryContainer.appendChild(
-            this.plugin.gui.makeSummaryRefreshButton(
-              summaryContainer
-            )
-          );
-          summaryContainer.appendChild(
-            this.plugin.gui.makeCopySummaryButton(
-              summary
-            )
-          );
-          summaryContainer.appendChild(
-            this.plugin.gui.makeSummaryNoteButton(
-              this.makeSummaryBtnHandler.bind(this),
-              summary,
-              tags
-            )
-          );
-          summaryContainer.appendChild(
-            this.plugin.gui.makeBakeButton(
-              this.bakeSummaryBtnHandler.bind(this),
-              summary,
-              summaryContainer,
-              activeFile.path
-            )
-          );
-          summaryContainer.appendChild(createEl("br"));
-        }
-      }, 0);
-      summaryContainer.setAttribute(
-        "codeblock-tags",
-        tags.join(",")
-      );
-      summaryContainer.setAttribute(
-        "codeblock-tags-include",
-        include.length > 0 ? include.join(",") : ""
-      );
-      summaryContainer.setAttribute(
-        "codeblock-tags-exclude",
-        exclude.length > 0 ? exclude.join(",") : ""
-      );
-      summaryContainer.setAttribute(
-        "codeblock-sections",
-        sections.length > 0 ? sections.join(",") : ""
-      );
-      summaryContainer.setAttribute(
-        "codeblock-max",
-        max
-      );
-      summaryContainer.setAttribute(
-        "codeblock-code",
+      _TagSummary.writeCodeBlockAttrs(summaryContainer, {
+        tags,
+        include,
+        exclude,
+        sections,
+        max,
         mdSource
+      });
+      const summaryHeader = this.createSummaryHeader(
+        tags,
+        include,
+        exclude,
+        summary,
+        summaryContainer,
+        (_a = activeFile == null ? void 0 : activeFile.path) != null ? _a : fileCtx
       );
+      if (summaryHeader) {
+        summaryContainer.insertBefore(summaryHeader, summaryContainer.firstChild);
+      }
       element.replaceWith(summaryContainer);
     } else {
       this.createEmpty(
@@ -1541,58 +1725,39 @@ var TagSummary = class {
         include ? include : [],
         exclude ? exclude : [],
         sections ? sections : [],
-        max ? max : [],
+        max,
         "",
         mdSource
       );
     }
   }
-  update(summaryEl2) {
-    const tagsStr = summaryEl2.getAttribute(
-      "codeblock-tags"
-    );
-    const tags = tagsStr ? tagsStr.split(",") : [];
-    const tagsIncludeStr = summaryEl2.getAttribute(
-      "codeblock-tags-include"
-    );
-    const tagsInclude = tagsIncludeStr ? tagsIncludeStr.split(",") : [];
-    const tagsExcludeStr = summaryEl2.getAttribute(
-      "codeblock-tags-exclude"
-    );
-    const tagsExclude = tagsExcludeStr ? tagsExcludeStr.split(",") : [];
-    const sectionsStr = summaryEl2.getAttribute(
-      "codeblock-sections"
-    );
-    const sections = sectionsStr ? sectionsStr.split(",") : [];
-    const max = Number(summaryEl2.getAttribute(
-      "codeblock-max"
-    ));
-    const mdSource = summaryEl2.getAttribute(
-      "codeblock-code"
-    );
+  update(summaryEl) {
+    const attrs = _TagSummary.readCodeBlockAttrs(summaryEl);
     this.create(
-      summaryEl2,
-      tags,
-      tagsInclude,
-      tagsExclude,
-      sections,
-      max,
+      summaryEl,
+      attrs.tags,
+      attrs.include,
+      attrs.exclude,
+      attrs.sections,
+      attrs.max,
       "",
-      mdSource
+      attrs.mdSource
     );
   }
-  // Not factored yet
-  async copyTextToSection(text, section, filePath, addLink = true, selectedFile, detectPrefix = true) {
+  async copyTextToSection(text, section, filePath, addLink = true, selectedFile = null, detectPrefix = true) {
     const file = selectedFile ? selectedFile : await this.app.workspace.getActiveFile();
+    if (!file) {
+      new import_obsidian7.Notice(NOTICE_TEXT.cannotIdentifyDestinationNote);
+      return false;
+    }
     let fileContent = await this.app.vault.read(file);
     const fileContentLines = getLinesInString(fileContent);
     const mdHeadings = getMarkdownHeadings(fileContentLines);
-    let targetLine;
+    let targetLine = fileContentLines.length - 1;
     if (mdHeadings.length <= 0 || section == "end" || section == "top") {
       if (section == "top") {
         targetLine = findFirstLineAfterFrontMatter(fileContent);
-        if (targetLine == 0)
-          fileContent = "\n" + fileContent;
+        if (targetLine == 0) fileContent = "\n" + fileContent;
       } else if (section == "end") {
         targetLine = fileContentLines.length - 1;
       }
@@ -1601,25 +1766,55 @@ var TagSummary = class {
       if (headingObj) {
         targetLine = headingObj.line;
       } else {
-        new import_obsidian7.Notice(`${section} not found.`);
-        return false;
+        new import_obsidian7.Notice(sectionNotFoundPastingTop(section));
+        targetLine = findFirstLineAfterFrontMatter(fileContent);
+        if (targetLine == 0) fileContent = "\n" + fileContent;
       }
     }
     const linePrefix = detectPrefix ? getListTypeFromLineNumber(fileContent, targetLine + 1) : "";
-    let finalText;
-    if (addLink)
-      finalText = linePrefix + text + ` [[${filePath}|\u{1F517}]]`;
-    else
-      finalText = linePrefix + text;
-    let newContent = insertTextAfterLine(finalText, fileContent, targetLine);
+    let finalText = linePrefix + text;
+    if (addLink) finalText += ` [[${filePath}|\u{1F517}]]`;
+    const newContent = insertTextAfterLine(finalText, fileContent, targetLine);
     await this.app.vault.modify(file, newContent);
     return true;
   }
+  buildCopyToContent(mode, content, selection, tags, filePath) {
+    var _a, _b;
+    if (mode == "link") {
+      const fileName = (_b = (_a = filePath.split("/").pop()) == null ? void 0 : _a.replace(/\.md$/, "")) != null ? _b : filePath.replace(/\.md$/, "");
+      return "[[" + filePath + "|" + fileName + "]]";
+    }
+    let newContent = selection == "" ? content : selection;
+    if (!selection) {
+      for (const tag of tags) {
+        newContent = removeTagFromString(newContent, tag).trim();
+      }
+    }
+    return newContent;
+  }
+  getCopiedToSectionNoticeText(section) {
+    return copiedToSection(section, this.canLinkToSection(section));
+  }
+  registerNoticeLinkToActiveSection(notice, section) {
+    if (!this.canLinkToSection(section)) return;
+    this.plugin.registerDomEvent(notice.noticeEl, "click", () => {
+      const activeFile = this.app.workspace.getActiveFile();
+      if (activeFile) this.app.workspace.openLinkText(activeFile.path + "#" + section, "");
+    });
+  }
+  registerNoticeLinkToSection(notice, filePath, section) {
+    this.plugin.registerDomEvent(notice.noticeEl, "click", () => {
+      this.app.workspace.openLinkText(filePath + "#" + section, "");
+    });
+  }
+  canLinkToSection(section) {
+    return section != "top" && section != "end";
+  }
   async readFiles(listFiles) {
-    let list = [];
+    const list = [];
     for (let t = 0; t < listFiles.length; t += 1) {
       const file = listFiles[t];
-      let content = await this.app.vault.cachedRead(file);
+      const content = await this.app.vault.cachedRead(file);
       list.push([file, content]);
     }
     return list;
@@ -1637,17 +1832,207 @@ var TagSummary = class {
     }
     return valid;
   }
+  parseTagSummaryTagListLine(line, field) {
+    if (!line.match(createTagSummaryTagListLinePattern(field))) {
+      return null;
+    }
+    const prefixPattern = field == "tags" ? TAG_SUMMARY_TAGS_PREFIX_PATTERN : field == "include" ? TAG_SUMMARY_INCLUDE_PREFIX_PATTERN : TAG_SUMMARY_EXCLUDE_PREFIX_PATTERN;
+    const content = line.replace(prefixPattern, "").trim();
+    return content.split(/\s+/).map((tag) => tag.trim()).filter((tag) => tag.match(TAG_SUMMARY_TAG_TOKEN_PATTERN) != null);
+  }
+  getMatchedSummaryTag(paragraph, tags) {
+    let matchedTag = null;
+    for (const tag of tags) {
+      if (paragraph.match(createTagSummaryMatchedTagPattern(tag)) != null) {
+        matchedTag = tag;
+      }
+    }
+    return matchedTag;
+  }
+  getSummaryItemLinkInfo(paragraph, filePath, fileName) {
+    const blockLink = paragraph.match(createTagSummaryBlockLinkPattern());
+    if (blockLink) {
+      return {
+        summaryLink: "[[" + filePath + "#" + blockLink[0] + "|" + fileName + "]]",
+        sourcePath: filePath + "#" + blockLink[0]
+      };
+    }
+    const header = findClosestHeaderWithLink(paragraph);
+    let headerLink = removeTextFromString("#", header.link, true);
+    headerLink = removeTextFromString("[", headerLink, true);
+    headerLink = removeTextFromString("]", headerLink, true);
+    if (header.text != "") {
+      return {
+        summaryLink: "[[" + filePath + "#" + headerLink + "]]",
+        sourcePath: filePath
+      };
+    }
+    return {
+      summaryLink: "[[" + filePath + "|" + fileName + "]]",
+      sourcePath: filePath
+    };
+  }
+  buildSummaryDisplayMarkdown(link, sourceParagraph) {
+    return "**" + link + "**\n" + this.compactLeadingTagLines(sourceParagraph);
+  }
+  compactLeadingTagLines(sourceParagraph) {
+    const lines = sourceParagraph.split("\n");
+    const tagLines = [];
+    let bodyLineIndex = 0;
+    while (bodyLineIndex < lines.length && this.isTagOnlySummaryLine(lines[bodyLineIndex])) {
+      tagLines.push(lines[bodyLineIndex].trim());
+      bodyLineIndex++;
+    }
+    if (tagLines.length <= 0 || bodyLineIndex >= lines.length || lines[bodyLineIndex].trim() == "" || lines[bodyLineIndex].match(/^#{1,6}\s/)) {
+      return sourceParagraph;
+    }
+    const compactedLine = tagLines.join(" ") + " " + lines[bodyLineIndex].trimStart();
+    return [compactedLine, ...lines.slice(bodyLineIndex + 1)].join("\n");
+  }
+  isTagOnlySummaryLine(line) {
+    const tokens = line.trim().split(/\s+/).filter((token) => token.length > 0);
+    return tokens.length > 0 && tokens.every((token) => token.match(/^#[^\s#.,;!?:]+$/) != null);
+  }
+  createSummaryHeader(tags, include, exclude, summaryMd, summaryContainer, sourcePath) {
+    const outputSummaryMd = this.buildSummaryOutputMarkdown(summaryMd, tags.concat(include));
+    const tagListEl = platformSettingCheck(this.app, this.plugin.settings.showSummaryTags) ? this.createSummaryTagList(tags, include, exclude) : null;
+    const buttonListEl = this.createSummaryActionButtons(outputSummaryMd, summaryContainer, sourcePath, tags);
+    if (!tagListEl && !buttonListEl) return null;
+    const headerEl = createEl("div");
+    headerEl.setAttribute("class", "tagsummary-header");
+    if (tagListEl) headerEl.appendChild(tagListEl);
+    if (buttonListEl) headerEl.appendChild(buttonListEl);
+    return headerEl;
+  }
+  createSummaryTagList(tags, include, exclude) {
+    const queryTags = this.getSummaryHeaderTags(tags, include, exclude);
+    if (queryTags.length <= 0) return null;
+    const tagListEl = createEl("span");
+    tagListEl.setAttribute("class", "tagsummary-query-tags");
+    queryTags.forEach((queryTag) => {
+      const tagEl = createEl("span");
+      tagEl.setAttribute("class", "tagsummary-query-tag tagsummary-query-tag-" + queryTag.kind);
+      tagEl.setAttribute("title", queryTag.tag);
+      tagEl.setText(queryTag.tag);
+      tagListEl.appendChild(tagEl);
+    });
+    return tagListEl;
+  }
+  getSummaryHeaderTags(tags, include, exclude) {
+    const uniqueTags = /* @__PURE__ */ new Map();
+    const addTags = (values, kind) => {
+      values.forEach((tag) => {
+        if (!uniqueTags.has(tag)) uniqueTags.set(tag, { tag, kind });
+      });
+    };
+    addTags(tags, "tag");
+    addTags(include, "include");
+    addTags(exclude, "exclude");
+    return Array.from(uniqueTags.values());
+  }
+  buildSummaryOutputMarkdown(summaryMd, tagsToRemove) {
+    let outputMd = summaryMd;
+    tagsToRemove.forEach((tag) => {
+      outputMd = this.removeTagFromSummaryOutput(outputMd, tag);
+    });
+    return this.normalizeSummaryOutputSpacing(outputMd.replace(/[^\S\r\n]+(?=\r?\n|$)/g, ""));
+  }
+  removeTagFromSummaryOutput(summaryMd, tag) {
+    const tagText = escapeRegExp(tag);
+    return summaryMd.replace(new RegExp(`(^|\\r?\\n)([^\\S\\r\\n]*)${tagText}(?!\\w|\\/)[^\\S\\r\\n]?`, "gi"), "$1$2").replace(new RegExp(`([^\\S\\r\\n])${tagText}(?!\\w|\\/)[^\\S\\r\\n]?`, "gi"), "$1").replace(new RegExp(`^${tagText}(?!\\w|\\/)[^\\S\\r\\n]?`, "i"), "");
+  }
+  normalizeSummaryOutputSpacing(summaryMd) {
+    return summaryMd.replace(/(\*\*\[\[[^\n]+\]\]\*\*)[^\S\r\n]*(?:\r?\n){2,}([^\r\n])/g, "$1\n$2");
+  }
+  createSummaryActionButtons(summaryMd, summaryContainer, sourcePath, tags) {
+    const buttonListEl = createEl("span");
+    buttonListEl.setAttribute("class", "tagsummary-summary-buttons");
+    if (platformSettingCheck(this.app, this.plugin.settings.copySummaryBtn)) {
+      buttonListEl.appendChild(this.plugin.gui.makeCopySummaryButton(summaryMd));
+    }
+    if (platformSettingCheck(this.app, this.plugin.settings.summaryNoteBtn)) {
+      buttonListEl.appendChild(
+        this.plugin.gui.makeSummaryNoteButton(
+          this.makeSummaryBtnHandler.bind(this),
+          summaryMd,
+          tags
+        )
+      );
+    }
+    if (platformSettingCheck(this.app, this.plugin.settings.bakeSummaryBtn)) {
+      buttonListEl.appendChild(
+        this.plugin.gui.makeBakeButton(
+          this.bakeSummaryBtnHandler.bind(this),
+          summaryMd,
+          summaryContainer,
+          sourcePath
+        )
+      );
+    }
+    if (platformSettingCheck(this.app, this.plugin.settings.summaryRefreshBtn)) {
+      buttonListEl.appendChild(this.plugin.gui.makeSummaryRefreshButton(summaryContainer));
+    }
+    return buttonListEl.children.length > 0 ? buttonListEl : null;
+  }
+  decorateRenderedSummaryParagraph(paragraphEl, buttonContainer) {
+    const headerEl = createEl("div");
+    headerEl.setAttribute("class", "tagsummary-item-header");
+    const titleEl = createEl("span");
+    titleEl.setAttribute("class", "tagsummary-item-title");
+    const strongEl = paragraphEl.querySelector("strong");
+    if (strongEl) {
+      titleEl.appendChild(strongEl.cloneNode(true));
+      headerEl.appendChild(titleEl);
+      headerEl.appendChild(buttonContainer);
+      const bodyContainer = strongEl.parentElement;
+      if (bodyContainer && bodyContainer != paragraphEl) {
+        paragraphEl.insertBefore(headerEl, bodyContainer);
+        this.removeRenderedTitleFromBody(strongEl);
+      } else {
+        strongEl.replaceWith(headerEl);
+        this.removeLeadingBreakAfterItemHeader(headerEl);
+      }
+      this.appendItemDivider(paragraphEl);
+      return;
+    }
+    headerEl.appendChild(buttonContainer);
+    paragraphEl.prepend(headerEl);
+    this.appendItemDivider(paragraphEl);
+  }
+  appendItemDivider(paragraphEl) {
+    const dividerEl = createEl("div");
+    dividerEl.setAttribute("class", "tagsummary-item-divider");
+    paragraphEl.appendChild(dividerEl);
+  }
+  removeRenderedTitleFromBody(titleEl) {
+    const nextSibling = titleEl.nextSibling;
+    titleEl.remove();
+    this.removeLeadingBreakFromNode(nextSibling);
+  }
+  removeLeadingBreakAfterItemHeader(headerEl) {
+    this.removeLeadingBreakFromNode(headerEl.nextSibling);
+  }
+  removeLeadingBreakFromNode(startNode) {
+    var _a;
+    let sibling = startNode;
+    while (sibling && sibling.nodeType == Node.TEXT_NODE && ((_a = sibling.textContent) == null ? void 0 : _a.trim()) == "") {
+      const nextSibling = sibling.nextSibling;
+      sibling.remove();
+      sibling = nextSibling;
+    }
+    if (sibling instanceof HTMLBRElement) {
+      sibling.remove();
+    }
+  }
   static getTagsToCheckFromEl(tagSummaryEl) {
-    const tagsStr = tagSummaryEl.getAttribute("codeblock-tags");
-    const tags = tagsStr ? tagsStr.split(",") : [];
-    const tagsIncludeStr = tagSummaryEl.getAttribute("codeblock-tags-include");
-    const tagsInclude = tagsIncludeStr ? tagsIncludeStr.split(",") : [];
-    return tags.concat(tagsInclude);
+    const attrs = _TagSummary.readCodeBlockAttrs(tagSummaryEl);
+    return attrs.tags.concat(attrs.include);
   }
   async getFile(el) {
     const filePath = el.getAttribute("file-source");
-    const file = await this.app.vault.getAbstractFileByPath(filePath);
-    return file;
+    if (!filePath) return null;
+    const file = this.app.vault.getAbstractFileByPath(filePath);
+    return file instanceof import_obsidian7.TFile ? file : null;
   }
   updateSelection(index, bool) {
     if (bool) {
@@ -1659,9 +2044,31 @@ var TagSummary = class {
     }
   }
   getSelectedMarkdownBlocks() {
+    return [];
+  }
+  static writeCodeBlockAttrs(element, attrs) {
+    element.setAttribute(SUMMARY_CODEBLOCK_ATTRS.tags, attrs.tags.join(","));
+    element.setAttribute(SUMMARY_CODEBLOCK_ATTRS.include, attrs.include.join(","));
+    element.setAttribute(SUMMARY_CODEBLOCK_ATTRS.exclude, attrs.exclude.join(","));
+    element.setAttribute(SUMMARY_CODEBLOCK_ATTRS.sections, attrs.sections.join(","));
+    element.setAttribute(SUMMARY_CODEBLOCK_ATTRS.max, String(attrs.max));
+    element.setAttribute(SUMMARY_CODEBLOCK_ATTRS.code, attrs.mdSource);
+  }
+  static readCodeBlockAttrs(element) {
+    var _a;
+    return {
+      tags: _TagSummary.splitCodeBlockAttrList(element.getAttribute(SUMMARY_CODEBLOCK_ATTRS.tags)),
+      include: _TagSummary.splitCodeBlockAttrList(element.getAttribute(SUMMARY_CODEBLOCK_ATTRS.include)),
+      exclude: _TagSummary.splitCodeBlockAttrList(element.getAttribute(SUMMARY_CODEBLOCK_ATTRS.exclude)),
+      sections: _TagSummary.splitCodeBlockAttrList(element.getAttribute(SUMMARY_CODEBLOCK_ATTRS.sections)),
+      max: Number(element.getAttribute(SUMMARY_CODEBLOCK_ATTRS.max)),
+      mdSource: (_a = element.getAttribute(SUMMARY_CODEBLOCK_ATTRS.code)) != null ? _a : ""
+    };
+  }
+  static splitCodeBlockAttrList(value) {
+    return value ? value.split(",") : [];
   }
 };
-TagSummary.fileSummaries = /* @__PURE__ */ new Map();
 var TempComponent = class extends import_obsidian7.Component {
   constructor() {
     super(...arguments);
@@ -1678,6 +2085,7 @@ var import_obsidian8 = require("obsidian");
 var TagProcessor = class {
   constructor(app2, plugin) {
     this.outOfSync = false;
+    this.activeFileMismatchRetry = null;
     this.app = app2;
     this.plugin = plugin;
     this.debouncedProcessActiveFileTagEls = (0, import_obsidian8.debounce)(this.processActiveFileTags.bind(this), 500);
@@ -1686,26 +2094,29 @@ var TagProcessor = class {
   reset() {
     this.outOfSync = false;
   }
+  isOutOfSync() {
+    return this.outOfSync;
+  }
+  markOutOfSync(type) {
+    if (type == "active") this.outOfSync = true;
+    new import_obsidian8.Notice(markdownRenderedTagsOutOfSync(type), 1e4);
+  }
   filterActiveFileTagEls(tags) {
     const filteredTagElements = Array.from(tags).filter((tag) => {
-      if (tag.closest(".frontmatter-section-data"))
-        return false;
-      if (tag.parentElement.closest(".markdown-embed"))
-        return false;
-      if (tag.closest(".markdown-embed"))
-        return false;
-      if (tag.parentElement.closest(".tag-summary-block"))
-        return false;
+      var _a, _b;
+      if (tag.closest(".frontmatter-section-data")) return false;
+      if ((_a = tag.parentElement) == null ? void 0 : _a.closest(".markdown-embed")) return false;
+      if (tag.closest(".markdown-embed")) return false;
+      if ((_b = tag.parentElement) == null ? void 0 : _b.closest(".tag-summary-block")) return false;
       return true;
     });
     return filteredTagElements;
   }
   async renderPostProcessor(el, ctx) {
-    const processingFile = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
     const activeFile = this.app.workspace.getActiveFile();
     const activeFilePath = activeFile == null ? void 0 : activeFile.path;
     const nativeEmbedEl = el.querySelector(".internal-embed");
-    const tags = el.querySelectorAll(".tag");
+    const tags = Array.from(el.querySelectorAll(".tag"));
     if (nativeEmbedEl && ctx.sourcePath == activeFilePath || ctx.sourcePath == activeFilePath && tags.length > 0 || el.classList.contains("tag-summary-paragraph")) {
     } else {
       return;
@@ -1713,10 +2124,12 @@ var TagProcessor = class {
     if (nativeEmbedEl) {
       let nativeEmbedObserver;
       nativeEmbedObserver = new MutationObserver((mutationsList) => {
-        const target = mutationsList[0].target;
+        var _a;
+        const target = (_a = mutationsList[0]) == null ? void 0 : _a.target;
+        if (!(target instanceof HTMLElement)) return;
         if (target.querySelectorAll(".tag").length > 0) {
           nativeEmbedObserver.disconnect();
-          this.processNativeEmbed(target);
+          void this.processNativeEmbed(target);
         }
       });
       nativeEmbedObserver.observe(nativeEmbedEl, { childList: true, subtree: true });
@@ -1725,21 +2138,50 @@ var TagProcessor = class {
       this.processTagSummaryParagraph(el);
       return;
     }
+    const readingContainer = el.closest(".markdown-reading-view");
+    if (readingContainer && ctx.sourcePath) {
+      setTimeout(() => {
+        void this.processRenderedTagContainer(readingContainer, ctx.sourcePath);
+      }, 100);
+    }
     this.debouncedProcessActiveFileTagEls();
   }
-  async processActiveFileTags() {
-    if (this.plugin.settings.debugMode)
-      console.log("Tag Buddy: processing active file tags");
+  async processRenderedTagContainer(container, sourcePath) {
+    var _a;
+    if (sourcePath == ((_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path)) {
+      await this.processActiveFileTags();
+      return null;
+    }
+    const file = this.app.vault.getAbstractFileByPath(sourcePath);
+    if (!(file instanceof import_obsidian8.TFile)) return null;
+    const fileContent = await this.app.vault.read(file);
+    const tagElements = this.filterActiveFileTagEls(
+      Array.from(container.querySelectorAll(".tag"))
+    );
+    if (tagElements.length == 0) return [];
+    const markdownTags = this.getMarkdownTags(file, fileContent, false);
+    return this.assignMarkdownTags(markdownTags, tagElements, 0, "active");
+  }
+  async processActiveFileTags(allowMismatchRetry = true) {
+    var _a, _b;
+    if (this.plugin.settings.debugMode) console.log("Tag Buddy: processing active file tags");
     const view = await this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView);
     const mode = view == null ? void 0 : view.getMode();
     if (mode == "preview") {
-      const activeFile = await this.app.workspace.getActiveFile();
+      if (!view) return;
+      const activeFile = this.app.workspace.getActiveFile();
+      if (!activeFile) {
+        this.outOfSync = false;
+        return;
+      }
       const fileContent = await this.app.vault.read(activeFile);
-      const sections = view.currentMode.renderer.sections;
+      const previewMode = view.currentMode;
+      const sections = (_b = (_a = previewMode.renderer) == null ? void 0 : _a.sections) != null ? _b : [];
       const activeFileTagEls = [];
-      const activeFileTags = await this.getMarkdownTags(
+      const activeFileTags = this.getMarkdownTags(
         activeFile,
-        fileContent
+        fileContent,
+        false
       );
       sections.forEach((section) => {
         Array.from(section.el.querySelectorAll(".tag")).forEach((tag) => {
@@ -1748,105 +2190,96 @@ var TagProcessor = class {
       });
       const filteredTagElements = this.filterActiveFileTagEls(activeFileTagEls);
       if (filteredTagElements.length > 0) {
-        this.assignMarkdownTags(
+        if (allowMismatchRetry && activeFileTags.length != filteredTagElements.length) {
+          this.retryActiveFileTagProcessing();
+          return;
+        }
+        const assignedTags = this.assignMarkdownTags(
           activeFileTags,
           filteredTagElements,
           0,
           //startIndex,
           "active"
         );
+        if (assignedTags) this.outOfSync = false;
+      } else {
+        this.outOfSync = false;
       }
     }
   }
-  async processTagSummaryParagraph(paragraphEl2) {
-    const filePath = paragraphEl2.getAttribute("file-source");
-    const markdownBlock = paragraphEl2.getAttribute("md-source").trim();
-    const file = await this.app.vault.getAbstractFileByPath(filePath);
+  retryActiveFileTagProcessing() {
+    if (this.activeFileMismatchRetry != null) {
+      window.clearTimeout(this.activeFileMismatchRetry);
+    }
+    this.activeFileMismatchRetry = window.setTimeout(() => {
+      this.activeFileMismatchRetry = null;
+      void this.processActiveFileTags(false);
+    }, 500);
+  }
+  async processTagSummaryParagraph(paragraphEl) {
+    var _a;
+    const filePath = paragraphEl.getAttribute("file-source");
+    const markdownBlock = (_a = paragraphEl.getAttribute("md-source")) == null ? void 0 : _a.trim();
+    if (!filePath || !markdownBlock) return;
+    const file = this.app.vault.getAbstractFileByPath(filePath);
+    if (!(file instanceof import_obsidian8.TFile)) {
+      new import_obsidian8.Notice(NOTICE_TEXT.cannotIdentifySummarySource);
+      return;
+    }
     const fileContent = await this.app.vault.read(file);
     const startIndex = fileContent.indexOf(markdownBlock);
     const mdTags = this.getMarkdownTags(
       file,
-      fileContent
+      fileContent,
+      false
     );
     this.assignMarkdownTags(
       mdTags,
-      paragraphEl2.querySelectorAll(".tag"),
+      paragraphEl.querySelectorAll(".tag"),
       startIndex,
       "plugin-summary"
     );
   }
-  /*
-  	// adapt this method to use the cache tag info (line, offset, etc)
-  	getMarkdownTags (
-  		file: TFile,  
-  		fileContent: string 
-  	): Array {
-  
-  		const tagPositions = [];
-  		let match;
-  		// Obsidian tag spec: https://help.obsidian.md/Editing+and+formatting/Tags#Tag+format
-  		//const regex = /(?:^|\s)#[^\s#]+|```/g; // BUG: wrong match.index. matches the space before the tag.
-  		//const regex = /(?<=^|\s)#[^\s#]+|```/g // FIX. But still matching punctuation after
-  		//const regex = /(?<=^|\s)(#[^\s#.,;!?:]+)(?=[.,;!?:\s]|$)|```/g  // matches punctuation after, but not included in the match
-  		//const regex = /(?<=^|\s)(#[^\s#.,;!?:]+)(?=[.,;!?:\s]|$)|(?<!`)```(?!`)/g; // Fix for matching ```` 
-  		//const regex = /(?<=^|\s)(#[^\s#.',;!?:]+)(?=[.,;!?:'\s]|$)|(?<!`)```(?!`)/g; // Fix for matching but excluding ''s' in '#tag's'
-  		const regex = /(?<=^|\s)(#(?=[^\s#.'’,;!?:]*[^\d\s#.'’,;!?:])[^\s#.'’,;!?:]+)(?=[.,;!?:'’\s]|$)|(?<!`)```(?!`)/g; // fix for number-only and typographic apostrophy's
-  
-  
-  
-  		let insideCodeBlock = false;
-  
-  		while ((match = regex.exec(fileContent)) !== null) {
-  		    if (match[0].trim() === "```") {
-  		        insideCodeBlock = !insideCodeBlock; 
-  		        continue; // Reject if tag in a code block
-  		    }	    
-  		    if (insideCodeBlock) continue;
-  		    const tag = match[0].trim();
-  		    tagPositions.push({tag:tag, index:match.index, source:file.name}); 
-  //console.log(tag)
-  		}
-  		return tagPositions;
-  	}
-  */
-  getMarkdownTags(file, fileContent) {
+  getMarkdownTags(file, fileContent, includeFrontmatter = true) {
     const tagPositions = [];
     const processedPositions = /* @__PURE__ */ new Set();
     let match;
-    const regex = /(?<=^|\s)(#(?=[^\s#.'’,;!?:]*[^\d\s#.'’,;!?:])[^\s#.'’,;!?:]+)(?=[.,;!?:'’\s]|$)|(?<!`)```(?!`)/g;
+    const regex = createMarkdownTagOrCodeFencePattern();
+    const frontmatterRange = this.getFrontmatterRange(fileContent);
     let currentContext = "normal";
     let insideCodeBlock = false;
     let invalidBlockquote = false;
     while ((match = regex.exec(fileContent)) !== null) {
-      const matchedString = match[0].trim();
-      const matchIndex = match.index;
+      const normalizedMatch = normalizeMarkdownTagOrCodeFenceMatch(match);
+      const matchedString = normalizedMatch.value;
+      const matchIndex = normalizedMatch.index;
       if (processedPositions.has(matchIndex)) {
-        if (this.plugin.settings.debugMode)
-          console.log(`Skipping duplicate tag at position ${matchIndex}: ${matchedString}`);
+        if (this.plugin.settings.debugMode) console.log(`Skipping duplicate tag at position ${matchIndex}: ${matchedString}`);
         continue;
       }
-      if (matchedString === "```") {
+      if (matchedString === CODE_FENCE_MARKER) {
         insideCodeBlock = !insideCodeBlock;
-        if (this.plugin.settings.debugMode)
-          console.log(`Toggled insideCodeBlock to ${insideCodeBlock}`);
+        if (this.plugin.settings.debugMode) console.log(`Toggled insideCodeBlock to ${insideCodeBlock}`);
         continue;
       }
       if (insideCodeBlock) {
-        if (this.plugin.settings.debugMode)
-          console.log(`Skipping tag ${matchedString} inside code block.`);
+        if (this.plugin.settings.debugMode) console.log(`Skipping tag ${matchedString} inside code block.`);
         continue;
       }
       const lineStart = fileContent.lastIndexOf("\n", matchIndex) + 1;
       const lineEnd = fileContent.indexOf("\n", matchIndex);
       const line = fileContent.slice(lineStart, lineEnd !== -1 ? lineEnd : void 0);
+      if (!includeFrontmatter && this.isIndexInsideRange(matchIndex, frontmatterRange)) {
+        if (this.plugin.settings.debugMode) console.log(`Skipping frontmatter tag ${matchedString}.`);
+        continue;
+      }
       if (line.trim().startsWith(">")) {
         currentContext = "blockquote";
         if (line.startsWith("> 	") || line.startsWith(">	") || line.includes("(not a tag)")) {
           invalidBlockquote = true;
-          if (this.plugin.settings.debugMode)
-            console.log(`Invalid blockquote triggered at line: ${fileContent.substring(0, matchIndex).split("\n").length}`);
+          if (this.plugin.settings.debugMode) console.log(`Invalid blockquote triggered at line: ${fileContent.substring(0, matchIndex).split("\n").length}`);
         }
-      } else if (line.trim().startsWith("-") || line.trim().match(/^\d+\./)) {
+      } else if (line.trim().startsWith("-") || NUMBERED_LIST_LINE_PATTERN.test(line.trim())) {
         currentContext = "list";
         invalidBlockquote = false;
       } else if (line.startsWith("	")) {
@@ -1856,11 +2289,9 @@ var TagProcessor = class {
         currentContext = "normal";
         invalidBlockquote = false;
       }
-      if (this.plugin.settings.debugMode)
-        console.log(`Line ${fileContent.substring(0, matchIndex).split("\n").length}: ${currentContext} - ${line.trim()}`);
+      if (this.plugin.settings.debugMode) console.log(`Line ${fileContent.substring(0, matchIndex).split("\n").length}: ${currentContext} - ${line.trim()}`);
       if (invalidBlockquote) {
-        if (this.plugin.settings.debugMode)
-          console.log(`Skipping tag ${matchedString} due to invalid blockquote context.`);
+        if (this.plugin.settings.debugMode) console.log(`Skipping tag ${matchedString} due to invalid blockquote context.`);
         continue;
       }
       const isValid = currentContext !== "indented" && // Exclude lines starting with tabs
@@ -1870,64 +2301,71 @@ var TagProcessor = class {
         tagPositions.push({
           tag: matchedString,
           index: matchIndex,
-          source: file.name,
+          source: file.path,
           context: currentContext,
           line: fileContent.substring(0, matchIndex).split("\n").length
           // Calculate line number
         });
-        if (this.plugin.settings.debugMode)
-          console.log(`Found tag: ${matchedString} in context: ${currentContext}`);
+        if (this.plugin.settings.debugMode) console.log(`Found tag: ${matchedString} in context: ${currentContext}`);
         processedPositions.add(matchIndex);
       } else {
-        if (this.plugin.settings.debugMode)
-          console.log(`Excluded tag: ${matchedString} in invalid context: ${currentContext}`);
+        if (this.plugin.settings.debugMode) console.log(`Excluded tag: ${matchedString} in invalid context: ${currentContext}`);
       }
     }
     return tagPositions;
   }
-  async assignMarkdownTags(tagPositions, tagElements, startIndex, type) {
+  getFrontmatterRange(fileContent) {
+    var _a;
+    const lines = fileContent.split("\n");
+    if (((_a = lines[0]) == null ? void 0 : _a.trim()) != "---") return null;
+    let offset = lines[0].length + 1;
+    for (let lineIndex = 1; lineIndex < lines.length; lineIndex += 1) {
+      if (lines[lineIndex].trim() == "---") {
+        return {
+          start: 0,
+          end: offset + lines[lineIndex].length
+        };
+      }
+      offset += lines[lineIndex].length + 1;
+    }
+    return null;
+  }
+  isIndexInsideRange(index, range) {
+    return !!range && index >= range.start && index <= range.end;
+  }
+  assignMarkdownTags(tagPositions, tagElements, startIndex, type) {
     if (type == "active") {
       if (this.plugin.settings.debugMode) {
-        const activeFilePath = this.app.workspace.getActiveFile().path;
         console.log(tagPositions.length, tagElements.length);
-        const temp1 = [];
-        tagPositions.forEach((nodeObj) => {
-          temp1.push(nodeObj.tag);
-        });
-        const temp2 = [];
-        tagElements.forEach((nodeObj) => {
-          temp2.push(nodeObj.innerText);
-        });
+        const temp1 = tagPositions.map((nodeObj) => nodeObj.tag);
+        const temp2 = Array.from(tagElements).map((nodeObj) => nodeObj.innerText);
         console.log(temp1, temp2);
       }
       if (tagPositions.length != tagElements.length) {
-        this.outOfSync = true;
-        new import_obsidian8.Notice("Tag Buddy: Markdown source and preview tags out of sync. Try refreshing this summary. Then check for tag syntax errors or conflicts in metadata. Please report if this error persists.", 1e4);
-        if (this.plugin.settings.debugMode)
-          this.logDifferences(tagPositions, tagElements);
-        return;
+        this.markOutOfSync(type);
+        if (this.plugin.settings.debugMode) this.logDifferences(tagPositions, tagElements);
+        return null;
       }
     }
-    let tagEl2;
+    let tagEl;
     const tagElArray = Array.from(tagElements);
     let tagElIndex = 0;
     let tagPos;
     for (let i = 0; i < tagPositions.length; i++) {
       tagPos = tagPositions[i];
       if (tagPos.index >= startIndex) {
-        tagEl2 = tagElArray[tagElIndex];
-        if (tagEl2) {
-          if (tagEl2.innerText.trim() == tagPos.tag.trim()) {
-            tagEl2.setAttribute("md-index", tagPos.index);
-            tagEl2.setAttribute("file-source", tagPos.source);
-            tagEl2.setAttribute("type", type);
-            tagEl2.setAttribute("pos", i);
+        tagEl = tagElArray[tagElIndex];
+        if (tagEl) {
+          if (tagEl.innerText.trim() == tagPos.tag.trim()) {
+            tagEl.setAttribute("md-index", String(tagPos.index));
+            tagEl.setAttribute("file-source", tagPos.source);
+            tagEl.setAttribute("type", type);
+            tagEl.setAttribute("pos", String(i));
             tagElIndex++;
           } else {
-            this.outOfSync = true;
-            new import_obsidian8.Notice("Tag Buddy: Markdown source and preview tags out of sync. Try refreshing this summary. Then check for tag syntax errors or conflicts in metadata. Please report if this error persists.");
+            this.markOutOfSync(type);
             this.logDifferences(tagPositions, tagElements);
-            return;
+            return null;
           }
         }
       }
@@ -1936,25 +2374,27 @@ var TagProcessor = class {
     return tagElArray;
   }
   async processNativeEmbed(embed, checkDuplicates = false) {
-    if (this.plugin.settings.debugMode)
-      console.log("Tag Buddy: processNativeEmbed");
-    embed = embed.closest(".markdown-embed");
-    if (embed == null ? void 0 : embed.getAttribute("src")) {
-      const linkElement = embed.getAttribute("src");
-      let filePath = embed.getAttribute("src");
+    var _a;
+    if (this.plugin.settings.debugMode) console.log("Tag Buddy: processNativeEmbed");
+    const markdownEmbed = embed.closest(".markdown-embed");
+    if (!markdownEmbed) return;
+    embed = markdownEmbed;
+    const sourcePath = embed.getAttribute("src");
+    if (sourcePath) {
+      let filePath = sourcePath;
       const linkArray = filePath.split("#");
       const hasAnchorLink = linkArray.length > 1;
       let anchorLinkType = "";
-      let anchorLink;
+      let anchorLink = "";
       if (hasAnchorLink) {
-        anchorLink = linkArray[1];
+        anchorLink = (_a = linkArray[1]) != null ? _a : "";
         anchorLinkType = anchorLink.startsWith("^") ? "block" : "header";
       }
       filePath = linkArray[0].trim() + ".md";
       const file = await validateFilePath(filePath);
       if (file) {
         const fileContent = await this.app.vault.read(file);
-        const embededTagFile = await this.getMarkdownTags(file, fileContent);
+        const embededTagFile = this.getMarkdownTags(file, fileContent, false);
         if (hasAnchorLink && anchorLinkType != "") {
           if (anchorLinkType == "header" && !fileContainsHeading(fileContent, anchorLink)) {
             embed.setAttribute("embed-success", "false");
@@ -1965,14 +2405,17 @@ var TagProcessor = class {
         }
         const tempComponent = new TempComponent2();
         const tempContainerHTML = createEl("div");
-        await import_obsidian8.MarkdownRenderer.renderMarkdown(
+        await import_obsidian8.MarkdownRenderer.render(
+          this.app,
           fileContent,
           tempContainerHTML,
           "noFile",
-          //file.path, 
+          //file.path,
           tempComponent
         );
-        const innerText = await embed.querySelector(".markdown-embed-content").innerText;
+        const embedContentEl = embed.querySelector(".markdown-embed-content");
+        if (!embedContentEl) return;
+        const innerText = embedContentEl.innerText;
         const startIndex = tempContainerHTML.innerText.indexOf(innerText);
         this.assignMarkdownTags(
           embededTagFile,
@@ -1985,7 +2428,7 @@ var TagProcessor = class {
   }
   logDifferences(tagPositions, tagElements) {
     const tags = tagPositions.map((item) => item.tag);
-    const innerTexts1 = tagElements.map((item) => item.innerText);
+    const innerTexts1 = Array.from(tagElements).map((item) => item.innerText);
     let uniqueToTagPositions = [];
     let uniqueToTagElements = [];
     const findUnique = (arr1, arr2) => {
@@ -2016,35 +2459,80 @@ var ReadingModeTagEditor = class {
     this.app = app2;
     this.plugin = plugin;
   }
-  //async renameTag (tag, newName, batchAction: string | number, specificFile:TFile = null) {
-  async renameTag(tag, newName, batchAction, filePath = null, tagEl2) {
-    const activeFile = await this.app.workspace.getActiveFile();
+  getValidatedTagIndex(tag, index, fileContent) {
+    const tagIndex = Number(index);
+    if (!Number.isInteger(tagIndex) || tagIndex < 0) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifyTagLocationRefresh);
+      return null;
+    }
+    if (fileContent.substring(tagIndex, tagIndex + tag.length) !== tag) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotSafelyEditChangedSource);
+      return null;
+    }
+    return tagIndex;
+  }
+  async refreshStaleTagSource(tagEl, tagContainer) {
+    var _a;
+    const tagContainerType = tagEl == null ? void 0 : tagEl.getAttribute("type");
+    const activeFilePath = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path;
+    const tagFilePath = tagEl == null ? void 0 : tagEl.getAttribute("file-source");
+    let refreshNotice = NOTICE_TEXT.refreshRenderedTagPositionsAttempt;
+    try {
+      if (tagContainerType == "active" || tagFilePath == activeFilePath) {
+        await this.plugin.tagProcessor.processActiveFileTags();
+        refreshNotice = NOTICE_TEXT.refreshRenderedTagPositionsSuccess;
+      } else if (tagContainerType == "native-embed") {
+        const embedEl = tagContainer != null ? tagContainer : tagEl == null ? void 0 : tagEl.closest(".markdown-embed");
+        if (embedEl) {
+          await this.plugin.tagProcessor.processNativeEmbed(embedEl, true);
+          refreshNotice = NOTICE_TEXT.refreshEmbeddedTagPositionsSuccess;
+        }
+      } else if (tagContainerType == "plugin-summary") {
+        const paragraphEl = tagContainer != null ? tagContainer : tagEl == null ? void 0 : tagEl.closest(".tag-summary-paragraph");
+        if (paragraphEl) {
+          await this.plugin.tagProcessor.processTagSummaryParagraph(paragraphEl);
+          refreshNotice = NOTICE_TEXT.refreshSummaryTagPositionsSuccess;
+        }
+      } else {
+        await this.plugin.tagProcessor.processActiveFileTags();
+      }
+    } catch (error) {
+      if (this.plugin.settings.debugMode) console.warn("Tag Buddy stale tag refresh failed:", error);
+    } finally {
+      new import_obsidian9.Notice(refreshNotice, 5e3);
+    }
+  }
+  async renameTag(tag, newName, batchAction, filePath = null, tagEl) {
+    const activeFile = this.app.workspace.getActiveFile();
     const file = filePath == null ? activeFile : await validateFilePath(filePath);
-    if (!file)
-      return;
-    const fileContent = await this.app.vault.read(file);
+    if (!file) return;
     if (typeof batchAction === "number") {
+      const fileContent = await this.app.vault.read(file);
       const newFileContent = this.renameTagInStringByIndex(
         tag,
         newName,
-        parseInt(batchAction),
+        batchAction,
         fileContent
       );
-      this.app.vault.modify(file, newFileContent);
+      if (!newFileContent) {
+        await this.refreshStaleTagSource(tagEl);
+        return;
+      }
+      await this.app.vault.modify(file, newFileContent);
     } else if (batchAction == "note") {
-      this.renameTagsInFileByIndex(
+      await this.renameTagsInFileByIndex(
         tag,
         newName,
         file
       );
     } else if (batchAction == "vault") {
-      this.renameTagsInVaultByIndex(
+      await this.renameTagsInVaultByIndex(
         tag,
         newName
       );
     }
-    if (activeFile != file && tagEl2) {
-      new import_obsidian9.Notice("Refresh this summary to see changes.", 5e3);
+    if (activeFile != file && tagEl) {
+      new import_obsidian9.Notice(NOTICE_TEXT.refreshSummaryToSeeChanges, 5e3);
     }
   }
   async renameTagsInVaultByIndex(tag, newName) {
@@ -2052,22 +2540,26 @@ var ReadingModeTagEditor = class {
     let listFiles = this.app.vault.getMarkdownFiles();
     listFiles = listFiles.filter((file) => {
       const cache = this.app.metadataCache.getFileCache(file);
-      const tagsInFile = (0, import_obsidian9.getAllTags)(cache);
+      const tagsInFile = cache ? (0, import_obsidian9.getAllTags)(cache) : null;
       if (validTags.some((value) => tagsInFile == null ? void 0 : tagsInFile.includes(value))) {
         return true;
       }
       return false;
     });
     let listContents = await this.plugin.tagSummary.readFiles(listFiles);
-    listContents.forEach(async (note) => {
-      this.renameTagsInFileByIndex(
+    for (const note of listContents) {
+      await this.renameTagsInFileByIndex(
         tag,
         newName,
         note[0]
       );
-    });
+    }
   }
   async renameTagsInFileByIndex(tag, newName, file) {
+    if (!file) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifyFileToRename);
+      return;
+    }
     const fileContent = await this.app.vault.read(file);
     let newFileContent = fileContent;
     const tagPositions = this.plugin.tagProcessor.getMarkdownTags(file, fileContent);
@@ -2075,251 +2567,309 @@ var ReadingModeTagEditor = class {
     if (filteredTagObjs.length > 0) {
       filteredTagObjs.sort((a, b) => a.index - b.index);
       let offset = 0;
-      filteredTagObjs.forEach((tagObj) => {
+      for (const tagObj of filteredTagObjs) {
         const newIndex = tagObj.index + offset;
-        newFileContent = newFileContent.substring(0, newIndex) + newName + newFileContent.substring(newIndex + tagObj.tag.length);
+        const updatedContent = this.renameTagInStringByIndex(tagObj.tag, newName, newIndex, newFileContent);
+        if (!updatedContent) return;
+        newFileContent = updatedContent;
         offset += newName.length - tagObj.tag.length;
-      });
-      this.app.vault.modify(file, newFileContent);
-    } else {
+      }
+      await this.app.vault.modify(file, newFileContent);
     }
   }
   renameTagInStringByIndex(tag, newName, index, fileContent) {
-    const newContent = fileContent.substring(0, parseInt(index)) + newName + fileContent.substring(parseInt(index) + parseInt(tag.length));
+    const tagIndex = this.getValidatedTagIndex(tag, index, fileContent);
+    if (tagIndex == null) return null;
+    const newContent = fileContent.substring(0, tagIndex) + newName + fileContent.substring(tagIndex + tag.length);
     return newContent;
   }
   async add(tag, x, y) {
     if (this.plugin.settings.debugMode) {
       console.log("Tag Buddy add " + tag + " at (" + x + ", " + y + ")");
     }
-    let fileContent;
-    let file;
+    let fileContent = "";
+    let file = null;
     const clickedTextObj = getClickedTextObjFromDoc(x, y);
-    const clickedText = clickedTextObj == null ? void 0 : clickedTextObj.text;
-    const clickedTextIndex = clickedTextObj == null ? void 0 : clickedTextObj.index;
-    const clickedTextEl = clickedTextObj == null ? void 0 : clickedTextObj.el;
-    let contentSourceType = null;
-    let summaryEl2 = void 0;
-    let embedEl = void 0;
-    if (clickedTextObj) {
-      try {
-        summaryEl2 = clickedTextEl == null ? void 0 : clickedTextEl.closest(".tag-summary-paragraph");
-        embedEl = clickedTextEl == null ? void 0 : clickedTextEl.closest(".markdown-embed");
-      } catch (e) {
-      }
-      if (summaryEl2) {
-        file = await this.plugin.tagSummary.getFile(summaryEl2);
-        fileContent = await this.app.vault.read(file);
-        contentSourceType = "plugin-summary";
-      } else if (embedEl) {
-        file = await getEmbedFile(embedEl);
-        fileContent = await this.app.vault.read(file);
-        contentSourceType = "native-embed";
-      } else {
-        file = await this.app.workspace.getActiveFile();
-        fileContent = await this.app.vault.read(file);
-        contentSourceType = "active";
-      }
-    } else {
-      new import_obsidian9.Notice("\u26A0\uFE0F Can't find text position or area too busy.\nTry a another text area.");
+    if (!clickedTextObj) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotFindStableTextPosition);
       return;
     }
-    if (clickedText) {
+    const clickedText = clickedTextObj.text;
+    const clickedTextIndex = clickedTextObj.index;
+    const clickedTextEl = clickedTextObj.el instanceof HTMLElement ? clickedTextObj.el : null;
+    let contentSourceType = null;
+    let summaryEl = null;
+    let embedEl = null;
+    if (!clickedTextEl) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotFindStableTextPosition);
+      return;
+    }
+    summaryEl = clickedTextEl.closest(".tag-summary-paragraph");
+    embedEl = clickedTextEl.closest(".markdown-embed");
+    if (summaryEl) {
+      file = await this.plugin.tagSummary.getFile(summaryEl);
+      if (!file) {
+        new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifySummaryItemSource);
+        return;
+      }
+      fileContent = await this.app.vault.read(file);
+      contentSourceType = "plugin-summary";
+    } else if (embedEl) {
+      file = await getEmbedFile(embedEl);
+      if (!file) {
+        new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifyEmbedSource);
+        return;
+      }
+      fileContent = await this.app.vault.read(file);
+      contentSourceType = "native-embed";
     } else {
-      new import_obsidian9.Notice("\u26A0\uFE0F Can't add tag.\nTry a different text area.");
+      file = this.app.workspace.getActiveFile();
+      if (!file) {
+        new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifyActiveNote);
+        return;
+      }
+      fileContent = await this.app.vault.read(file);
+      contentSourceType = "active";
+    }
+    if (!clickedText) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotAddTagNoText);
       return;
     }
     const escapedClickedText = escapeRegExp(clickedText);
     const regex = new RegExp(escapedClickedText, "g");
     const matches = fileContent.match(regex);
     if (matches && matches.length > 1) {
-      new import_obsidian9.Notice("\u26A0\uFE0F Can't add tag: Clicked text repeated in note. Try a another text block.");
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotAddTagRepeatedText);
       return;
     } else if (matches && matches.length === 0 || !matches) {
-      new import_obsidian9.Notice("\u26A0\uFE0F Can't find text position or area too busy.\nTry a another text area.");
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotFindStableTextPosition);
       return;
     }
-    if (!this.plugin.settings.lockRecentTags)
-      this.plugin.saveRecentTag(tag);
-    const startIndex = regex.exec(fileContent).index;
+    if (!this.plugin.settings.lockRecentTags) this.plugin.saveRecentTag(tag);
+    const firstMatch = regex.exec(fileContent);
+    if (!firstMatch) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotFindStableTextPosition);
+      return;
+    }
+    const startIndex = firstMatch.index;
     const endIndex = startIndex + clickedText.length;
     const clickedWordObj = getWordObjFromString(clickedText, clickedTextIndex);
     const clickedWord = clickedWordObj.text;
     const clickedWordIndex = clickedWordObj.index;
-    let newContent;
-    if (clickedWord) {
-      if (isWordNearEnd(clickedText, clickedWord))
+    let newContent = "";
+    if (clickedWord && clickedWordIndex != null) {
+      if (isWordNearEnd(clickedText, clickedWord)) {
         newContent = insertTextInString(" " + tag, fileContent, endIndex);
-      else
+      } else {
         newContent = insertTextInString(tag, fileContent, startIndex + clickedWordIndex);
+      }
     } else {
-      new import_obsidian9.Notice("\u26A0\uFE0F Can't find clicked word.\nPlease try again.");
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotFindClickedWord);
       return;
     }
     await this.app.vault.modify(file, newContent);
     if (contentSourceType == "plugin-summary") {
-      const summaryContainer = summaryEl2.closest(".tag-summary-block");
-      this.plugin.tagSummary.update(summaryContainer);
+      const summaryContainer = summaryEl == null ? void 0 : summaryEl.closest(".tag-summary-block");
+      if (summaryContainer) this.plugin.tagSummary.update(summaryContainer);
     } else if (contentSourceType == "native-embed") {
       setTimeout(async () => {
-        this.plugin.tagProcessor.processNativeEmbed(embedEl, true);
+        if (embedEl) await this.plugin.tagProcessor.processNativeEmbed(embedEl, true);
       }, 200);
     }
   }
-  async edit(tagEl2, event, pragraphEl, editType, newName) {
-    let tagContainer;
-    const tagContainerType = tagEl2.getAttribute(
+  getTagSourceContainer(tagEl, tagContainerType) {
+    if (tagContainerType == "native-embed") {
+      return tagEl.closest(".markdown-embed");
+    }
+    if (tagContainerType == "plugin-summary") {
+      return tagEl.closest(".tag-summary-paragraph");
+    }
+    const activeView = this.app.workspace.getActiveViewOfType(import_obsidian9.MarkdownView);
+    return activeView == null ? void 0 : activeView.containerEl.querySelector(".markdown-reading-view");
+  }
+  showMobileEditNotice(message) {
+    if (this.app.isMobile && this.plugin.settings.mobileNotices) {
+      new import_obsidian9.Notice(message);
+    }
+  }
+  buildTagEditContent(tag, beforeTag, afterTag, event, editType) {
+    if (editType == "rename") return "";
+    if (!event) return beforeTag + afterTag;
+    if (editType == "hash") {
+      this.showMobileEditNotice(tagConvertedToText(tag));
+      return beforeTag + tag.substring(1) + afterTag;
+    }
+    if (event.type == "touchend" || this.plugin.settings.mobileTagSearch || editType == "remove") {
+      return this.buildTagRemoveContent(tag, beforeTag, afterTag);
+    }
+    return "";
+  }
+  buildTagRemoveContent(tag, beforeTag, afterTag) {
+    if (tag.includes("/")) {
+      const parts = tag.split("/");
+      const removedChild = parts.pop();
+      this.showMobileEditNotice(childTagRemovedFromParent(removedChild));
+      return beforeTag + parts.join("/") + afterTag;
+    }
+    this.showMobileEditNotice(tagRemoved(tag));
+    return this.removeFullTagFromSourceParts(beforeTag, afterTag);
+  }
+  removeFullTagFromSourceParts(beforeTag, afterTag) {
+    const startsWithPunctuation = /^[.,!:?;]/.test(afterTag.trimStart()[0]);
+    if (beforeTag.endsWith(" ") && afterTag.startsWith(" ")) {
+      return beforeTag + afterTag.substring(1);
+    }
+    if (startsWithPunctuation) {
+      return beforeTag.trimEnd() + afterTag.trimStart();
+    }
+    return beforeTag + afterTag;
+  }
+  summarySourceMappingIsStable(tagEl, fileContent) {
+    var _a;
+    const summaryEl = tagEl.closest(".tag-summary-paragraph");
+    const mdSource = (_a = summaryEl == null ? void 0 : summaryEl.getAttribute("md-source")) == null ? void 0 : _a.trim();
+    if (!mdSource) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifySummaryItemSourceText);
+      return false;
+    }
+    const escapedText = escapeRegExp(mdSource);
+    const regex = new RegExp(escapedText, "g");
+    const matches = fileContent.match(regex);
+    if (matches && matches.length > 1) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotSafelyEditRepeatedSummarySource);
+      return false;
+    }
+    if (matches && matches.length === 0 || !matches) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotFindTagInSourceNote);
+      return false;
+    }
+    return true;
+  }
+  applySummaryEditSafety(newContent, fileContentBackup, tag, safeToEmptyFile) {
+    if (newContent == "" && !safeToEmptyFile || contentChangedTooMuch(
+      fileContentBackup,
+      newContent,
+      tag,
+      2
+    )) {
+      new import_obsidian9.Notice(NOTICE_TEXT.fileChangeError);
+      return fileContentBackup;
+    }
+    if (newContent == "" && safeToEmptyFile) {
+      new import_obsidian9.Notice(NOTICE_TEXT.tagRemovedEmptyNote);
+    }
+    return newContent;
+  }
+  makeSummaryRefreshAfterModify(tagEl, tag, filePath) {
+    return () => setTimeout(() => {
+      void this.refreshSummaryAfterTagEdit(tagEl, tag, filePath);
+    }, 200);
+  }
+  async refreshSummaryAfterTagEdit(tagEl, tag, filePath) {
+    const tagParagraphEl = tagEl.closest(".tag-summary-paragraph");
+    const tagSummaryBlock = tagEl.closest(".tag-summary-block");
+    if (!tagParagraphEl || !tagSummaryBlock) return;
+    const tagsToCheck = TagSummary.getTagsToCheckFromEl(tagSummaryBlock);
+    const tagsInContent = tagsInString(tagParagraphEl.innerText);
+    if (!tagsToCheck.includes(tag)) {
+      this.plugin.tagSummary.update(tagSummaryBlock);
+      return;
+    }
+    const tagCount = countOccurrences(tagsToCheck, tagsInContent);
+    if (tagCount >= 2) {
+      this.plugin.tagSummary.update(tagSummaryBlock);
+      return;
+    }
+    const notice = new import_obsidian9.Notice(tagRemovedFromParagraph(tag), 5e3);
+    this.plugin.gui.removeElementWithAnimation(
+      tagParagraphEl,
+      () => {
+        setTimeout(async () => {
+          this.plugin.tagSummary.update(tagSummaryBlock);
+          tagParagraphEl.remove();
+        }, 500);
+      }
+    );
+    this.plugin.registerDomEvent(
+      notice.noticeEl,
+      "click",
+      () => {
+        this.app.workspace.openLinkText(filePath, "");
+      }
+    );
+  }
+  makeNativeEmbedRefreshAfterModify(tagContainer) {
+    return () => setTimeout(async () => {
+      if (tagContainer) await this.plugin.tagProcessor.processNativeEmbed(tagContainer, true);
+    }, 200);
+  }
+  async edit(tagEl, event, _paragraphEl, editType, newName = "") {
+    if (!tagEl) {
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifyTagLocationTryAgain);
+      return;
+    }
+    const tagContainerType = tagEl.getAttribute(
       "type"
     );
-    const index = tagEl2.getAttribute(
+    const index = tagEl.getAttribute(
       "md-index"
     );
-    const filePath = tagEl2.getAttribute(
+    const filePath = tagEl.getAttribute(
       "file-source"
     );
     if (this.plugin.settings.debugMode) {
-      console.log("Tag Buddy edit tag: " + tagEl2.innerText + "\nIn file: " + filePath);
+      console.log("Tag Buddy edit tag: " + tagEl.innerText + "\nIn file: " + filePath);
     }
-    if (tagContainerType == "native-embed")
-      tagContainer = tagEl2.closest(".markdown-embed");
-    else if (tagContainerType == "plugin-summary")
-      tagContainer = tagEl2.closest(".tag-summary-paragraph");
-    else
-      tagContainer = this.app.workspace.activeLeaf.containerEl.querySelector(".markdown-reading-view");
+    const tagContainer = this.getTagSourceContainer(tagEl, tagContainerType);
     if (filePath) {
       const file = await validateFilePath(filePath);
+      if (!file) return;
       let fileContent;
       let fileContentBackup;
-      const tag = tagEl2.innerText.trim();
+      const tag = tagEl.innerText.trim();
       try {
         fileContent = await this.app.vault.read(file);
         fileContentBackup = fileContent;
       } catch (error) {
-        new import_obsidian9.Notice("Tag Buddy file read error:\n" + error.message);
+        new import_obsidian9.Notice(fileReadError(error.message));
         return;
       }
-      let safeToEmptyFile = false;
-      const tagRegex = /^\s*#(\w+)\s*$/;
-      if (tagRegex.test(fileContent.trim())) {
-        safeToEmptyFile = true;
+      const safeToEmptyFile = /^\s*#(\w+)\s*$/.test(fileContent.trim());
+      const tagIndex = this.getValidatedTagIndex(tag, index, fileContent);
+      if (tagIndex == null) {
+        await this.refreshStaleTagSource(tagEl, tagContainer);
+        return;
       }
-      let beforeTag = fileContent.substring(0, index);
-      let afterTag = fileContent.substring(
-        Number(index) + Number(tag.length)
+      const beforeTag = fileContent.substring(0, tagIndex);
+      const afterTag = fileContent.substring(
+        tagIndex + Number(tag.length)
       );
-      let afterTagChr = "";
-      if (fileContent[index] === "\n")
-        beforeTag += "\n";
-      let newContent = "";
-      if (editType == "rename") {
-      } else if (!event) {
-        newContent = beforeTag + afterTagChr + afterTag;
-      } else if (editType == "hash") {
-        const noHash = tag.substring(1);
-        newContent = beforeTag + noHash + afterTagChr + afterTag;
-        if (this.app.isMobile && this.plugin.settings.mobileNotices) {
-          new import_obsidian9.Notice("Tag Buddy: " + tag + " converted to text.");
-        }
-      } else if (event.type == "touchend" || this.plugin.settings.mobileTagSearch || editType == "remove") {
-        let parentTag = "";
-        if (tag.includes("/")) {
-          let parts = tag.split("/");
-          const removedChild = parts.pop();
-          parentTag = parts.join("/");
-          newContent = beforeTag + parentTag + afterTagChr + afterTag;
-          if (this.app.isMobile && this.plugin.settings.mobileNotices) {
-            new import_obsidian9.Notice("Tag Buddy: '" + removedChild + "' removed from parent tag.");
-          }
-        } else {
-          const startsWithPunctuation = /^[.,!:?;]/.test(afterTag.trimStart()[0]);
-          if (beforeTag.endsWith(" ") && afterTag.startsWith(" ")) {
-            newContent = beforeTag + afterTag.substring(1);
-          } else if (startsWithPunctuation) {
-            newContent = beforeTag.trimEnd() + afterTag.trimStart();
-          } else {
-            newContent = beforeTag + afterTag;
-          }
-          if (this.app.isMobile && this.plugin.settings.mobileNotices) {
-            new import_obsidian9.Notice("Tag Buddy: " + tag + " removed.");
-          }
-        }
-      }
-      if (tagEl2.getAttribute("type") == "plugin-summary") {
-        const summaryEl2 = tagEl2.closest(".tag-summary-paragraph");
-        const mdSource = summaryEl2.getAttribute("md-source").trim();
-        const escapedText = escapeRegExp(mdSource);
-        const regex = new RegExp(escapedText, "g");
-        const matches = fileContent.match(regex);
-        if (matches && matches.length > 1) {
-          new import_obsidian9.Notice("\u26A0\uFE0F Can't safely remove/edit tag:\nSurrounding text repeated in source note.");
-          return;
-        } else if (matches && matches.length === 0 || !matches) {
-          new import_obsidian9.Notice("\u26A0\uFE0F Can't find tag in source note.\n");
-          return;
-        }
-        if (newContent == "" && !safeToEmptyFile || contentChangedTooMuch(
-          fileContentBackup,
-          newContent,
-          tag,
-          2
-        )) {
-          new import_obsidian9.Notice("Tag Buddy: File change error.");
-          newContent = fileContentBackup;
-        } else if (newContent == "" && safeToEmptyFile) {
-          new import_obsidian9.Notice("Tag Buddy: Tag removed. The note is empty.");
-        }
-        setTimeout(async () => {
-          const tagParagraphEl = tagEl2.closest(".tag-summary-paragraph");
-          const tagSummaryBlock = tagEl2.closest(".tag-summary-block");
-          const tagsToCheck = TagSummary.getTagsToCheckFromEl(tagSummaryBlock);
-          const tagsInContent = tagsInString(tagParagraphEl.innerText);
-          if (tagsToCheck.includes(tag)) {
-            const tagCount = countOccurrences(tagsToCheck, tagsInContent);
-            if (tagCount >= 2) {
-              this.plugin.tagSummary.update(tagSummaryBlock);
-            } else {
-              const notice = new import_obsidian9.Notice(tag + " removed from paragraph.\n\u{1F517} Open source note.", 5e3);
-              this.plugin.gui.removeElementWithAnimation(
-                tagParagraphEl,
-                () => {
-                  setTimeout(async () => {
-                    this.plugin.tagSummary.update(tagSummaryBlock);
-                    tagParagraphEl.remove();
-                  }, 500);
-                }
-              );
-              this.plugin.registerDomEvent(
-                notice.noticeEl,
-                "click",
-                (e) => {
-                  this.app.workspace.openLinkText(filePath, "");
-                }
-              );
-            }
-          } else {
-            this.plugin.tagSummary.update(tagSummaryBlock);
-          }
-        }, 200);
-      } else if (tagEl2.getAttribute("type") == "native-embed") {
-        setTimeout(async () => {
-          this.plugin.tagProcessor.processNativeEmbed(tagContainer, true);
-        }, 200);
+      let newContent = this.buildTagEditContent(tag, beforeTag, afterTag, event, editType);
+      let refreshAfterModify = () => {
+      };
+      if (tagContainerType == "plugin-summary") {
+        if (!this.summarySourceMappingIsStable(tagEl, fileContent)) return;
+        newContent = this.applySummaryEditSafety(newContent, fileContentBackup, tag, safeToEmptyFile);
+        refreshAfterModify = this.makeSummaryRefreshAfterModify(tagEl, tag, filePath);
+      } else if (tagContainerType == "native-embed") {
+        refreshAfterModify = this.makeNativeEmbedRefreshAfterModify(tagContainer);
       }
       try {
         await this.app.vault.modify(file, newContent);
+        refreshAfterModify();
       } catch (error) {
         try {
           const backupFileName = String(file.name.substring(0, file.name.indexOf(".md")) + " BACKUP.md");
-          this.app.vault.create(backupFileName, fileContentBackup);
-          new import_obsidian9.Notice("\u26A0\uFE0F Tag/note editing error: " + error.message + "\n" + backupFileName + " saved to vault root.", 1e4);
+          await this.app.vault.create(backupFileName, fileContentBackup);
+          new import_obsidian9.Notice(tagNoteEditingErrorBackup(error.message, backupFileName), 1e4);
         } catch (error2) {
           navigator.clipboard.writeText(fileContentBackup);
-          new import_obsidian9.Notice("\u26A0\uFE0F Tag/note editing error: " + error2.message + "\nNote content copied to clipboard.", 1e4);
+          new import_obsidian9.Notice(tagNoteEditingErrorClipboard(error2.message), 1e4);
         }
       }
       this.plugin.tagProcessor.debouncedProcessActiveFileTagEls();
     } else {
-      new import_obsidian9.Notice("\u26A0\uFE0F Can't identify tag location. Please try again.");
+      new import_obsidian9.Notice(NOTICE_TEXT.cannotIdentifyTagLocationTryAgain);
     }
   }
 };
@@ -2444,10 +2994,18 @@ var DEFAULT_SETTINGS = {
   mobileNotices: true,
   recentlyAddedTags: "",
   lockRecentTags: false,
-  showSummaryButtons: false,
+  showSummaryTags: "always",
+  summaryRefreshBtn: "always",
+  copySummaryBtn: "hide",
+  summaryNoteBtn: "hide",
+  bakeSummaryBtn: "hide",
   debugMode: false
 };
 var TagBuddy = class extends import_obsidian10.Plugin {
+  constructor() {
+    super(...arguments);
+    this.activeFile = null;
+  }
   onunload() {
   }
   // this is needed for hotreload. Actual cleanup is done throughout.
@@ -2475,7 +3033,7 @@ var TagBuddy = class extends import_obsidian10.Plugin {
         "contextmenu",
         async (event) => {
           const view = await this.app.workspace.getActiveViewOfType(import_obsidian10.MarkdownView);
-          if (view && ctrlCmdKey(event) && view.getMode() == "preview" && view.containerEl.contains(event.target)) {
+          if (view && ctrlCmdKey(event) && view.getMode() == "preview" && this.viewContainsEventTarget(view, event)) {
             event.preventDefault();
             this.gui.showTagSelector(event);
           }
@@ -2483,11 +3041,10 @@ var TagBuddy = class extends import_obsidian10.Plugin {
       );
       this.registerEvent(this.app.on(
         "layout-change",
-        async (event) => {
+        async () => {
           var _a;
           const mode = (_a = this.app.workspace.getActiveViewOfType(import_obsidian10.MarkdownView)) == null ? void 0 : _a.getMode();
-          if (this.settings.debugMode)
-            console.log("Tag Buddy: layout-change:", mode);
+          if (this.settings.debugMode) console.log("Tag Buddy: layout-change:", mode);
           if (mode == "preview") {
             this.tagProcessor.reset();
             this.tagProcessor.debouncedProcessActiveFileTagEls();
@@ -2498,16 +3055,14 @@ var TagBuddy = class extends import_obsidian10.Plugin {
       this.registerEvent(this.app.workspace.on(
         "file-open",
         //debounce(
-        async (event) => {
+        async () => {
           var _a, _b;
           const activeFile = await this.app.workspace.getActiveFile();
-          if (this.settings.debugMode)
-            console.log("Tag Buddy: last active file:", (_a = this.activeFile) == null ? void 0 : _a.name);
-          if (this.settings.debugMode)
-            console.log("Tag Buddy: file open:", activeFile == null ? void 0 : activeFile.name);
+          if (this.settings.debugMode) console.log("Tag Buddy: last active file:", (_a = this.activeFile) == null ? void 0 : _a.name);
+          if (this.settings.debugMode) console.log("Tag Buddy: file open:", activeFile == null ? void 0 : activeFile.name);
           if ((activeFile == null ? void 0 : activeFile.path) != ((_b = this.activeFile) == null ? void 0 : _b.path)) {
             this.tagProcessor.reset();
-            this.activeFile = this.app.workspace.getActiveFile();
+            this.activeFile = activeFile;
             if (this.tagProcessor) {
               this.tagProcessor.processActiveFileTags();
             }
@@ -2527,8 +3082,9 @@ var TagBuddy = class extends import_obsidian10.Plugin {
           document,
           "click",
           (e) => {
-            const isTag = e.target.classList.contains("tag");
-            const tag = e.target.closest(".tag");
+            var _a;
+            const target = this.getEventTargetElement(e);
+            const isTag = (_a = target == null ? void 0 : target.classList.contains("tag")) != null ? _a : false;
             if (isTag && this.settings.mobileDoubleTapTag != "native") {
               e.stopPropagation();
             } else if (!isTag) {
@@ -2541,31 +3097,22 @@ var TagBuddy = class extends import_obsidian10.Plugin {
           this,
           document,
           (event) => {
-            if (event.target.classList.contains("tag")) {
-              this.mobileTapHandler(event, this.settings.mobileDoubleTapTag);
+            const target = this.getEventTargetElement(event);
+            if (target == null ? void 0 : target.classList.contains("tag")) {
+              void this.mobileTapHandler(event, this.settings.mobileDoubleTapTag);
             }
-          },
-          true
+          }
           //this.onClickEvent.bind(this)
         );
         new PressAndHoldHandler(
           this,
           document,
           (event) => {
-            if (event.target.classList.contains("tag")) {
-              this.mobileTapHandler(event, this.settings.mobileLongPressTag);
+            const target = this.getEventTargetElement(event);
+            if (target == null ? void 0 : target.classList.contains("tag")) {
+              void this.mobileTapHandler(event, this.settings.mobileLongPressTag);
             }
           }
-          /*async (event: MouseEvent) => {	
-           			const view = await this.app.workspace.getActiveViewOfType(MarkdownView);
-                 if (view && 
-                 	(view.getMode() == 'preview') &&
-                 	(view.containerEl.contains(event.target))
-                	) {         
-                 	event.preventDefault();
-                 	this.gui.showTagEditor(event.target.closest('.tag').innerText)
-                 }
-           		}, true*/
           //(event) => {
           //	this.gui.showTagEditor(event.target.closest('.tag').innerText)
           //}
@@ -2575,108 +3122,138 @@ var TagBuddy = class extends import_obsidian10.Plugin {
           this,
           document,
           async (event) => {
+            if (!this.settings.mobileTripleTapText) return;
             const view = await this.app.workspace.getActiveViewOfType(import_obsidian10.MarkdownView);
-            if (view && view.getMode() == "preview" && view.containerEl.contains(event.target)) {
+            if (view && view.getMode() == "preview" && this.viewContainsEventTarget(view, event)) {
               this.gui.showTagSelector(event);
             }
-          },
-          true
+          }
           //this.gui.showTagSelector.bind(this.gui)
         );
       }
     });
   }
+  getEventTargetElement(event) {
+    return event.target instanceof HTMLElement ? event.target : null;
+  }
+  viewContainsEventTarget(view, event) {
+    return event.target instanceof Node && view.containerEl.contains(event.target);
+  }
   async mobileTapHandler(event, setting) {
+    const target = this.getEventTargetElement(event);
+    const tagEl = target == null ? void 0 : target.closest(".tag");
+    if (!target || !tagEl) return;
     if (setting == "edit") {
       const view = await this.app.workspace.getActiveViewOfType(import_obsidian10.MarkdownView);
-      if (view && view.getMode() == "preview" && view.containerEl.contains(event.target)) {
-        this.gui.showTagEditor(event.target.closest(".tag"));
+      if (view && view.getMode() == "preview" && this.viewContainsEventTarget(view, event)) {
+        this.gui.showTagEditor(tagEl);
       }
     } else if (setting == "remove") {
-      this.tagEditor.edit(event.target, event, null, "remove");
+      await this.tagEditor.edit(tagEl, event, tagEl, "remove", "");
     } else if (setting == "hash") {
-      this.tagEditor.edit(event.target, event, null, "hash");
+      await this.tagEditor.edit(tagEl, event, tagEl, "hash", "");
     }
   }
   async onClickEvent(event) {
-    const target = event.target;
+    const target = this.getEventTargetElement(event);
+    if (!target) return;
     const view = await this.app.workspace.getActiveViewOfType(import_obsidian10.MarkdownView);
     const modKey = ctrlCmdKey(event) ? "CMD" : event.altKey ? "OPT" : "";
     if (!view && target.matches(".tag")) {
-      new import_obsidian10.Notice("Tag Buddy: Can't edit tag. Unsupported view type. Try again within the source note.");
+      new import_obsidian10.Notice(cannotSafelyEditUnsupportedTagContext(target), 7e3);
       return;
     }
     if (view) {
-      if (view.getMode() != "preview" || !view.containerEl.contains(event.target))
+      if (view.getMode() != "preview" || !this.viewContainsEventTarget(view, event)) {
+        if (target.matches(".tag") && !target.closest(".markdown-reading-view")) {
+          new import_obsidian10.Notice(cannotSafelyEditUnsupportedTagContext(target), 7e3);
+        }
         return;
+      }
     }
     if (!this.app.isMobile) {
       if (this.settings.desktopClickTag == "native" && modKey == "" || this.settings.desktopCMDClickTag == "native" && modKey == "CMD" || this.settings.desktopOPTClickTag == "native" && modKey == "OPT") {
         return;
       } else if (this.settings.desktopClickTag == "edit" && modKey == "" || this.settings.desktopCMDClickTag == "edit" && modKey == "CMD" || this.settings.desktopOPTClickTag == "edit" && modKey == "OPT") {
-        if (!target.matches(".tag"))
-          return;
+        if (!target.matches(".tag")) return;
         event.stopPropagation();
         event.preventDefault();
-        this.gui.showTagEditor(event.target.closest(".tag"));
+        const tagEl = target.closest(".tag");
+        if (!tagEl) return;
+        this.gui.showTagEditor(tagEl);
         return;
       }
     } else {
       setTimeout(() => {
         const selection = window.getSelection();
-        if (selection)
-          selection.removeAllRanges();
+        if (selection) selection.removeAllRanges();
       }, 400);
       if (this.settings.mobileTagSearch && event.type == "touchend") {
         return;
       }
     }
     if (target && target.matches(".tag")) {
-      if (this.tagProcessor.outOfSync) {
-        new import_obsidian10.Notice("Markdown source and HTML tags are out of sync. Check for tag syntax errors.");
+      if (this.tagProcessor.isOutOfSync()) {
+        new import_obsidian10.Notice(NOTICE_TEXT.markdownRenderedTagsOutOfSync);
         return;
       }
-      let editType;
-      if (modKey == "")
-        editType = this.settings.desktopClickTag;
-      else if (modKey == "CMD")
-        editType = this.settings.desktopCMDClickTag;
-      else if (modKey == "OPT")
-        editType = this.settings.desktopOPTClickTag;
+      let editType = "";
+      if (modKey == "") editType = this.settings.desktopClickTag;
+      else if (modKey == "CMD") editType = this.settings.desktopCMDClickTag;
+      else if (modKey == "OPT") editType = this.settings.desktopOPTClickTag;
       event.stopPropagation();
       event.preventDefault();
       const clickedTag = target.closest(".tag");
-      const tag = clickedTag.innerText;
-      let tagIndex = clickedTag.getAttribute("md-index");
+      if (!clickedTag) return;
       let tagFile = clickedTag.getAttribute("file-source");
+      if (!tagFile) {
+        await this.refreshClickedTagSource(clickedTag);
+        tagFile = clickedTag.getAttribute("file-source");
+      }
       if (tagFile) {
-        this.tagEditor.edit(
-          target,
+        await this.tagEditor.edit(
+          clickedTag,
           event,
-          null,
-          editType
+          clickedTag,
+          editType,
+          ""
         );
       } else {
         setTimeout(async () => {
-          tagIndex = clickedTag.getAttribute("md-index");
+          await this.refreshClickedTagSource(clickedTag);
           tagFile = clickedTag.getAttribute("file-source");
-          this.tagEditor.edit(
-            target,
-            event,
-            null,
-            editType
-          );
+          if (tagFile) {
+            await this.tagEditor.edit(
+              clickedTag,
+              event,
+              clickedTag,
+              editType,
+              ""
+            );
+          } else {
+            new import_obsidian10.Notice(NOTICE_TEXT.refreshRenderedTagPositionsAttempt, 5e3);
+          }
         }, 300);
       }
-    } else if (!view && target.matches(".tag")) {
-      new import_obsidian10.Notice("Tag Buddy: Can't edit tag. Might be in an unsupported view type.");
     }
   }
   async loadSettings() {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const loadedSettings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    if (typeof loadedSettings.showSummaryTags === "boolean") {
+      loadedSettings.showSummaryTags = loadedSettings.showSummaryTags ? "always" : "hide";
+    }
+    delete loadedSettings.showSummaryButtons;
+    this.settings = loadedSettings;
   }
   async saveSettings() {
     await this.saveData(this.settings);
+  }
+  async refreshClickedTagSource(clickedTag) {
+    var _a;
+    const readingContainer = clickedTag.closest(".markdown-reading-view");
+    const sourcePath = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path;
+    if (!readingContainer || !sourcePath) return;
+    await this.tagProcessor.processRenderedTagContainer(readingContainer, sourcePath);
   }
   getTagsFromApp() {
     const tagsObject = this.app.metadataCache.getTags();
@@ -2692,7 +3269,8 @@ var TagBuddy = class extends import_obsidian10.Plugin {
     }
   }
   saveRecentTag(tag) {
-    if (isTagValid(tag, true)) {
+    const normalizedTag = normalizeTagInput(tag, true);
+    if (normalizedTag) {
       const recentTagsString = this.settings.recentlyAddedTags;
       let recentTags;
       if (recentTagsString == "") {
@@ -2702,10 +3280,10 @@ var TagBuddy = class extends import_obsidian10.Plugin {
       } else {
         recentTags = [this.settings.recentlyAddedTags];
       }
-      if (recentTags.includes(tag)) {
-        recentTags.splice(recentTags.indexOf(tag), 1);
+      if (recentTags.includes(normalizedTag)) {
+        recentTags.splice(recentTags.indexOf(normalizedTag), 1);
       }
-      recentTags.unshift(tag.trim());
+      recentTags.unshift(normalizedTag);
       recentTags = recentTags.slice(0, 3);
       this.settings.recentlyAddedTags = recentTags.join(", ");
       this.saveSettings();
@@ -2717,6 +3295,5 @@ var TagBuddy = class extends import_obsidian10.Plugin {
     return recentTags;
   }
 };
-
 
 /* nosourcemap */

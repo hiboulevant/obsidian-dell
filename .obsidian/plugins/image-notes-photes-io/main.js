@@ -9,10 +9,6 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -37,1647 +33,6 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var __publicField = (obj, key, value) => {
-  __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-  return value;
-};
-var __accessCheck = (obj, member, msg) => {
-  if (!member.has(obj))
-    throw TypeError("Cannot " + msg);
-};
-var __privateGet = (obj, member, getter) => {
-  __accessCheck(obj, member, "read from private field");
-  return getter ? getter.call(obj) : member.get(obj);
-};
-var __privateAdd = (obj, member, value) => {
-  if (member.has(obj))
-    throw TypeError("Cannot add the same private member more than once");
-  member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-};
-var __privateSet = (obj, member, value, setter) => {
-  __accessCheck(obj, member, "write to private field");
-  setter ? setter.call(obj, value) : member.set(obj, value);
-  return value;
-};
-var __privateWrapper = (obj, member, setter, getter) => ({
-  set _(value) {
-    __privateSet(obj, member, value, setter);
-  },
-  get _() {
-    return __privateGet(obj, member, getter);
-  }
-});
-
-// node_modules/retry/lib/retry_operation.js
-var require_retry_operation = __commonJS({
-  "node_modules/retry/lib/retry_operation.js"(exports, module2) {
-    function RetryOperation(timeouts, options) {
-      if (typeof options === "boolean") {
-        options = { forever: options };
-      }
-      this._originalTimeouts = JSON.parse(JSON.stringify(timeouts));
-      this._timeouts = timeouts;
-      this._options = options || {};
-      this._maxRetryTime = options && options.maxRetryTime || Infinity;
-      this._fn = null;
-      this._errors = [];
-      this._attempts = 1;
-      this._operationTimeout = null;
-      this._operationTimeoutCb = null;
-      this._timeout = null;
-      this._operationStart = null;
-      this._timer = null;
-      if (this._options.forever) {
-        this._cachedTimeouts = this._timeouts.slice(0);
-      }
-    }
-    module2.exports = RetryOperation;
-    RetryOperation.prototype.reset = function() {
-      this._attempts = 1;
-      this._timeouts = this._originalTimeouts.slice(0);
-    };
-    RetryOperation.prototype.stop = function() {
-      if (this._timeout) {
-        clearTimeout(this._timeout);
-      }
-      if (this._timer) {
-        clearTimeout(this._timer);
-      }
-      this._timeouts = [];
-      this._cachedTimeouts = null;
-    };
-    RetryOperation.prototype.retry = function(err) {
-      if (this._timeout) {
-        clearTimeout(this._timeout);
-      }
-      if (!err) {
-        return false;
-      }
-      var currentTime = new Date().getTime();
-      if (err && currentTime - this._operationStart >= this._maxRetryTime) {
-        this._errors.push(err);
-        this._errors.unshift(new Error("RetryOperation timeout occurred"));
-        return false;
-      }
-      this._errors.push(err);
-      var timeout = this._timeouts.shift();
-      if (timeout === void 0) {
-        if (this._cachedTimeouts) {
-          this._errors.splice(0, this._errors.length - 1);
-          timeout = this._cachedTimeouts.slice(-1);
-        } else {
-          return false;
-        }
-      }
-      var self2 = this;
-      this._timer = setTimeout(function() {
-        self2._attempts++;
-        if (self2._operationTimeoutCb) {
-          self2._timeout = setTimeout(function() {
-            self2._operationTimeoutCb(self2._attempts);
-          }, self2._operationTimeout);
-          if (self2._options.unref) {
-            self2._timeout.unref();
-          }
-        }
-        self2._fn(self2._attempts);
-      }, timeout);
-      if (this._options.unref) {
-        this._timer.unref();
-      }
-      return true;
-    };
-    RetryOperation.prototype.attempt = function(fn, timeoutOps) {
-      this._fn = fn;
-      if (timeoutOps) {
-        if (timeoutOps.timeout) {
-          this._operationTimeout = timeoutOps.timeout;
-        }
-        if (timeoutOps.cb) {
-          this._operationTimeoutCb = timeoutOps.cb;
-        }
-      }
-      var self2 = this;
-      if (this._operationTimeoutCb) {
-        this._timeout = setTimeout(function() {
-          self2._operationTimeoutCb();
-        }, self2._operationTimeout);
-      }
-      this._operationStart = new Date().getTime();
-      this._fn(this._attempts);
-    };
-    RetryOperation.prototype.try = function(fn) {
-      console.log("Using RetryOperation.try() is deprecated");
-      this.attempt(fn);
-    };
-    RetryOperation.prototype.start = function(fn) {
-      console.log("Using RetryOperation.start() is deprecated");
-      this.attempt(fn);
-    };
-    RetryOperation.prototype.start = RetryOperation.prototype.try;
-    RetryOperation.prototype.errors = function() {
-      return this._errors;
-    };
-    RetryOperation.prototype.attempts = function() {
-      return this._attempts;
-    };
-    RetryOperation.prototype.mainError = function() {
-      if (this._errors.length === 0) {
-        return null;
-      }
-      var counts = {};
-      var mainError = null;
-      var mainErrorCount = 0;
-      for (var i = 0; i < this._errors.length; i++) {
-        var error = this._errors[i];
-        var message = error.message;
-        var count = (counts[message] || 0) + 1;
-        counts[message] = count;
-        if (count >= mainErrorCount) {
-          mainError = error;
-          mainErrorCount = count;
-        }
-      }
-      return mainError;
-    };
-  }
-});
-
-// node_modules/retry/lib/retry.js
-var require_retry = __commonJS({
-  "node_modules/retry/lib/retry.js"(exports) {
-    var RetryOperation = require_retry_operation();
-    exports.operation = function(options) {
-      var timeouts = exports.timeouts(options);
-      return new RetryOperation(timeouts, {
-        forever: options && (options.forever || options.retries === Infinity),
-        unref: options && options.unref,
-        maxRetryTime: options && options.maxRetryTime
-      });
-    };
-    exports.timeouts = function(options) {
-      if (options instanceof Array) {
-        return [].concat(options);
-      }
-      var opts = {
-        retries: 10,
-        factor: 2,
-        minTimeout: 1 * 1e3,
-        maxTimeout: Infinity,
-        randomize: false
-      };
-      for (var key in options) {
-        opts[key] = options[key];
-      }
-      if (opts.minTimeout > opts.maxTimeout) {
-        throw new Error("minTimeout is greater than maxTimeout");
-      }
-      var timeouts = [];
-      for (var i = 0; i < opts.retries; i++) {
-        timeouts.push(this.createTimeout(i, opts));
-      }
-      if (options && options.forever && !timeouts.length) {
-        timeouts.push(this.createTimeout(i, opts));
-      }
-      timeouts.sort(function(a, b) {
-        return a - b;
-      });
-      return timeouts;
-    };
-    exports.createTimeout = function(attempt, opts) {
-      var random = opts.randomize ? Math.random() + 1 : 1;
-      var timeout = Math.round(random * Math.max(opts.minTimeout, 1) * Math.pow(opts.factor, attempt));
-      timeout = Math.min(timeout, opts.maxTimeout);
-      return timeout;
-    };
-    exports.wrap = function(obj, options, methods) {
-      if (options instanceof Array) {
-        methods = options;
-        options = null;
-      }
-      if (!methods) {
-        methods = [];
-        for (var key in obj) {
-          if (typeof obj[key] === "function") {
-            methods.push(key);
-          }
-        }
-      }
-      for (var i = 0; i < methods.length; i++) {
-        var method = methods[i];
-        var original = obj[method];
-        obj[method] = function retryWrapper(original2) {
-          var op = exports.operation(options);
-          var args = Array.prototype.slice.call(arguments, 1);
-          var callback = args.pop();
-          args.push(function(err) {
-            if (op.retry(err)) {
-              return;
-            }
-            if (err) {
-              arguments[0] = op.mainError();
-            }
-            callback.apply(this, arguments);
-          });
-          op.attempt(function() {
-            original2.apply(obj, args);
-          });
-        }.bind(obj, original);
-        obj[method].options = options;
-      }
-    };
-  }
-});
-
-// node_modules/retry/index.js
-var require_retry2 = __commonJS({
-  "node_modules/retry/index.js"(exports, module2) {
-    module2.exports = require_retry();
-  }
-});
-
-// node_modules/async-retry/lib/index.js
-var require_lib = __commonJS({
-  "node_modules/async-retry/lib/index.js"(exports, module2) {
-    var retrier = require_retry2();
-    function retry3(fn, opts) {
-      function run(resolve, reject) {
-        var options = opts || {};
-        var op;
-        if (!("randomize" in options)) {
-          options.randomize = true;
-        }
-        op = retrier.operation(options);
-        function bail(err) {
-          reject(err || new Error("Aborted"));
-        }
-        function onError(err, num) {
-          if (err.bail) {
-            bail(err);
-            return;
-          }
-          if (!op.retry(err)) {
-            reject(op.mainError());
-          } else if (options.onRetry) {
-            options.onRetry(err, num);
-          }
-        }
-        function runAttempt(num) {
-          var val;
-          try {
-            val = fn(bail, num);
-          } catch (err) {
-            onError(err, num);
-            return;
-          }
-          Promise.resolve(val).then(resolve).catch(function catchIt(err) {
-            onError(err, num);
-          });
-        }
-        op.attempt(runAttempt);
-      }
-      return new Promise(run);
-    }
-    module2.exports = retry3;
-  }
-});
-
-// node_modules/bytes/index.js
-var require_bytes = __commonJS({
-  "node_modules/bytes/index.js"(exports, module2) {
-    "use strict";
-    module2.exports = bytes2;
-    module2.exports.format = format;
-    module2.exports.parse = parse;
-    var formatThousandsRegExp = /\B(?=(\d{3})+(?!\d))/g;
-    var formatDecimalsRegExp = /(?:\.0*|(\.[^0]+)0+)$/;
-    var map = {
-      b: 1,
-      kb: 1 << 10,
-      mb: 1 << 20,
-      gb: 1 << 30,
-      tb: Math.pow(1024, 4),
-      pb: Math.pow(1024, 5)
-    };
-    var parseRegExp = /^((-|\+)?(\d+(?:\.\d+)?)) *(kb|mb|gb|tb|pb)$/i;
-    function bytes2(value, options) {
-      if (typeof value === "string") {
-        return parse(value);
-      }
-      if (typeof value === "number") {
-        return format(value, options);
-      }
-      return null;
-    }
-    function format(value, options) {
-      if (!Number.isFinite(value)) {
-        return null;
-      }
-      var mag = Math.abs(value);
-      var thousandsSeparator = options && options.thousandsSeparator || "";
-      var unitSeparator = options && options.unitSeparator || "";
-      var decimalPlaces = options && options.decimalPlaces !== void 0 ? options.decimalPlaces : 2;
-      var fixedDecimals = Boolean(options && options.fixedDecimals);
-      var unit = options && options.unit || "";
-      if (!unit || !map[unit.toLowerCase()]) {
-        if (mag >= map.pb) {
-          unit = "PB";
-        } else if (mag >= map.tb) {
-          unit = "TB";
-        } else if (mag >= map.gb) {
-          unit = "GB";
-        } else if (mag >= map.mb) {
-          unit = "MB";
-        } else if (mag >= map.kb) {
-          unit = "KB";
-        } else {
-          unit = "B";
-        }
-      }
-      var val = value / map[unit.toLowerCase()];
-      var str = val.toFixed(decimalPlaces);
-      if (!fixedDecimals) {
-        str = str.replace(formatDecimalsRegExp, "$1");
-      }
-      if (thousandsSeparator) {
-        str = str.split(".").map(function(s, i) {
-          return i === 0 ? s.replace(formatThousandsRegExp, thousandsSeparator) : s;
-        }).join(".");
-      }
-      return str + unitSeparator + unit;
-    }
-    function parse(val) {
-      if (typeof val === "number" && !isNaN(val)) {
-        return val;
-      }
-      if (typeof val !== "string") {
-        return null;
-      }
-      var results = parseRegExp.exec(val);
-      var floatValue;
-      var unit = "b";
-      if (!results) {
-        floatValue = parseInt(val, 10);
-        unit = "b";
-      } else {
-        floatValue = parseFloat(results[1]);
-        unit = results[4].toLowerCase();
-      }
-      if (isNaN(floatValue)) {
-        return null;
-      }
-      return Math.floor(map[unit] * floatValue);
-    }
-  }
-});
-
-// node_modules/is-buffer/index.js
-var require_is_buffer = __commonJS({
-  "node_modules/is-buffer/index.js"(exports, module2) {
-    module2.exports = function isBuffer2(obj) {
-      return obj != null && obj.constructor != null && typeof obj.constructor.isBuffer === "function" && obj.constructor.isBuffer(obj);
-    };
-  }
-});
-
-// node_modules/@supabase/node-fetch/browser.js
-var browser_exports = {};
-__export(browser_exports, {
-  Headers: () => Headers2,
-  Request: () => Request,
-  Response: () => Response2,
-  default: () => browser_default,
-  fetch: () => fetch3
-});
-var getGlobal, globalObject, fetch3, browser_default, Headers2, Request, Response2;
-var init_browser = __esm({
-  "node_modules/@supabase/node-fetch/browser.js"() {
-    "use strict";
-    getGlobal = function() {
-      if (typeof self !== "undefined") {
-        return self;
-      }
-      if (typeof window !== "undefined") {
-        return window;
-      }
-      if (typeof global !== "undefined") {
-        return global;
-      }
-      throw new Error("unable to locate global object");
-    };
-    globalObject = getGlobal();
-    fetch3 = globalObject.fetch;
-    browser_default = globalObject.fetch.bind(globalObject);
-    Headers2 = globalObject.Headers;
-    Request = globalObject.Request;
-    Response2 = globalObject.Response;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/PostgrestError.js
-var require_PostgrestError = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/PostgrestError.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var PostgrestError = class extends Error {
-      constructor(context) {
-        super(context.message);
-        this.name = "PostgrestError";
-        this.details = context.details;
-        this.hint = context.hint;
-        this.code = context.code;
-      }
-    };
-    exports.default = PostgrestError;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/PostgrestBuilder.js
-var require_PostgrestBuilder = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/PostgrestBuilder.js"(exports) {
-    "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var node_fetch_1 = __importDefault((init_browser(), __toCommonJS(browser_exports)));
-    var PostgrestError_1 = __importDefault(require_PostgrestError());
-    var PostgrestBuilder2 = class {
-      constructor(builder) {
-        this.shouldThrowOnError = false;
-        this.method = builder.method;
-        this.url = builder.url;
-        this.headers = builder.headers;
-        this.schema = builder.schema;
-        this.body = builder.body;
-        this.shouldThrowOnError = builder.shouldThrowOnError;
-        this.signal = builder.signal;
-        this.isMaybeSingle = builder.isMaybeSingle;
-        if (builder.fetch) {
-          this.fetch = builder.fetch;
-        } else if (typeof fetch === "undefined") {
-          this.fetch = node_fetch_1.default;
-        } else {
-          this.fetch = fetch;
-        }
-      }
-      /**
-       * If there's an error with the query, throwOnError will reject the promise by
-       * throwing the error instead of returning it as part of a successful response.
-       *
-       * {@link https://github.com/supabase/supabase-js/issues/92}
-       */
-      throwOnError() {
-        this.shouldThrowOnError = true;
-        return this;
-      }
-      then(onfulfilled, onrejected) {
-        if (this.schema === void 0) {
-        } else if (["GET", "HEAD"].includes(this.method)) {
-          this.headers["Accept-Profile"] = this.schema;
-        } else {
-          this.headers["Content-Profile"] = this.schema;
-        }
-        if (this.method !== "GET" && this.method !== "HEAD") {
-          this.headers["Content-Type"] = "application/json";
-        }
-        const _fetch = this.fetch;
-        let res = _fetch(this.url.toString(), {
-          method: this.method,
-          headers: this.headers,
-          body: JSON.stringify(this.body),
-          signal: this.signal
-        }).then(async (res2) => {
-          var _a2, _b2, _c;
-          let error = null;
-          let data = null;
-          let count = null;
-          let status = res2.status;
-          let statusText = res2.statusText;
-          if (res2.ok) {
-            if (this.method !== "HEAD") {
-              const body = await res2.text();
-              if (body === "") {
-              } else if (this.headers["Accept"] === "text/csv") {
-                data = body;
-              } else if (this.headers["Accept"] && this.headers["Accept"].includes("application/vnd.pgrst.plan+text")) {
-                data = body;
-              } else {
-                data = JSON.parse(body);
-              }
-            }
-            const countHeader = (_a2 = this.headers["Prefer"]) === null || _a2 === void 0 ? void 0 : _a2.match(/count=(exact|planned|estimated)/);
-            const contentRange = (_b2 = res2.headers.get("content-range")) === null || _b2 === void 0 ? void 0 : _b2.split("/");
-            if (countHeader && contentRange && contentRange.length > 1) {
-              count = parseInt(contentRange[1]);
-            }
-            if (this.isMaybeSingle && this.method === "GET" && Array.isArray(data)) {
-              if (data.length > 1) {
-                error = {
-                  // https://github.com/PostgREST/postgrest/blob/a867d79c42419af16c18c3fb019eba8df992626f/src/PostgREST/Error.hs#L553
-                  code: "PGRST116",
-                  details: `Results contain ${data.length} rows, application/vnd.pgrst.object+json requires 1 row`,
-                  hint: null,
-                  message: "JSON object requested, multiple (or no) rows returned"
-                };
-                data = null;
-                count = null;
-                status = 406;
-                statusText = "Not Acceptable";
-              } else if (data.length === 1) {
-                data = data[0];
-              } else {
-                data = null;
-              }
-            }
-          } else {
-            const body = await res2.text();
-            try {
-              error = JSON.parse(body);
-              if (Array.isArray(error) && res2.status === 404) {
-                data = [];
-                error = null;
-                status = 200;
-                statusText = "OK";
-              }
-            } catch (_d) {
-              if (res2.status === 404 && body === "") {
-                status = 204;
-                statusText = "No Content";
-              } else {
-                error = {
-                  message: body
-                };
-              }
-            }
-            if (error && this.isMaybeSingle && ((_c = error === null || error === void 0 ? void 0 : error.details) === null || _c === void 0 ? void 0 : _c.includes("0 rows"))) {
-              error = null;
-              status = 200;
-              statusText = "OK";
-            }
-            if (error && this.shouldThrowOnError) {
-              throw new PostgrestError_1.default(error);
-            }
-          }
-          const postgrestResponse = {
-            error,
-            data,
-            count,
-            status,
-            statusText
-          };
-          return postgrestResponse;
-        });
-        if (!this.shouldThrowOnError) {
-          res = res.catch((fetchError) => {
-            var _a2, _b2, _c;
-            return {
-              error: {
-                message: `${(_a2 = fetchError === null || fetchError === void 0 ? void 0 : fetchError.name) !== null && _a2 !== void 0 ? _a2 : "FetchError"}: ${fetchError === null || fetchError === void 0 ? void 0 : fetchError.message}`,
-                details: `${(_b2 = fetchError === null || fetchError === void 0 ? void 0 : fetchError.stack) !== null && _b2 !== void 0 ? _b2 : ""}`,
-                hint: "",
-                code: `${(_c = fetchError === null || fetchError === void 0 ? void 0 : fetchError.code) !== null && _c !== void 0 ? _c : ""}`
-              },
-              data: null,
-              count: null,
-              status: 0,
-              statusText: ""
-            };
-          });
-        }
-        return res.then(onfulfilled, onrejected);
-      }
-    };
-    exports.default = PostgrestBuilder2;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/PostgrestTransformBuilder.js
-var require_PostgrestTransformBuilder = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/PostgrestTransformBuilder.js"(exports) {
-    "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var PostgrestBuilder_1 = __importDefault(require_PostgrestBuilder());
-    var PostgrestTransformBuilder2 = class extends PostgrestBuilder_1.default {
-      /**
-       * Perform a SELECT on the query result.
-       *
-       * By default, `.insert()`, `.update()`, `.upsert()`, and `.delete()` do not
-       * return modified rows. By calling this method, modified rows are returned in
-       * `data`.
-       *
-       * @param columns - The columns to retrieve, separated by commas
-       */
-      select(columns) {
-        let quoted = false;
-        const cleanedColumns = (columns !== null && columns !== void 0 ? columns : "*").split("").map((c) => {
-          if (/\s/.test(c) && !quoted) {
-            return "";
-          }
-          if (c === '"') {
-            quoted = !quoted;
-          }
-          return c;
-        }).join("");
-        this.url.searchParams.set("select", cleanedColumns);
-        if (this.headers["Prefer"]) {
-          this.headers["Prefer"] += ",";
-        }
-        this.headers["Prefer"] += "return=representation";
-        return this;
-      }
-      /**
-       * Order the query result by `column`.
-       *
-       * You can call this method multiple times to order by multiple columns.
-       *
-       * You can order referenced tables, but it only affects the ordering of the
-       * parent table if you use `!inner` in the query.
-       *
-       * @param column - The column to order by
-       * @param options - Named parameters
-       * @param options.ascending - If `true`, the result will be in ascending order
-       * @param options.nullsFirst - If `true`, `null`s appear first. If `false`,
-       * `null`s appear last.
-       * @param options.referencedTable - Set this to order a referenced table by
-       * its columns
-       * @param options.foreignTable - Deprecated, use `options.referencedTable`
-       * instead
-       */
-      order(column, { ascending = true, nullsFirst, foreignTable, referencedTable = foreignTable } = {}) {
-        const key = referencedTable ? `${referencedTable}.order` : "order";
-        const existingOrder = this.url.searchParams.get(key);
-        this.url.searchParams.set(key, `${existingOrder ? `${existingOrder},` : ""}${column}.${ascending ? "asc" : "desc"}${nullsFirst === void 0 ? "" : nullsFirst ? ".nullsfirst" : ".nullslast"}`);
-        return this;
-      }
-      /**
-       * Limit the query result by `count`.
-       *
-       * @param count - The maximum number of rows to return
-       * @param options - Named parameters
-       * @param options.referencedTable - Set this to limit rows of referenced
-       * tables instead of the parent table
-       * @param options.foreignTable - Deprecated, use `options.referencedTable`
-       * instead
-       */
-      limit(count, { foreignTable, referencedTable = foreignTable } = {}) {
-        const key = typeof referencedTable === "undefined" ? "limit" : `${referencedTable}.limit`;
-        this.url.searchParams.set(key, `${count}`);
-        return this;
-      }
-      /**
-       * Limit the query result by starting at an offset `from` and ending at the offset `to`.
-       * Only records within this range are returned.
-       * This respects the query order and if there is no order clause the range could behave unexpectedly.
-       * The `from` and `to` values are 0-based and inclusive: `range(1, 3)` will include the second, third
-       * and fourth rows of the query.
-       *
-       * @param from - The starting index from which to limit the result
-       * @param to - The last index to which to limit the result
-       * @param options - Named parameters
-       * @param options.referencedTable - Set this to limit rows of referenced
-       * tables instead of the parent table
-       * @param options.foreignTable - Deprecated, use `options.referencedTable`
-       * instead
-       */
-      range(from, to, { foreignTable, referencedTable = foreignTable } = {}) {
-        const keyOffset = typeof referencedTable === "undefined" ? "offset" : `${referencedTable}.offset`;
-        const keyLimit = typeof referencedTable === "undefined" ? "limit" : `${referencedTable}.limit`;
-        this.url.searchParams.set(keyOffset, `${from}`);
-        this.url.searchParams.set(keyLimit, `${to - from + 1}`);
-        return this;
-      }
-      /**
-       * Set the AbortSignal for the fetch request.
-       *
-       * @param signal - The AbortSignal to use for the fetch request
-       */
-      abortSignal(signal) {
-        this.signal = signal;
-        return this;
-      }
-      /**
-       * Return `data` as a single object instead of an array of objects.
-       *
-       * Query result must be one row (e.g. using `.limit(1)`), otherwise this
-       * returns an error.
-       */
-      single() {
-        this.headers["Accept"] = "application/vnd.pgrst.object+json";
-        return this;
-      }
-      /**
-       * Return `data` as a single object instead of an array of objects.
-       *
-       * Query result must be zero or one row (e.g. using `.limit(1)`), otherwise
-       * this returns an error.
-       */
-      maybeSingle() {
-        if (this.method === "GET") {
-          this.headers["Accept"] = "application/json";
-        } else {
-          this.headers["Accept"] = "application/vnd.pgrst.object+json";
-        }
-        this.isMaybeSingle = true;
-        return this;
-      }
-      /**
-       * Return `data` as a string in CSV format.
-       */
-      csv() {
-        this.headers["Accept"] = "text/csv";
-        return this;
-      }
-      /**
-       * Return `data` as an object in [GeoJSON](https://geojson.org) format.
-       */
-      geojson() {
-        this.headers["Accept"] = "application/geo+json";
-        return this;
-      }
-      /**
-       * Return `data` as the EXPLAIN plan for the query.
-       *
-       * You need to enable the
-       * [db_plan_enabled](https://supabase.com/docs/guides/database/debugging-performance#enabling-explain)
-       * setting before using this method.
-       *
-       * @param options - Named parameters
-       *
-       * @param options.analyze - If `true`, the query will be executed and the
-       * actual run time will be returned
-       *
-       * @param options.verbose - If `true`, the query identifier will be returned
-       * and `data` will include the output columns of the query
-       *
-       * @param options.settings - If `true`, include information on configuration
-       * parameters that affect query planning
-       *
-       * @param options.buffers - If `true`, include information on buffer usage
-       *
-       * @param options.wal - If `true`, include information on WAL record generation
-       *
-       * @param options.format - The format of the output, can be `"text"` (default)
-       * or `"json"`
-       */
-      explain({ analyze = false, verbose = false, settings = false, buffers = false, wal = false, format = "text" } = {}) {
-        var _a2;
-        const options = [
-          analyze ? "analyze" : null,
-          verbose ? "verbose" : null,
-          settings ? "settings" : null,
-          buffers ? "buffers" : null,
-          wal ? "wal" : null
-        ].filter(Boolean).join("|");
-        const forMediatype = (_a2 = this.headers["Accept"]) !== null && _a2 !== void 0 ? _a2 : "application/json";
-        this.headers["Accept"] = `application/vnd.pgrst.plan+${format}; for="${forMediatype}"; options=${options};`;
-        if (format === "json")
-          return this;
-        else
-          return this;
-      }
-      /**
-       * Rollback the query.
-       *
-       * `data` will still be returned, but the query is not committed.
-       */
-      rollback() {
-        var _a2;
-        if (((_a2 = this.headers["Prefer"]) !== null && _a2 !== void 0 ? _a2 : "").trim().length > 0) {
-          this.headers["Prefer"] += ",tx=rollback";
-        } else {
-          this.headers["Prefer"] = "tx=rollback";
-        }
-        return this;
-      }
-      /**
-       * Override the type of the returned `data`.
-       *
-       * @typeParam NewResult - The new result type to override with
-       */
-      returns() {
-        return this;
-      }
-    };
-    exports.default = PostgrestTransformBuilder2;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/PostgrestFilterBuilder.js
-var require_PostgrestFilterBuilder = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/PostgrestFilterBuilder.js"(exports) {
-    "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var PostgrestTransformBuilder_1 = __importDefault(require_PostgrestTransformBuilder());
-    var PostgrestFilterBuilder2 = class extends PostgrestTransformBuilder_1.default {
-      /**
-       * Match only rows where `column` is equal to `value`.
-       *
-       * To check if the value of `column` is NULL, you should use `.is()` instead.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      eq(column, value) {
-        this.url.searchParams.append(column, `eq.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` is not equal to `value`.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      neq(column, value) {
-        this.url.searchParams.append(column, `neq.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` is greater than `value`.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      gt(column, value) {
-        this.url.searchParams.append(column, `gt.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` is greater than or equal to `value`.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      gte(column, value) {
-        this.url.searchParams.append(column, `gte.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` is less than `value`.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      lt(column, value) {
-        this.url.searchParams.append(column, `lt.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` is less than or equal to `value`.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      lte(column, value) {
-        this.url.searchParams.append(column, `lte.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` matches `pattern` case-sensitively.
-       *
-       * @param column - The column to filter on
-       * @param pattern - The pattern to match with
-       */
-      like(column, pattern) {
-        this.url.searchParams.append(column, `like.${pattern}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` matches all of `patterns` case-sensitively.
-       *
-       * @param column - The column to filter on
-       * @param patterns - The patterns to match with
-       */
-      likeAllOf(column, patterns) {
-        this.url.searchParams.append(column, `like(all).{${patterns.join(",")}}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` matches any of `patterns` case-sensitively.
-       *
-       * @param column - The column to filter on
-       * @param patterns - The patterns to match with
-       */
-      likeAnyOf(column, patterns) {
-        this.url.searchParams.append(column, `like(any).{${patterns.join(",")}}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` matches `pattern` case-insensitively.
-       *
-       * @param column - The column to filter on
-       * @param pattern - The pattern to match with
-       */
-      ilike(column, pattern) {
-        this.url.searchParams.append(column, `ilike.${pattern}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` matches all of `patterns` case-insensitively.
-       *
-       * @param column - The column to filter on
-       * @param patterns - The patterns to match with
-       */
-      ilikeAllOf(column, patterns) {
-        this.url.searchParams.append(column, `ilike(all).{${patterns.join(",")}}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` matches any of `patterns` case-insensitively.
-       *
-       * @param column - The column to filter on
-       * @param patterns - The patterns to match with
-       */
-      ilikeAnyOf(column, patterns) {
-        this.url.searchParams.append(column, `ilike(any).{${patterns.join(",")}}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` IS `value`.
-       *
-       * For non-boolean columns, this is only relevant for checking if the value of
-       * `column` is NULL by setting `value` to `null`.
-       *
-       * For boolean columns, you can also set `value` to `true` or `false` and it
-       * will behave the same way as `.eq()`.
-       *
-       * @param column - The column to filter on
-       * @param value - The value to filter with
-       */
-      is(column, value) {
-        this.url.searchParams.append(column, `is.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows where `column` is included in the `values` array.
-       *
-       * @param column - The column to filter on
-       * @param values - The values array to filter with
-       */
-      in(column, values) {
-        const cleanedValues = Array.from(new Set(values)).map((s) => {
-          if (typeof s === "string" && new RegExp("[,()]").test(s))
-            return `"${s}"`;
-          else
-            return `${s}`;
-        }).join(",");
-        this.url.searchParams.append(column, `in.(${cleanedValues})`);
-        return this;
-      }
-      /**
-       * Only relevant for jsonb, array, and range columns. Match only rows where
-       * `column` contains every element appearing in `value`.
-       *
-       * @param column - The jsonb, array, or range column to filter on
-       * @param value - The jsonb, array, or range value to filter with
-       */
-      contains(column, value) {
-        if (typeof value === "string") {
-          this.url.searchParams.append(column, `cs.${value}`);
-        } else if (Array.isArray(value)) {
-          this.url.searchParams.append(column, `cs.{${value.join(",")}}`);
-        } else {
-          this.url.searchParams.append(column, `cs.${JSON.stringify(value)}`);
-        }
-        return this;
-      }
-      /**
-       * Only relevant for jsonb, array, and range columns. Match only rows where
-       * every element appearing in `column` is contained by `value`.
-       *
-       * @param column - The jsonb, array, or range column to filter on
-       * @param value - The jsonb, array, or range value to filter with
-       */
-      containedBy(column, value) {
-        if (typeof value === "string") {
-          this.url.searchParams.append(column, `cd.${value}`);
-        } else if (Array.isArray(value)) {
-          this.url.searchParams.append(column, `cd.{${value.join(",")}}`);
-        } else {
-          this.url.searchParams.append(column, `cd.${JSON.stringify(value)}`);
-        }
-        return this;
-      }
-      /**
-       * Only relevant for range columns. Match only rows where every element in
-       * `column` is greater than any element in `range`.
-       *
-       * @param column - The range column to filter on
-       * @param range - The range to filter with
-       */
-      rangeGt(column, range) {
-        this.url.searchParams.append(column, `sr.${range}`);
-        return this;
-      }
-      /**
-       * Only relevant for range columns. Match only rows where every element in
-       * `column` is either contained in `range` or greater than any element in
-       * `range`.
-       *
-       * @param column - The range column to filter on
-       * @param range - The range to filter with
-       */
-      rangeGte(column, range) {
-        this.url.searchParams.append(column, `nxl.${range}`);
-        return this;
-      }
-      /**
-       * Only relevant for range columns. Match only rows where every element in
-       * `column` is less than any element in `range`.
-       *
-       * @param column - The range column to filter on
-       * @param range - The range to filter with
-       */
-      rangeLt(column, range) {
-        this.url.searchParams.append(column, `sl.${range}`);
-        return this;
-      }
-      /**
-       * Only relevant for range columns. Match only rows where every element in
-       * `column` is either contained in `range` or less than any element in
-       * `range`.
-       *
-       * @param column - The range column to filter on
-       * @param range - The range to filter with
-       */
-      rangeLte(column, range) {
-        this.url.searchParams.append(column, `nxr.${range}`);
-        return this;
-      }
-      /**
-       * Only relevant for range columns. Match only rows where `column` is
-       * mutually exclusive to `range` and there can be no element between the two
-       * ranges.
-       *
-       * @param column - The range column to filter on
-       * @param range - The range to filter with
-       */
-      rangeAdjacent(column, range) {
-        this.url.searchParams.append(column, `adj.${range}`);
-        return this;
-      }
-      /**
-       * Only relevant for array and range columns. Match only rows where
-       * `column` and `value` have an element in common.
-       *
-       * @param column - The array or range column to filter on
-       * @param value - The array or range value to filter with
-       */
-      overlaps(column, value) {
-        if (typeof value === "string") {
-          this.url.searchParams.append(column, `ov.${value}`);
-        } else {
-          this.url.searchParams.append(column, `ov.{${value.join(",")}}`);
-        }
-        return this;
-      }
-      /**
-       * Only relevant for text and tsvector columns. Match only rows where
-       * `column` matches the query string in `query`.
-       *
-       * @param column - The text or tsvector column to filter on
-       * @param query - The query text to match with
-       * @param options - Named parameters
-       * @param options.config - The text search configuration to use
-       * @param options.type - Change how the `query` text is interpreted
-       */
-      textSearch(column, query, { config, type } = {}) {
-        let typePart = "";
-        if (type === "plain") {
-          typePart = "pl";
-        } else if (type === "phrase") {
-          typePart = "ph";
-        } else if (type === "websearch") {
-          typePart = "w";
-        }
-        const configPart = config === void 0 ? "" : `(${config})`;
-        this.url.searchParams.append(column, `${typePart}fts${configPart}.${query}`);
-        return this;
-      }
-      /**
-       * Match only rows where each column in `query` keys is equal to its
-       * associated value. Shorthand for multiple `.eq()`s.
-       *
-       * @param query - The object to filter with, with column names as keys mapped
-       * to their filter values
-       */
-      match(query) {
-        Object.entries(query).forEach(([column, value]) => {
-          this.url.searchParams.append(column, `eq.${value}`);
-        });
-        return this;
-      }
-      /**
-       * Match only rows which doesn't satisfy the filter.
-       *
-       * Unlike most filters, `opearator` and `value` are used as-is and need to
-       * follow [PostgREST
-       * syntax](https://postgrest.org/en/stable/api.html#operators). You also need
-       * to make sure they are properly sanitized.
-       *
-       * @param column - The column to filter on
-       * @param operator - The operator to be negated to filter with, following
-       * PostgREST syntax
-       * @param value - The value to filter with, following PostgREST syntax
-       */
-      not(column, operator, value) {
-        this.url.searchParams.append(column, `not.${operator}.${value}`);
-        return this;
-      }
-      /**
-       * Match only rows which satisfy at least one of the filters.
-       *
-       * Unlike most filters, `filters` is used as-is and needs to follow [PostgREST
-       * syntax](https://postgrest.org/en/stable/api.html#operators). You also need
-       * to make sure it's properly sanitized.
-       *
-       * It's currently not possible to do an `.or()` filter across multiple tables.
-       *
-       * @param filters - The filters to use, following PostgREST syntax
-       * @param options - Named parameters
-       * @param options.referencedTable - Set this to filter on referenced tables
-       * instead of the parent table
-       * @param options.foreignTable - Deprecated, use `referencedTable` instead
-       */
-      or(filters, { foreignTable, referencedTable = foreignTable } = {}) {
-        const key = referencedTable ? `${referencedTable}.or` : "or";
-        this.url.searchParams.append(key, `(${filters})`);
-        return this;
-      }
-      /**
-       * Match only rows which satisfy the filter. This is an escape hatch - you
-       * should use the specific filter methods wherever possible.
-       *
-       * Unlike most filters, `opearator` and `value` are used as-is and need to
-       * follow [PostgREST
-       * syntax](https://postgrest.org/en/stable/api.html#operators). You also need
-       * to make sure they are properly sanitized.
-       *
-       * @param column - The column to filter on
-       * @param operator - The operator to filter with, following PostgREST syntax
-       * @param value - The value to filter with, following PostgREST syntax
-       */
-      filter(column, operator, value) {
-        this.url.searchParams.append(column, `${operator}.${value}`);
-        return this;
-      }
-    };
-    exports.default = PostgrestFilterBuilder2;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/PostgrestQueryBuilder.js
-var require_PostgrestQueryBuilder = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/PostgrestQueryBuilder.js"(exports) {
-    "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var PostgrestFilterBuilder_1 = __importDefault(require_PostgrestFilterBuilder());
-    var PostgrestQueryBuilder2 = class {
-      constructor(url, { headers = {}, schema, fetch: fetch4 }) {
-        this.url = url;
-        this.headers = headers;
-        this.schema = schema;
-        this.fetch = fetch4;
-      }
-      /**
-       * Perform a SELECT query on the table or view.
-       *
-       * @param columns - The columns to retrieve, separated by commas. Columns can be renamed when returned with `customName:columnName`
-       *
-       * @param options - Named parameters
-       *
-       * @param options.head - When set to `true`, `data` will not be returned.
-       * Useful if you only need the count.
-       *
-       * @param options.count - Count algorithm to use to count rows in the table or view.
-       *
-       * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-       * hood.
-       *
-       * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-       * statistics under the hood.
-       *
-       * `"estimated"`: Uses exact count for low numbers and planned count for high
-       * numbers.
-       */
-      select(columns, { head = false, count } = {}) {
-        const method = head ? "HEAD" : "GET";
-        let quoted = false;
-        const cleanedColumns = (columns !== null && columns !== void 0 ? columns : "*").split("").map((c) => {
-          if (/\s/.test(c) && !quoted) {
-            return "";
-          }
-          if (c === '"') {
-            quoted = !quoted;
-          }
-          return c;
-        }).join("");
-        this.url.searchParams.set("select", cleanedColumns);
-        if (count) {
-          this.headers["Prefer"] = `count=${count}`;
-        }
-        return new PostgrestFilterBuilder_1.default({
-          method,
-          url: this.url,
-          headers: this.headers,
-          schema: this.schema,
-          fetch: this.fetch,
-          allowEmpty: false
-        });
-      }
-      /**
-       * Perform an INSERT into the table or view.
-       *
-       * By default, inserted rows are not returned. To return it, chain the call
-       * with `.select()`.
-       *
-       * @param values - The values to insert. Pass an object to insert a single row
-       * or an array to insert multiple rows.
-       *
-       * @param options - Named parameters
-       *
-       * @param options.count - Count algorithm to use to count inserted rows.
-       *
-       * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-       * hood.
-       *
-       * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-       * statistics under the hood.
-       *
-       * `"estimated"`: Uses exact count for low numbers and planned count for high
-       * numbers.
-       *
-       * @param options.defaultToNull - Make missing fields default to `null`.
-       * Otherwise, use the default value for the column. Only applies for bulk
-       * inserts.
-       */
-      insert(values, { count, defaultToNull = true } = {}) {
-        const method = "POST";
-        const prefersHeaders = [];
-        if (this.headers["Prefer"]) {
-          prefersHeaders.push(this.headers["Prefer"]);
-        }
-        if (count) {
-          prefersHeaders.push(`count=${count}`);
-        }
-        if (!defaultToNull) {
-          prefersHeaders.push("missing=default");
-        }
-        this.headers["Prefer"] = prefersHeaders.join(",");
-        if (Array.isArray(values)) {
-          const columns = values.reduce((acc, x) => acc.concat(Object.keys(x)), []);
-          if (columns.length > 0) {
-            const uniqueColumns = [...new Set(columns)].map((column) => `"${column}"`);
-            this.url.searchParams.set("columns", uniqueColumns.join(","));
-          }
-        }
-        return new PostgrestFilterBuilder_1.default({
-          method,
-          url: this.url,
-          headers: this.headers,
-          schema: this.schema,
-          body: values,
-          fetch: this.fetch,
-          allowEmpty: false
-        });
-      }
-      /**
-       * Perform an UPSERT on the table or view. Depending on the column(s) passed
-       * to `onConflict`, `.upsert()` allows you to perform the equivalent of
-       * `.insert()` if a row with the corresponding `onConflict` columns doesn't
-       * exist, or if it does exist, perform an alternative action depending on
-       * `ignoreDuplicates`.
-       *
-       * By default, upserted rows are not returned. To return it, chain the call
-       * with `.select()`.
-       *
-       * @param values - The values to upsert with. Pass an object to upsert a
-       * single row or an array to upsert multiple rows.
-       *
-       * @param options - Named parameters
-       *
-       * @param options.onConflict - Comma-separated UNIQUE column(s) to specify how
-       * duplicate rows are determined. Two rows are duplicates if all the
-       * `onConflict` columns are equal.
-       *
-       * @param options.ignoreDuplicates - If `true`, duplicate rows are ignored. If
-       * `false`, duplicate rows are merged with existing rows.
-       *
-       * @param options.count - Count algorithm to use to count upserted rows.
-       *
-       * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-       * hood.
-       *
-       * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-       * statistics under the hood.
-       *
-       * `"estimated"`: Uses exact count for low numbers and planned count for high
-       * numbers.
-       *
-       * @param options.defaultToNull - Make missing fields default to `null`.
-       * Otherwise, use the default value for the column. This only applies when
-       * inserting new rows, not when merging with existing rows under
-       * `ignoreDuplicates: false`. This also only applies when doing bulk upserts.
-       */
-      upsert(values, { onConflict, ignoreDuplicates = false, count, defaultToNull = true } = {}) {
-        const method = "POST";
-        const prefersHeaders = [`resolution=${ignoreDuplicates ? "ignore" : "merge"}-duplicates`];
-        if (onConflict !== void 0)
-          this.url.searchParams.set("on_conflict", onConflict);
-        if (this.headers["Prefer"]) {
-          prefersHeaders.push(this.headers["Prefer"]);
-        }
-        if (count) {
-          prefersHeaders.push(`count=${count}`);
-        }
-        if (!defaultToNull) {
-          prefersHeaders.push("missing=default");
-        }
-        this.headers["Prefer"] = prefersHeaders.join(",");
-        if (Array.isArray(values)) {
-          const columns = values.reduce((acc, x) => acc.concat(Object.keys(x)), []);
-          if (columns.length > 0) {
-            const uniqueColumns = [...new Set(columns)].map((column) => `"${column}"`);
-            this.url.searchParams.set("columns", uniqueColumns.join(","));
-          }
-        }
-        return new PostgrestFilterBuilder_1.default({
-          method,
-          url: this.url,
-          headers: this.headers,
-          schema: this.schema,
-          body: values,
-          fetch: this.fetch,
-          allowEmpty: false
-        });
-      }
-      /**
-       * Perform an UPDATE on the table or view.
-       *
-       * By default, updated rows are not returned. To return it, chain the call
-       * with `.select()` after filters.
-       *
-       * @param values - The values to update with
-       *
-       * @param options - Named parameters
-       *
-       * @param options.count - Count algorithm to use to count updated rows.
-       *
-       * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-       * hood.
-       *
-       * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-       * statistics under the hood.
-       *
-       * `"estimated"`: Uses exact count for low numbers and planned count for high
-       * numbers.
-       */
-      update(values, { count } = {}) {
-        const method = "PATCH";
-        const prefersHeaders = [];
-        if (this.headers["Prefer"]) {
-          prefersHeaders.push(this.headers["Prefer"]);
-        }
-        if (count) {
-          prefersHeaders.push(`count=${count}`);
-        }
-        this.headers["Prefer"] = prefersHeaders.join(",");
-        return new PostgrestFilterBuilder_1.default({
-          method,
-          url: this.url,
-          headers: this.headers,
-          schema: this.schema,
-          body: values,
-          fetch: this.fetch,
-          allowEmpty: false
-        });
-      }
-      /**
-       * Perform a DELETE on the table or view.
-       *
-       * By default, deleted rows are not returned. To return it, chain the call
-       * with `.select()` after filters.
-       *
-       * @param options - Named parameters
-       *
-       * @param options.count - Count algorithm to use to count deleted rows.
-       *
-       * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-       * hood.
-       *
-       * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-       * statistics under the hood.
-       *
-       * `"estimated"`: Uses exact count for low numbers and planned count for high
-       * numbers.
-       */
-      delete({ count } = {}) {
-        const method = "DELETE";
-        const prefersHeaders = [];
-        if (count) {
-          prefersHeaders.push(`count=${count}`);
-        }
-        if (this.headers["Prefer"]) {
-          prefersHeaders.unshift(this.headers["Prefer"]);
-        }
-        this.headers["Prefer"] = prefersHeaders.join(",");
-        return new PostgrestFilterBuilder_1.default({
-          method,
-          url: this.url,
-          headers: this.headers,
-          schema: this.schema,
-          fetch: this.fetch,
-          allowEmpty: false
-        });
-      }
-    };
-    exports.default = PostgrestQueryBuilder2;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/version.js
-var require_version = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/version.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.version = void 0;
-    exports.version = "0.0.0-automated";
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/constants.js
-var require_constants = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/constants.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.DEFAULT_HEADERS = void 0;
-    var version_1 = require_version();
-    exports.DEFAULT_HEADERS = { "X-Client-Info": `postgrest-js/${version_1.version}` };
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/PostgrestClient.js
-var require_PostgrestClient = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/PostgrestClient.js"(exports) {
-    "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var PostgrestQueryBuilder_1 = __importDefault(require_PostgrestQueryBuilder());
-    var PostgrestFilterBuilder_1 = __importDefault(require_PostgrestFilterBuilder());
-    var constants_1 = require_constants();
-    var PostgrestClient2 = class {
-      // TODO: Add back shouldThrowOnError once we figure out the typings
-      /**
-       * Creates a PostgREST client.
-       *
-       * @param url - URL of the PostgREST endpoint
-       * @param options - Named parameters
-       * @param options.headers - Custom headers
-       * @param options.schema - Postgres schema to switch to
-       * @param options.fetch - Custom fetch
-       */
-      constructor(url, { headers = {}, schema, fetch: fetch4 } = {}) {
-        this.url = url;
-        this.headers = Object.assign(Object.assign({}, constants_1.DEFAULT_HEADERS), headers);
-        this.schemaName = schema;
-        this.fetch = fetch4;
-      }
-      /**
-       * Perform a query on a table or a view.
-       *
-       * @param relation - The table or view name to query
-       */
-      from(relation) {
-        const url = new URL(`${this.url}/${relation}`);
-        return new PostgrestQueryBuilder_1.default(url, {
-          headers: Object.assign({}, this.headers),
-          schema: this.schemaName,
-          fetch: this.fetch
-        });
-      }
-      /**
-       * Select a schema to query or perform an function (rpc) call.
-       *
-       * The schema needs to be on the list of exposed schemas inside Supabase.
-       *
-       * @param schema - The schema to query
-       */
-      schema(schema) {
-        return new PostgrestClient2(this.url, {
-          headers: this.headers,
-          schema,
-          fetch: this.fetch
-        });
-      }
-      /**
-       * Perform a function call.
-       *
-       * @param fn - The function name to call
-       * @param args - The arguments to pass to the function call
-       * @param options - Named parameters
-       * @param options.head - When set to `true`, `data` will not be returned.
-       * Useful if you only need the count.
-       * @param options.get - When set to `true`, the function will be called with
-       * read-only access mode.
-       * @param options.count - Count algorithm to use to count rows returned by the
-       * function. Only applicable for [set-returning
-       * functions](https://www.postgresql.org/docs/current/functions-srf.html).
-       *
-       * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-       * hood.
-       *
-       * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-       * statistics under the hood.
-       *
-       * `"estimated"`: Uses exact count for low numbers and planned count for high
-       * numbers.
-       */
-      rpc(fn, args = {}, { head = false, get: get2 = false, count } = {}) {
-        let method;
-        const url = new URL(`${this.url}/rpc/${fn}`);
-        let body;
-        if (head || get2) {
-          method = head ? "HEAD" : "GET";
-          Object.entries(args).filter(([_, value]) => value !== void 0).map(([name, value]) => [name, Array.isArray(value) ? `{${value.join(",")}}` : `${value}`]).forEach(([name, value]) => {
-            url.searchParams.append(name, value);
-          });
-        } else {
-          method = "POST";
-          body = args;
-        }
-        const headers = Object.assign({}, this.headers);
-        if (count) {
-          headers["Prefer"] = `count=${count}`;
-        }
-        return new PostgrestFilterBuilder_1.default({
-          method,
-          url,
-          headers,
-          schema: this.schemaName,
-          body,
-          fetch: this.fetch,
-          allowEmpty: false
-        });
-      }
-    };
-    exports.default = PostgrestClient2;
-  }
-});
-
-// node_modules/@supabase/postgrest-js/dist/cjs/index.js
-var require_cjs = __commonJS({
-  "node_modules/@supabase/postgrest-js/dist/cjs/index.js"(exports) {
-    "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.PostgrestBuilder = exports.PostgrestTransformBuilder = exports.PostgrestFilterBuilder = exports.PostgrestQueryBuilder = exports.PostgrestClient = void 0;
-    var PostgrestClient_1 = require_PostgrestClient();
-    Object.defineProperty(exports, "PostgrestClient", { enumerable: true, get: function() {
-      return __importDefault(PostgrestClient_1).default;
-    } });
-    var PostgrestQueryBuilder_1 = require_PostgrestQueryBuilder();
-    Object.defineProperty(exports, "PostgrestQueryBuilder", { enumerable: true, get: function() {
-      return __importDefault(PostgrestQueryBuilder_1).default;
-    } });
-    var PostgrestFilterBuilder_1 = require_PostgrestFilterBuilder();
-    Object.defineProperty(exports, "PostgrestFilterBuilder", { enumerable: true, get: function() {
-      return __importDefault(PostgrestFilterBuilder_1).default;
-    } });
-    var PostgrestTransformBuilder_1 = require_PostgrestTransformBuilder();
-    Object.defineProperty(exports, "PostgrestTransformBuilder", { enumerable: true, get: function() {
-      return __importDefault(PostgrestTransformBuilder_1).default;
-    } });
-    var PostgrestBuilder_1 = require_PostgrestBuilder();
-    Object.defineProperty(exports, "PostgrestBuilder", { enumerable: true, get: function() {
-      return __importDefault(PostgrestBuilder_1).default;
-    } });
-  }
-});
-
-// node_modules/ws/browser.js
-var require_browser = __commonJS({
-  "node_modules/ws/browser.js"(exports, module2) {
-    "use strict";
-    module2.exports = function() {
-      throw new Error(
-        "ws does not work in the browser. Browser clients must use the native WebSocket object"
-      );
-    };
-  }
-});
 
 // node_modules/qrcode/lib/can-promise.js
 var require_can_promise = __commonJS({
@@ -1736,15 +91,15 @@ var require_utils = __commonJS({
       3532,
       3706
     ];
-    exports.getSymbolSize = function getSymbolSize(version5) {
-      if (!version5)
+    exports.getSymbolSize = function getSymbolSize(version) {
+      if (!version)
         throw new Error('"version" cannot be null or undefined');
-      if (version5 < 1 || version5 > 40)
+      if (version < 1 || version > 40)
         throw new Error('"version" should be in range from 1 to 40');
-      return version5 * 4 + 17;
+      return version * 4 + 17;
     };
-    exports.getSymbolTotalCodewords = function getSymbolTotalCodewords(version5) {
-      return CODEWORDS_COUNT[version5];
+    exports.getSymbolTotalCodewords = function getSymbolTotalCodewords(version) {
+      return CODEWORDS_COUNT[version];
     };
     exports.getBCHDigit = function(data) {
       let digit = 0;
@@ -1822,9 +177,9 @@ var require_bit_buffer = __commonJS({
       this.length = 0;
     }
     BitBuffer.prototype = {
-      get: function(index2) {
-        const bufIndex = Math.floor(index2 / 8);
-        return (this.buffer[bufIndex] >>> 7 - index2 % 8 & 1) === 1;
+      get: function(index) {
+        const bufIndex = Math.floor(index / 8);
+        return (this.buffer[bufIndex] >>> 7 - index % 8 & 1) === 1;
       },
       put: function(num, length) {
         for (let i = 0; i < length; i++) {
@@ -1861,10 +216,10 @@ var require_bit_matrix = __commonJS({
       this.reservedBit = new Uint8Array(size * size);
     }
     BitMatrix.prototype.set = function(row, col, value, reserved) {
-      const index2 = row * this.size + col;
-      this.data[index2] = value;
+      const index = row * this.size + col;
+      this.data[index] = value;
       if (reserved)
-        this.reservedBit[index2] = true;
+        this.reservedBit[index] = true;
     };
     BitMatrix.prototype.get = function(row, col) {
       return this.data[row * this.size + col];
@@ -1883,11 +238,11 @@ var require_bit_matrix = __commonJS({
 var require_alignment_pattern = __commonJS({
   "node_modules/qrcode/lib/core/alignment-pattern.js"(exports) {
     var getSymbolSize = require_utils().getSymbolSize;
-    exports.getRowColCoords = function getRowColCoords(version5) {
-      if (version5 === 1)
+    exports.getRowColCoords = function getRowColCoords(version) {
+      if (version === 1)
         return [];
-      const posCount = Math.floor(version5 / 7) + 2;
-      const size = getSymbolSize(version5);
+      const posCount = Math.floor(version / 7) + 2;
+      const size = getSymbolSize(version);
       const intervals = size === 145 ? 26 : Math.ceil((size - 13) / (2 * posCount - 2)) * 2;
       const positions = [size - 7];
       for (let i = 1; i < posCount - 1; i++) {
@@ -1896,9 +251,9 @@ var require_alignment_pattern = __commonJS({
       positions.push(6);
       return positions.reverse();
     };
-    exports.getPositions = function getPositions(version5) {
+    exports.getPositions = function getPositions(version) {
       const coords = [];
-      const pos = exports.getRowColCoords(version5);
+      const pos = exports.getRowColCoords(version);
       const posLength = pos.length;
       for (let i = 0; i < posLength; i++) {
         for (let j = 0; j < posLength; j++) {
@@ -1920,8 +275,8 @@ var require_finder_pattern = __commonJS({
   "node_modules/qrcode/lib/core/finder-pattern.js"(exports) {
     var getSymbolSize = require_utils().getSymbolSize;
     var FINDER_PATTERN_SIZE = 7;
-    exports.getPositions = function getPositions(version5) {
-      const size = getSymbolSize(version5);
+    exports.getPositions = function getPositions(version) {
+      const size = getSymbolSize(version);
       return [
         // top-left
         [0, 0],
@@ -2415,30 +770,30 @@ var require_error_correction_code = __commonJS({
       2040,
       2430
     ];
-    exports.getBlocksCount = function getBlocksCount(version5, errorCorrectionLevel) {
+    exports.getBlocksCount = function getBlocksCount(version, errorCorrectionLevel) {
       switch (errorCorrectionLevel) {
         case ECLevel.L:
-          return EC_BLOCKS_TABLE[(version5 - 1) * 4 + 0];
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 0];
         case ECLevel.M:
-          return EC_BLOCKS_TABLE[(version5 - 1) * 4 + 1];
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 1];
         case ECLevel.Q:
-          return EC_BLOCKS_TABLE[(version5 - 1) * 4 + 2];
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 2];
         case ECLevel.H:
-          return EC_BLOCKS_TABLE[(version5 - 1) * 4 + 3];
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 3];
         default:
           return void 0;
       }
     };
-    exports.getTotalCodewordsCount = function getTotalCodewordsCount(version5, errorCorrectionLevel) {
+    exports.getTotalCodewordsCount = function getTotalCodewordsCount(version, errorCorrectionLevel) {
       switch (errorCorrectionLevel) {
         case ECLevel.L:
-          return EC_CODEWORDS_TABLE[(version5 - 1) * 4 + 0];
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 0];
         case ECLevel.M:
-          return EC_CODEWORDS_TABLE[(version5 - 1) * 4 + 1];
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 1];
         case ECLevel.Q:
-          return EC_CODEWORDS_TABLE[(version5 - 1) * 4 + 2];
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 2];
         case ECLevel.H:
-          return EC_CODEWORDS_TABLE[(version5 - 1) * 4 + 3];
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 3];
         default:
           return void 0;
       }
@@ -2554,8 +909,8 @@ var require_reed_solomon_encoder = __commonJS({
 // node_modules/qrcode/lib/core/version-check.js
 var require_version_check = __commonJS({
   "node_modules/qrcode/lib/core/version-check.js"(exports) {
-    exports.isValid = function isValid(version5) {
-      return !isNaN(version5) && version5 >= 1 && version5 <= 40;
+    exports.isValid = function isValid(version) {
+      return !isNaN(version) && version >= 1 && version <= 40;
     };
   }
 });
@@ -2616,15 +971,15 @@ var require_mode = __commonJS({
     exports.MIXED = {
       bit: -1
     };
-    exports.getCharCountIndicator = function getCharCountIndicator(mode, version5) {
+    exports.getCharCountIndicator = function getCharCountIndicator(mode, version) {
       if (!mode.ccBits)
         throw new Error("Invalid mode: " + mode);
-      if (!VersionCheck.isValid(version5)) {
-        throw new Error("Invalid version: " + version5);
+      if (!VersionCheck.isValid(version)) {
+        throw new Error("Invalid version: " + version);
       }
-      if (version5 >= 1 && version5 < 10)
+      if (version >= 1 && version < 10)
         return mode.ccBits[0];
-      else if (version5 < 27)
+      else if (version < 27)
         return mode.ccBits[1];
       return mode.ccBits[2];
     };
@@ -2678,7 +1033,7 @@ var require_mode = __commonJS({
 });
 
 // node_modules/qrcode/lib/core/version.js
-var require_version2 = __commonJS({
+var require_version = __commonJS({
   "node_modules/qrcode/lib/core/version.js"(exports) {
     var Utils = require_utils();
     var ECCode = require_error_correction_code();
@@ -2695,13 +1050,13 @@ var require_version2 = __commonJS({
       }
       return void 0;
     }
-    function getReservedBitsCount(mode, version5) {
-      return Mode.getCharCountIndicator(mode, version5) + 4;
+    function getReservedBitsCount(mode, version) {
+      return Mode.getCharCountIndicator(mode, version) + 4;
     }
-    function getTotalBitsFromDataArray(segments, version5) {
+    function getTotalBitsFromDataArray(segments, version) {
       let totalBits = 0;
       segments.forEach(function(data) {
-        const reservedBits = getReservedBitsCount(data.mode, version5);
+        const reservedBits = getReservedBitsCount(data.mode, version);
         totalBits += reservedBits + data.getBitsLength();
       });
       return totalBits;
@@ -2721,18 +1076,18 @@ var require_version2 = __commonJS({
       }
       return defaultValue;
     };
-    exports.getCapacity = function getCapacity(version5, errorCorrectionLevel, mode) {
-      if (!VersionCheck.isValid(version5)) {
+    exports.getCapacity = function getCapacity(version, errorCorrectionLevel, mode) {
+      if (!VersionCheck.isValid(version)) {
         throw new Error("Invalid QR Code version");
       }
       if (typeof mode === "undefined")
         mode = Mode.BYTE;
-      const totalCodewords = Utils.getSymbolTotalCodewords(version5);
-      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version5, errorCorrectionLevel);
+      const totalCodewords = Utils.getSymbolTotalCodewords(version);
+      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
       const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8;
       if (mode === Mode.MIXED)
         return dataTotalCodewordsBits;
-      const usableBits = dataTotalCodewordsBits - getReservedBitsCount(mode, version5);
+      const usableBits = dataTotalCodewordsBits - getReservedBitsCount(mode, version);
       switch (mode) {
         case Mode.NUMERIC:
           return Math.floor(usableBits / 10 * 3);
@@ -2761,15 +1116,15 @@ var require_version2 = __commonJS({
       }
       return getBestVersionForDataLength(seg.mode, seg.getLength(), ecl);
     };
-    exports.getEncodedBits = function getEncodedBits(version5) {
-      if (!VersionCheck.isValid(version5) || version5 < 7) {
+    exports.getEncodedBits = function getEncodedBits(version) {
+      if (!VersionCheck.isValid(version) || version < 7) {
         throw new Error("Invalid QR Code version");
       }
-      let d = version5 << 12;
+      let d = version << 12;
       while (Utils.getBCHDigit(d) - G18_BCH >= 0) {
         d ^= G18 << Utils.getBCHDigit(d) - G18_BCH;
       }
-      return version5 << 12 | d;
+      return version << 12 | d;
     };
   }
 });
@@ -2906,62 +1261,17 @@ var require_alphanumeric_data = __commonJS({
   }
 });
 
-// node_modules/encode-utf8/index.js
-var require_encode_utf8 = __commonJS({
-  "node_modules/encode-utf8/index.js"(exports, module2) {
-    "use strict";
-    module2.exports = function encodeUtf8(input) {
-      var result = [];
-      var size = input.length;
-      for (var index2 = 0; index2 < size; index2++) {
-        var point = input.charCodeAt(index2);
-        if (point >= 55296 && point <= 56319 && size > index2 + 1) {
-          var second = input.charCodeAt(index2 + 1);
-          if (second >= 56320 && second <= 57343) {
-            point = (point - 55296) * 1024 + second - 56320 + 65536;
-            index2 += 1;
-          }
-        }
-        if (point < 128) {
-          result.push(point);
-          continue;
-        }
-        if (point < 2048) {
-          result.push(point >> 6 | 192);
-          result.push(point & 63 | 128);
-          continue;
-        }
-        if (point < 55296 || point >= 57344 && point < 65536) {
-          result.push(point >> 12 | 224);
-          result.push(point >> 6 & 63 | 128);
-          result.push(point & 63 | 128);
-          continue;
-        }
-        if (point >= 65536 && point <= 1114111) {
-          result.push(point >> 18 | 240);
-          result.push(point >> 12 & 63 | 128);
-          result.push(point >> 6 & 63 | 128);
-          result.push(point & 63 | 128);
-          continue;
-        }
-        result.push(239, 191, 189);
-      }
-      return new Uint8Array(result).buffer;
-    };
-  }
-});
-
 // node_modules/qrcode/lib/core/byte-data.js
 var require_byte_data = __commonJS({
   "node_modules/qrcode/lib/core/byte-data.js"(exports, module2) {
-    var encodeUtf8 = require_encode_utf8();
     var Mode = require_mode();
     function ByteData(data) {
       this.mode = Mode.BYTE;
       if (typeof data === "string") {
-        data = encodeUtf8(data);
+        this.data = new TextEncoder().encode(data);
+      } else {
+        this.data = new Uint8Array(data);
       }
-      this.data = new Uint8Array(data);
     }
     ByteData.getBitsLength = function getBitsLength(length) {
       return length * 8;
@@ -3226,7 +1536,7 @@ var require_segments = __commonJS({
       }
       return nodes;
     }
-    function buildGraph(nodes, version5) {
+    function buildGraph(nodes, version) {
       const table = {};
       const graph = { start: {} };
       let prevNodeIds = ["start"];
@@ -3247,7 +1557,7 @@ var require_segments = __commonJS({
             } else {
               if (table[prevNodeId])
                 table[prevNodeId].lastCount = node.length;
-              graph[prevNodeId][key] = getSegmentBitsLength(node.length, node.mode) + 4 + Mode.getCharCountIndicator(node.mode, version5);
+              graph[prevNodeId][key] = getSegmentBitsLength(node.length, node.mode) + 4 + Mode.getCharCountIndicator(node.mode, version);
             }
           }
         }
@@ -3289,10 +1599,10 @@ var require_segments = __commonJS({
         return acc;
       }, []);
     };
-    exports.fromString = function fromString(data, version5) {
+    exports.fromString = function fromString(data, version) {
       const segs = getSegmentsFromString(data, Utils.isKanjiModeEnabled());
       const nodes = buildNodes(segs);
-      const graph = buildGraph(nodes, version5);
+      const graph = buildGraph(nodes, version);
       const path = dijkstra.find_path(graph.map, "start", "end");
       const optimizedSegs = [];
       for (let i = 1; i < path.length - 1; i++) {
@@ -3320,13 +1630,13 @@ var require_qrcode = __commonJS({
     var MaskPattern = require_mask_pattern();
     var ECCode = require_error_correction_code();
     var ReedSolomonEncoder = require_reed_solomon_encoder();
-    var Version = require_version2();
+    var Version = require_version();
     var FormatInfo = require_format_info();
     var Mode = require_mode();
     var Segments = require_segments();
-    function setupFinderPattern(matrix, version5) {
+    function setupFinderPattern(matrix, version) {
       const size = matrix.size;
-      const pos = FinderPattern.getPositions(version5);
+      const pos = FinderPattern.getPositions(version);
       for (let i = 0; i < pos.length; i++) {
         const row = pos[i][0];
         const col = pos[i][1];
@@ -3353,8 +1663,8 @@ var require_qrcode = __commonJS({
         matrix.set(6, r, value, true);
       }
     }
-    function setupAlignmentPattern(matrix, version5) {
-      const pos = AlignmentPattern.getPositions(version5);
+    function setupAlignmentPattern(matrix, version) {
+      const pos = AlignmentPattern.getPositions(version);
       for (let i = 0; i < pos.length; i++) {
         const row = pos[i][0];
         const col = pos[i][1];
@@ -3369,9 +1679,9 @@ var require_qrcode = __commonJS({
         }
       }
     }
-    function setupVersionInfo(matrix, version5) {
+    function setupVersionInfo(matrix, version) {
       const size = matrix.size;
-      const bits = Version.getEncodedBits(version5);
+      const bits = Version.getEncodedBits(version);
       let row, col, mod;
       for (let i = 0; i < 18; i++) {
         row = Math.floor(i / 3);
@@ -3437,15 +1747,15 @@ var require_qrcode = __commonJS({
         }
       }
     }
-    function createData(version5, errorCorrectionLevel, segments) {
+    function createData(version, errorCorrectionLevel, segments) {
       const buffer = new BitBuffer();
       segments.forEach(function(data) {
         buffer.put(data.mode.bit, 4);
-        buffer.put(data.getLength(), Mode.getCharCountIndicator(data.mode, version5));
+        buffer.put(data.getLength(), Mode.getCharCountIndicator(data.mode, version));
         data.write(buffer);
       });
-      const totalCodewords = Utils.getSymbolTotalCodewords(version5);
-      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version5, errorCorrectionLevel);
+      const totalCodewords = Utils.getSymbolTotalCodewords(version);
+      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
       const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8;
       if (buffer.getLengthInBits() + 4 <= dataTotalCodewordsBits) {
         buffer.put(0, 4);
@@ -3457,13 +1767,13 @@ var require_qrcode = __commonJS({
       for (let i = 0; i < remainingByte; i++) {
         buffer.put(i % 2 ? 17 : 236, 8);
       }
-      return createCodewords(buffer, version5, errorCorrectionLevel);
+      return createCodewords(buffer, version, errorCorrectionLevel);
     }
-    function createCodewords(bitBuffer, version5, errorCorrectionLevel) {
-      const totalCodewords = Utils.getSymbolTotalCodewords(version5);
-      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version5, errorCorrectionLevel);
+    function createCodewords(bitBuffer, version, errorCorrectionLevel) {
+      const totalCodewords = Utils.getSymbolTotalCodewords(version);
+      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
       const dataTotalCodewords = totalCodewords - ecTotalCodewords;
-      const ecTotalBlocks = ECCode.getBlocksCount(version5, errorCorrectionLevel);
+      const ecTotalBlocks = ECCode.getBlocksCount(version, errorCorrectionLevel);
       const blocksInGroup2 = totalCodewords % ecTotalBlocks;
       const blocksInGroup1 = ecTotalBlocks - blocksInGroup2;
       const totalCodewordsInGroup1 = Math.floor(totalCodewords / ecTotalBlocks);
@@ -3484,28 +1794,28 @@ var require_qrcode = __commonJS({
         maxDataSize = Math.max(maxDataSize, dataSize);
       }
       const data = new Uint8Array(totalCodewords);
-      let index2 = 0;
+      let index = 0;
       let i, r;
       for (i = 0; i < maxDataSize; i++) {
         for (r = 0; r < ecTotalBlocks; r++) {
           if (i < dcData[r].length) {
-            data[index2++] = dcData[r][i];
+            data[index++] = dcData[r][i];
           }
         }
       }
       for (i = 0; i < ecCount; i++) {
         for (r = 0; r < ecTotalBlocks; r++) {
-          data[index2++] = ecData[r][i];
+          data[index++] = ecData[r][i];
         }
       }
       return data;
     }
-    function createSymbol(data, version5, errorCorrectionLevel, maskPattern) {
+    function createSymbol(data, version, errorCorrectionLevel, maskPattern) {
       let segments;
       if (Array.isArray(data)) {
         segments = Segments.fromArray(data);
       } else if (typeof data === "string") {
-        let estimatedVersion = version5;
+        let estimatedVersion = version;
         if (!estimatedVersion) {
           const rawSegments = Segments.rawSplit(data);
           estimatedVersion = Version.getBestVersionForData(rawSegments, errorCorrectionLevel);
@@ -3518,22 +1828,22 @@ var require_qrcode = __commonJS({
       if (!bestVersion) {
         throw new Error("The amount of data is too big to be stored in a QR Code");
       }
-      if (!version5) {
-        version5 = bestVersion;
-      } else if (version5 < bestVersion) {
+      if (!version) {
+        version = bestVersion;
+      } else if (version < bestVersion) {
         throw new Error(
           "\nThe chosen QR Code version cannot contain this amount of data.\nMinimum version required to store current data is: " + bestVersion + ".\n"
         );
       }
-      const dataBits = createData(version5, errorCorrectionLevel, segments);
-      const moduleCount = Utils.getSymbolSize(version5);
+      const dataBits = createData(version, errorCorrectionLevel, segments);
+      const moduleCount = Utils.getSymbolSize(version);
       const modules = new BitMatrix(moduleCount);
-      setupFinderPattern(modules, version5);
+      setupFinderPattern(modules, version);
       setupTimingPattern(modules);
-      setupAlignmentPattern(modules, version5);
+      setupAlignmentPattern(modules, version);
       setupFormatInfo(modules, errorCorrectionLevel, 0);
-      if (version5 >= 7) {
-        setupVersionInfo(modules, version5);
+      if (version >= 7) {
+        setupVersionInfo(modules, version);
       }
       setupData(modules, dataBits);
       if (isNaN(maskPattern)) {
@@ -3546,7 +1856,7 @@ var require_qrcode = __commonJS({
       setupFormatInfo(modules, errorCorrectionLevel, maskPattern);
       return {
         modules,
-        version: version5,
+        version,
         errorCorrectionLevel,
         maskPattern,
         segments
@@ -3557,17 +1867,17 @@ var require_qrcode = __commonJS({
         throw new Error("No input text");
       }
       let errorCorrectionLevel = ECLevel.M;
-      let version5;
+      let version;
       let mask;
       if (typeof options !== "undefined") {
         errorCorrectionLevel = ECLevel.from(options.errorCorrectionLevel, ECLevel.M);
-        version5 = Version.from(options.version);
+        version = Version.from(options.version);
         mask = MaskPattern.from(options.maskPattern);
         if (options.toSJISFunc) {
           Utils.setToSJISFunction(options.toSJISFunc);
         }
       }
-      return createSymbol(data, version5, errorCorrectionLevel, mask);
+      return createSymbol(data, version, errorCorrectionLevel, mask);
     };
   }
 });
@@ -3771,7 +2081,7 @@ var require_svg_tag = __commonJS({
 });
 
 // node_modules/qrcode/lib/browser.js
-var require_browser2 = __commonJS({
+var require_browser = __commonJS({
   "node_modules/qrcode/lib/browser.js"(exports) {
     var canPromise = require_can_promise();
     var QRCode = require_qrcode();
@@ -3847,8051 +2157,1907 @@ __export(main_exports, {
 });
 module.exports = __toCommonJS(main_exports);
 
-// src/main.ts
-var import_obsidian7 = require("obsidian");
-var import_view4 = require("@codemirror/view");
-
-// src/editor.ts
-var import_view3 = require("@codemirror/view");
-var import_state = require("@codemirror/state");
-var import_language = require("@codemirror/language");
-
-// src/widgets/button.ts
-var import_view = require("@codemirror/view");
-var import_obsidian = require("obsidian");
-var PhotesWidget = class extends import_view.WidgetType {
-  constructor(src) {
-    super();
-    this.src = src;
-  }
-  toDOM() {
-    const div = document.createElement("div");
-    div.className = "photes-button";
-    div.setAttribute("data-src", this.src);
-    const iconContainer = document.createElement("div");
-    iconContainer.setAttribute("class", "photes-icon");
-    (0, import_obsidian.setIcon)(iconContainer, "photes");
-    div.appendChild(iconContainer);
-    return div;
-  }
-  ignoreEvent() {
-    return false;
-  }
-};
-
-// src/widgets/loading.ts
-var import_view2 = require("@codemirror/view");
-var import_obsidian2 = require("obsidian");
-var LoadingPhotesWidget = class extends import_view2.WidgetType {
-  toDOM() {
-    const div = document.createElement("div");
-    div.className = "photes-button disabled";
-    const iconContainer = document.createElement("div");
-    iconContainer.setAttribute("class", "loading-icon");
-    (0, import_obsidian2.setIcon)(iconContainer, "loader-2");
-    div.appendChild(iconContainer);
-    return div;
-  }
-  ignoreEvent() {
-    return true;
-  }
-};
-
-// src/editor.ts
-var PhotesPlugin = class {
-  constructor(view) {
-    this.decorations = this.buildDecorations(view);
-  }
-  update(update) {
-    if (update.docChanged || update.viewportChanged) {
-      this.decorations = this.buildDecorations(update.view);
-    }
-  }
-  destroy() {
-  }
-  buildDecorations(view) {
-    const builder = new import_state.RangeSetBuilder();
-    for (let { from, to } of view.visibleRanges) {
-      (0, import_language.syntaxTree)(view.state).iterate({
-        from,
-        to,
-        enter(node) {
-          var _a2;
-          if (node.name.includes("embed_hmd")) {
-            const src = view.state.doc.sliceString(
-              node.from,
-              node.to
-            );
-            builder.add(
-              node.from - 3,
-              node.from - 3,
-              import_view3.Decoration.widget({
-                widget: new PhotesWidget(src),
-                side: 0
-              })
-            );
-          }
-          if (node.name.includes("image-marker")) {
-            const n = node;
-            const line = view.state.doc.lineAt(n.from);
-            const text = view.state.sliceDoc(n.from, line.to);
-            const src = (_a2 = text.match(/^!\[.*?\]\((.*?)\)/)) == null ? void 0 : _a2[1];
-            builder.add(
-              node.from,
-              node.from,
-              import_view3.Decoration.widget({
-                widget: new PhotesWidget(src != null ? src : ""),
-                side: 0
-              })
-            );
-          }
-        }
-      });
-    }
-    return builder.finish();
-  }
-};
-var DummyPhotesPlugin = class {
-  constructor(view) {
-    this.decorations = this.buildDecorations(view);
-  }
-  update(update) {
-    if (update.docChanged || update.viewportChanged) {
-      this.decorations = this.buildDecorations(update.view);
-    }
-  }
-  destroy() {
-  }
-  buildDecorations(view) {
-    const builder = new import_state.RangeSetBuilder();
-    for (let { from, to } of view.visibleRanges) {
-      (0, import_language.syntaxTree)(view.state).iterate({
-        from,
-        to,
-        enter(node) {
-          if (node.name.includes("embed_hmd")) {
-            builder.add(
-              node.from - 3,
-              node.from - 3,
-              import_view3.Decoration.widget({
-                widget: new LoadingPhotesWidget(),
-                side: 0
-              })
-            );
-          }
-          if (node.name.includes("image-marker")) {
-            builder.add(
-              node.from,
-              node.from,
-              import_view3.Decoration.widget({
-                widget: new LoadingPhotesWidget(),
-                side: 0
-              })
-            );
-          }
-        }
-      });
-    }
-    return builder.finish();
-  }
-};
-
-// src/settings.ts
-var import_obsidian5 = require("obsidian");
-
-// src/service.ts
-var import_obsidian3 = require("obsidian");
-
-// src/helpers.ts
-function withTimeout(ms, promise) {
-  const timeout = new Promise((_resolve, reject) => {
-    const id = setTimeout(() => {
-      clearTimeout(id);
-      reject(`timed out after ${ms} ms`);
-    }, ms);
-  });
-  return Promise.race([promise, timeout]);
-}
-function retry(builder, options = {}) {
-  const { maxRetry = 3, wait = 100 } = options;
-  return async function(...p) {
-    let lastErr;
-    for (let i = 0; i < maxRetry; i++) {
-      try {
-        return await builder(...p);
-      } catch (e) {
-        lastErr = e;
-        if (i < maxRetry - 1) {
-          await new Promise((r) => setTimeout(r, wait));
-        }
-      }
-    }
-    throw lastErr;
-  };
-}
-function onElement(el, event, selector, listener, options) {
-  el.on(event, selector, listener, options);
-  return () => el.off(event, selector, listener, options);
-}
-async function loadImageBlob(imgSrc) {
-  const loadImageBlobCore = () => new Promise((resolve, reject) => {
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(image, 0, 0);
-      canvas.toBlob((blob) => {
-        resolve(blob);
-      });
-    };
-    image.onerror = async () => {
-      reject();
-    };
-    image.src = imgSrc;
-  });
-  return withTimeout(5e3, loadImageBlobCore());
-}
-function createQueuedProcessor(processor, getValue) {
-  const processingMap = /* @__PURE__ */ new Map();
-  async function processNext(key, arg) {
-    processingMap.set(key, { state: "processing" });
-    await processor(arg);
-    const pending = processingMap.get(key);
-    processingMap.delete(key);
-    if ((pending == null ? void 0 : pending.state) === "pending") {
-      processNext(key, pending.item);
-    }
-  }
-  return async function(arg) {
-    const key = getValue(arg);
-    if (processingMap.has(key)) {
-      processingMap.set(key, { state: "pending", item: arg });
-    } else {
-      processNext(key, arg);
-    }
-  };
-}
-function getTitleAndContentFromMarkdown(markdown) {
-  if (!markdown) {
-    return { title: "", content: "" };
-  }
-  const trimed = markdown.replace(/^```(markdown)?[\s\n]*/, "").replace(/```[\s\n]*$/, "");
-  const lines = trimed.split("\n");
-  const title = lines[0].replace(/^#+/, "").trim();
-  const content = lines.slice(1).join("\n").trim();
-  return { title, content };
-}
-function noteToMarkdown(data) {
-  const { title, content } = getTitleAndContentFromMarkdown(data.content);
-  return `# ${title}
-
-![${data.image_name}](${data.image_path})
-
-${content}`;
-}
-
-// node_modules/@vercel/blob/dist/undici-browser.js
-var fetch2 = globalThis.fetch.bind(globalThis);
-
-// node_modules/@vercel/blob/dist/chunk-ET5YSWJU.js
-var import_async_retry = __toESM(require_lib(), 1);
-var import_bytes = __toESM(require_bytes(), 1);
-
-// src/polyfill.ts
-var Readable = {
-  toWeb() {
-    throw new Error("Not implemented");
-  }
-};
-
-// node_modules/@vercel/blob/dist/chunk-ET5YSWJU.js
-var import_is_buffer = __toESM(require_is_buffer(), 1);
-function getTokenFromOptionsOrEnv(options) {
-  if (options == null ? void 0 : options.token) {
-    return options.token;
-  }
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    return process.env.BLOB_READ_WRITE_TOKEN;
-  }
-  throw new BlobError(
-    "No token found. Either configure the `BLOB_READ_WRITE_TOKEN` environment variable, or pass a `token` option to your calls."
-  );
-}
-var BlobError = class extends Error {
-  constructor(message) {
-    super(`Vercel Blob: ${message}`);
-  }
-};
-var debugIsActive = false;
-var _a;
-var _b;
-try {
-  if (((_a = process.env.DEBUG) == null ? void 0 : _a.includes("blob")) || ((_b = process.env.NEXT_PUBLIC_DEBUG) == null ? void 0 : _b.includes("blob"))) {
-    debugIsActive = true;
-  }
-} catch (error) {
-}
-function debug(message, ...args) {
-  if (debugIsActive) {
-    console.debug(`vercel-blob: ${message}`, ...args);
-  }
-}
-var BlobAccessError = class extends BlobError {
-  constructor() {
-    super("Access denied, please provide a valid token for this resource.");
-  }
-};
-var BlobStoreNotFoundError = class extends BlobError {
-  constructor() {
-    super("This store does not exist.");
-  }
-};
-var BlobStoreSuspendedError = class extends BlobError {
-  constructor() {
-    super("This store has been suspended.");
-  }
-};
-var BlobUnknownError = class extends BlobError {
-  constructor() {
-    super("Unknown error, please visit https://vercel.com/help.");
-  }
-};
-var BlobNotFoundError = class extends BlobError {
-  constructor() {
-    super("The requested blob does not exist");
-  }
-};
-var BlobServiceNotAvailable = class extends BlobError {
-  constructor() {
-    super("The blob service is currently not available. Please try again.");
-  }
-};
-var BlobServiceRateLimited = class extends BlobError {
-  constructor(seconds) {
-    super(
-      `Too many requests please lower the number of concurrent requests ${seconds ? ` - try again in ${seconds} seconds` : ""}.`
-    );
-    this.retryAfter = seconds != null ? seconds : 0;
-  }
-};
-var BlobRequestAbortedError = class extends BlobError {
-  constructor() {
-    super("The request was aborted.");
-  }
-};
-var BLOB_API_VERSION = 7;
-function getApiVersion() {
-  let versionOverride = null;
-  try {
-    versionOverride = process.env.VERCEL_BLOB_API_VERSION_OVERRIDE || process.env.NEXT_PUBLIC_VERCEL_BLOB_API_VERSION_OVERRIDE;
-  } catch (e) {
-  }
-  return `${versionOverride != null ? versionOverride : BLOB_API_VERSION}`;
-}
-function getApiUrl(pathname = "") {
-  let baseUrl = null;
-  try {
-    baseUrl = process.env.VERCEL_BLOB_API_URL || process.env.NEXT_PUBLIC_VERCEL_BLOB_API_URL;
-  } catch (e) {
-  }
-  return `${baseUrl || "https://blob.vercel-storage.com"}${pathname}`;
-}
-function getRetries() {
-  try {
-    const retries = process.env.VERCEL_BLOB_RETRIES || "10";
-    return parseInt(retries, 10);
-  } catch (e) {
-    return 10;
-  }
-}
-function createBlobServiceRateLimited(response) {
-  const retryAfter = response.headers.get("retry-after");
-  return new BlobServiceRateLimited(
-    retryAfter ? parseInt(retryAfter, 10) : void 0
-  );
-}
-async function getBlobError(response) {
-  var _a2, _b2, _c;
-  let code;
-  let message;
-  try {
-    const data = await response.json();
-    code = (_b2 = (_a2 = data.error) == null ? void 0 : _a2.code) != null ? _b2 : "unknown_error";
-    message = (_c = data.error) == null ? void 0 : _c.message;
-  } catch (e) {
-    code = "unknown_error";
-  }
-  let error;
-  switch (code) {
-    case "store_suspended":
-      error = new BlobStoreSuspendedError();
-      break;
-    case "forbidden":
-      error = new BlobAccessError();
-      break;
-    case "not_found":
-      error = new BlobNotFoundError();
-      break;
-    case "store_not_found":
-      error = new BlobStoreNotFoundError();
-      break;
-    case "bad_request":
-      error = new BlobError(message != null ? message : "Bad request");
-      break;
-    case "service_unavailable":
-      error = new BlobServiceNotAvailable();
-      break;
-    case "rate_limited":
-      error = createBlobServiceRateLimited(response);
-      break;
-    case "unknown_error":
-    case "not_allowed":
-    default:
-      error = new BlobUnknownError();
-      break;
-  }
-  return { code, error };
-}
-async function requestApi(pathname, init, commandOptions) {
-  const apiVersion = getApiVersion();
-  const token = getTokenFromOptionsOrEnv(commandOptions);
-  const extraHeaders = getProxyThroughAlternativeApiHeaderFromEnv();
-  const [, , , storeId = ""] = token.split("_");
-  const requestId = `${storeId}:${Date.now()}:${Math.random().toString(16).slice(2)}`;
-  let retryCount = 0;
-  const apiResponse = await (0, import_async_retry.default)(
-    async (bail) => {
-      let res;
-      try {
-        res = await fetch2(getApiUrl(pathname), {
-          ...init,
-          headers: {
-            "x-api-blob-request-id": requestId,
-            "x-api-blob-request-attempt": String(retryCount),
-            "x-api-version": apiVersion,
-            authorization: `Bearer ${token}`,
-            ...extraHeaders,
-            ...init.headers
-          }
-        });
-      } catch (error2) {
-        if (error2 instanceof DOMException && error2.name === "AbortError") {
-          bail(new BlobRequestAbortedError());
-          return;
-        }
-        throw error2;
-      }
-      if (res.ok) {
-        return res;
-      }
-      const { code, error } = await getBlobError(res);
-      if (code === "unknown_error" || code === "service_unavailable" || code === "internal_server_error") {
-        throw error;
-      }
-      bail(error);
-    },
-    {
-      retries: getRetries(),
-      onRetry: (error) => {
-        debug(`retrying API request to ${pathname}`, error.message);
-        retryCount = retryCount + 1;
-      }
-    }
-  );
-  if (!apiResponse) {
-    throw new BlobUnknownError();
-  }
-  return await apiResponse.json();
-}
-function getProxyThroughAlternativeApiHeaderFromEnv() {
-  const extraHeaders = {};
-  try {
-    if ("VERCEL_BLOB_PROXY_THROUGH_ALTERNATIVE_API" in process.env) {
-      extraHeaders["x-proxy-through-alternative-api"] = // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- we know it's here from the if
-      process.env.VERCEL_BLOB_PROXY_THROUGH_ALTERNATIVE_API;
-    } else if ("NEXT_PUBLIC_VERCEL_BLOB_PROXY_THROUGH_ALTERNATIVE_API" in process.env) {
-      extraHeaders["x-proxy-through-alternative-api"] = // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- we know it's here from the if
-      process.env.NEXT_PUBLIC_VERCEL_BLOB_PROXY_THROUGH_ALTERNATIVE_API;
-    }
-  } catch (e) {
-  }
-  return extraHeaders;
-}
-var putOptionHeaderMap = {
-  cacheControlMaxAge: "x-cache-control-max-age",
-  addRandomSuffix: "x-add-random-suffix",
-  contentType: "x-content-type"
-};
-function createPutHeaders(allowedOptions, options) {
-  const headers = {};
-  if (allowedOptions.includes("contentType") && options.contentType) {
-    headers[putOptionHeaderMap.contentType] = options.contentType;
-  }
-  if (allowedOptions.includes("addRandomSuffix") && options.addRandomSuffix !== void 0) {
-    headers[putOptionHeaderMap.addRandomSuffix] = options.addRandomSuffix ? "1" : "0";
-  }
-  if (allowedOptions.includes("cacheControlMaxAge") && options.cacheControlMaxAge !== void 0) {
-    headers[putOptionHeaderMap.cacheControlMaxAge] = options.cacheControlMaxAge.toString();
-  }
-  return headers;
-}
-async function createPutOptions({
-  pathname,
-  options,
-  extraChecks,
-  getToken
-}) {
-  if (!pathname) {
-    throw new BlobError("pathname is required");
-  }
-  if (!options) {
-    throw new BlobError("missing options, see usage");
-  }
-  if (options.access !== "public") {
-    throw new BlobError('access must be "public"');
-  }
-  if (extraChecks) {
-    extraChecks(options);
-  }
-  if (getToken) {
-    options.token = await getToken(pathname, options);
-  }
-  return options;
-}
-function createCompleteMultipartUploadMethod({ allowedOptions, getToken, extraChecks }) {
-  return async (pathname, parts, optionsInput) => {
-    const options = await createPutOptions({
-      pathname,
-      options: optionsInput,
-      extraChecks,
-      getToken
-    });
-    const headers = createPutHeaders(allowedOptions, options);
-    return completeMultipartUpload({
-      uploadId: options.uploadId,
-      key: options.key,
-      pathname,
-      headers,
-      options,
-      parts
-    });
-  };
-}
-async function completeMultipartUpload({
-  uploadId,
-  key,
-  pathname,
-  parts,
-  headers,
-  options
-}) {
-  try {
-    const response = await requestApi(
-      `/mpu/${pathname}`,
-      {
-        method: "POST",
-        headers: {
-          ...headers,
-          "content-type": "application/json",
-          "x-mpu-action": "complete",
-          "x-mpu-upload-id": uploadId,
-          // key can be any utf8 character so we need to encode it as HTTP headers can only be us-ascii
-          // https://www.rfc-editor.org/rfc/rfc7230#swection-3.2.4
-          "x-mpu-key": encodeURI(key)
-        },
-        body: JSON.stringify(parts),
-        signal: options.abortSignal
-      },
-      options
-    );
-    debug("mpu: complete", response);
-    return response;
-  } catch (error) {
-    if (error instanceof TypeError && (error.message === "Failed to fetch" || error.message === "fetch failed")) {
-      throw new BlobServiceNotAvailable();
-    } else {
-      throw error;
-    }
-  }
-}
-function createCreateMultipartUploadMethod({ allowedOptions, getToken, extraChecks }) {
-  return async (pathname, optionsInput) => {
-    const options = await createPutOptions({
-      pathname,
-      options: optionsInput,
-      extraChecks,
-      getToken
-    });
-    const headers = createPutHeaders(allowedOptions, options);
-    const createMultipartUploadResponse = await createMultipartUpload(
-      pathname,
-      headers,
-      options
-    );
-    return {
-      key: createMultipartUploadResponse.key,
-      uploadId: createMultipartUploadResponse.uploadId
-    };
-  };
-}
-async function createMultipartUpload(pathname, headers, options) {
-  debug("mpu: create", "pathname:", pathname);
-  try {
-    const response = await requestApi(
-      `/mpu/${pathname}`,
-      {
-        method: "POST",
-        headers: {
-          ...headers,
-          "x-mpu-action": "create"
-        },
-        signal: options.abortSignal
-      },
-      options
-    );
-    debug("mpu: create", response);
-    return response;
-  } catch (error) {
-    if (error instanceof TypeError && (error.message === "Failed to fetch" || error.message === "fetch failed")) {
-      throw new BlobServiceNotAvailable();
-    } else {
-      throw error;
-    }
-  }
-}
-function createUploadPartMethod({ allowedOptions, getToken, extraChecks }) {
-  return async (pathname, body, optionsInput) => {
-    const options = await createPutOptions({
-      pathname,
-      options: optionsInput,
-      extraChecks,
-      getToken
-    });
-    const headers = createPutHeaders(allowedOptions, options);
-    const result = await uploadPart({
-      uploadId: options.uploadId,
-      key: options.key,
-      pathname,
-      part: { blob: body, partNumber: options.partNumber },
-      headers,
-      options
-    });
-    return {
-      etag: result.etag,
-      partNumber: options.partNumber
-    };
-  };
-}
-async function uploadPart({
-  uploadId,
-  key,
-  pathname,
-  headers,
-  options,
-  internalAbortController = new AbortController(),
-  part
-}) {
-  var _a2, _b2, _c;
-  const responsePromise = requestApi(
-    `/mpu/${pathname}`,
-    {
-      signal: internalAbortController.signal,
-      method: "POST",
-      headers: {
-        ...headers,
-        "x-mpu-action": "upload",
-        "x-mpu-key": encodeURI(key),
-        "x-mpu-upload-id": uploadId,
-        "x-mpu-part-number": part.partNumber.toString()
-      },
-      // weird things between undici types and native fetch types
-      body: part.blob,
-      // required in order to stream some body types to Cloudflare
-      // currently only supported in Node.js, we may have to feature detect this
-      // note: this doesn't send a content-length to the server
-      duplex: "half"
-    },
-    options
-  );
-  function handleAbort() {
-    internalAbortController.abort();
-  }
-  if ((_a2 = options.abortSignal) == null ? void 0 : _a2.aborted) {
-    handleAbort();
-  } else {
-    (_b2 = options.abortSignal) == null ? void 0 : _b2.addEventListener("abort", handleAbort);
-  }
-  const response = await responsePromise;
-  (_c = options.abortSignal) == null ? void 0 : _c.removeEventListener("abort", handleAbort);
-  return response;
-}
-var maxConcurrentUploads = typeof window !== "undefined" ? 6 : 8;
-var partSizeInBytes = 8 * 1024 * 1024;
-var maxBytesInMemory = maxConcurrentUploads * partSizeInBytes * 2;
-function uploadAllParts({
-  uploadId,
-  key,
-  pathname,
-  stream,
-  headers,
-  options
-}) {
-  debug("mpu: upload init", "key:", key);
-  const internalAbortController = new AbortController();
-  return new Promise((resolve, reject) => {
-    const partsToUpload = [];
-    const completedParts = [];
-    const reader = stream.getReader();
-    let activeUploads = 0;
-    let reading = false;
-    let currentPartNumber = 1;
-    let rejected = false;
-    let currentBytesInMemory = 0;
-    let doneReading = false;
-    let bytesSent = 0;
-    let arrayBuffers = [];
-    let currentPartBytesRead = 0;
-    read().catch(cancel);
-    async function read() {
-      debug(
-        "mpu: upload read start",
-        "activeUploads:",
-        activeUploads,
-        "currentBytesInMemory:",
-        `${(0, import_bytes.default)(currentBytesInMemory)}/${(0, import_bytes.default)(maxBytesInMemory)}`,
-        "bytesSent:",
-        (0, import_bytes.default)(bytesSent)
-      );
-      reading = true;
-      while (currentBytesInMemory < maxBytesInMemory && !rejected) {
-        try {
-          const { value, done } = await reader.read();
-          if (done) {
-            doneReading = true;
-            debug("mpu: upload read consumed the whole stream");
-            if (arrayBuffers.length > 0) {
-              partsToUpload.push({
-                partNumber: currentPartNumber++,
-                blob: new Blob(arrayBuffers, {
-                  type: "application/octet-stream"
-                })
-              });
-              sendParts();
-            }
-            reading = false;
-            return;
-          }
-          currentBytesInMemory += value.byteLength;
-          let valueOffset = 0;
-          while (valueOffset < value.byteLength) {
-            const remainingPartSize = partSizeInBytes - currentPartBytesRead;
-            const endOffset = Math.min(
-              valueOffset + remainingPartSize,
-              value.byteLength
-            );
-            const chunk = value.slice(valueOffset, endOffset);
-            arrayBuffers.push(chunk);
-            currentPartBytesRead += chunk.byteLength;
-            valueOffset = endOffset;
-            if (currentPartBytesRead === partSizeInBytes) {
-              partsToUpload.push({
-                partNumber: currentPartNumber++,
-                blob: new Blob(arrayBuffers, {
-                  type: "application/octet-stream"
-                })
-              });
-              arrayBuffers = [];
-              currentPartBytesRead = 0;
-              sendParts();
-            }
-          }
-        } catch (error) {
-          cancel(error);
-        }
-      }
-      debug(
-        "mpu: upload read end",
-        "activeUploads:",
-        activeUploads,
-        "currentBytesInMemory:",
-        `${(0, import_bytes.default)(currentBytesInMemory)}/${(0, import_bytes.default)(maxBytesInMemory)}`,
-        "bytesSent:",
-        (0, import_bytes.default)(bytesSent)
-      );
-      reading = false;
-    }
-    async function sendPart(part) {
-      activeUploads++;
-      debug(
-        "mpu: upload send part start",
-        "partNumber:",
-        part.partNumber,
-        "size:",
-        part.blob.size,
-        "activeUploads:",
-        activeUploads,
-        "currentBytesInMemory:",
-        `${(0, import_bytes.default)(currentBytesInMemory)}/${(0, import_bytes.default)(maxBytesInMemory)}`,
-        "bytesSent:",
-        (0, import_bytes.default)(bytesSent)
-      );
-      try {
-        const completedPart = await uploadPart({
-          uploadId,
-          key,
-          pathname,
-          headers,
-          options,
-          internalAbortController,
-          part
-        });
-        debug(
-          "mpu: upload send part end",
-          "partNumber:",
-          part.partNumber,
-          "activeUploads",
-          activeUploads,
-          "currentBytesInMemory:",
-          `${(0, import_bytes.default)(currentBytesInMemory)}/${(0, import_bytes.default)(maxBytesInMemory)}`,
-          "bytesSent:",
-          (0, import_bytes.default)(bytesSent)
-        );
-        if (rejected) {
-          return;
-        }
-        completedParts.push({
-          partNumber: part.partNumber,
-          etag: completedPart.etag
-        });
-        currentBytesInMemory -= part.blob.size;
-        activeUploads--;
-        bytesSent += part.blob.size;
-        if (partsToUpload.length > 0) {
-          sendParts();
-        }
-        if (doneReading) {
-          if (activeUploads === 0) {
-            reader.releaseLock();
-            resolve(completedParts);
-          }
-          return;
-        }
-        if (!reading) {
-          read().catch(cancel);
-        }
-      } catch (error) {
-        cancel(error);
-      }
-    }
-    function sendParts() {
-      if (rejected) {
-        return;
-      }
-      debug(
-        "send parts",
-        "activeUploads",
-        activeUploads,
-        "partsToUpload",
-        partsToUpload.length
-      );
-      while (activeUploads < maxConcurrentUploads && partsToUpload.length > 0) {
-        const partToSend = partsToUpload.shift();
-        if (partToSend) {
-          void sendPart(partToSend);
-        }
-      }
-    }
-    function cancel(error) {
-      if (rejected) {
-        return;
-      }
-      rejected = true;
-      internalAbortController.abort();
-      reader.releaseLock();
-      if (error instanceof TypeError && (error.message === "Failed to fetch" || error.message === "fetch failed")) {
-        reject(new BlobServiceNotAvailable());
-      } else {
-        reject(error);
-      }
-    }
-  });
-}
-function toReadableStream(value) {
-  if (value instanceof ReadableStream) {
-    return value;
-  }
-  if (value instanceof Blob) {
-    return value.stream();
-  }
-  if (isNodeJsReadableStream(value)) {
-    return Readable.toWeb(value);
-  }
-  let streamValue;
-  if (value instanceof ArrayBuffer) {
-    streamValue = value;
-  } else if (isNodeJsBufferOrString(value)) {
-    streamValue = value.buffer;
-  } else {
-    streamValue = stringToUint8Array(value);
-  }
-  return new ReadableStream({
-    start(controller) {
-      controller.enqueue(streamValue);
-      controller.close();
-    }
-  });
-}
-function isNodeJsReadableStream(value) {
-  return typeof value === "object" && typeof value.pipe === "function" && value.readable && typeof value._read === "function" && // @ts-expect-error _readableState does exists on Readable
-  typeof value._readableState === "object";
-}
-function stringToUint8Array(s) {
-  const enc = new TextEncoder();
-  return enc.encode(s);
-}
-function isNodeJsBufferOrString(input) {
-  return (0, import_is_buffer.default)(input);
-}
-async function uncontrolledMultipartUpload(pathname, body, headers, options) {
-  debug("mpu: init", "pathname:", pathname, "headers:", headers);
-  const stream = toReadableStream(body);
-  const createMultipartUploadResponse = await createMultipartUpload(
-    pathname,
-    headers,
-    options
-  );
-  const parts = await uploadAllParts({
-    uploadId: createMultipartUploadResponse.uploadId,
-    key: createMultipartUploadResponse.key,
-    pathname,
-    stream,
-    headers,
-    options
-  });
-  const blob = await completeMultipartUpload({
-    uploadId: createMultipartUploadResponse.uploadId,
-    key: createMultipartUploadResponse.key,
-    pathname,
-    parts,
-    headers,
-    options
-  });
-  return blob;
-}
-function createPutMethod({
-  allowedOptions,
-  getToken,
-  extraChecks
-}) {
-  return async function put3(pathname, bodyOrOptions, optionsInput) {
-    const isFolderCreation = pathname.endsWith("/");
-    if (!bodyOrOptions && !isFolderCreation) {
-      throw new BlobError("body is required");
-    }
-    if (bodyOrOptions && optionsInput && isFolderCreation) {
-      throw new BlobError("body is not allowed for creating empty folders");
-    }
-    const body = isFolderCreation ? void 0 : bodyOrOptions;
-    const options = await createPutOptions({
-      pathname,
-      // when no body is required (for folder creations) options are the second argument
-      options: isFolderCreation ? bodyOrOptions : optionsInput,
-      extraChecks,
-      getToken
-    });
-    const headers = createPutHeaders(allowedOptions, options);
-    if (options.multipart === true && body) {
-      return uncontrolledMultipartUpload(pathname, body, headers, options);
-    }
-    const response = await requestApi(
-      `/${pathname}`,
-      {
-        method: "PUT",
-        body,
-        headers,
-        // required in order to stream some body types to Cloudflare
-        // currently only supported in Node.js, we may have to feature detect this
-        // note: this doesn't send a content-length to the server
-        duplex: "half",
-        signal: options.abortSignal
-      },
-      options
-    );
-    return {
-      url: response.url,
-      downloadUrl: response.downloadUrl,
-      pathname: response.pathname,
-      contentType: response.contentType,
-      contentDisposition: response.contentDisposition
-    };
-  };
-}
-function createCreateMultipartUploaderMethod({ allowedOptions, getToken, extraChecks }) {
-  return async (pathname, optionsInput) => {
-    const options = await createPutOptions({
-      pathname,
-      options: optionsInput,
-      extraChecks,
-      getToken
-    });
-    const headers = createPutHeaders(allowedOptions, options);
-    const createMultipartUploadResponse = await createMultipartUpload(
-      pathname,
-      headers,
-      options
-    );
-    return {
-      key: createMultipartUploadResponse.key,
-      uploadId: createMultipartUploadResponse.uploadId,
-      async uploadPart(partNumber, body) {
-        const result = await uploadPart({
-          uploadId: createMultipartUploadResponse.uploadId,
-          key: createMultipartUploadResponse.key,
-          pathname,
-          part: { partNumber, blob: body },
-          headers,
-          options
-        });
-        return {
-          etag: result.etag,
-          partNumber
-        };
-      },
-      async complete(parts) {
-        return completeMultipartUpload({
-          uploadId: createMultipartUploadResponse.uploadId,
-          key: createMultipartUploadResponse.key,
-          pathname,
-          parts,
-          headers,
-          options
-        });
-      }
-    };
-  };
-}
-
-// node_modules/@vercel/blob/dist/client.js
-function createPutExtraChecks(methodName) {
-  return function extraChecks(options) {
-    if (typeof window === "undefined") {
-      throw new BlobError(
-        `${methodName} must be called from a client environment`
-      );
-    }
-    if (!options.token.startsWith("vercel_blob_client_")) {
-      throw new BlobError(`${methodName} must be called with a client token`);
-    }
-    if (
-      // @ts-expect-error -- Runtime check for DX.
-      options.addRandomSuffix !== void 0 || // @ts-expect-error -- Runtime check for DX.
-      options.cacheControlMaxAge !== void 0
-    ) {
-      throw new BlobError(
-        `${methodName} doesn't allow addRandomSuffix and cacheControlMaxAge. Configure these options at the server side when generating client tokens.`
-      );
-    }
-  };
-}
-var put = createPutMethod({
-  allowedOptions: ["contentType"],
-  extraChecks: createPutExtraChecks("client/`put`")
-});
-var createMultipartUpload2 = createCreateMultipartUploadMethod({
-  allowedOptions: ["contentType"],
-  extraChecks: createPutExtraChecks("client/`createMultipartUpload`")
-});
-var createMultipartUploader = createCreateMultipartUploaderMethod(
-  {
-    allowedOptions: ["contentType"],
-    extraChecks: createPutExtraChecks("client/`createMultipartUpload`")
-  }
-);
-var uploadPart2 = createUploadPartMethod({
-  allowedOptions: ["contentType"],
-  extraChecks: createPutExtraChecks("client/`multipartUpload`")
-});
-var completeMultipartUpload2 = createCompleteMultipartUploadMethod(
-  {
-    allowedOptions: ["contentType"],
-    extraChecks: createPutExtraChecks("client/`completeMultipartUpload`")
-  }
-);
-var upload = createPutMethod({
-  allowedOptions: ["contentType"],
-  extraChecks(options) {
-    if (typeof window === "undefined") {
-      throw new BlobError(
-        "client/`upload` must be called from a client environment"
-      );
-    }
-    if (options.handleUploadUrl === void 0) {
-      throw new BlobError(
-        "client/`upload` requires the 'handleUploadUrl' parameter"
-      );
-    }
-    if (
-      // @ts-expect-error -- Runtime check for DX.
-      options.addRandomSuffix !== void 0 || // @ts-expect-error -- Runtime check for DX.
-      options.cacheControlMaxAge !== void 0
-    ) {
-      throw new BlobError(
-        "client/`upload` doesn't allow addRandomSuffix and cacheControlMaxAge. Configure these options at the server side when generating client tokens."
-      );
-    }
-  },
-  async getToken(pathname, options) {
-    var _a2, _b2;
-    return retrieveClientToken({
-      handleUploadUrl: options.handleUploadUrl,
-      pathname,
-      clientPayload: (_a2 = options.clientPayload) != null ? _a2 : null,
-      multipart: (_b2 = options.multipart) != null ? _b2 : false
-    });
-  }
-});
-var EventTypes = {
-  generateClientToken: "blob.generate-client-token",
-  uploadCompleted: "blob.upload-completed"
-};
-async function retrieveClientToken(options) {
-  const { handleUploadUrl, pathname } = options;
-  const url = isAbsoluteUrl(handleUploadUrl) ? handleUploadUrl : toAbsoluteUrl(handleUploadUrl);
-  const event = {
-    type: EventTypes.generateClientToken,
-    payload: {
-      pathname,
-      callbackUrl: url,
-      clientPayload: options.clientPayload,
-      multipart: options.multipart
-    }
-  };
-  const res = await fetch2(url, {
-    method: "POST",
-    body: JSON.stringify(event),
-    headers: {
-      "content-type": "application/json"
-    },
-    signal: options.abortSignal
-  });
-  if (!res.ok) {
-    throw new BlobError("Failed to  retrieve the client token");
-  }
-  try {
-    const { clientToken } = await res.json();
-    return clientToken;
-  } catch (e) {
-    throw new BlobError("Failed to retrieve the client token");
-  }
-}
-function toAbsoluteUrl(url) {
-  return new URL(url, window.location.href).href;
-}
-function isAbsoluteUrl(url) {
-  try {
-    return Boolean(new URL(url));
-  } catch (e) {
-    return false;
-  }
-}
-
-// node_modules/yocto-queue/index.js
-var Node = class {
-  constructor(value) {
-    __publicField(this, "value");
-    __publicField(this, "next");
-    this.value = value;
-  }
-};
-var _head, _tail, _size;
-var Queue = class {
-  constructor() {
-    __privateAdd(this, _head, void 0);
-    __privateAdd(this, _tail, void 0);
-    __privateAdd(this, _size, void 0);
-    this.clear();
-  }
-  enqueue(value) {
-    const node = new Node(value);
-    if (__privateGet(this, _head)) {
-      __privateGet(this, _tail).next = node;
-      __privateSet(this, _tail, node);
-    } else {
-      __privateSet(this, _head, node);
-      __privateSet(this, _tail, node);
-    }
-    __privateWrapper(this, _size)._++;
-  }
-  dequeue() {
-    const current = __privateGet(this, _head);
-    if (!current) {
-      return;
-    }
-    __privateSet(this, _head, __privateGet(this, _head).next);
-    __privateWrapper(this, _size)._--;
-    return current.value;
-  }
-  clear() {
-    __privateSet(this, _head, void 0);
-    __privateSet(this, _tail, void 0);
-    __privateSet(this, _size, 0);
-  }
-  get size() {
-    return __privateGet(this, _size);
-  }
-  *[Symbol.iterator]() {
-    let current = __privateGet(this, _head);
-    while (current) {
-      yield current.value;
-      current = current.next;
-    }
-  }
-};
-_head = new WeakMap();
-_tail = new WeakMap();
-_size = new WeakMap();
-
-// node_modules/p-limit/async-hooks-stub.js
-var AsyncResource = {
-  bind(fn, _type, thisArg) {
-    return fn.bind(thisArg);
-  }
-};
-
-// node_modules/p-limit/index.js
-function pLimit(concurrency) {
-  if (!((Number.isInteger(concurrency) || concurrency === Number.POSITIVE_INFINITY) && concurrency > 0)) {
-    throw new TypeError("Expected `concurrency` to be a number from 1 and up");
-  }
-  const queue = new Queue();
-  let activeCount = 0;
-  const next = () => {
-    activeCount--;
-    if (queue.size > 0) {
-      queue.dequeue()();
-    }
-  };
-  const run = async (function_, resolve, arguments_) => {
-    activeCount++;
-    const result = (async () => function_(...arguments_))();
-    resolve(result);
-    try {
-      await result;
-    } catch (e) {
-    }
-    next();
-  };
-  const enqueue = (function_, resolve, arguments_) => {
-    queue.enqueue(
-      AsyncResource.bind(run.bind(void 0, function_, resolve, arguments_))
-    );
-    (async () => {
-      await Promise.resolve();
-      if (activeCount < concurrency && queue.size > 0) {
-        queue.dequeue()();
-      }
-    })();
-  };
-  const generator = (function_, ...arguments_) => new Promise((resolve) => {
-    enqueue(function_, resolve, arguments_);
-  });
-  Object.defineProperties(generator, {
-    activeCount: {
-      get: () => activeCount
-    },
-    pendingCount: {
-      get: () => queue.size
-    },
-    clearQueue: {
-      value() {
-        queue.clear();
-      }
-    }
-  });
-  return generator;
-}
-
-// src/service.ts
-var BASE_URL = "https://photes.io";
-var isOK = (response) => {
-  return response.status >= 200 && response.status < 300;
-};
-async function getInfo(accessKey) {
-  var _a2, _b2;
-  let response;
-  try {
-    response = await (0, import_obsidian3.requestUrl)({
-      url: `${BASE_URL}/api/plugin/info`,
-      headers: {
-        "access-key": accessKey
-      }
-    });
-  } catch (e) {
-    throw new Error("Sorry, something went wrong. Please try again.");
-  }
-  if (!isOK(response)) {
-    throw new Error(
-      (_b2 = (_a2 = response.json) == null ? void 0 : _a2.message) != null ? _b2 : "Sorry, something went wrong. Please try again."
-    );
-  }
-  return response.json;
-}
-async function putBlob(filename, blob, key) {
-  const result = await upload(filename, blob, {
-    access: "public",
-    handleUploadUrl: `${BASE_URL}/api/plugin/client_upload`,
-    clientPayload: key
-  });
-  return result.url;
-}
-async function getNote(image, accessKey, onWrite, onUploadEnd) {
-  var _a2;
-  let blob;
-  if (image instanceof Blob) {
-    blob = image;
-  } else {
-    blob = await loadImageBlob(image);
-  }
-  let formData;
-  const randomGuid = window.URL.createObjectURL(new Blob([])).split("/").pop();
-  const filename = `${randomGuid}.${blob.type.split("/")[1]}`;
-  if (blob.size > 1024 * 1024) {
-    try {
-      const path = await putBlob(filename, blob, accessKey);
-      formData = new FormData();
-      formData.append("path", path);
-    } catch (e) {
-      throw new Error(
-        "Sorry, something went wrong when uploading image. Please try again."
-      );
-    }
-  } else {
-    formData = new FormData();
-    formData.append("file", blob, filename);
-  }
-  let noteResp;
-  try {
-    noteResp = await fetch(`${BASE_URL}/api/plugin/make_note`, {
-      method: "POST",
-      body: formData,
-      headers: {
-        "access-key": accessKey
-      }
-    });
-  } catch (e) {
-    throw new Error("Sorry, something went wrong. Please try again.");
-  }
-  onUploadEnd();
-  if (!noteResp.ok) {
-    let result;
-    try {
-      result = await noteResp.json();
-    } catch (e) {
-      throw new Error("Sorry, something went wrong. Please try again.");
-    }
-    if (result) {
-      throw new Error(result.message);
-    }
-  }
-  const reader = (_a2 = noteResp.body) == null ? void 0 : _a2.getReader();
-  if (reader) {
-    onWrite("\n");
-    return reader.read().then(function processText({ done, value }) {
-      onWrite(new TextDecoder().decode(value));
-      if (done) {
-        return Promise.resolve();
-      }
-      return reader.read().then(processText);
-    });
-  }
-}
-async function login() {
-  window.open(`${BASE_URL}/obsidian/login`);
-}
-async function getDownloadList(accessKey, fromTimestamp) {
-  const resp = await (0, import_obsidian3.requestUrl)({
-    url: `${BASE_URL}/api/plugin/list?timestamp=${fromTimestamp != null ? fromTimestamp : 0}`,
-    headers: {
-      "access-key": accessKey
-    }
-  });
-  if (isOK(resp)) {
-    return resp.json;
-  } else {
-    throw new Error("Sorry, something went wrong. Please try again.");
-  }
-}
-var removeNotebook = async (app, path, notebook_id) => {
-  var _a2;
-  const ending = `-${notebook_id}.md`;
-  const file = (_a2 = app.vault.getFolderByPath((0, import_obsidian3.normalizePath)(path))) == null ? void 0 : _a2.children.find((x) => x.name.endsWith(ending));
-  if (file) {
-    await app.vault.trash(file, true);
-  }
-};
-var downloadAssets = (app, accessKey, path) => async (item) => {
-  var _a2;
-  const resp = await (0, import_obsidian3.requestUrl)({
-    url: item.url,
-    headers: item.needAuth ? {
-      "access-key": accessKey
-    } : void 0
-  });
-  if (item.dest.endsWith(".md")) {
-    const ending = item.dest.split("-").at(-1);
-    const filename = item.dest.split("/").at(-1);
-    if (ending) {
-      const file = (_a2 = app.vault.getFolderByPath((0, import_obsidian3.normalizePath)(path))) == null ? void 0 : _a2.children.find((x) => x.name.endsWith(ending));
-      if (file) {
-        let path2 = file.path;
-        if (!(file.name === filename || filename === `!-${ending}`)) {
-          path2 = (0, import_obsidian3.normalizePath)(item.dest);
-          await app.vault.rename(file, path2);
-        }
-        await app.vault.modifyBinary(
-          app.vault.getFileByPath(path2),
-          resp.arrayBuffer
-        );
-        return;
-      }
-    } else if (filename === `!-${ending}`) {
-      return;
-    }
-  } else {
-    const file = app.vault.getAbstractFileByPath(
-      (0, import_obsidian3.normalizePath)(item.dest)
-    );
-    if (file) {
-      return;
-    }
-  }
-  await app.vault.createBinary(item.dest, resp.arrayBuffer, {});
-};
-var getNotebookDownloadURL = (notebookID, templateNoteID) => `${BASE_URL}/api/plugin/download?id=${notebookID}${templateNoteID ? `&note_id=${templateNoteID}` : ""}`;
-async function startSync(accessKey, app, path, onReport, fromTimestamp) {
-  onReport == null ? void 0 : onReport("Fetching data...");
-  const folderExists = app.vault.getAbstractFileByPath((0, import_obsidian3.normalizePath)(path));
-  if (!folderExists) {
-    await app.vault.createFolder(path);
-  }
-  const imageFolderExists = app.vault.getAbstractFileByPath(
-    (0, import_obsidian3.normalizePath)(path + "/images")
-  );
-  if (!imageFolderExists) {
-    await app.vault.createFolder(path + "/images");
-  }
-  const { fileList, lastUpdated } = await getDownloadList(
-    accessKey,
-    fromTimestamp
-  );
-  const { assets, markdowns } = fileList;
-  const downloadList = [];
-  assets.forEach((x) => {
-    const filename = x.split("/").at(-1);
-    const filePath = `${path}/images/${filename}`;
-    const fileExists = app.vault.getAbstractFileByPath(
-      (0, import_obsidian3.normalizePath)(filePath)
-    );
-    if (!fileExists) {
-      downloadList.push({
-        url: x,
-        dest: filePath
-      });
-    }
-  });
-  markdowns.forEach((x) => {
-    downloadList.push({
-      url: x.url,
-      dest: `${path}/${x.name}`,
-      needAuth: true
-    });
-  });
-  const total = downloadList.length;
-  let finnished = 0;
-  let failed = 0;
-  const download = retry(downloadAssets(app, accessKey, path), {
-    maxRetry: 3,
-    wait: 500
-  });
-  onReport == null ? void 0 : onReport(`Downloading... 0/${total}`);
-  const limit = pLimit(5);
-  const promises = downloadList.map(
-    (x) => limit(
-      () => download(x).catch(() => {
-        failed++;
-      }).finally(() => {
-        finnished++;
-        onReport == null ? void 0 : onReport(`Downloading... ${finnished}/${total}`);
-      })
-    )
-  );
-  await Promise.all(promises);
-  if (failed > 0) {
-    onReport == null ? void 0 : onReport(`Sync completed with ${failed} failed downloads`);
-  } else {
-    onReport == null ? void 0 : onReport(`Sync completed`);
-  }
-  return {
-    lastSyncedTime: Date.now(),
-    syncTimestamp: lastUpdated
-  };
-}
-async function getSupabaseToken(accessKey) {
-  const resp = await (0, import_obsidian3.requestUrl)({
-    url: `${BASE_URL}/api/plugin/auth`,
-    headers: {
-      "access-key": accessKey
-    }
-  });
-  if (isOK(resp)) {
-    return resp.text;
-  } else {
-    throw new Error("Sorry, something went wrong. Please try again.");
-  }
-}
-async function getQRCodeURL(accessKey) {
-  const resp = await (0, import_obsidian3.requestUrl)({
-    url: `${BASE_URL}/api/plugin/quick_login`,
-    headers: {
-      "access-key": accessKey
-    }
-  });
-  if (isOK(resp)) {
-    return resp.text;
-  } else {
-    throw new Error("Sorry, something went wrong. Please try again.");
-  }
-}
-
-// src/const.ts
-var DEFAULT_SYNC_PATH = "/photes";
-
-// src/sync.ts
-var import_obsidian4 = require("obsidian");
-
-// node_modules/@supabase/functions-js/dist/module/helper.js
-var resolveFetch = (customFetch) => {
-  let _fetch;
-  if (customFetch) {
-    _fetch = customFetch;
-  } else if (typeof fetch === "undefined") {
-    _fetch = (...args) => Promise.resolve().then(() => (init_browser(), browser_exports)).then(({ default: fetch4 }) => fetch4(...args));
-  } else {
-    _fetch = fetch;
-  }
-  return (...args) => _fetch(...args);
-};
-
-// node_modules/@supabase/functions-js/dist/module/types.js
-var FunctionsError = class extends Error {
-  constructor(message, name = "FunctionsError", context) {
-    super(message);
-    this.name = name;
-    this.context = context;
-  }
-};
-var FunctionsFetchError = class extends FunctionsError {
-  constructor(context) {
-    super("Failed to send a request to the Edge Function", "FunctionsFetchError", context);
-  }
-};
-var FunctionsRelayError = class extends FunctionsError {
-  constructor(context) {
-    super("Relay Error invoking the Edge Function", "FunctionsRelayError", context);
-  }
-};
-var FunctionsHttpError = class extends FunctionsError {
-  constructor(context) {
-    super("Edge Function returned a non-2xx status code", "FunctionsHttpError", context);
-  }
-};
-var FunctionRegion;
-(function(FunctionRegion2) {
-  FunctionRegion2["Any"] = "any";
-  FunctionRegion2["ApNortheast1"] = "ap-northeast-1";
-  FunctionRegion2["ApNortheast2"] = "ap-northeast-2";
-  FunctionRegion2["ApSouth1"] = "ap-south-1";
-  FunctionRegion2["ApSoutheast1"] = "ap-southeast-1";
-  FunctionRegion2["ApSoutheast2"] = "ap-southeast-2";
-  FunctionRegion2["CaCentral1"] = "ca-central-1";
-  FunctionRegion2["EuCentral1"] = "eu-central-1";
-  FunctionRegion2["EuWest1"] = "eu-west-1";
-  FunctionRegion2["EuWest2"] = "eu-west-2";
-  FunctionRegion2["EuWest3"] = "eu-west-3";
-  FunctionRegion2["SaEast1"] = "sa-east-1";
-  FunctionRegion2["UsEast1"] = "us-east-1";
-  FunctionRegion2["UsWest1"] = "us-west-1";
-  FunctionRegion2["UsWest2"] = "us-west-2";
-})(FunctionRegion || (FunctionRegion = {}));
-
-// node_modules/@supabase/functions-js/dist/module/FunctionsClient.js
-var __awaiter = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var FunctionsClient = class {
-  constructor(url, { headers = {}, customFetch, region = FunctionRegion.Any } = {}) {
-    this.url = url;
-    this.headers = headers;
-    this.region = region;
-    this.fetch = resolveFetch(customFetch);
-  }
-  /**
-   * Updates the authorization header
-   * @param token - the new jwt token sent in the authorisation header
-   */
-  setAuth(token) {
-    this.headers.Authorization = `Bearer ${token}`;
-  }
-  /**
-   * Invokes a function
-   * @param functionName - The name of the Function to invoke.
-   * @param options - Options for invoking the Function.
-   */
-  invoke(functionName, options = {}) {
-    var _a2;
-    return __awaiter(this, void 0, void 0, function* () {
-      try {
-        const { headers, method, body: functionArgs } = options;
-        let _headers = {};
-        let { region } = options;
-        if (!region) {
-          region = this.region;
-        }
-        if (region && region !== "any") {
-          _headers["x-region"] = region;
-        }
-        let body;
-        if (functionArgs && (headers && !Object.prototype.hasOwnProperty.call(headers, "Content-Type") || !headers)) {
-          if (typeof Blob !== "undefined" && functionArgs instanceof Blob || functionArgs instanceof ArrayBuffer) {
-            _headers["Content-Type"] = "application/octet-stream";
-            body = functionArgs;
-          } else if (typeof functionArgs === "string") {
-            _headers["Content-Type"] = "text/plain";
-            body = functionArgs;
-          } else if (typeof FormData !== "undefined" && functionArgs instanceof FormData) {
-            body = functionArgs;
-          } else {
-            _headers["Content-Type"] = "application/json";
-            body = JSON.stringify(functionArgs);
-          }
-        }
-        const response = yield this.fetch(`${this.url}/${functionName}`, {
-          method: method || "POST",
-          // headers priority is (high to low):
-          // 1. invoke-level headers
-          // 2. client-level headers
-          // 3. default Content-Type header
-          headers: Object.assign(Object.assign(Object.assign({}, _headers), this.headers), headers),
-          body
-        }).catch((fetchError) => {
-          throw new FunctionsFetchError(fetchError);
-        });
-        const isRelayError = response.headers.get("x-relay-error");
-        if (isRelayError && isRelayError === "true") {
-          throw new FunctionsRelayError(response);
-        }
-        if (!response.ok) {
-          throw new FunctionsHttpError(response);
-        }
-        let responseType = ((_a2 = response.headers.get("Content-Type")) !== null && _a2 !== void 0 ? _a2 : "text/plain").split(";")[0].trim();
-        let data;
-        if (responseType === "application/json") {
-          data = yield response.json();
-        } else if (responseType === "application/octet-stream") {
-          data = yield response.blob();
-        } else if (responseType === "text/event-stream") {
-          data = response;
-        } else if (responseType === "multipart/form-data") {
-          data = yield response.formData();
-        } else {
-          data = yield response.text();
-        }
-        return { data, error: null };
-      } catch (error) {
-        return { data: null, error };
-      }
-    });
-  }
-};
-
-// node_modules/@supabase/postgrest-js/dist/esm/wrapper.mjs
-var import_cjs = __toESM(require_cjs(), 1);
-var {
-  PostgrestClient,
-  PostgrestQueryBuilder,
-  PostgrestFilterBuilder,
-  PostgrestTransformBuilder,
-  PostgrestBuilder
-} = import_cjs.default;
-
-// node_modules/@supabase/realtime-js/dist/module/lib/version.js
-var version = "2.10.1";
-
-// node_modules/@supabase/realtime-js/dist/module/lib/constants.js
-var DEFAULT_HEADERS = { "X-Client-Info": `realtime-js/${version}` };
-var VSN = "1.0.0";
-var DEFAULT_TIMEOUT = 1e4;
-var WS_CLOSE_NORMAL = 1e3;
-var SOCKET_STATES;
-(function(SOCKET_STATES2) {
-  SOCKET_STATES2[SOCKET_STATES2["connecting"] = 0] = "connecting";
-  SOCKET_STATES2[SOCKET_STATES2["open"] = 1] = "open";
-  SOCKET_STATES2[SOCKET_STATES2["closing"] = 2] = "closing";
-  SOCKET_STATES2[SOCKET_STATES2["closed"] = 3] = "closed";
-})(SOCKET_STATES || (SOCKET_STATES = {}));
-var CHANNEL_STATES;
-(function(CHANNEL_STATES2) {
-  CHANNEL_STATES2["closed"] = "closed";
-  CHANNEL_STATES2["errored"] = "errored";
-  CHANNEL_STATES2["joined"] = "joined";
-  CHANNEL_STATES2["joining"] = "joining";
-  CHANNEL_STATES2["leaving"] = "leaving";
-})(CHANNEL_STATES || (CHANNEL_STATES = {}));
-var CHANNEL_EVENTS;
-(function(CHANNEL_EVENTS2) {
-  CHANNEL_EVENTS2["close"] = "phx_close";
-  CHANNEL_EVENTS2["error"] = "phx_error";
-  CHANNEL_EVENTS2["join"] = "phx_join";
-  CHANNEL_EVENTS2["reply"] = "phx_reply";
-  CHANNEL_EVENTS2["leave"] = "phx_leave";
-  CHANNEL_EVENTS2["access_token"] = "access_token";
-})(CHANNEL_EVENTS || (CHANNEL_EVENTS = {}));
-var TRANSPORTS;
-(function(TRANSPORTS2) {
-  TRANSPORTS2["websocket"] = "websocket";
-})(TRANSPORTS || (TRANSPORTS = {}));
-var CONNECTION_STATE;
-(function(CONNECTION_STATE2) {
-  CONNECTION_STATE2["Connecting"] = "connecting";
-  CONNECTION_STATE2["Open"] = "open";
-  CONNECTION_STATE2["Closing"] = "closing";
-  CONNECTION_STATE2["Closed"] = "closed";
-})(CONNECTION_STATE || (CONNECTION_STATE = {}));
-
-// node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
-var Serializer = class {
-  constructor() {
-    this.HEADER_LENGTH = 1;
-  }
-  decode(rawPayload, callback) {
-    if (rawPayload.constructor === ArrayBuffer) {
-      return callback(this._binaryDecode(rawPayload));
-    }
-    if (typeof rawPayload === "string") {
-      return callback(JSON.parse(rawPayload));
-    }
-    return callback({});
-  }
-  _binaryDecode(buffer) {
-    const view = new DataView(buffer);
-    const decoder = new TextDecoder();
-    return this._decodeBroadcast(buffer, view, decoder);
-  }
-  _decodeBroadcast(buffer, view, decoder) {
-    const topicSize = view.getUint8(1);
-    const eventSize = view.getUint8(2);
-    let offset = this.HEADER_LENGTH + 2;
-    const topic = decoder.decode(buffer.slice(offset, offset + topicSize));
-    offset = offset + topicSize;
-    const event = decoder.decode(buffer.slice(offset, offset + eventSize));
-    offset = offset + eventSize;
-    const data = JSON.parse(decoder.decode(buffer.slice(offset, buffer.byteLength)));
-    return { ref: null, topic, event, payload: data };
-  }
-};
-
-// node_modules/@supabase/realtime-js/dist/module/lib/timer.js
-var Timer = class {
-  constructor(callback, timerCalc) {
-    this.callback = callback;
-    this.timerCalc = timerCalc;
-    this.timer = void 0;
-    this.tries = 0;
-    this.callback = callback;
-    this.timerCalc = timerCalc;
-  }
-  reset() {
-    this.tries = 0;
-    clearTimeout(this.timer);
-  }
-  // Cancels any previous scheduleTimeout and schedules callback
-  scheduleTimeout() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => {
-      this.tries = this.tries + 1;
-      this.callback();
-    }, this.timerCalc(this.tries + 1));
-  }
-};
-
-// node_modules/@supabase/realtime-js/dist/module/lib/transformers.js
-var PostgresTypes;
-(function(PostgresTypes2) {
-  PostgresTypes2["abstime"] = "abstime";
-  PostgresTypes2["bool"] = "bool";
-  PostgresTypes2["date"] = "date";
-  PostgresTypes2["daterange"] = "daterange";
-  PostgresTypes2["float4"] = "float4";
-  PostgresTypes2["float8"] = "float8";
-  PostgresTypes2["int2"] = "int2";
-  PostgresTypes2["int4"] = "int4";
-  PostgresTypes2["int4range"] = "int4range";
-  PostgresTypes2["int8"] = "int8";
-  PostgresTypes2["int8range"] = "int8range";
-  PostgresTypes2["json"] = "json";
-  PostgresTypes2["jsonb"] = "jsonb";
-  PostgresTypes2["money"] = "money";
-  PostgresTypes2["numeric"] = "numeric";
-  PostgresTypes2["oid"] = "oid";
-  PostgresTypes2["reltime"] = "reltime";
-  PostgresTypes2["text"] = "text";
-  PostgresTypes2["time"] = "time";
-  PostgresTypes2["timestamp"] = "timestamp";
-  PostgresTypes2["timestamptz"] = "timestamptz";
-  PostgresTypes2["timetz"] = "timetz";
-  PostgresTypes2["tsrange"] = "tsrange";
-  PostgresTypes2["tstzrange"] = "tstzrange";
-})(PostgresTypes || (PostgresTypes = {}));
-var convertChangeData = (columns, record, options = {}) => {
-  var _a2;
-  const skipTypes = (_a2 = options.skipTypes) !== null && _a2 !== void 0 ? _a2 : [];
-  return Object.keys(record).reduce((acc, rec_key) => {
-    acc[rec_key] = convertColumn(rec_key, columns, record, skipTypes);
-    return acc;
-  }, {});
-};
-var convertColumn = (columnName, columns, record, skipTypes) => {
-  const column = columns.find((x) => x.name === columnName);
-  const colType = column === null || column === void 0 ? void 0 : column.type;
-  const value = record[columnName];
-  if (colType && !skipTypes.includes(colType)) {
-    return convertCell(colType, value);
-  }
-  return noop(value);
-};
-var convertCell = (type, value) => {
-  if (type.charAt(0) === "_") {
-    const dataType = type.slice(1, type.length);
-    return toArray(value, dataType);
-  }
-  switch (type) {
-    case PostgresTypes.bool:
-      return toBoolean(value);
-    case PostgresTypes.float4:
-    case PostgresTypes.float8:
-    case PostgresTypes.int2:
-    case PostgresTypes.int4:
-    case PostgresTypes.int8:
-    case PostgresTypes.numeric:
-    case PostgresTypes.oid:
-      return toNumber(value);
-    case PostgresTypes.json:
-    case PostgresTypes.jsonb:
-      return toJson(value);
-    case PostgresTypes.timestamp:
-      return toTimestampString(value);
-    case PostgresTypes.abstime:
-    case PostgresTypes.date:
-    case PostgresTypes.daterange:
-    case PostgresTypes.int4range:
-    case PostgresTypes.int8range:
-    case PostgresTypes.money:
-    case PostgresTypes.reltime:
-    case PostgresTypes.text:
-    case PostgresTypes.time:
-    case PostgresTypes.timestamptz:
-    case PostgresTypes.timetz:
-    case PostgresTypes.tsrange:
-    case PostgresTypes.tstzrange:
-      return noop(value);
-    default:
-      return noop(value);
-  }
-};
-var noop = (value) => {
-  return value;
-};
-var toBoolean = (value) => {
-  switch (value) {
-    case "t":
-      return true;
-    case "f":
-      return false;
-    default:
-      return value;
-  }
-};
-var toNumber = (value) => {
-  if (typeof value === "string") {
-    const parsedValue = parseFloat(value);
-    if (!Number.isNaN(parsedValue)) {
-      return parsedValue;
-    }
-  }
-  return value;
-};
-var toJson = (value) => {
-  if (typeof value === "string") {
-    try {
-      return JSON.parse(value);
-    } catch (error) {
-      console.log(`JSON parse error: ${error}`);
-      return value;
-    }
-  }
-  return value;
-};
-var toArray = (value, type) => {
-  if (typeof value !== "string") {
-    return value;
-  }
-  const lastIdx = value.length - 1;
-  const closeBrace = value[lastIdx];
-  const openBrace = value[0];
-  if (openBrace === "{" && closeBrace === "}") {
-    let arr;
-    const valTrim = value.slice(1, lastIdx);
-    try {
-      arr = JSON.parse("[" + valTrim + "]");
-    } catch (_) {
-      arr = valTrim ? valTrim.split(",") : [];
-    }
-    return arr.map((val) => convertCell(type, val));
-  }
-  return value;
-};
-var toTimestampString = (value) => {
-  if (typeof value === "string") {
-    return value.replace(" ", "T");
-  }
-  return value;
-};
-var httpEndpointURL = (socketUrl) => {
-  let url = socketUrl;
-  url = url.replace(/^ws/i, "http");
-  url = url.replace(/(\/socket\/websocket|\/socket|\/websocket)\/?$/i, "");
-  return url.replace(/\/+$/, "");
-};
-
-// node_modules/@supabase/realtime-js/dist/module/lib/push.js
-var Push = class {
-  /**
-   * Initializes the Push
-   *
-   * @param channel The Channel
-   * @param event The event, for example `"phx_join"`
-   * @param payload The payload, for example `{user_id: 123}`
-   * @param timeout The push timeout in milliseconds
-   */
-  constructor(channel, event, payload = {}, timeout = DEFAULT_TIMEOUT) {
-    this.channel = channel;
-    this.event = event;
-    this.payload = payload;
-    this.timeout = timeout;
-    this.sent = false;
-    this.timeoutTimer = void 0;
-    this.ref = "";
-    this.receivedResp = null;
-    this.recHooks = [];
-    this.refEvent = null;
-  }
-  resend(timeout) {
-    this.timeout = timeout;
-    this._cancelRefEvent();
-    this.ref = "";
-    this.refEvent = null;
-    this.receivedResp = null;
-    this.sent = false;
-    this.send();
-  }
-  send() {
-    if (this._hasReceived("timeout")) {
-      return;
-    }
-    this.startTimeout();
-    this.sent = true;
-    this.channel.socket.push({
-      topic: this.channel.topic,
-      event: this.event,
-      payload: this.payload,
-      ref: this.ref,
-      join_ref: this.channel._joinRef()
-    });
-  }
-  updatePayload(payload) {
-    this.payload = Object.assign(Object.assign({}, this.payload), payload);
-  }
-  receive(status, callback) {
-    var _a2;
-    if (this._hasReceived(status)) {
-      callback((_a2 = this.receivedResp) === null || _a2 === void 0 ? void 0 : _a2.response);
-    }
-    this.recHooks.push({ status, callback });
-    return this;
-  }
-  startTimeout() {
-    if (this.timeoutTimer) {
-      return;
-    }
-    this.ref = this.channel.socket._makeRef();
-    this.refEvent = this.channel._replyEventName(this.ref);
-    const callback = (payload) => {
-      this._cancelRefEvent();
-      this._cancelTimeout();
-      this.receivedResp = payload;
-      this._matchReceive(payload);
-    };
-    this.channel._on(this.refEvent, {}, callback);
-    this.timeoutTimer = setTimeout(() => {
-      this.trigger("timeout", {});
-    }, this.timeout);
-  }
-  trigger(status, response) {
-    if (this.refEvent)
-      this.channel._trigger(this.refEvent, { status, response });
-  }
-  destroy() {
-    this._cancelRefEvent();
-    this._cancelTimeout();
-  }
-  _cancelRefEvent() {
-    if (!this.refEvent) {
-      return;
-    }
-    this.channel._off(this.refEvent, {});
-  }
-  _cancelTimeout() {
-    clearTimeout(this.timeoutTimer);
-    this.timeoutTimer = void 0;
-  }
-  _matchReceive({ status, response }) {
-    this.recHooks.filter((h) => h.status === status).forEach((h) => h.callback(response));
-  }
-  _hasReceived(status) {
-    return this.receivedResp && this.receivedResp.status === status;
-  }
-};
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js
-var REALTIME_PRESENCE_LISTEN_EVENTS;
-(function(REALTIME_PRESENCE_LISTEN_EVENTS2) {
-  REALTIME_PRESENCE_LISTEN_EVENTS2["SYNC"] = "sync";
-  REALTIME_PRESENCE_LISTEN_EVENTS2["JOIN"] = "join";
-  REALTIME_PRESENCE_LISTEN_EVENTS2["LEAVE"] = "leave";
-})(REALTIME_PRESENCE_LISTEN_EVENTS || (REALTIME_PRESENCE_LISTEN_EVENTS = {}));
-var RealtimePresence = class {
-  /**
-   * Initializes the Presence.
-   *
-   * @param channel - The RealtimeChannel
-   * @param opts - The options,
-   *        for example `{events: {state: 'state', diff: 'diff'}}`
-   */
-  constructor(channel, opts) {
-    this.channel = channel;
-    this.state = {};
-    this.pendingDiffs = [];
-    this.joinRef = null;
-    this.caller = {
-      onJoin: () => {
-      },
-      onLeave: () => {
-      },
-      onSync: () => {
-      }
-    };
-    const events = (opts === null || opts === void 0 ? void 0 : opts.events) || {
-      state: "presence_state",
-      diff: "presence_diff"
-    };
-    this.channel._on(events.state, {}, (newState) => {
-      const { onJoin, onLeave, onSync } = this.caller;
-      this.joinRef = this.channel._joinRef();
-      this.state = RealtimePresence.syncState(this.state, newState, onJoin, onLeave);
-      this.pendingDiffs.forEach((diff) => {
-        this.state = RealtimePresence.syncDiff(this.state, diff, onJoin, onLeave);
-      });
-      this.pendingDiffs = [];
-      onSync();
-    });
-    this.channel._on(events.diff, {}, (diff) => {
-      const { onJoin, onLeave, onSync } = this.caller;
-      if (this.inPendingSyncState()) {
-        this.pendingDiffs.push(diff);
-      } else {
-        this.state = RealtimePresence.syncDiff(this.state, diff, onJoin, onLeave);
-        onSync();
-      }
-    });
-    this.onJoin((key, currentPresences, newPresences) => {
-      this.channel._trigger("presence", {
-        event: "join",
-        key,
-        currentPresences,
-        newPresences
-      });
-    });
-    this.onLeave((key, currentPresences, leftPresences) => {
-      this.channel._trigger("presence", {
-        event: "leave",
-        key,
-        currentPresences,
-        leftPresences
-      });
-    });
-    this.onSync(() => {
-      this.channel._trigger("presence", { event: "sync" });
-    });
-  }
-  /**
-   * Used to sync the list of presences on the server with the
-   * client's state.
-   *
-   * An optional `onJoin` and `onLeave` callback can be provided to
-   * react to changes in the client's local presences across
-   * disconnects and reconnects with the server.
-   *
-   * @internal
-   */
-  static syncState(currentState, newState, onJoin, onLeave) {
-    const state = this.cloneDeep(currentState);
-    const transformedState = this.transformState(newState);
-    const joins = {};
-    const leaves = {};
-    this.map(state, (key, presences) => {
-      if (!transformedState[key]) {
-        leaves[key] = presences;
-      }
-    });
-    this.map(transformedState, (key, newPresences) => {
-      const currentPresences = state[key];
-      if (currentPresences) {
-        const newPresenceRefs = newPresences.map((m) => m.presence_ref);
-        const curPresenceRefs = currentPresences.map((m) => m.presence_ref);
-        const joinedPresences = newPresences.filter((m) => curPresenceRefs.indexOf(m.presence_ref) < 0);
-        const leftPresences = currentPresences.filter((m) => newPresenceRefs.indexOf(m.presence_ref) < 0);
-        if (joinedPresences.length > 0) {
-          joins[key] = joinedPresences;
-        }
-        if (leftPresences.length > 0) {
-          leaves[key] = leftPresences;
-        }
-      } else {
-        joins[key] = newPresences;
-      }
-    });
-    return this.syncDiff(state, { joins, leaves }, onJoin, onLeave);
-  }
-  /**
-   * Used to sync a diff of presence join and leave events from the
-   * server, as they happen.
-   *
-   * Like `syncState`, `syncDiff` accepts optional `onJoin` and
-   * `onLeave` callbacks to react to a user joining or leaving from a
-   * device.
-   *
-   * @internal
-   */
-  static syncDiff(state, diff, onJoin, onLeave) {
-    const { joins, leaves } = {
-      joins: this.transformState(diff.joins),
-      leaves: this.transformState(diff.leaves)
-    };
-    if (!onJoin) {
-      onJoin = () => {
-      };
-    }
-    if (!onLeave) {
-      onLeave = () => {
-      };
-    }
-    this.map(joins, (key, newPresences) => {
-      var _a2;
-      const currentPresences = (_a2 = state[key]) !== null && _a2 !== void 0 ? _a2 : [];
-      state[key] = this.cloneDeep(newPresences);
-      if (currentPresences.length > 0) {
-        const joinedPresenceRefs = state[key].map((m) => m.presence_ref);
-        const curPresences = currentPresences.filter((m) => joinedPresenceRefs.indexOf(m.presence_ref) < 0);
-        state[key].unshift(...curPresences);
-      }
-      onJoin(key, currentPresences, newPresences);
-    });
-    this.map(leaves, (key, leftPresences) => {
-      let currentPresences = state[key];
-      if (!currentPresences)
-        return;
-      const presenceRefsToRemove = leftPresences.map((m) => m.presence_ref);
-      currentPresences = currentPresences.filter((m) => presenceRefsToRemove.indexOf(m.presence_ref) < 0);
-      state[key] = currentPresences;
-      onLeave(key, currentPresences, leftPresences);
-      if (currentPresences.length === 0)
-        delete state[key];
-    });
-    return state;
-  }
-  /** @internal */
-  static map(obj, func) {
-    return Object.getOwnPropertyNames(obj).map((key) => func(key, obj[key]));
-  }
-  /**
-   * Remove 'metas' key
-   * Change 'phx_ref' to 'presence_ref'
-   * Remove 'phx_ref' and 'phx_ref_prev'
-   *
-   * @example
-   * // returns {
-   *  abc123: [
-   *    { presence_ref: '2', user_id: 1 },
-   *    { presence_ref: '3', user_id: 2 }
-   *  ]
-   * }
-   * RealtimePresence.transformState({
-   *  abc123: {
-   *    metas: [
-   *      { phx_ref: '2', phx_ref_prev: '1' user_id: 1 },
-   *      { phx_ref: '3', user_id: 2 }
-   *    ]
-   *  }
-   * })
-   *
-   * @internal
-   */
-  static transformState(state) {
-    state = this.cloneDeep(state);
-    return Object.getOwnPropertyNames(state).reduce((newState, key) => {
-      const presences = state[key];
-      if ("metas" in presences) {
-        newState[key] = presences.metas.map((presence) => {
-          presence["presence_ref"] = presence["phx_ref"];
-          delete presence["phx_ref"];
-          delete presence["phx_ref_prev"];
-          return presence;
-        });
-      } else {
-        newState[key] = presences;
-      }
-      return newState;
-    }, {});
-  }
-  /** @internal */
-  static cloneDeep(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-  /** @internal */
-  onJoin(callback) {
-    this.caller.onJoin = callback;
-  }
-  /** @internal */
-  onLeave(callback) {
-    this.caller.onLeave = callback;
-  }
-  /** @internal */
-  onSync(callback) {
-    this.caller.onSync = callback;
-  }
-  /** @internal */
-  inPendingSyncState() {
-    return !this.joinRef || this.joinRef !== this.channel._joinRef();
-  }
-};
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
-var REALTIME_POSTGRES_CHANGES_LISTEN_EVENT;
-(function(REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2) {
-  REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2["ALL"] = "*";
-  REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2["INSERT"] = "INSERT";
-  REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2["UPDATE"] = "UPDATE";
-  REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2["DELETE"] = "DELETE";
-})(REALTIME_POSTGRES_CHANGES_LISTEN_EVENT || (REALTIME_POSTGRES_CHANGES_LISTEN_EVENT = {}));
-var REALTIME_LISTEN_TYPES;
-(function(REALTIME_LISTEN_TYPES2) {
-  REALTIME_LISTEN_TYPES2["BROADCAST"] = "broadcast";
-  REALTIME_LISTEN_TYPES2["PRESENCE"] = "presence";
-  REALTIME_LISTEN_TYPES2["POSTGRES_CHANGES"] = "postgres_changes";
-})(REALTIME_LISTEN_TYPES || (REALTIME_LISTEN_TYPES = {}));
-var REALTIME_SUBSCRIBE_STATES;
-(function(REALTIME_SUBSCRIBE_STATES2) {
-  REALTIME_SUBSCRIBE_STATES2["SUBSCRIBED"] = "SUBSCRIBED";
-  REALTIME_SUBSCRIBE_STATES2["TIMED_OUT"] = "TIMED_OUT";
-  REALTIME_SUBSCRIBE_STATES2["CLOSED"] = "CLOSED";
-  REALTIME_SUBSCRIBE_STATES2["CHANNEL_ERROR"] = "CHANNEL_ERROR";
-})(REALTIME_SUBSCRIBE_STATES || (REALTIME_SUBSCRIBE_STATES = {}));
-var RealtimeChannel = class {
-  constructor(topic, params = { config: {} }, socket) {
-    this.topic = topic;
-    this.params = params;
-    this.socket = socket;
-    this.bindings = {};
-    this.state = CHANNEL_STATES.closed;
-    this.joinedOnce = false;
-    this.pushBuffer = [];
-    this.subTopic = topic.replace(/^realtime:/i, "");
-    this.params.config = Object.assign({
-      broadcast: { ack: false, self: false },
-      presence: { key: "" },
-      private: false
-    }, params.config);
-    this.timeout = this.socket.timeout;
-    this.joinPush = new Push(this, CHANNEL_EVENTS.join, this.params, this.timeout);
-    this.rejoinTimer = new Timer(() => this._rejoinUntilConnected(), this.socket.reconnectAfterMs);
-    this.joinPush.receive("ok", () => {
-      this.state = CHANNEL_STATES.joined;
-      this.rejoinTimer.reset();
-      this.pushBuffer.forEach((pushEvent) => pushEvent.send());
-      this.pushBuffer = [];
-    });
-    this._onClose(() => {
-      this.rejoinTimer.reset();
-      this.socket.log("channel", `close ${this.topic} ${this._joinRef()}`);
-      this.state = CHANNEL_STATES.closed;
-      this.socket._remove(this);
-    });
-    this._onError((reason) => {
-      if (this._isLeaving() || this._isClosed()) {
-        return;
-      }
-      this.socket.log("channel", `error ${this.topic}`, reason);
-      this.state = CHANNEL_STATES.errored;
-      this.rejoinTimer.scheduleTimeout();
-    });
-    this.joinPush.receive("timeout", () => {
-      if (!this._isJoining()) {
-        return;
-      }
-      this.socket.log("channel", `timeout ${this.topic}`, this.joinPush.timeout);
-      this.state = CHANNEL_STATES.errored;
-      this.rejoinTimer.scheduleTimeout();
-    });
-    this._on(CHANNEL_EVENTS.reply, {}, (payload, ref) => {
-      this._trigger(this._replyEventName(ref), payload);
-    });
-    this.presence = new RealtimePresence(this);
-    this.broadcastEndpointURL = httpEndpointURL(this.socket.endPoint) + "/api/broadcast";
-  }
-  /** Subscribe registers your client with the server */
-  subscribe(callback, timeout = this.timeout) {
-    var _a2, _b2;
-    if (!this.socket.isConnected()) {
-      this.socket.connect();
-    }
-    if (this.joinedOnce) {
-      throw `tried to subscribe multiple times. 'subscribe' can only be called a single time per channel instance`;
-    } else {
-      const { config: { broadcast, presence, private: isPrivate } } = this.params;
-      this._onError((e) => callback && callback("CHANNEL_ERROR", e));
-      this._onClose(() => callback && callback("CLOSED"));
-      const accessTokenPayload = {};
-      const config = {
-        broadcast,
-        presence,
-        postgres_changes: (_b2 = (_a2 = this.bindings.postgres_changes) === null || _a2 === void 0 ? void 0 : _a2.map((r) => r.filter)) !== null && _b2 !== void 0 ? _b2 : [],
-        private: isPrivate
-      };
-      if (this.socket.accessToken) {
-        accessTokenPayload.access_token = this.socket.accessToken;
-      }
-      this.updateJoinPayload(Object.assign({ config }, accessTokenPayload));
-      this.joinedOnce = true;
-      this._rejoin(timeout);
-      this.joinPush.receive("ok", ({ postgres_changes: serverPostgresFilters }) => {
-        var _a3;
-        this.socket.accessToken && this.socket.setAuth(this.socket.accessToken);
-        if (serverPostgresFilters === void 0) {
-          callback && callback("SUBSCRIBED");
-          return;
-        } else {
-          const clientPostgresBindings = this.bindings.postgres_changes;
-          const bindingsLen = (_a3 = clientPostgresBindings === null || clientPostgresBindings === void 0 ? void 0 : clientPostgresBindings.length) !== null && _a3 !== void 0 ? _a3 : 0;
-          const newPostgresBindings = [];
-          for (let i = 0; i < bindingsLen; i++) {
-            const clientPostgresBinding = clientPostgresBindings[i];
-            const { filter: { event, schema, table, filter } } = clientPostgresBinding;
-            const serverPostgresFilter = serverPostgresFilters && serverPostgresFilters[i];
-            if (serverPostgresFilter && serverPostgresFilter.event === event && serverPostgresFilter.schema === schema && serverPostgresFilter.table === table && serverPostgresFilter.filter === filter) {
-              newPostgresBindings.push(Object.assign(Object.assign({}, clientPostgresBinding), { id: serverPostgresFilter.id }));
-            } else {
-              this.unsubscribe();
-              callback && callback("CHANNEL_ERROR", new Error("mismatch between server and client bindings for postgres changes"));
-              return;
-            }
-          }
-          this.bindings.postgres_changes = newPostgresBindings;
-          callback && callback("SUBSCRIBED");
-          return;
-        }
-      }).receive("error", (error) => {
-        callback && callback("CHANNEL_ERROR", new Error(JSON.stringify(Object.values(error).join(", ") || "error")));
-        return;
-      }).receive("timeout", () => {
-        callback && callback("TIMED_OUT");
-        return;
-      });
-    }
-    return this;
-  }
-  presenceState() {
-    return this.presence.state;
-  }
-  async track(payload, opts = {}) {
-    return await this.send({
-      type: "presence",
-      event: "track",
-      payload
-    }, opts.timeout || this.timeout);
-  }
-  async untrack(opts = {}) {
-    return await this.send({
-      type: "presence",
-      event: "untrack"
-    }, opts);
-  }
-  on(type, filter, callback) {
-    return this._on(type, filter, callback);
-  }
-  /**
-   * Sends a message into the channel.
-   *
-   * @param args Arguments to send to channel
-   * @param args.type The type of event to send
-   * @param args.event The name of the event being sent
-   * @param args.payload Payload to be sent
-   * @param opts Options to be used during the send process
-   */
-  async send(args, opts = {}) {
-    var _a2;
-    if (!this._canPush() && args.type === "broadcast") {
-      const { event, payload: endpoint_payload } = args;
-      const options = {
-        method: "POST",
-        headers: {
-          Authorization: this.socket.accessToken ? `Bearer ${this.socket.accessToken}` : "",
-          apikey: this.socket.apiKey ? this.socket.apiKey : "",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          messages: [
-            { topic: this.subTopic, event, payload: endpoint_payload }
-          ]
-        })
-      };
-      try {
-        const response = await this._fetchWithTimeout(this.broadcastEndpointURL, options, (_a2 = opts.timeout) !== null && _a2 !== void 0 ? _a2 : this.timeout);
-        if (response.ok) {
-          return "ok";
-        } else {
-          return "error";
-        }
-      } catch (error) {
-        if (error.name === "AbortError") {
-          return "timed out";
-        } else {
-          return "error";
-        }
-      }
-    } else {
-      return new Promise((resolve) => {
-        var _a3, _b2, _c;
-        const push = this._push(args.type, args, opts.timeout || this.timeout);
-        if (args.type === "broadcast" && !((_c = (_b2 = (_a3 = this.params) === null || _a3 === void 0 ? void 0 : _a3.config) === null || _b2 === void 0 ? void 0 : _b2.broadcast) === null || _c === void 0 ? void 0 : _c.ack)) {
-          resolve("ok");
-        }
-        push.receive("ok", () => resolve("ok"));
-        push.receive("error", () => resolve("error"));
-        push.receive("timeout", () => resolve("timed out"));
-      });
-    }
-  }
-  updateJoinPayload(payload) {
-    this.joinPush.updatePayload(payload);
-  }
-  /**
-   * Leaves the channel.
-   *
-   * Unsubscribes from server events, and instructs channel to terminate on server.
-   * Triggers onClose() hooks.
-   *
-   * To receive leave acknowledgements, use the a `receive` hook to bind to the server ack, ie:
-   * channel.unsubscribe().receive("ok", () => alert("left!") )
-   */
-  unsubscribe(timeout = this.timeout) {
-    this.state = CHANNEL_STATES.leaving;
-    const onClose = () => {
-      this.socket.log("channel", `leave ${this.topic}`);
-      this._trigger(CHANNEL_EVENTS.close, "leave", this._joinRef());
-    };
-    this.rejoinTimer.reset();
-    this.joinPush.destroy();
-    return new Promise((resolve) => {
-      const leavePush = new Push(this, CHANNEL_EVENTS.leave, {}, timeout);
-      leavePush.receive("ok", () => {
-        onClose();
-        resolve("ok");
-      }).receive("timeout", () => {
-        onClose();
-        resolve("timed out");
-      }).receive("error", () => {
-        resolve("error");
-      });
-      leavePush.send();
-      if (!this._canPush()) {
-        leavePush.trigger("ok", {});
-      }
-    });
-  }
-  /** @internal */
-  async _fetchWithTimeout(url, options, timeout) {
-    const controller = new AbortController();
-    const id = setTimeout(() => controller.abort(), timeout);
-    const response = await this.socket.fetch(url, Object.assign(Object.assign({}, options), { signal: controller.signal }));
-    clearTimeout(id);
-    return response;
-  }
-  /** @internal */
-  _push(event, payload, timeout = this.timeout) {
-    if (!this.joinedOnce) {
-      throw `tried to push '${event}' to '${this.topic}' before joining. Use channel.subscribe() before pushing events`;
-    }
-    let pushEvent = new Push(this, event, payload, timeout);
-    if (this._canPush()) {
-      pushEvent.send();
-    } else {
-      pushEvent.startTimeout();
-      this.pushBuffer.push(pushEvent);
-    }
-    return pushEvent;
-  }
-  /**
-   * Overridable message hook
-   *
-   * Receives all events for specialized message handling before dispatching to the channel callbacks.
-   * Must return the payload, modified or unmodified.
-   *
-   * @internal
-   */
-  _onMessage(_event, payload, _ref) {
-    return payload;
-  }
-  /** @internal */
-  _isMember(topic) {
-    return this.topic === topic;
-  }
-  /** @internal */
-  _joinRef() {
-    return this.joinPush.ref;
-  }
-  /** @internal */
-  _trigger(type, payload, ref) {
-    var _a2, _b2;
-    const typeLower = type.toLocaleLowerCase();
-    const { close, error, leave, join } = CHANNEL_EVENTS;
-    const events = [close, error, leave, join];
-    if (ref && events.indexOf(typeLower) >= 0 && ref !== this._joinRef()) {
-      return;
-    }
-    let handledPayload = this._onMessage(typeLower, payload, ref);
-    if (payload && !handledPayload) {
-      throw "channel onMessage callbacks must return the payload, modified or unmodified";
-    }
-    if (["insert", "update", "delete"].includes(typeLower)) {
-      (_a2 = this.bindings.postgres_changes) === null || _a2 === void 0 ? void 0 : _a2.filter((bind) => {
-        var _a3, _b3, _c;
-        return ((_a3 = bind.filter) === null || _a3 === void 0 ? void 0 : _a3.event) === "*" || ((_c = (_b3 = bind.filter) === null || _b3 === void 0 ? void 0 : _b3.event) === null || _c === void 0 ? void 0 : _c.toLocaleLowerCase()) === typeLower;
-      }).map((bind) => bind.callback(handledPayload, ref));
-    } else {
-      (_b2 = this.bindings[typeLower]) === null || _b2 === void 0 ? void 0 : _b2.filter((bind) => {
-        var _a3, _b3, _c, _d, _e, _f;
-        if (["broadcast", "presence", "postgres_changes"].includes(typeLower)) {
-          if ("id" in bind) {
-            const bindId = bind.id;
-            const bindEvent = (_a3 = bind.filter) === null || _a3 === void 0 ? void 0 : _a3.event;
-            return bindId && ((_b3 = payload.ids) === null || _b3 === void 0 ? void 0 : _b3.includes(bindId)) && (bindEvent === "*" || (bindEvent === null || bindEvent === void 0 ? void 0 : bindEvent.toLocaleLowerCase()) === ((_c = payload.data) === null || _c === void 0 ? void 0 : _c.type.toLocaleLowerCase()));
-          } else {
-            const bindEvent = (_e = (_d = bind === null || bind === void 0 ? void 0 : bind.filter) === null || _d === void 0 ? void 0 : _d.event) === null || _e === void 0 ? void 0 : _e.toLocaleLowerCase();
-            return bindEvent === "*" || bindEvent === ((_f = payload === null || payload === void 0 ? void 0 : payload.event) === null || _f === void 0 ? void 0 : _f.toLocaleLowerCase());
-          }
-        } else {
-          return bind.type.toLocaleLowerCase() === typeLower;
-        }
-      }).map((bind) => {
-        if (typeof handledPayload === "object" && "ids" in handledPayload) {
-          const postgresChanges = handledPayload.data;
-          const { schema, table, commit_timestamp, type: type2, errors } = postgresChanges;
-          const enrichedPayload = {
-            schema,
-            table,
-            commit_timestamp,
-            eventType: type2,
-            new: {},
-            old: {},
-            errors
-          };
-          handledPayload = Object.assign(Object.assign({}, enrichedPayload), this._getPayloadRecords(postgresChanges));
-        }
-        bind.callback(handledPayload, ref);
-      });
-    }
-  }
-  /** @internal */
-  _isClosed() {
-    return this.state === CHANNEL_STATES.closed;
-  }
-  /** @internal */
-  _isJoined() {
-    return this.state === CHANNEL_STATES.joined;
-  }
-  /** @internal */
-  _isJoining() {
-    return this.state === CHANNEL_STATES.joining;
-  }
-  /** @internal */
-  _isLeaving() {
-    return this.state === CHANNEL_STATES.leaving;
-  }
-  /** @internal */
-  _replyEventName(ref) {
-    return `chan_reply_${ref}`;
-  }
-  /** @internal */
-  _on(type, filter, callback) {
-    const typeLower = type.toLocaleLowerCase();
-    const binding = {
-      type: typeLower,
-      filter,
-      callback
-    };
-    if (this.bindings[typeLower]) {
-      this.bindings[typeLower].push(binding);
-    } else {
-      this.bindings[typeLower] = [binding];
-    }
-    return this;
-  }
-  /** @internal */
-  _off(type, filter) {
-    const typeLower = type.toLocaleLowerCase();
-    this.bindings[typeLower] = this.bindings[typeLower].filter((bind) => {
-      var _a2;
-      return !(((_a2 = bind.type) === null || _a2 === void 0 ? void 0 : _a2.toLocaleLowerCase()) === typeLower && RealtimeChannel.isEqual(bind.filter, filter));
-    });
-    return this;
-  }
-  /** @internal */
-  static isEqual(obj1, obj2) {
-    if (Object.keys(obj1).length !== Object.keys(obj2).length) {
-      return false;
-    }
-    for (const k in obj1) {
-      if (obj1[k] !== obj2[k]) {
-        return false;
-      }
-    }
-    return true;
-  }
-  /** @internal */
-  _rejoinUntilConnected() {
-    this.rejoinTimer.scheduleTimeout();
-    if (this.socket.isConnected()) {
-      this._rejoin();
-    }
-  }
-  /**
-   * Registers a callback that will be executed when the channel closes.
-   *
-   * @internal
-   */
-  _onClose(callback) {
-    this._on(CHANNEL_EVENTS.close, {}, callback);
-  }
-  /**
-   * Registers a callback that will be executed when the channel encounteres an error.
-   *
-   * @internal
-   */
-  _onError(callback) {
-    this._on(CHANNEL_EVENTS.error, {}, (reason) => callback(reason));
-  }
-  /**
-   * Returns `true` if the socket is connected and the channel has been joined.
-   *
-   * @internal
-   */
-  _canPush() {
-    return this.socket.isConnected() && this._isJoined();
-  }
-  /** @internal */
-  _rejoin(timeout = this.timeout) {
-    if (this._isLeaving()) {
-      return;
-    }
-    this.socket._leaveOpenTopic(this.topic);
-    this.state = CHANNEL_STATES.joining;
-    this.joinPush.resend(timeout);
-  }
-  /** @internal */
-  _getPayloadRecords(payload) {
-    const records = {
-      new: {},
-      old: {}
-    };
-    if (payload.type === "INSERT" || payload.type === "UPDATE") {
-      records.new = convertChangeData(payload.columns, payload.record);
-    }
-    if (payload.type === "UPDATE" || payload.type === "DELETE") {
-      records.old = convertChangeData(payload.columns, payload.old_record);
-    }
-    return records;
-  }
-};
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
-var noop2 = () => {
-};
-var NATIVE_WEBSOCKET_AVAILABLE = typeof WebSocket !== "undefined";
-var RealtimeClient = class {
-  /**
-   * Initializes the Socket.
-   *
-   * @param endPoint The string WebSocket endpoint, ie, "ws://example.com/socket", "wss://example.com", "/socket" (inherited host & protocol)
-   * @param httpEndpoint The string HTTP endpoint, ie, "https://example.com", "/" (inherited host & protocol)
-   * @param options.transport The Websocket Transport, for example WebSocket.
-   * @param options.timeout The default timeout in milliseconds to trigger push timeouts.
-   * @param options.params The optional params to pass when connecting.
-   * @param options.headers The optional headers to pass when connecting.
-   * @param options.heartbeatIntervalMs The millisec interval to send a heartbeat message.
-   * @param options.logger The optional function for specialized logging, ie: logger: (kind, msg, data) => { console.log(`${kind}: ${msg}`, data) }
-   * @param options.encode The function to encode outgoing messages. Defaults to JSON: (payload, callback) => callback(JSON.stringify(payload))
-   * @param options.decode The function to decode incoming messages. Defaults to Serializer's decode.
-   * @param options.reconnectAfterMs he optional function that returns the millsec reconnect interval. Defaults to stepped backoff off.
-   */
-  constructor(endPoint, options) {
-    var _a2;
-    this.accessToken = null;
-    this.apiKey = null;
-    this.channels = [];
-    this.endPoint = "";
-    this.httpEndpoint = "";
-    this.headers = DEFAULT_HEADERS;
-    this.params = {};
-    this.timeout = DEFAULT_TIMEOUT;
-    this.heartbeatIntervalMs = 3e4;
-    this.heartbeatTimer = void 0;
-    this.pendingHeartbeatRef = null;
-    this.ref = 0;
-    this.logger = noop2;
-    this.conn = null;
-    this.sendBuffer = [];
-    this.serializer = new Serializer();
-    this.stateChangeCallbacks = {
-      open: [],
-      close: [],
-      error: [],
-      message: []
-    };
-    this._resolveFetch = (customFetch) => {
-      let _fetch;
-      if (customFetch) {
-        _fetch = customFetch;
-      } else if (typeof fetch === "undefined") {
-        _fetch = (...args) => Promise.resolve().then(() => (init_browser(), browser_exports)).then(({ default: fetch4 }) => fetch4(...args));
-      } else {
-        _fetch = fetch;
-      }
-      return (...args) => _fetch(...args);
-    };
-    this.endPoint = `${endPoint}/${TRANSPORTS.websocket}`;
-    this.httpEndpoint = httpEndpointURL(endPoint);
-    if (options === null || options === void 0 ? void 0 : options.transport) {
-      this.transport = options.transport;
-    } else {
-      this.transport = null;
-    }
-    if (options === null || options === void 0 ? void 0 : options.params)
-      this.params = options.params;
-    if (options === null || options === void 0 ? void 0 : options.headers)
-      this.headers = Object.assign(Object.assign({}, this.headers), options.headers);
-    if (options === null || options === void 0 ? void 0 : options.timeout)
-      this.timeout = options.timeout;
-    if (options === null || options === void 0 ? void 0 : options.logger)
-      this.logger = options.logger;
-    if (options === null || options === void 0 ? void 0 : options.heartbeatIntervalMs)
-      this.heartbeatIntervalMs = options.heartbeatIntervalMs;
-    const accessToken = (_a2 = options === null || options === void 0 ? void 0 : options.params) === null || _a2 === void 0 ? void 0 : _a2.apikey;
-    if (accessToken) {
-      this.accessToken = accessToken;
-      this.apiKey = accessToken;
-    }
-    this.reconnectAfterMs = (options === null || options === void 0 ? void 0 : options.reconnectAfterMs) ? options.reconnectAfterMs : (tries) => {
-      return [1e3, 2e3, 5e3, 1e4][tries - 1] || 1e4;
-    };
-    this.encode = (options === null || options === void 0 ? void 0 : options.encode) ? options.encode : (payload, callback) => {
-      return callback(JSON.stringify(payload));
-    };
-    this.decode = (options === null || options === void 0 ? void 0 : options.decode) ? options.decode : this.serializer.decode.bind(this.serializer);
-    this.reconnectTimer = new Timer(async () => {
-      this.disconnect();
-      this.connect();
-    }, this.reconnectAfterMs);
-    this.fetch = this._resolveFetch(options === null || options === void 0 ? void 0 : options.fetch);
-  }
-  /**
-   * Connects the socket, unless already connected.
-   */
-  connect() {
-    if (this.conn) {
-      return;
-    }
-    if (this.transport) {
-      this.conn = new this.transport(this._endPointURL(), void 0, {
-        headers: this.headers
-      });
-      return;
-    }
-    if (NATIVE_WEBSOCKET_AVAILABLE) {
-      this.conn = new WebSocket(this._endPointURL());
-      this.setupConnection();
-      return;
-    }
-    this.conn = new WSWebSocketDummy(this._endPointURL(), void 0, {
-      close: () => {
-        this.conn = null;
-      }
-    });
-    Promise.resolve().then(() => __toESM(require_browser())).then(({ default: WS }) => {
-      this.conn = new WS(this._endPointURL(), void 0, {
-        headers: this.headers
-      });
-      this.setupConnection();
-    });
-  }
-  /**
-   * Disconnects the socket.
-   *
-   * @param code A numeric status code to send on disconnect.
-   * @param reason A custom reason for the disconnect.
-   */
-  disconnect(code, reason) {
-    if (this.conn) {
-      this.conn.onclose = function() {
-      };
-      if (code) {
-        this.conn.close(code, reason !== null && reason !== void 0 ? reason : "");
-      } else {
-        this.conn.close();
-      }
-      this.conn = null;
-      this.heartbeatTimer && clearInterval(this.heartbeatTimer);
-      this.reconnectTimer.reset();
-    }
-  }
-  /**
-   * Returns all created channels
-   */
-  getChannels() {
-    return this.channels;
-  }
-  /**
-   * Unsubscribes and removes a single channel
-   * @param channel A RealtimeChannel instance
-   */
-  async removeChannel(channel) {
-    const status = await channel.unsubscribe();
-    if (this.channels.length === 0) {
-      this.disconnect();
-    }
-    return status;
-  }
-  /**
-   * Unsubscribes and removes all channels
-   */
-  async removeAllChannels() {
-    const values_1 = await Promise.all(this.channels.map((channel) => channel.unsubscribe()));
-    this.disconnect();
-    return values_1;
-  }
-  /**
-   * Logs the message.
-   *
-   * For customized logging, `this.logger` can be overridden.
-   */
-  log(kind, msg, data) {
-    this.logger(kind, msg, data);
-  }
-  /**
-   * Returns the current state of the socket.
-   */
-  connectionState() {
-    switch (this.conn && this.conn.readyState) {
-      case SOCKET_STATES.connecting:
-        return CONNECTION_STATE.Connecting;
-      case SOCKET_STATES.open:
-        return CONNECTION_STATE.Open;
-      case SOCKET_STATES.closing:
-        return CONNECTION_STATE.Closing;
-      default:
-        return CONNECTION_STATE.Closed;
-    }
-  }
-  /**
-   * Returns `true` is the connection is open.
-   */
-  isConnected() {
-    return this.connectionState() === CONNECTION_STATE.Open;
-  }
-  channel(topic, params = { config: {} }) {
-    const chan = new RealtimeChannel(`realtime:${topic}`, params, this);
-    this.channels.push(chan);
-    return chan;
-  }
-  /**
-   * Push out a message if the socket is connected.
-   *
-   * If the socket is not connected, the message gets enqueued within a local buffer, and sent out when a connection is next established.
-   */
-  push(data) {
-    const { topic, event, payload, ref } = data;
-    const callback = () => {
-      this.encode(data, (result) => {
-        var _a2;
-        (_a2 = this.conn) === null || _a2 === void 0 ? void 0 : _a2.send(result);
-      });
-    };
-    this.log("push", `${topic} ${event} (${ref})`, payload);
-    if (this.isConnected()) {
-      callback();
-    } else {
-      this.sendBuffer.push(callback);
-    }
-  }
-  /**
-   * Sets the JWT access token used for channel subscription authorization and Realtime RLS.
-   *
-   * @param token A JWT string.
-   */
-  setAuth(token) {
-    this.accessToken = token;
-    this.channels.forEach((channel) => {
-      token && channel.updateJoinPayload({ access_token: token });
-      if (channel.joinedOnce && channel._isJoined()) {
-        channel._push(CHANNEL_EVENTS.access_token, { access_token: token });
-      }
-    });
-  }
-  /**
-   * Return the next message ref, accounting for overflows
-   *
-   * @internal
-   */
-  _makeRef() {
-    let newRef = this.ref + 1;
-    if (newRef === this.ref) {
-      this.ref = 0;
-    } else {
-      this.ref = newRef;
-    }
-    return this.ref.toString();
-  }
-  /**
-   * Unsubscribe from channels with the specified topic.
-   *
-   * @internal
-   */
-  _leaveOpenTopic(topic) {
-    let dupChannel = this.channels.find((c) => c.topic === topic && (c._isJoined() || c._isJoining()));
-    if (dupChannel) {
-      this.log("transport", `leaving duplicate topic "${topic}"`);
-      dupChannel.unsubscribe();
-    }
-  }
-  /**
-   * Removes a subscription from the socket.
-   *
-   * @param channel An open subscription.
-   *
-   * @internal
-   */
-  _remove(channel) {
-    this.channels = this.channels.filter((c) => c._joinRef() !== channel._joinRef());
-  }
-  /**
-   * Sets up connection handlers.
-   *
-   * @internal
-   */
-  setupConnection() {
-    if (this.conn) {
-      this.conn.binaryType = "arraybuffer";
-      this.conn.onopen = () => this._onConnOpen();
-      this.conn.onerror = (error) => this._onConnError(error);
-      this.conn.onmessage = (event) => this._onConnMessage(event);
-      this.conn.onclose = (event) => this._onConnClose(event);
-    }
-  }
-  /**
-   * Returns the URL of the websocket.
-   *
-   * @internal
-   */
-  _endPointURL() {
-    return this._appendParams(this.endPoint, Object.assign({}, this.params, { vsn: VSN }));
-  }
-  /** @internal */
-  _onConnMessage(rawMessage) {
-    this.decode(rawMessage.data, (msg) => {
-      let { topic, event, payload, ref } = msg;
-      if (ref && ref === this.pendingHeartbeatRef || event === (payload === null || payload === void 0 ? void 0 : payload.type)) {
-        this.pendingHeartbeatRef = null;
-      }
-      this.log("receive", `${payload.status || ""} ${topic} ${event} ${ref && "(" + ref + ")" || ""}`, payload);
-      this.channels.filter((channel) => channel._isMember(topic)).forEach((channel) => channel._trigger(event, payload, ref));
-      this.stateChangeCallbacks.message.forEach((callback) => callback(msg));
-    });
-  }
-  /** @internal */
-  _onConnOpen() {
-    this.log("transport", `connected to ${this._endPointURL()}`);
-    this._flushSendBuffer();
-    this.reconnectTimer.reset();
-    this.heartbeatTimer && clearInterval(this.heartbeatTimer);
-    this.heartbeatTimer = setInterval(() => this._sendHeartbeat(), this.heartbeatIntervalMs);
-    this.stateChangeCallbacks.open.forEach((callback) => callback());
-  }
-  /** @internal */
-  _onConnClose(event) {
-    this.log("transport", "close", event);
-    this._triggerChanError();
-    this.heartbeatTimer && clearInterval(this.heartbeatTimer);
-    this.reconnectTimer.scheduleTimeout();
-    this.stateChangeCallbacks.close.forEach((callback) => callback(event));
-  }
-  /** @internal */
-  _onConnError(error) {
-    this.log("transport", error.message);
-    this._triggerChanError();
-    this.stateChangeCallbacks.error.forEach((callback) => callback(error));
-  }
-  /** @internal */
-  _triggerChanError() {
-    this.channels.forEach((channel) => channel._trigger(CHANNEL_EVENTS.error));
-  }
-  /** @internal */
-  _appendParams(url, params) {
-    if (Object.keys(params).length === 0) {
-      return url;
-    }
-    const prefix = url.match(/\?/) ? "&" : "?";
-    const query = new URLSearchParams(params);
-    return `${url}${prefix}${query}`;
-  }
-  /** @internal */
-  _flushSendBuffer() {
-    if (this.isConnected() && this.sendBuffer.length > 0) {
-      this.sendBuffer.forEach((callback) => callback());
-      this.sendBuffer = [];
-    }
-  }
-  /** @internal */
-  _sendHeartbeat() {
-    var _a2;
-    if (!this.isConnected()) {
-      return;
-    }
-    if (this.pendingHeartbeatRef) {
-      this.pendingHeartbeatRef = null;
-      this.log("transport", "heartbeat timeout. Attempting to re-establish connection");
-      (_a2 = this.conn) === null || _a2 === void 0 ? void 0 : _a2.close(WS_CLOSE_NORMAL, "hearbeat timeout");
-      return;
-    }
-    this.pendingHeartbeatRef = this._makeRef();
-    this.push({
-      topic: "phoenix",
-      event: "heartbeat",
-      payload: {},
-      ref: this.pendingHeartbeatRef
-    });
-    this.setAuth(this.accessToken);
-  }
-};
-var WSWebSocketDummy = class {
-  constructor(address, _protocols, options) {
-    this.binaryType = "arraybuffer";
-    this.onclose = () => {
-    };
-    this.onerror = () => {
-    };
-    this.onmessage = () => {
-    };
-    this.onopen = () => {
-    };
-    this.readyState = SOCKET_STATES.connecting;
-    this.send = () => {
-    };
-    this.url = null;
-    this.url = address;
-    this.close = options.close;
-  }
-};
-
-// node_modules/@supabase/storage-js/dist/module/lib/errors.js
-var StorageError = class extends Error {
-  constructor(message) {
-    super(message);
-    this.__isStorageError = true;
-    this.name = "StorageError";
-  }
-};
-function isStorageError(error) {
-  return typeof error === "object" && error !== null && "__isStorageError" in error;
-}
-var StorageApiError = class extends StorageError {
-  constructor(message, status) {
-    super(message);
-    this.name = "StorageApiError";
-    this.status = status;
-  }
-  toJSON() {
-    return {
-      name: this.name,
-      message: this.message,
-      status: this.status
-    };
-  }
-};
-var StorageUnknownError = class extends StorageError {
-  constructor(message, originalError) {
-    super(message);
-    this.name = "StorageUnknownError";
-    this.originalError = originalError;
-  }
-};
-
-// node_modules/@supabase/storage-js/dist/module/lib/helpers.js
-var __awaiter2 = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var resolveFetch2 = (customFetch) => {
-  let _fetch;
-  if (customFetch) {
-    _fetch = customFetch;
-  } else if (typeof fetch === "undefined") {
-    _fetch = (...args) => Promise.resolve().then(() => (init_browser(), browser_exports)).then(({ default: fetch4 }) => fetch4(...args));
-  } else {
-    _fetch = fetch;
-  }
-  return (...args) => _fetch(...args);
-};
-var resolveResponse = () => __awaiter2(void 0, void 0, void 0, function* () {
-  if (typeof Response === "undefined") {
-    return (yield Promise.resolve().then(() => (init_browser(), browser_exports))).Response;
-  }
-  return Response;
-});
-
-// node_modules/@supabase/storage-js/dist/module/lib/fetch.js
-var __awaiter3 = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var _getErrorMessage = (err) => err.msg || err.message || err.error_description || err.error || JSON.stringify(err);
-var handleError = (error, reject) => __awaiter3(void 0, void 0, void 0, function* () {
-  const Res = yield resolveResponse();
-  if (error instanceof Res) {
-    error.json().then((err) => {
-      reject(new StorageApiError(_getErrorMessage(err), error.status || 500));
-    }).catch((err) => {
-      reject(new StorageUnknownError(_getErrorMessage(err), err));
-    });
-  } else {
-    reject(new StorageUnknownError(_getErrorMessage(error), error));
-  }
-});
-var _getRequestParams = (method, options, parameters, body) => {
-  const params = { method, headers: (options === null || options === void 0 ? void 0 : options.headers) || {} };
-  if (method === "GET") {
-    return params;
-  }
-  params.headers = Object.assign({ "Content-Type": "application/json" }, options === null || options === void 0 ? void 0 : options.headers);
-  params.body = JSON.stringify(body);
-  return Object.assign(Object.assign({}, params), parameters);
-};
-function _handleRequest(fetcher, method, url, options, parameters, body) {
-  return __awaiter3(this, void 0, void 0, function* () {
-    return new Promise((resolve, reject) => {
-      fetcher(url, _getRequestParams(method, options, parameters, body)).then((result) => {
-        if (!result.ok)
-          throw result;
-        if (options === null || options === void 0 ? void 0 : options.noResolveJson)
-          return result;
-        return result.json();
-      }).then((data) => resolve(data)).catch((error) => handleError(error, reject));
-    });
-  });
-}
-function get(fetcher, url, options, parameters) {
-  return __awaiter3(this, void 0, void 0, function* () {
-    return _handleRequest(fetcher, "GET", url, options, parameters);
-  });
-}
-function post(fetcher, url, body, options, parameters) {
-  return __awaiter3(this, void 0, void 0, function* () {
-    return _handleRequest(fetcher, "POST", url, options, parameters, body);
-  });
-}
-function put2(fetcher, url, body, options, parameters) {
-  return __awaiter3(this, void 0, void 0, function* () {
-    return _handleRequest(fetcher, "PUT", url, options, parameters, body);
-  });
-}
-function remove(fetcher, url, body, options, parameters) {
-  return __awaiter3(this, void 0, void 0, function* () {
-    return _handleRequest(fetcher, "DELETE", url, options, parameters, body);
-  });
-}
-
-// node_modules/@supabase/storage-js/dist/module/packages/StorageFileApi.js
-var __awaiter4 = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var DEFAULT_SEARCH_OPTIONS = {
-  limit: 100,
-  offset: 0,
-  sortBy: {
-    column: "name",
-    order: "asc"
-  }
-};
-var DEFAULT_FILE_OPTIONS = {
-  cacheControl: "3600",
-  contentType: "text/plain;charset=UTF-8",
-  upsert: false
-};
-var StorageFileApi = class {
-  constructor(url, headers = {}, bucketId, fetch4) {
-    this.url = url;
-    this.headers = headers;
-    this.bucketId = bucketId;
-    this.fetch = resolveFetch2(fetch4);
-  }
-  /**
-   * Uploads a file to an existing bucket or replaces an existing file at the specified path with a new one.
-   *
-   * @param method HTTP method.
-   * @param path The relative file path. Should be of the format `folder/subfolder/filename.png`. The bucket must already exist before attempting to upload.
-   * @param fileBody The body of the file to be stored in the bucket.
-   */
-  uploadOrUpdate(method, path, fileBody, fileOptions) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        let body;
-        const options = Object.assign(Object.assign({}, DEFAULT_FILE_OPTIONS), fileOptions);
-        const headers = Object.assign(Object.assign({}, this.headers), method === "POST" && { "x-upsert": String(options.upsert) });
-        if (typeof Blob !== "undefined" && fileBody instanceof Blob) {
-          body = new FormData();
-          body.append("cacheControl", options.cacheControl);
-          body.append("", fileBody);
-        } else if (typeof FormData !== "undefined" && fileBody instanceof FormData) {
-          body = fileBody;
-          body.append("cacheControl", options.cacheControl);
-        } else {
-          body = fileBody;
-          headers["cache-control"] = `max-age=${options.cacheControl}`;
-          headers["content-type"] = options.contentType;
-        }
-        const cleanPath = this._removeEmptyFolders(path);
-        const _path = this._getFinalPath(cleanPath);
-        const res = yield this.fetch(`${this.url}/object/${_path}`, Object.assign({ method, body, headers }, (options === null || options === void 0 ? void 0 : options.duplex) ? { duplex: options.duplex } : {}));
-        const data = yield res.json();
-        if (res.ok) {
-          return {
-            data: { path: cleanPath, id: data.Id, fullPath: data.Key },
-            error: null
-          };
-        } else {
-          const error = data;
-          return { data: null, error };
-        }
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Uploads a file to an existing bucket.
-   *
-   * @param path The file path, including the file name. Should be of the format `folder/subfolder/filename.png`. The bucket must already exist before attempting to upload.
-   * @param fileBody The body of the file to be stored in the bucket.
-   */
-  upload(path, fileBody, fileOptions) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      return this.uploadOrUpdate("POST", path, fileBody, fileOptions);
-    });
-  }
-  /**
-   * Upload a file with a token generated from `createSignedUploadUrl`.
-   * @param path The file path, including the file name. Should be of the format `folder/subfolder/filename.png`. The bucket must already exist before attempting to upload.
-   * @param token The token generated from `createSignedUploadUrl`
-   * @param fileBody The body of the file to be stored in the bucket.
-   */
-  uploadToSignedUrl(path, token, fileBody, fileOptions) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      const cleanPath = this._removeEmptyFolders(path);
-      const _path = this._getFinalPath(cleanPath);
-      const url = new URL(this.url + `/object/upload/sign/${_path}`);
-      url.searchParams.set("token", token);
-      try {
-        let body;
-        const options = Object.assign({ upsert: DEFAULT_FILE_OPTIONS.upsert }, fileOptions);
-        const headers = Object.assign(Object.assign({}, this.headers), { "x-upsert": String(options.upsert) });
-        if (typeof Blob !== "undefined" && fileBody instanceof Blob) {
-          body = new FormData();
-          body.append("cacheControl", options.cacheControl);
-          body.append("", fileBody);
-        } else if (typeof FormData !== "undefined" && fileBody instanceof FormData) {
-          body = fileBody;
-          body.append("cacheControl", options.cacheControl);
-        } else {
-          body = fileBody;
-          headers["cache-control"] = `max-age=${options.cacheControl}`;
-          headers["content-type"] = options.contentType;
-        }
-        const res = yield this.fetch(url.toString(), {
-          method: "PUT",
-          body,
-          headers
-        });
-        const data = yield res.json();
-        if (res.ok) {
-          return {
-            data: { path: cleanPath, fullPath: data.Key },
-            error: null
-          };
-        } else {
-          const error = data;
-          return { data: null, error };
-        }
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Creates a signed upload URL.
-   * Signed upload URLs can be used to upload files to the bucket without further authentication.
-   * They are valid for 2 hours.
-   * @param path The file path, including the current file name. For example `folder/image.png`.
-   * @param options.upsert If set to true, allows the file to be overwritten if it already exists.
-   */
-  createSignedUploadUrl(path, options) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        let _path = this._getFinalPath(path);
-        const headers = Object.assign({}, this.headers);
-        if (options === null || options === void 0 ? void 0 : options.upsert) {
-          headers["x-upsert"] = "true";
-        }
-        const data = yield post(this.fetch, `${this.url}/object/upload/sign/${_path}`, {}, { headers });
-        const url = new URL(this.url + data.url);
-        const token = url.searchParams.get("token");
-        if (!token) {
-          throw new StorageError("No token returned by API");
-        }
-        return { data: { signedUrl: url.toString(), path, token }, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Replaces an existing file at the specified path with a new one.
-   *
-   * @param path The relative file path. Should be of the format `folder/subfolder/filename.png`. The bucket must already exist before attempting to update.
-   * @param fileBody The body of the file to be stored in the bucket.
-   */
-  update(path, fileBody, fileOptions) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      return this.uploadOrUpdate("PUT", path, fileBody, fileOptions);
-    });
-  }
-  /**
-   * Moves an existing file to a new path in the same bucket.
-   *
-   * @param fromPath The original file path, including the current file name. For example `folder/image.png`.
-   * @param toPath The new file path, including the new file name. For example `folder/image-new.png`.
-   * @param options The destination options.
-   */
-  move(fromPath, toPath, options) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        const data = yield post(this.fetch, `${this.url}/object/move`, {
-          bucketId: this.bucketId,
-          sourceKey: fromPath,
-          destinationKey: toPath,
-          destinationBucket: options === null || options === void 0 ? void 0 : options.destinationBucket
-        }, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Copies an existing file to a new path in the same bucket.
-   *
-   * @param fromPath The original file path, including the current file name. For example `folder/image.png`.
-   * @param toPath The new file path, including the new file name. For example `folder/image-copy.png`.
-   * @param options The destination options.
-   */
-  copy(fromPath, toPath, options) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        const data = yield post(this.fetch, `${this.url}/object/copy`, {
-          bucketId: this.bucketId,
-          sourceKey: fromPath,
-          destinationKey: toPath,
-          destinationBucket: options === null || options === void 0 ? void 0 : options.destinationBucket
-        }, { headers: this.headers });
-        return { data: { path: data.Key }, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Creates a signed URL. Use a signed URL to share a file for a fixed amount of time.
-   *
-   * @param path The file path, including the current file name. For example `folder/image.png`.
-   * @param expiresIn The number of seconds until the signed URL expires. For example, `60` for a URL which is valid for one minute.
-   * @param options.download triggers the file as a download if set to true. Set this parameter as the name of the file if you want to trigger the download with a different filename.
-   * @param options.transform Transform the asset before serving it to the client.
-   */
-  createSignedUrl(path, expiresIn, options) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        let _path = this._getFinalPath(path);
-        let data = yield post(this.fetch, `${this.url}/object/sign/${_path}`, Object.assign({ expiresIn }, (options === null || options === void 0 ? void 0 : options.transform) ? { transform: options.transform } : {}), { headers: this.headers });
-        const downloadQueryParam = (options === null || options === void 0 ? void 0 : options.download) ? `&download=${options.download === true ? "" : options.download}` : "";
-        const signedUrl = encodeURI(`${this.url}${data.signedURL}${downloadQueryParam}`);
-        data = { signedUrl };
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Creates multiple signed URLs. Use a signed URL to share a file for a fixed amount of time.
-   *
-   * @param paths The file paths to be downloaded, including the current file names. For example `['folder/image.png', 'folder2/image2.png']`.
-   * @param expiresIn The number of seconds until the signed URLs expire. For example, `60` for URLs which are valid for one minute.
-   * @param options.download triggers the file as a download if set to true. Set this parameter as the name of the file if you want to trigger the download with a different filename.
-   */
-  createSignedUrls(paths, expiresIn, options) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        const data = yield post(this.fetch, `${this.url}/object/sign/${this.bucketId}`, { expiresIn, paths }, { headers: this.headers });
-        const downloadQueryParam = (options === null || options === void 0 ? void 0 : options.download) ? `&download=${options.download === true ? "" : options.download}` : "";
-        return {
-          data: data.map((datum) => Object.assign(Object.assign({}, datum), { signedUrl: datum.signedURL ? encodeURI(`${this.url}${datum.signedURL}${downloadQueryParam}`) : null })),
-          error: null
-        };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Downloads a file from a private bucket. For public buckets, make a request to the URL returned from `getPublicUrl` instead.
-   *
-   * @param path The full path and file name of the file to be downloaded. For example `folder/image.png`.
-   * @param options.transform Transform the asset before serving it to the client.
-   */
-  download(path, options) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      const wantsTransformation = typeof (options === null || options === void 0 ? void 0 : options.transform) !== "undefined";
-      const renderPath = wantsTransformation ? "render/image/authenticated" : "object";
-      const transformationQuery = this.transformOptsToQueryString((options === null || options === void 0 ? void 0 : options.transform) || {});
-      const queryString = transformationQuery ? `?${transformationQuery}` : "";
-      try {
-        const _path = this._getFinalPath(path);
-        const res = yield get(this.fetch, `${this.url}/${renderPath}/${_path}${queryString}`, {
-          headers: this.headers,
-          noResolveJson: true
-        });
-        const data = yield res.blob();
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * A simple convenience function to get the URL for an asset in a public bucket. If you do not want to use this function, you can construct the public URL by concatenating the bucket URL with the path to the asset.
-   * This function does not verify if the bucket is public. If a public URL is created for a bucket which is not public, you will not be able to download the asset.
-   *
-   * @param path The path and name of the file to generate the public URL for. For example `folder/image.png`.
-   * @param options.download Triggers the file as a download if set to true. Set this parameter as the name of the file if you want to trigger the download with a different filename.
-   * @param options.transform Transform the asset before serving it to the client.
-   */
-  getPublicUrl(path, options) {
-    const _path = this._getFinalPath(path);
-    const _queryString = [];
-    const downloadQueryParam = (options === null || options === void 0 ? void 0 : options.download) ? `download=${options.download === true ? "" : options.download}` : "";
-    if (downloadQueryParam !== "") {
-      _queryString.push(downloadQueryParam);
-    }
-    const wantsTransformation = typeof (options === null || options === void 0 ? void 0 : options.transform) !== "undefined";
-    const renderPath = wantsTransformation ? "render/image" : "object";
-    const transformationQuery = this.transformOptsToQueryString((options === null || options === void 0 ? void 0 : options.transform) || {});
-    if (transformationQuery !== "") {
-      _queryString.push(transformationQuery);
-    }
-    let queryString = _queryString.join("&");
-    if (queryString !== "") {
-      queryString = `?${queryString}`;
-    }
-    return {
-      data: { publicUrl: encodeURI(`${this.url}/${renderPath}/public/${_path}${queryString}`) }
-    };
-  }
-  /**
-   * Deletes files within the same bucket
-   *
-   * @param paths An array of files to delete, including the path and file name. For example [`'folder/image.png'`].
-   */
-  remove(paths) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        const data = yield remove(this.fetch, `${this.url}/object/${this.bucketId}`, { prefixes: paths }, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Get file metadata
-   * @param id the file id to retrieve metadata
-   */
-  // async getMetadata(
-  //   id: string
-  // ): Promise<
-  //   | {
-  //       data: Metadata
-  //       error: null
-  //     }
-  //   | {
-  //       data: null
-  //       error: StorageError
-  //     }
-  // > {
-  //   try {
-  //     const data = await get(this.fetch, `${this.url}/metadata/${id}`, { headers: this.headers })
-  //     return { data, error: null }
-  //   } catch (error) {
-  //     if (isStorageError(error)) {
-  //       return { data: null, error }
-  //     }
-  //     throw error
-  //   }
-  // }
-  /**
-   * Update file metadata
-   * @param id the file id to update metadata
-   * @param meta the new file metadata
-   */
-  // async updateMetadata(
-  //   id: string,
-  //   meta: Metadata
-  // ): Promise<
-  //   | {
-  //       data: Metadata
-  //       error: null
-  //     }
-  //   | {
-  //       data: null
-  //       error: StorageError
-  //     }
-  // > {
-  //   try {
-  //     const data = await post(
-  //       this.fetch,
-  //       `${this.url}/metadata/${id}`,
-  //       { ...meta },
-  //       { headers: this.headers }
-  //     )
-  //     return { data, error: null }
-  //   } catch (error) {
-  //     if (isStorageError(error)) {
-  //       return { data: null, error }
-  //     }
-  //     throw error
-  //   }
-  // }
-  /**
-   * Lists all the files within a bucket.
-   * @param path The folder path.
-   */
-  list(path, options, parameters) {
-    return __awaiter4(this, void 0, void 0, function* () {
-      try {
-        const body = Object.assign(Object.assign(Object.assign({}, DEFAULT_SEARCH_OPTIONS), options), { prefix: path || "" });
-        const data = yield post(this.fetch, `${this.url}/object/list/${this.bucketId}`, body, { headers: this.headers }, parameters);
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  _getFinalPath(path) {
-    return `${this.bucketId}/${path}`;
-  }
-  _removeEmptyFolders(path) {
-    return path.replace(/^\/|\/$/g, "").replace(/\/+/g, "/");
-  }
-  transformOptsToQueryString(transform) {
-    const params = [];
-    if (transform.width) {
-      params.push(`width=${transform.width}`);
-    }
-    if (transform.height) {
-      params.push(`height=${transform.height}`);
-    }
-    if (transform.resize) {
-      params.push(`resize=${transform.resize}`);
-    }
-    if (transform.format) {
-      params.push(`format=${transform.format}`);
-    }
-    if (transform.quality) {
-      params.push(`quality=${transform.quality}`);
-    }
-    return params.join("&");
-  }
-};
-
-// node_modules/@supabase/storage-js/dist/module/lib/version.js
-var version2 = "2.6.0";
-
-// node_modules/@supabase/storage-js/dist/module/lib/constants.js
-var DEFAULT_HEADERS2 = { "X-Client-Info": `storage-js/${version2}` };
-
-// node_modules/@supabase/storage-js/dist/module/packages/StorageBucketApi.js
-var __awaiter5 = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var StorageBucketApi = class {
-  constructor(url, headers = {}, fetch4) {
-    this.url = url;
-    this.headers = Object.assign(Object.assign({}, DEFAULT_HEADERS2), headers);
-    this.fetch = resolveFetch2(fetch4);
-  }
-  /**
-   * Retrieves the details of all Storage buckets within an existing project.
-   */
-  listBuckets() {
-    return __awaiter5(this, void 0, void 0, function* () {
-      try {
-        const data = yield get(this.fetch, `${this.url}/bucket`, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Retrieves the details of an existing Storage bucket.
-   *
-   * @param id The unique identifier of the bucket you would like to retrieve.
-   */
-  getBucket(id) {
-    return __awaiter5(this, void 0, void 0, function* () {
-      try {
-        const data = yield get(this.fetch, `${this.url}/bucket/${id}`, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Creates a new Storage bucket
-   *
-   * @param id A unique identifier for the bucket you are creating.
-   * @param options.public The visibility of the bucket. Public buckets don't require an authorization token to download objects, but still require a valid token for all other operations. By default, buckets are private.
-   * @param options.fileSizeLimit specifies the max file size in bytes that can be uploaded to this bucket.
-   * The global file size limit takes precedence over this value.
-   * The default value is null, which doesn't set a per bucket file size limit.
-   * @param options.allowedMimeTypes specifies the allowed mime types that this bucket can accept during upload.
-   * The default value is null, which allows files with all mime types to be uploaded.
-   * Each mime type specified can be a wildcard, e.g. image/*, or a specific mime type, e.g. image/png.
-   * @returns newly created bucket id
-   */
-  createBucket(id, options = {
-    public: false
-  }) {
-    return __awaiter5(this, void 0, void 0, function* () {
-      try {
-        const data = yield post(this.fetch, `${this.url}/bucket`, {
-          id,
-          name: id,
-          public: options.public,
-          file_size_limit: options.fileSizeLimit,
-          allowed_mime_types: options.allowedMimeTypes
-        }, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Updates a Storage bucket
-   *
-   * @param id A unique identifier for the bucket you are updating.
-   * @param options.public The visibility of the bucket. Public buckets don't require an authorization token to download objects, but still require a valid token for all other operations.
-   * @param options.fileSizeLimit specifies the max file size in bytes that can be uploaded to this bucket.
-   * The global file size limit takes precedence over this value.
-   * The default value is null, which doesn't set a per bucket file size limit.
-   * @param options.allowedMimeTypes specifies the allowed mime types that this bucket can accept during upload.
-   * The default value is null, which allows files with all mime types to be uploaded.
-   * Each mime type specified can be a wildcard, e.g. image/*, or a specific mime type, e.g. image/png.
-   */
-  updateBucket(id, options) {
-    return __awaiter5(this, void 0, void 0, function* () {
-      try {
-        const data = yield put2(this.fetch, `${this.url}/bucket/${id}`, {
-          id,
-          name: id,
-          public: options.public,
-          file_size_limit: options.fileSizeLimit,
-          allowed_mime_types: options.allowedMimeTypes
-        }, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Removes all objects inside a single bucket.
-   *
-   * @param id The unique identifier of the bucket you would like to empty.
-   */
-  emptyBucket(id) {
-    return __awaiter5(this, void 0, void 0, function* () {
-      try {
-        const data = yield post(this.fetch, `${this.url}/bucket/${id}/empty`, {}, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * Deletes an existing bucket. A bucket can't be deleted with existing objects inside it.
-   * You must first `empty()` the bucket.
-   *
-   * @param id The unique identifier of the bucket you would like to delete.
-   */
-  deleteBucket(id) {
-    return __awaiter5(this, void 0, void 0, function* () {
-      try {
-        const data = yield remove(this.fetch, `${this.url}/bucket/${id}`, {}, { headers: this.headers });
-        return { data, error: null };
-      } catch (error) {
-        if (isStorageError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-};
-
-// node_modules/@supabase/storage-js/dist/module/StorageClient.js
-var StorageClient = class extends StorageBucketApi {
-  constructor(url, headers = {}, fetch4) {
-    super(url, headers, fetch4);
-  }
-  /**
-   * Perform file operation in a bucket.
-   *
-   * @param id The bucket id to operate on.
-   */
-  from(id) {
-    return new StorageFileApi(this.url, this.headers, id, this.fetch);
-  }
-};
-
-// node_modules/@supabase/supabase-js/dist/module/lib/version.js
-var version3 = "2.44.1";
-
-// node_modules/@supabase/supabase-js/dist/module/lib/constants.js
-var JS_ENV = "";
-if (typeof Deno !== "undefined") {
-  JS_ENV = "deno";
-} else if (typeof document !== "undefined") {
-  JS_ENV = "web";
-} else if (typeof navigator !== "undefined" && navigator.product === "ReactNative") {
-  JS_ENV = "react-native";
-} else {
-  JS_ENV = "node";
-}
-var DEFAULT_HEADERS3 = { "X-Client-Info": `supabase-js-${JS_ENV}/${version3}` };
-var DEFAULT_GLOBAL_OPTIONS = {
-  headers: DEFAULT_HEADERS3
-};
-var DEFAULT_DB_OPTIONS = {
-  schema: "public"
-};
-var DEFAULT_AUTH_OPTIONS = {
-  autoRefreshToken: true,
-  persistSession: true,
-  detectSessionInUrl: true,
-  flowType: "implicit"
-};
-var DEFAULT_REALTIME_OPTIONS = {};
-
-// node_modules/@supabase/supabase-js/dist/module/lib/fetch.js
-init_browser();
-var __awaiter6 = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var resolveFetch3 = (customFetch) => {
-  let _fetch;
-  if (customFetch) {
-    _fetch = customFetch;
-  } else if (typeof fetch === "undefined") {
-    _fetch = browser_default;
-  } else {
-    _fetch = fetch;
-  }
-  return (...args) => _fetch(...args);
-};
-var resolveHeadersConstructor = () => {
-  if (typeof Headers === "undefined") {
-    return Headers2;
-  }
-  return Headers;
-};
-var fetchWithAuth = (supabaseKey, getAccessToken, customFetch) => {
-  const fetch4 = resolveFetch3(customFetch);
-  const HeadersConstructor = resolveHeadersConstructor();
-  return (input, init) => __awaiter6(void 0, void 0, void 0, function* () {
-    var _a2;
-    const accessToken = (_a2 = yield getAccessToken()) !== null && _a2 !== void 0 ? _a2 : supabaseKey;
-    let headers = new HeadersConstructor(init === null || init === void 0 ? void 0 : init.headers);
-    if (!headers.has("apikey")) {
-      headers.set("apikey", supabaseKey);
-    }
-    if (!headers.has("Authorization")) {
-      headers.set("Authorization", `Bearer ${accessToken}`);
-    }
-    return fetch4(input, Object.assign(Object.assign({}, init), { headers }));
-  });
-};
-
-// node_modules/@supabase/supabase-js/dist/module/lib/helpers.js
-function stripTrailingSlash(url) {
-  return url.replace(/\/$/, "");
-}
-function applySettingDefaults(options, defaults) {
-  const { db: dbOptions, auth: authOptions, realtime: realtimeOptions, global: globalOptions } = options;
-  const { db: DEFAULT_DB_OPTIONS2, auth: DEFAULT_AUTH_OPTIONS2, realtime: DEFAULT_REALTIME_OPTIONS2, global: DEFAULT_GLOBAL_OPTIONS2 } = defaults;
-  return {
-    db: Object.assign(Object.assign({}, DEFAULT_DB_OPTIONS2), dbOptions),
-    auth: Object.assign(Object.assign({}, DEFAULT_AUTH_OPTIONS2), authOptions),
-    realtime: Object.assign(Object.assign({}, DEFAULT_REALTIME_OPTIONS2), realtimeOptions),
-    global: Object.assign(Object.assign({}, DEFAULT_GLOBAL_OPTIONS2), globalOptions)
-  };
-}
-
-// node_modules/@supabase/auth-js/dist/module/lib/version.js
-var version4 = "2.64.2";
-
-// node_modules/@supabase/auth-js/dist/module/lib/constants.js
-var GOTRUE_URL = "http://localhost:9999";
-var STORAGE_KEY = "supabase.auth.token";
-var DEFAULT_HEADERS4 = { "X-Client-Info": `gotrue-js/${version4}` };
-var EXPIRY_MARGIN = 10;
-var API_VERSION_HEADER_NAME = "X-Supabase-Api-Version";
-var API_VERSIONS = {
-  "2024-01-01": {
-    timestamp: Date.parse("2024-01-01T00:00:00.0Z"),
-    name: "2024-01-01"
-  }
-};
-
-// node_modules/@supabase/auth-js/dist/module/lib/helpers.js
-function expiresAt(expiresIn) {
-  const timeNow = Math.round(Date.now() / 1e3);
-  return timeNow + expiresIn;
-}
-function uuid() {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c) {
-    const r = Math.random() * 16 | 0, v = c == "x" ? r : r & 3 | 8;
-    return v.toString(16);
-  });
-}
-var isBrowser = () => typeof document !== "undefined";
-var localStorageWriteTests = {
-  tested: false,
-  writable: false
-};
-var supportsLocalStorage = () => {
-  if (!isBrowser()) {
-    return false;
-  }
-  try {
-    if (typeof globalThis.localStorage !== "object") {
-      return false;
-    }
-  } catch (e) {
-    return false;
-  }
-  if (localStorageWriteTests.tested) {
-    return localStorageWriteTests.writable;
-  }
-  const randomKey = `lswt-${Math.random()}${Math.random()}`;
-  try {
-    globalThis.localStorage.setItem(randomKey, randomKey);
-    globalThis.localStorage.removeItem(randomKey);
-    localStorageWriteTests.tested = true;
-    localStorageWriteTests.writable = true;
-  } catch (e) {
-    localStorageWriteTests.tested = true;
-    localStorageWriteTests.writable = false;
-  }
-  return localStorageWriteTests.writable;
-};
-function parseParametersFromURL(href) {
-  const result = {};
-  const url = new URL(href);
-  if (url.hash && url.hash[0] === "#") {
-    try {
-      const hashSearchParams = new URLSearchParams(url.hash.substring(1));
-      hashSearchParams.forEach((value, key) => {
-        result[key] = value;
-      });
-    } catch (e) {
-    }
-  }
-  url.searchParams.forEach((value, key) => {
-    result[key] = value;
-  });
-  return result;
-}
-var resolveFetch4 = (customFetch) => {
-  let _fetch;
-  if (customFetch) {
-    _fetch = customFetch;
-  } else if (typeof fetch === "undefined") {
-    _fetch = (...args) => Promise.resolve().then(() => (init_browser(), browser_exports)).then(({ default: fetch4 }) => fetch4(...args));
-  } else {
-    _fetch = fetch;
-  }
-  return (...args) => _fetch(...args);
-};
-var looksLikeFetchResponse = (maybeResponse) => {
-  return typeof maybeResponse === "object" && maybeResponse !== null && "status" in maybeResponse && "ok" in maybeResponse && "json" in maybeResponse && typeof maybeResponse.json === "function";
-};
-var setItemAsync = async (storage, key, data) => {
-  await storage.setItem(key, JSON.stringify(data));
-};
-var getItemAsync = async (storage, key) => {
-  const value = await storage.getItem(key);
-  if (!value) {
-    return null;
-  }
-  try {
-    return JSON.parse(value);
-  } catch (_a2) {
-    return value;
-  }
-};
-var removeItemAsync = async (storage, key) => {
-  await storage.removeItem(key);
-};
-function decodeBase64URL(value) {
-  const key = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-  let base64 = "";
-  let chr1, chr2, chr3;
-  let enc1, enc2, enc3, enc4;
-  let i = 0;
-  value = value.replace("-", "+").replace("_", "/");
-  while (i < value.length) {
-    enc1 = key.indexOf(value.charAt(i++));
-    enc2 = key.indexOf(value.charAt(i++));
-    enc3 = key.indexOf(value.charAt(i++));
-    enc4 = key.indexOf(value.charAt(i++));
-    chr1 = enc1 << 2 | enc2 >> 4;
-    chr2 = (enc2 & 15) << 4 | enc3 >> 2;
-    chr3 = (enc3 & 3) << 6 | enc4;
-    base64 = base64 + String.fromCharCode(chr1);
-    if (enc3 != 64 && chr2 != 0) {
-      base64 = base64 + String.fromCharCode(chr2);
-    }
-    if (enc4 != 64 && chr3 != 0) {
-      base64 = base64 + String.fromCharCode(chr3);
-    }
-  }
-  return base64;
-}
-var Deferred = class {
-  constructor() {
-    ;
-    this.promise = new Deferred.promiseConstructor((res, rej) => {
-      ;
-      this.resolve = res;
-      this.reject = rej;
-    });
-  }
-};
-Deferred.promiseConstructor = Promise;
-function decodeJWTPayload(token) {
-  const base64UrlRegex = /^([a-z0-9_-]{4})*($|[a-z0-9_-]{3}=?$|[a-z0-9_-]{2}(==)?$)$/i;
-  const parts = token.split(".");
-  if (parts.length !== 3) {
-    throw new Error("JWT is not valid: not a JWT structure");
-  }
-  if (!base64UrlRegex.test(parts[1])) {
-    throw new Error("JWT is not valid: payload is not in base64url format");
-  }
-  const base64Url = parts[1];
-  return JSON.parse(decodeBase64URL(base64Url));
-}
-async function sleep(time) {
-  return await new Promise((accept) => {
-    setTimeout(() => accept(null), time);
-  });
-}
-function retryable(fn, isRetryable) {
-  const promise = new Promise((accept, reject) => {
-    ;
-    (async () => {
-      for (let attempt = 0; attempt < Infinity; attempt++) {
-        try {
-          const result = await fn(attempt);
-          if (!isRetryable(attempt, null, result)) {
-            accept(result);
-            return;
-          }
-        } catch (e) {
-          if (!isRetryable(attempt, e)) {
-            reject(e);
-            return;
-          }
-        }
-      }
-    })();
-  });
-  return promise;
-}
-function dec2hex(dec) {
-  return ("0" + dec.toString(16)).substr(-2);
-}
-function generatePKCEVerifier() {
-  const verifierLength = 56;
-  const array = new Uint32Array(verifierLength);
-  if (typeof crypto === "undefined") {
-    const charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
-    const charSetLen = charSet.length;
-    let verifier = "";
-    for (let i = 0; i < verifierLength; i++) {
-      verifier += charSet.charAt(Math.floor(Math.random() * charSetLen));
-    }
-    return verifier;
-  }
-  crypto.getRandomValues(array);
-  return Array.from(array, dec2hex).join("");
-}
-async function sha256(randomString) {
-  const encoder = new TextEncoder();
-  const encodedData = encoder.encode(randomString);
-  const hash = await crypto.subtle.digest("SHA-256", encodedData);
-  const bytes2 = new Uint8Array(hash);
-  return Array.from(bytes2).map((c) => String.fromCharCode(c)).join("");
-}
-function base64urlencode(str) {
-  return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-async function generatePKCEChallenge(verifier) {
-  const hasCryptoSupport = typeof crypto !== "undefined" && typeof crypto.subtle !== "undefined" && typeof TextEncoder !== "undefined";
-  if (!hasCryptoSupport) {
-    console.warn("WebCrypto API is not supported. Code challenge method will default to use plain instead of sha256.");
-    return verifier;
-  }
-  const hashed = await sha256(verifier);
-  return base64urlencode(hashed);
-}
-async function getCodeChallengeAndMethod(storage, storageKey, isPasswordRecovery = false) {
-  const codeVerifier = generatePKCEVerifier();
-  let storedCodeVerifier = codeVerifier;
-  if (isPasswordRecovery) {
-    storedCodeVerifier += "/PASSWORD_RECOVERY";
-  }
-  await setItemAsync(storage, `${storageKey}-code-verifier`, storedCodeVerifier);
-  const codeChallenge = await generatePKCEChallenge(codeVerifier);
-  const codeChallengeMethod = codeVerifier === codeChallenge ? "plain" : "s256";
-  return [codeChallenge, codeChallengeMethod];
-}
-var API_VERSION_REGEX = /^2[0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-9]|3[0-1])$/i;
-function parseResponseAPIVersion(response) {
-  const apiVersion = response.headers.get(API_VERSION_HEADER_NAME);
-  if (!apiVersion) {
-    return null;
-  }
-  if (!apiVersion.match(API_VERSION_REGEX)) {
-    return null;
-  }
-  try {
-    const date = new Date(`${apiVersion}T00:00:00.0Z`);
-    return date;
-  } catch (e) {
-    return null;
-  }
-}
-
-// node_modules/@supabase/auth-js/dist/module/lib/errors.js
-var AuthError = class extends Error {
-  constructor(message, status, code) {
-    super(message);
-    this.__isAuthError = true;
-    this.name = "AuthError";
-    this.status = status;
-    this.code = code;
-  }
-};
-function isAuthError(error) {
-  return typeof error === "object" && error !== null && "__isAuthError" in error;
-}
-var AuthApiError = class extends AuthError {
-  constructor(message, status, code) {
-    super(message, status, code);
-    this.name = "AuthApiError";
-    this.status = status;
-    this.code = code;
-  }
-};
-function isAuthApiError(error) {
-  return isAuthError(error) && error.name === "AuthApiError";
-}
-var AuthUnknownError = class extends AuthError {
-  constructor(message, originalError) {
-    super(message);
-    this.name = "AuthUnknownError";
-    this.originalError = originalError;
-  }
-};
-var CustomAuthError = class extends AuthError {
-  constructor(message, name, status, code) {
-    super(message, status, code);
-    this.name = name;
-    this.status = status;
-  }
-};
-var AuthSessionMissingError = class extends CustomAuthError {
-  constructor() {
-    super("Auth session missing!", "AuthSessionMissingError", 400, void 0);
-  }
-};
-var AuthInvalidTokenResponseError = class extends CustomAuthError {
-  constructor() {
-    super("Auth session or user missing", "AuthInvalidTokenResponseError", 500, void 0);
-  }
-};
-var AuthInvalidCredentialsError = class extends CustomAuthError {
-  constructor(message) {
-    super(message, "AuthInvalidCredentialsError", 400, void 0);
-  }
-};
-var AuthImplicitGrantRedirectError = class extends CustomAuthError {
-  constructor(message, details = null) {
-    super(message, "AuthImplicitGrantRedirectError", 500, void 0);
-    this.details = null;
-    this.details = details;
-  }
-  toJSON() {
-    return {
-      name: this.name,
-      message: this.message,
-      status: this.status,
-      details: this.details
-    };
-  }
-};
-var AuthPKCEGrantCodeExchangeError = class extends CustomAuthError {
-  constructor(message, details = null) {
-    super(message, "AuthPKCEGrantCodeExchangeError", 500, void 0);
-    this.details = null;
-    this.details = details;
-  }
-  toJSON() {
-    return {
-      name: this.name,
-      message: this.message,
-      status: this.status,
-      details: this.details
-    };
-  }
-};
-var AuthRetryableFetchError = class extends CustomAuthError {
-  constructor(message, status) {
-    super(message, "AuthRetryableFetchError", status, void 0);
-  }
-};
-function isAuthRetryableFetchError(error) {
-  return isAuthError(error) && error.name === "AuthRetryableFetchError";
-}
-var AuthWeakPasswordError = class extends CustomAuthError {
-  constructor(message, status, reasons) {
-    super(message, "AuthWeakPasswordError", status, "weak_password");
-    this.reasons = reasons;
-  }
-};
-
-// node_modules/@supabase/auth-js/dist/module/lib/fetch.js
-var __rest = function(s, e) {
-  var t = {};
-  for (var p in s)
-    if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-      t[p] = s[p];
-  if (s != null && typeof Object.getOwnPropertySymbols === "function")
-    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
-        t[p[i]] = s[p[i]];
-    }
-  return t;
-};
-var _getErrorMessage2 = (err) => err.msg || err.message || err.error_description || err.error || JSON.stringify(err);
-var NETWORK_ERROR_CODES = [502, 503, 504];
-async function handleError2(error) {
-  var _a2;
-  if (!looksLikeFetchResponse(error)) {
-    throw new AuthRetryableFetchError(_getErrorMessage2(error), 0);
-  }
-  if (NETWORK_ERROR_CODES.includes(error.status)) {
-    throw new AuthRetryableFetchError(_getErrorMessage2(error), error.status);
-  }
-  let data;
-  try {
-    data = await error.json();
-  } catch (e) {
-    throw new AuthUnknownError(_getErrorMessage2(e), e);
-  }
-  let errorCode = void 0;
-  const responseAPIVersion = parseResponseAPIVersion(error);
-  if (responseAPIVersion && responseAPIVersion.getTime() >= API_VERSIONS["2024-01-01"].timestamp && typeof data === "object" && data && typeof data.code === "string") {
-    errorCode = data.code;
-  } else if (typeof data === "object" && data && typeof data.error_code === "string") {
-    errorCode = data.error_code;
-  }
-  if (!errorCode) {
-    if (typeof data === "object" && data && typeof data.weak_password === "object" && data.weak_password && Array.isArray(data.weak_password.reasons) && data.weak_password.reasons.length && data.weak_password.reasons.reduce((a, i) => a && typeof i === "string", true)) {
-      throw new AuthWeakPasswordError(_getErrorMessage2(data), error.status, data.weak_password.reasons);
-    }
-  } else if (errorCode === "weak_password") {
-    throw new AuthWeakPasswordError(_getErrorMessage2(data), error.status, ((_a2 = data.weak_password) === null || _a2 === void 0 ? void 0 : _a2.reasons) || []);
-  }
-  throw new AuthApiError(_getErrorMessage2(data), error.status || 500, errorCode);
-}
-var _getRequestParams2 = (method, options, parameters, body) => {
-  const params = { method, headers: (options === null || options === void 0 ? void 0 : options.headers) || {} };
-  if (method === "GET") {
-    return params;
-  }
-  params.headers = Object.assign({ "Content-Type": "application/json;charset=UTF-8" }, options === null || options === void 0 ? void 0 : options.headers);
-  params.body = JSON.stringify(body);
-  return Object.assign(Object.assign({}, params), parameters);
-};
-async function _request(fetcher, method, url, options) {
-  var _a2;
-  const headers = Object.assign({}, options === null || options === void 0 ? void 0 : options.headers);
-  if (!headers[API_VERSION_HEADER_NAME]) {
-    headers[API_VERSION_HEADER_NAME] = API_VERSIONS["2024-01-01"].name;
-  }
-  if (options === null || options === void 0 ? void 0 : options.jwt) {
-    headers["Authorization"] = `Bearer ${options.jwt}`;
-  }
-  const qs = (_a2 = options === null || options === void 0 ? void 0 : options.query) !== null && _a2 !== void 0 ? _a2 : {};
-  if (options === null || options === void 0 ? void 0 : options.redirectTo) {
-    qs["redirect_to"] = options.redirectTo;
-  }
-  const queryString = Object.keys(qs).length ? "?" + new URLSearchParams(qs).toString() : "";
-  const data = await _handleRequest2(fetcher, method, url + queryString, {
-    headers,
-    noResolveJson: options === null || options === void 0 ? void 0 : options.noResolveJson
-  }, {}, options === null || options === void 0 ? void 0 : options.body);
-  return (options === null || options === void 0 ? void 0 : options.xform) ? options === null || options === void 0 ? void 0 : options.xform(data) : { data: Object.assign({}, data), error: null };
-}
-async function _handleRequest2(fetcher, method, url, options, parameters, body) {
-  const requestParams = _getRequestParams2(method, options, parameters, body);
-  let result;
-  try {
-    result = await fetcher(url, Object.assign({}, requestParams));
-  } catch (e) {
-    console.error(e);
-    throw new AuthRetryableFetchError(_getErrorMessage2(e), 0);
-  }
-  if (!result.ok) {
-    await handleError2(result);
-  }
-  if (options === null || options === void 0 ? void 0 : options.noResolveJson) {
-    return result;
-  }
-  try {
-    return await result.json();
-  } catch (e) {
-    await handleError2(e);
-  }
-}
-function _sessionResponse(data) {
-  var _a2;
-  let session = null;
-  if (hasSession(data)) {
-    session = Object.assign({}, data);
-    if (!data.expires_at) {
-      session.expires_at = expiresAt(data.expires_in);
-    }
-  }
-  const user = (_a2 = data.user) !== null && _a2 !== void 0 ? _a2 : data;
-  return { data: { session, user }, error: null };
-}
-function _sessionResponsePassword(data) {
-  const response = _sessionResponse(data);
-  if (!response.error && data.weak_password && typeof data.weak_password === "object" && Array.isArray(data.weak_password.reasons) && data.weak_password.reasons.length && data.weak_password.message && typeof data.weak_password.message === "string" && data.weak_password.reasons.reduce((a, i) => a && typeof i === "string", true)) {
-    response.data.weak_password = data.weak_password;
-  }
-  return response;
-}
-function _userResponse(data) {
-  var _a2;
-  const user = (_a2 = data.user) !== null && _a2 !== void 0 ? _a2 : data;
-  return { data: { user }, error: null };
-}
-function _ssoResponse(data) {
-  return { data, error: null };
-}
-function _generateLinkResponse(data) {
-  const { action_link, email_otp, hashed_token, redirect_to, verification_type } = data, rest = __rest(data, ["action_link", "email_otp", "hashed_token", "redirect_to", "verification_type"]);
-  const properties = {
-    action_link,
-    email_otp,
-    hashed_token,
-    redirect_to,
-    verification_type
-  };
-  const user = Object.assign({}, rest);
-  return {
-    data: {
-      properties,
-      user
-    },
-    error: null
-  };
-}
-function _noResolveJsonResponse(data) {
+// node_modules/@noble/hashes/esm/utils.js
+function isBytes(a) {
+  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
+}
+function abytes(b, ...lengths) {
+  if (!isBytes(b))
+    throw new Error("Uint8Array expected");
+  if (lengths.length > 0 && !lengths.includes(b.length))
+    throw new Error("Uint8Array expected of length " + lengths + ", got length=" + b.length);
+}
+function aexists(instance, checkFinished = true) {
+  if (instance.destroyed)
+    throw new Error("Hash instance has been destroyed");
+  if (checkFinished && instance.finished)
+    throw new Error("Hash#digest() has already been called");
+}
+function aoutput(out, instance) {
+  abytes(out);
+  const min = instance.outputLen;
+  if (out.length < min) {
+    throw new Error("digestInto() expects output buffer of length at least " + min);
+  }
+}
+function clean(...arrays) {
+  for (let i = 0; i < arrays.length; i++) {
+    arrays[i].fill(0);
+  }
+}
+function createView(arr) {
+  return new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
+}
+function rotr(word, shift) {
+  return word << 32 - shift | word >>> shift;
+}
+var hasHexBuiltin = /* @__PURE__ */ (() => (
+  // @ts-ignore
+  typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
+))();
+var hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+function bytesToHex(bytes) {
+  abytes(bytes);
+  if (hasHexBuiltin)
+    return bytes.toHex();
+  let hex = "";
+  for (let i = 0; i < bytes.length; i++) {
+    hex += hexes[bytes[i]];
+  }
+  return hex;
+}
+function utf8ToBytes(str) {
+  if (typeof str !== "string")
+    throw new Error("string expected");
+  return new Uint8Array(new TextEncoder().encode(str));
+}
+function toBytes(data) {
+  if (typeof data === "string")
+    data = utf8ToBytes(data);
+  abytes(data);
   return data;
 }
-function hasSession(data) {
-  return data.access_token && data.refresh_token && data.expires_in;
+var Hash = class {
+};
+function createHasher(hashCons) {
+  const hashC = (msg) => hashCons().update(toBytes(msg)).digest();
+  const tmp = hashCons();
+  hashC.outputLen = tmp.outputLen;
+  hashC.blockLen = tmp.blockLen;
+  hashC.create = () => hashCons();
+  return hashC;
 }
 
-// node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
-var __rest2 = function(s, e) {
-  var t = {};
-  for (var p in s)
-    if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-      t[p] = s[p];
-  if (s != null && typeof Object.getOwnPropertySymbols === "function")
-    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
-        t[p[i]] = s[p[i]];
-    }
-  return t;
-};
-var GoTrueAdminApi = class {
-  constructor({ url = "", headers = {}, fetch: fetch4 }) {
-    this.url = url;
-    this.headers = headers;
-    this.fetch = resolveFetch4(fetch4);
-    this.mfa = {
-      listFactors: this._listFactors.bind(this),
-      deleteFactor: this._deleteFactor.bind(this)
-    };
-  }
-  /**
-   * Removes a logged-in session.
-   * @param jwt A valid, logged-in JWT.
-   * @param scope The logout sope.
-   */
-  async signOut(jwt, scope = "global") {
-    try {
-      await _request(this.fetch, "POST", `${this.url}/logout?scope=${scope}`, {
-        headers: this.headers,
-        jwt,
-        noResolveJson: true
-      });
-      return { data: null, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Sends an invite link to an email address.
-   * @param email The email address of the user.
-   * @param options Additional options to be included when inviting.
-   */
-  async inviteUserByEmail(email, options = {}) {
-    try {
-      return await _request(this.fetch, "POST", `${this.url}/invite`, {
-        body: { email, data: options.data },
-        headers: this.headers,
-        redirectTo: options.redirectTo,
-        xform: _userResponse
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Generates email links and OTPs to be sent via a custom email provider.
-   * @param email The user's email.
-   * @param options.password User password. For signup only.
-   * @param options.data Optional user metadata. For signup only.
-   * @param options.redirectTo The redirect url which should be appended to the generated link
-   */
-  async generateLink(params) {
-    try {
-      const { options } = params, rest = __rest2(params, ["options"]);
-      const body = Object.assign(Object.assign({}, rest), options);
-      if ("newEmail" in rest) {
-        body.new_email = rest === null || rest === void 0 ? void 0 : rest.newEmail;
-        delete body["newEmail"];
-      }
-      return await _request(this.fetch, "POST", `${this.url}/admin/generate_link`, {
-        body,
-        headers: this.headers,
-        xform: _generateLinkResponse,
-        redirectTo: options === null || options === void 0 ? void 0 : options.redirectTo
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return {
-          data: {
-            properties: null,
-            user: null
-          },
-          error
-        };
-      }
-      throw error;
-    }
-  }
-  // User Admin API
-  /**
-   * Creates a new user.
-   * This function should only be called on a server. Never expose your `service_role` key in the browser.
-   */
-  async createUser(attributes) {
-    try {
-      return await _request(this.fetch, "POST", `${this.url}/admin/users`, {
-        body: attributes,
-        headers: this.headers,
-        xform: _userResponse
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Get a list of users.
-   *
-   * This function should only be called on a server. Never expose your `service_role` key in the browser.
-   * @param params An object which supports `page` and `perPage` as numbers, to alter the paginated results.
-   */
-  async listUsers(params) {
-    var _a2, _b2, _c, _d, _e, _f, _g;
-    try {
-      const pagination = { nextPage: null, lastPage: 0, total: 0 };
-      const response = await _request(this.fetch, "GET", `${this.url}/admin/users`, {
-        headers: this.headers,
-        noResolveJson: true,
-        query: {
-          page: (_b2 = (_a2 = params === null || params === void 0 ? void 0 : params.page) === null || _a2 === void 0 ? void 0 : _a2.toString()) !== null && _b2 !== void 0 ? _b2 : "",
-          per_page: (_d = (_c = params === null || params === void 0 ? void 0 : params.perPage) === null || _c === void 0 ? void 0 : _c.toString()) !== null && _d !== void 0 ? _d : ""
-        },
-        xform: _noResolveJsonResponse
-      });
-      if (response.error)
-        throw response.error;
-      const users = await response.json();
-      const total = (_e = response.headers.get("x-total-count")) !== null && _e !== void 0 ? _e : 0;
-      const links = (_g = (_f = response.headers.get("link")) === null || _f === void 0 ? void 0 : _f.split(",")) !== null && _g !== void 0 ? _g : [];
-      if (links.length > 0) {
-        links.forEach((link) => {
-          const page = parseInt(link.split(";")[0].split("=")[1].substring(0, 1));
-          const rel = JSON.parse(link.split(";")[1].split("=")[1]);
-          pagination[`${rel}Page`] = page;
-        });
-        pagination.total = parseInt(total);
-      }
-      return { data: Object.assign(Object.assign({}, users), pagination), error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { users: [] }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Get user by id.
-   *
-   * @param uid The user's unique identifier
-   *
-   * This function should only be called on a server. Never expose your `service_role` key in the browser.
-   */
-  async getUserById(uid) {
-    try {
-      return await _request(this.fetch, "GET", `${this.url}/admin/users/${uid}`, {
-        headers: this.headers,
-        xform: _userResponse
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Updates the user data.
-   *
-   * @param attributes The data you want to update.
-   *
-   * This function should only be called on a server. Never expose your `service_role` key in the browser.
-   */
-  async updateUserById(uid, attributes) {
-    try {
-      return await _request(this.fetch, "PUT", `${this.url}/admin/users/${uid}`, {
-        body: attributes,
-        headers: this.headers,
-        xform: _userResponse
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Delete a user. Requires a `service_role` key.
-   *
-   * @param id The user id you want to remove.
-   * @param shouldSoftDelete If true, then the user will be soft-deleted (setting `deleted_at` to the current timestamp and disabling their account while preserving their data) from the auth schema.
-   * Defaults to false for backward compatibility.
-   *
-   * This function should only be called on a server. Never expose your `service_role` key in the browser.
-   */
-  async deleteUser(id, shouldSoftDelete = false) {
-    try {
-      return await _request(this.fetch, "DELETE", `${this.url}/admin/users/${id}`, {
-        headers: this.headers,
-        body: {
-          should_soft_delete: shouldSoftDelete
-        },
-        xform: _userResponse
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  async _listFactors(params) {
-    try {
-      const { data, error } = await _request(this.fetch, "GET", `${this.url}/admin/users/${params.userId}/factors`, {
-        headers: this.headers,
-        xform: (factors) => {
-          return { data: { factors }, error: null };
-        }
-      });
-      return { data, error };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  async _deleteFactor(params) {
-    try {
-      const data = await _request(this.fetch, "DELETE", `${this.url}/admin/users/${params.userId}/factors/${params.id}`, {
-        headers: this.headers
-      });
-      return { data, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-};
-
-// node_modules/@supabase/auth-js/dist/module/lib/local-storage.js
-var localStorageAdapter = {
-  getItem: (key) => {
-    if (!supportsLocalStorage()) {
-      return null;
-    }
-    return globalThis.localStorage.getItem(key);
-  },
-  setItem: (key, value) => {
-    if (!supportsLocalStorage()) {
-      return;
-    }
-    globalThis.localStorage.setItem(key, value);
-  },
-  removeItem: (key) => {
-    if (!supportsLocalStorage()) {
-      return;
-    }
-    globalThis.localStorage.removeItem(key);
-  }
-};
-function memoryLocalStorageAdapter(store = {}) {
-  return {
-    getItem: (key) => {
-      return store[key] || null;
-    },
-    setItem: (key, value) => {
-      store[key] = value;
-    },
-    removeItem: (key) => {
-      delete store[key];
-    }
-  };
+// node_modules/@noble/hashes/esm/_md.js
+function setBigUint64(view, byteOffset, value, isLE) {
+  if (typeof view.setBigUint64 === "function")
+    return view.setBigUint64(byteOffset, value, isLE);
+  const _32n = BigInt(32);
+  const _u32_max = BigInt(4294967295);
+  const wh = Number(value >> _32n & _u32_max);
+  const wl = Number(value & _u32_max);
+  const h = isLE ? 4 : 0;
+  const l = isLE ? 0 : 4;
+  view.setUint32(byteOffset + h, wh, isLE);
+  view.setUint32(byteOffset + l, wl, isLE);
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/polyfills.js
-function polyfillGlobalThis() {
-  if (typeof globalThis === "object")
-    return;
-  try {
-    Object.defineProperty(Object.prototype, "__magic__", {
-      get: function() {
-        return this;
-      },
-      configurable: true
-    });
-    __magic__.globalThis = __magic__;
-    delete Object.prototype.__magic__;
-  } catch (e) {
-    if (typeof self !== "undefined") {
-      self.globalThis = self;
-    }
-  }
+function Chi(a, b, c) {
+  return a & b ^ ~a & c;
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/locks.js
-var internals = {
-  /**
-   * @experimental
-   */
-  debug: !!(globalThis && supportsLocalStorage() && globalThis.localStorage && globalThis.localStorage.getItem("supabase.gotrue-js.locks.debug") === "true")
-};
-var LockAcquireTimeoutError = class extends Error {
-  constructor(message) {
-    super(message);
-    this.isAcquireTimeout = true;
-  }
-};
-var NavigatorLockAcquireTimeoutError = class extends LockAcquireTimeoutError {
-};
-async function navigatorLock(name, acquireTimeout, fn) {
-  if (internals.debug) {
-    console.log("@supabase/gotrue-js: navigatorLock: acquire lock", name, acquireTimeout);
-  }
-  const abortController = new globalThis.AbortController();
-  if (acquireTimeout > 0) {
-    setTimeout(() => {
-      abortController.abort();
-      if (internals.debug) {
-        console.log("@supabase/gotrue-js: navigatorLock acquire timed out", name);
-      }
-    }, acquireTimeout);
-  }
-  return await globalThis.navigator.locks.request(name, acquireTimeout === 0 ? {
-    mode: "exclusive",
-    ifAvailable: true
-  } : {
-    mode: "exclusive",
-    signal: abortController.signal
-  }, async (lock) => {
-    if (lock) {
-      if (internals.debug) {
-        console.log("@supabase/gotrue-js: navigatorLock: acquired", name, lock.name);
-      }
-      try {
-        return await fn();
-      } finally {
-        if (internals.debug) {
-          console.log("@supabase/gotrue-js: navigatorLock: released", name, lock.name);
-        }
-      }
-    } else {
-      if (acquireTimeout === 0) {
-        if (internals.debug) {
-          console.log("@supabase/gotrue-js: navigatorLock: not immediately available", name);
-        }
-        throw new NavigatorLockAcquireTimeoutError(`Acquiring an exclusive Navigator LockManager lock "${name}" immediately failed`);
-      } else {
-        if (internals.debug) {
-          try {
-            const result = await globalThis.navigator.locks.query();
-            console.log("@supabase/gotrue-js: Navigator LockManager state", JSON.stringify(result, null, "  "));
-          } catch (e) {
-            console.warn("@supabase/gotrue-js: Error when querying Navigator LockManager state", e);
-          }
-        }
-        console.warn("@supabase/gotrue-js: Navigator LockManager returned a null lock when using #request without ifAvailable set to true, it appears this browser is not following the LockManager spec https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request");
-        return await fn();
-      }
-    }
-  });
+function Maj(a, b, c) {
+  return a & b ^ a & c ^ b & c;
 }
-
-// node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
-polyfillGlobalThis();
-var DEFAULT_OPTIONS = {
-  url: GOTRUE_URL,
-  storageKey: STORAGE_KEY,
-  autoRefreshToken: true,
-  persistSession: true,
-  detectSessionInUrl: true,
-  headers: DEFAULT_HEADERS4,
-  flowType: "implicit",
-  debug: false,
-  hasCustomAuthorizationHeader: false
-};
-var AUTO_REFRESH_TICK_DURATION = 30 * 1e3;
-var AUTO_REFRESH_TICK_THRESHOLD = 3;
-async function lockNoOp(name, acquireTimeout, fn) {
-  return await fn();
-}
-var GoTrueClient = class {
-  /**
-   * Create a new client for use in the browser.
-   */
-  constructor(options) {
-    var _a2, _b2;
-    this.memoryStorage = null;
-    this.stateChangeEmitters = /* @__PURE__ */ new Map();
-    this.autoRefreshTicker = null;
-    this.visibilityChangedCallback = null;
-    this.refreshingDeferred = null;
-    this.initializePromise = null;
-    this.detectSessionInUrl = true;
-    this.hasCustomAuthorizationHeader = false;
-    this.suppressGetSessionWarning = false;
-    this.lockAcquired = false;
-    this.pendingInLock = [];
-    this.broadcastChannel = null;
-    this.logger = console.log;
-    this.instanceID = GoTrueClient.nextInstanceID;
-    GoTrueClient.nextInstanceID += 1;
-    if (this.instanceID > 0 && isBrowser()) {
-      console.warn("Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.");
-    }
-    const settings = Object.assign(Object.assign({}, DEFAULT_OPTIONS), options);
-    this.logDebugMessages = !!settings.debug;
-    if (typeof settings.debug === "function") {
-      this.logger = settings.debug;
-    }
-    this.persistSession = settings.persistSession;
-    this.storageKey = settings.storageKey;
-    this.autoRefreshToken = settings.autoRefreshToken;
-    this.admin = new GoTrueAdminApi({
-      url: settings.url,
-      headers: settings.headers,
-      fetch: settings.fetch
-    });
-    this.url = settings.url;
-    this.headers = settings.headers;
-    this.fetch = resolveFetch4(settings.fetch);
-    this.lock = settings.lock || lockNoOp;
-    this.detectSessionInUrl = settings.detectSessionInUrl;
-    this.flowType = settings.flowType;
-    this.hasCustomAuthorizationHeader = settings.hasCustomAuthorizationHeader;
-    if (settings.lock) {
-      this.lock = settings.lock;
-    } else if (isBrowser() && ((_a2 = globalThis === null || globalThis === void 0 ? void 0 : globalThis.navigator) === null || _a2 === void 0 ? void 0 : _a2.locks)) {
-      this.lock = navigatorLock;
-    } else {
-      this.lock = lockNoOp;
-    }
-    this.mfa = {
-      verify: this._verify.bind(this),
-      enroll: this._enroll.bind(this),
-      unenroll: this._unenroll.bind(this),
-      challenge: this._challenge.bind(this),
-      listFactors: this._listFactors.bind(this),
-      challengeAndVerify: this._challengeAndVerify.bind(this),
-      getAuthenticatorAssuranceLevel: this._getAuthenticatorAssuranceLevel.bind(this)
-    };
-    if (this.persistSession) {
-      if (settings.storage) {
-        this.storage = settings.storage;
-      } else {
-        if (supportsLocalStorage()) {
-          this.storage = localStorageAdapter;
-        } else {
-          this.memoryStorage = {};
-          this.storage = memoryLocalStorageAdapter(this.memoryStorage);
-        }
-      }
-    } else {
-      this.memoryStorage = {};
-      this.storage = memoryLocalStorageAdapter(this.memoryStorage);
-    }
-    if (isBrowser() && globalThis.BroadcastChannel && this.persistSession && this.storageKey) {
-      try {
-        this.broadcastChannel = new globalThis.BroadcastChannel(this.storageKey);
-      } catch (e) {
-        console.error("Failed to create a new BroadcastChannel, multi-tab state changes will not be available", e);
-      }
-      (_b2 = this.broadcastChannel) === null || _b2 === void 0 ? void 0 : _b2.addEventListener("message", async (event) => {
-        this._debug("received broadcast notification from other tab or client", event);
-        await this._notifyAllSubscribers(event.data.event, event.data.session, false);
-      });
-    }
-    this.initialize();
+var HashMD = class extends Hash {
+  constructor(blockLen, outputLen, padOffset, isLE) {
+    super();
+    this.finished = false;
+    this.length = 0;
+    this.pos = 0;
+    this.destroyed = false;
+    this.blockLen = blockLen;
+    this.outputLen = outputLen;
+    this.padOffset = padOffset;
+    this.isLE = isLE;
+    this.buffer = new Uint8Array(blockLen);
+    this.view = createView(this.buffer);
   }
-  _debug(...args) {
-    if (this.logDebugMessages) {
-      this.logger(`GoTrueClient@${this.instanceID} (${version4}) ${new Date().toISOString()}`, ...args);
+  update(data) {
+    aexists(this);
+    data = toBytes(data);
+    abytes(data);
+    const { view, buffer, blockLen } = this;
+    const len = data.length;
+    for (let pos = 0; pos < len; ) {
+      const take = Math.min(blockLen - this.pos, len - pos);
+      if (take === blockLen) {
+        const dataView = createView(data);
+        for (; blockLen <= len - pos; pos += blockLen)
+          this.process(dataView, pos);
+        continue;
+      }
+      buffer.set(data.subarray(pos, pos + take), this.pos);
+      this.pos += take;
+      pos += take;
+      if (this.pos === blockLen) {
+        this.process(view, 0);
+        this.pos = 0;
+      }
     }
+    this.length += data.length;
+    this.roundClean();
     return this;
   }
-  /**
-   * Initializes the client session either from the url or from storage.
-   * This method is automatically called when instantiating the client, but should also be called
-   * manually when checking for an error from an auth redirect (oauth, magiclink, password recovery, etc).
-   */
-  async initialize() {
-    if (this.initializePromise) {
-      return await this.initializePromise;
+  digestInto(out) {
+    aexists(this);
+    aoutput(out, this);
+    this.finished = true;
+    const { buffer, view, blockLen, isLE } = this;
+    let { pos } = this;
+    buffer[pos++] = 128;
+    clean(this.buffer.subarray(pos));
+    if (this.padOffset > blockLen - pos) {
+      this.process(view, 0);
+      pos = 0;
     }
-    this.initializePromise = (async () => {
-      return await this._acquireLock(-1, async () => {
-        return await this._initialize();
-      });
-    })();
-    return await this.initializePromise;
+    for (let i = pos; i < blockLen; i++)
+      buffer[i] = 0;
+    setBigUint64(view, blockLen - 8, BigInt(this.length * 8), isLE);
+    this.process(view, 0);
+    const oview = createView(out);
+    const len = this.outputLen;
+    if (len % 4)
+      throw new Error("_sha2: outputLen should be aligned to 32bit");
+    const outLen = len / 4;
+    const state = this.get();
+    if (outLen > state.length)
+      throw new Error("_sha2: outputLen bigger than state");
+    for (let i = 0; i < outLen; i++)
+      oview.setUint32(4 * i, state[i], isLE);
   }
-  /**
-   * IMPORTANT:
-   * 1. Never throw in this method, as it is called from the constructor
-   * 2. Never return a session from this method as it would be cached over
-   *    the whole lifetime of the client
-   */
-  async _initialize() {
-    try {
-      const isPKCEFlow = isBrowser() ? await this._isPKCEFlow() : false;
-      this._debug("#_initialize()", "begin", "is PKCE flow", isPKCEFlow);
-      if (isPKCEFlow || this.detectSessionInUrl && this._isImplicitGrantFlow()) {
-        const { data, error } = await this._getSessionFromURL(isPKCEFlow);
-        if (error) {
-          this._debug("#_initialize()", "error detecting session from URL", error);
-          if ((error === null || error === void 0 ? void 0 : error.message) === "Identity is already linked" || (error === null || error === void 0 ? void 0 : error.message) === "Identity is already linked to another user") {
-            return { error };
-          }
-          await this._removeSession();
-          return { error };
-        }
-        const { session, redirectType } = data;
-        this._debug("#_initialize()", "detected session in URL", session, "redirect type", redirectType);
-        await this._saveSession(session);
-        setTimeout(async () => {
-          if (redirectType === "recovery") {
-            await this._notifyAllSubscribers("PASSWORD_RECOVERY", session);
-          } else {
-            await this._notifyAllSubscribers("SIGNED_IN", session);
-          }
-        }, 0);
-        return { error: null };
-      }
-      await this._recoverAndRefresh();
-      return { error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { error };
-      }
-      return {
-        error: new AuthUnknownError("Unexpected error during initialization", error)
-      };
-    } finally {
-      await this._handleVisibilityChange();
-      this._debug("#_initialize()", "end");
+  digest() {
+    const { buffer, outputLen } = this;
+    this.digestInto(buffer);
+    const res = buffer.slice(0, outputLen);
+    this.destroy();
+    return res;
+  }
+  _cloneInto(to) {
+    to || (to = new this.constructor());
+    to.set(...this.get());
+    const { blockLen, buffer, length, finished, destroyed, pos } = this;
+    to.destroyed = destroyed;
+    to.finished = finished;
+    to.length = length;
+    to.pos = pos;
+    if (length % blockLen)
+      to.buffer.set(buffer);
+    return to;
+  }
+  clone() {
+    return this._cloneInto();
+  }
+};
+var SHA256_IV = /* @__PURE__ */ Uint32Array.from([
+  1779033703,
+  3144134277,
+  1013904242,
+  2773480762,
+  1359893119,
+  2600822924,
+  528734635,
+  1541459225
+]);
+
+// node_modules/@noble/hashes/esm/sha2.js
+var SHA256_K = /* @__PURE__ */ Uint32Array.from([
+  1116352408,
+  1899447441,
+  3049323471,
+  3921009573,
+  961987163,
+  1508970993,
+  2453635748,
+  2870763221,
+  3624381080,
+  310598401,
+  607225278,
+  1426881987,
+  1925078388,
+  2162078206,
+  2614888103,
+  3248222580,
+  3835390401,
+  4022224774,
+  264347078,
+  604807628,
+  770255983,
+  1249150122,
+  1555081692,
+  1996064986,
+  2554220882,
+  2821834349,
+  2952996808,
+  3210313671,
+  3336571891,
+  3584528711,
+  113926993,
+  338241895,
+  666307205,
+  773529912,
+  1294757372,
+  1396182291,
+  1695183700,
+  1986661051,
+  2177026350,
+  2456956037,
+  2730485921,
+  2820302411,
+  3259730800,
+  3345764771,
+  3516065817,
+  3600352804,
+  4094571909,
+  275423344,
+  430227734,
+  506948616,
+  659060556,
+  883997877,
+  958139571,
+  1322822218,
+  1537002063,
+  1747873779,
+  1955562222,
+  2024104815,
+  2227730452,
+  2361852424,
+  2428436474,
+  2756734187,
+  3204031479,
+  3329325298
+]);
+var SHA256_W = /* @__PURE__ */ new Uint32Array(64);
+var SHA256 = class extends HashMD {
+  constructor(outputLen = 32) {
+    super(64, outputLen, 8, false);
+    this.A = SHA256_IV[0] | 0;
+    this.B = SHA256_IV[1] | 0;
+    this.C = SHA256_IV[2] | 0;
+    this.D = SHA256_IV[3] | 0;
+    this.E = SHA256_IV[4] | 0;
+    this.F = SHA256_IV[5] | 0;
+    this.G = SHA256_IV[6] | 0;
+    this.H = SHA256_IV[7] | 0;
+  }
+  get() {
+    const { A, B, C, D, E, F, G, H } = this;
+    return [A, B, C, D, E, F, G, H];
+  }
+  // prettier-ignore
+  set(A, B, C, D, E, F, G, H) {
+    this.A = A | 0;
+    this.B = B | 0;
+    this.C = C | 0;
+    this.D = D | 0;
+    this.E = E | 0;
+    this.F = F | 0;
+    this.G = G | 0;
+    this.H = H | 0;
+  }
+  process(view, offset) {
+    for (let i = 0; i < 16; i++, offset += 4)
+      SHA256_W[i] = view.getUint32(offset, false);
+    for (let i = 16; i < 64; i++) {
+      const W15 = SHA256_W[i - 15];
+      const W2 = SHA256_W[i - 2];
+      const s0 = rotr(W15, 7) ^ rotr(W15, 18) ^ W15 >>> 3;
+      const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
+      SHA256_W[i] = s1 + SHA256_W[i - 7] + s0 + SHA256_W[i - 16] | 0;
     }
-  }
-  /**
-   * Creates a new anonymous user.
-   *
-   * @returns A session where the is_anonymous claim in the access token JWT set to true
-   */
-  async signInAnonymously(credentials) {
-    var _a2, _b2, _c;
-    try {
-      await this._removeSession();
-      const res = await _request(this.fetch, "POST", `${this.url}/signup`, {
-        headers: this.headers,
-        body: {
-          data: (_b2 = (_a2 = credentials === null || credentials === void 0 ? void 0 : credentials.options) === null || _a2 === void 0 ? void 0 : _a2.data) !== null && _b2 !== void 0 ? _b2 : {},
-          gotrue_meta_security: { captcha_token: (_c = credentials === null || credentials === void 0 ? void 0 : credentials.options) === null || _c === void 0 ? void 0 : _c.captchaToken }
-        },
-        xform: _sessionResponse
-      });
-      const { data, error } = res;
-      if (error || !data) {
-        return { data: { user: null, session: null }, error };
-      }
-      const session = data.session;
-      const user = data.user;
-      if (data.session) {
-        await this._saveSession(data.session);
-        await this._notifyAllSubscribers("SIGNED_IN", session);
-      }
-      return { data: { user, session }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
+    let { A, B, C, D, E, F, G, H } = this;
+    for (let i = 0; i < 64; i++) {
+      const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
+      const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i] + SHA256_W[i] | 0;
+      const sigma0 = rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22);
+      const T2 = sigma0 + Maj(A, B, C) | 0;
+      H = G;
+      G = F;
+      F = E;
+      E = D + T1 | 0;
+      D = C;
+      C = B;
+      B = A;
+      A = T1 + T2 | 0;
     }
+    A = A + this.A | 0;
+    B = B + this.B | 0;
+    C = C + this.C | 0;
+    D = D + this.D | 0;
+    E = E + this.E | 0;
+    F = F + this.F | 0;
+    G = G + this.G | 0;
+    H = H + this.H | 0;
+    this.set(A, B, C, D, E, F, G, H);
   }
-  /**
-   * Creates a new user.
-   *
-   * Be aware that if a user account exists in the system you may get back an
-   * error message that attempts to hide this information from the user.
-   * This method has support for PKCE via email signups. The PKCE flow cannot be used when autoconfirm is enabled.
-   *
-   * @returns A logged-in session if the server has "autoconfirm" ON
-   * @returns A user if the server has "autoconfirm" OFF
-   */
-  async signUp(credentials) {
-    var _a2, _b2, _c;
-    try {
-      await this._removeSession();
-      let res;
-      if ("email" in credentials) {
-        const { email, password, options } = credentials;
-        let codeChallenge = null;
-        let codeChallengeMethod = null;
-        if (this.flowType === "pkce") {
-          ;
-          [codeChallenge, codeChallengeMethod] = await getCodeChallengeAndMethod(this.storage, this.storageKey);
-        }
-        res = await _request(this.fetch, "POST", `${this.url}/signup`, {
-          headers: this.headers,
-          redirectTo: options === null || options === void 0 ? void 0 : options.emailRedirectTo,
-          body: {
-            email,
-            password,
-            data: (_a2 = options === null || options === void 0 ? void 0 : options.data) !== null && _a2 !== void 0 ? _a2 : {},
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken },
-            code_challenge: codeChallenge,
-            code_challenge_method: codeChallengeMethod
-          },
-          xform: _sessionResponse
-        });
-      } else if ("phone" in credentials) {
-        const { phone, password, options } = credentials;
-        res = await _request(this.fetch, "POST", `${this.url}/signup`, {
-          headers: this.headers,
-          body: {
-            phone,
-            password,
-            data: (_b2 = options === null || options === void 0 ? void 0 : options.data) !== null && _b2 !== void 0 ? _b2 : {},
-            channel: (_c = options === null || options === void 0 ? void 0 : options.channel) !== null && _c !== void 0 ? _c : "sms",
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken }
-          },
-          xform: _sessionResponse
-        });
-      } else {
-        throw new AuthInvalidCredentialsError("You must provide either an email or phone number and a password");
-      }
-      const { data, error } = res;
-      if (error || !data) {
-        return { data: { user: null, session: null }, error };
-      }
-      const session = data.session;
-      const user = data.user;
-      if (data.session) {
-        await this._saveSession(data.session);
-        await this._notifyAllSubscribers("SIGNED_IN", session);
-      }
-      return { data: { user, session }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
+  roundClean() {
+    clean(SHA256_W);
   }
-  /**
-   * Log in an existing user with an email and password or phone and password.
-   *
-   * Be aware that you may get back an error message that will not distinguish
-   * between the cases where the account does not exist or that the
-   * email/phone and password combination is wrong or that the account can only
-   * be accessed via social login.
-   */
-  async signInWithPassword(credentials) {
-    try {
-      await this._removeSession();
-      let res;
-      if ("email" in credentials) {
-        const { email, password, options } = credentials;
-        res = await _request(this.fetch, "POST", `${this.url}/token?grant_type=password`, {
-          headers: this.headers,
-          body: {
-            email,
-            password,
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken }
-          },
-          xform: _sessionResponsePassword
-        });
-      } else if ("phone" in credentials) {
-        const { phone, password, options } = credentials;
-        res = await _request(this.fetch, "POST", `${this.url}/token?grant_type=password`, {
-          headers: this.headers,
-          body: {
-            phone,
-            password,
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken }
-          },
-          xform: _sessionResponsePassword
-        });
-      } else {
-        throw new AuthInvalidCredentialsError("You must provide either an email or phone number and a password");
-      }
-      const { data, error } = res;
-      if (error) {
-        return { data: { user: null, session: null }, error };
-      } else if (!data || !data.session || !data.user) {
-        return { data: { user: null, session: null }, error: new AuthInvalidTokenResponseError() };
-      }
-      if (data.session) {
-        await this._saveSession(data.session);
-        await this._notifyAllSubscribers("SIGNED_IN", data.session);
-      }
-      return {
-        data: Object.assign({ user: data.user, session: data.session }, data.weak_password ? { weakPassword: data.weak_password } : null),
-        error
-      };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
+  destroy() {
+    this.set(0, 0, 0, 0, 0, 0, 0, 0);
+    clean(this.buffer);
   }
-  /**
-   * Log in an existing user via a third-party provider.
-   * This method supports the PKCE flow.
-   */
-  async signInWithOAuth(credentials) {
-    var _a2, _b2, _c, _d;
-    await this._removeSession();
-    return await this._handleProviderSignIn(credentials.provider, {
-      redirectTo: (_a2 = credentials.options) === null || _a2 === void 0 ? void 0 : _a2.redirectTo,
-      scopes: (_b2 = credentials.options) === null || _b2 === void 0 ? void 0 : _b2.scopes,
-      queryParams: (_c = credentials.options) === null || _c === void 0 ? void 0 : _c.queryParams,
-      skipBrowserRedirect: (_d = credentials.options) === null || _d === void 0 ? void 0 : _d.skipBrowserRedirect
-    });
+};
+var sha256 = /* @__PURE__ */ createHasher(() => new SHA256());
+
+// node_modules/@noble/hashes/esm/sha256.js
+var sha2562 = sha256;
+
+// src/main.ts
+var import_obsidian4 = require("obsidian");
+
+// src/service.ts
+var API_ROOT = "/api/plugin/obsidian/v2";
+var MAX_PAGES = 80;
+var REQUEST_TIMEOUT_MS = 12e3;
+var OPERATION_TIMEOUT_MS = 9e4;
+var MAX_NOTEBOOK_CHARS = 8 * 1024 * 1024;
+var KEY_PATTERN = /^pxo_[A-Za-z0-9_-]{43}$/;
+var REFRESH_PATTERN = /^pxor_[A-Za-z0-9_-]{43}$/;
+var AUTH_CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+function pixnoOrigin(value = true ? "https://photes.io" : DEFAULT_ORIGIN) {
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash) {
+    throw new Error("Invalid Pixno API origin");
   }
-  /**
-   * Log in an existing user by exchanging an Auth Code issued during the PKCE flow.
-   */
-  async exchangeCodeForSession(authCode) {
-    await this.initializePromise;
-    return this._acquireLock(-1, async () => {
-      return this._exchangeCodeForSession(authCode);
-    });
+  return url.origin;
+}
+function isAccessKey(value) {
+  return KEY_PATTERN.test(value);
+}
+var PixnoError = class extends Error {
+  constructor(status, code) {
+    super("Pixno request failed");
+    this.status = status;
+    this.code = code;
   }
-  async _exchangeCodeForSession(authCode) {
-    const storageItem = await getItemAsync(this.storage, `${this.storageKey}-code-verifier`);
-    const [codeVerifier, redirectType] = (storageItem !== null && storageItem !== void 0 ? storageItem : "").split("/");
-    const { data, error } = await _request(this.fetch, "POST", `${this.url}/token?grant_type=pkce`, {
-      headers: this.headers,
-      body: {
-        auth_code: authCode,
-        code_verifier: codeVerifier
-      },
-      xform: _sessionResponse
-    });
-    await removeItemAsync(this.storage, `${this.storageKey}-code-verifier`);
-    if (error) {
-      return { data: { user: null, session: null, redirectType: null }, error };
-    } else if (!data || !data.session || !data.user) {
-      return {
-        data: { user: null, session: null, redirectType: null },
-        error: new AuthInvalidTokenResponseError()
-      };
-    }
-    if (data.session) {
-      await this._saveSession(data.session);
-      await this._notifyAllSubscribers("SIGNED_IN", data.session);
-    }
-    return { data: Object.assign(Object.assign({}, data), { redirectType: redirectType !== null && redirectType !== void 0 ? redirectType : null }), error };
-  }
-  /**
-   * Allows signing in with an OIDC ID token. The authentication provider used
-   * should be enabled and configured.
-   */
-  async signInWithIdToken(credentials) {
-    await this._removeSession();
-    try {
-      const { options, provider, token, access_token, nonce } = credentials;
-      const res = await _request(this.fetch, "POST", `${this.url}/token?grant_type=id_token`, {
-        headers: this.headers,
-        body: {
-          provider,
-          id_token: token,
-          access_token,
-          nonce,
-          gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken }
-        },
-        xform: _sessionResponse
-      });
-      const { data, error } = res;
-      if (error) {
-        return { data: { user: null, session: null }, error };
-      } else if (!data || !data.session || !data.user) {
-        return {
-          data: { user: null, session: null },
-          error: new AuthInvalidTokenResponseError()
-        };
-      }
-      if (data.session) {
-        await this._saveSession(data.session);
-        await this._notifyAllSubscribers("SIGNED_IN", data.session);
-      }
-      return { data, error };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Log in a user using magiclink or a one-time password (OTP).
-   *
-   * If the `{{ .ConfirmationURL }}` variable is specified in the email template, a magiclink will be sent.
-   * If the `{{ .Token }}` variable is specified in the email template, an OTP will be sent.
-   * If you're using phone sign-ins, only an OTP will be sent. You won't be able to send a magiclink for phone sign-ins.
-   *
-   * Be aware that you may get back an error message that will not distinguish
-   * between the cases where the account does not exist or, that the account
-   * can only be accessed via social login.
-   *
-   * Do note that you will need to configure a Whatsapp sender on Twilio
-   * if you are using phone sign in with the 'whatsapp' channel. The whatsapp
-   * channel is not supported on other providers
-   * at this time.
-   * This method supports PKCE when an email is passed.
-   */
-  async signInWithOtp(credentials) {
-    var _a2, _b2, _c, _d, _e;
-    try {
-      await this._removeSession();
-      if ("email" in credentials) {
-        const { email, options } = credentials;
-        let codeChallenge = null;
-        let codeChallengeMethod = null;
-        if (this.flowType === "pkce") {
-          ;
-          [codeChallenge, codeChallengeMethod] = await getCodeChallengeAndMethod(this.storage, this.storageKey);
-        }
-        const { error } = await _request(this.fetch, "POST", `${this.url}/otp`, {
-          headers: this.headers,
-          body: {
-            email,
-            data: (_a2 = options === null || options === void 0 ? void 0 : options.data) !== null && _a2 !== void 0 ? _a2 : {},
-            create_user: (_b2 = options === null || options === void 0 ? void 0 : options.shouldCreateUser) !== null && _b2 !== void 0 ? _b2 : true,
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken },
-            code_challenge: codeChallenge,
-            code_challenge_method: codeChallengeMethod
-          },
-          redirectTo: options === null || options === void 0 ? void 0 : options.emailRedirectTo
-        });
-        return { data: { user: null, session: null }, error };
-      }
-      if ("phone" in credentials) {
-        const { phone, options } = credentials;
-        const { data, error } = await _request(this.fetch, "POST", `${this.url}/otp`, {
-          headers: this.headers,
-          body: {
-            phone,
-            data: (_c = options === null || options === void 0 ? void 0 : options.data) !== null && _c !== void 0 ? _c : {},
-            create_user: (_d = options === null || options === void 0 ? void 0 : options.shouldCreateUser) !== null && _d !== void 0 ? _d : true,
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken },
-            channel: (_e = options === null || options === void 0 ? void 0 : options.channel) !== null && _e !== void 0 ? _e : "sms"
-          }
-        });
-        return { data: { user: null, session: null, messageId: data === null || data === void 0 ? void 0 : data.message_id }, error };
-      }
-      throw new AuthInvalidCredentialsError("You must provide either an email or phone number.");
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Log in a user given a User supplied OTP or TokenHash received through mobile or email.
-   */
-  async verifyOtp(params) {
-    var _a2, _b2;
-    try {
-      if (params.type !== "email_change" && params.type !== "phone_change") {
-        await this._removeSession();
-      }
-      let redirectTo = void 0;
-      let captchaToken = void 0;
-      if ("options" in params) {
-        redirectTo = (_a2 = params.options) === null || _a2 === void 0 ? void 0 : _a2.redirectTo;
-        captchaToken = (_b2 = params.options) === null || _b2 === void 0 ? void 0 : _b2.captchaToken;
-      }
-      const { data, error } = await _request(this.fetch, "POST", `${this.url}/verify`, {
-        headers: this.headers,
-        body: Object.assign(Object.assign({}, params), { gotrue_meta_security: { captcha_token: captchaToken } }),
-        redirectTo,
-        xform: _sessionResponse
-      });
-      if (error) {
-        throw error;
-      }
-      if (!data) {
-        throw new Error("An error occurred on token verification.");
-      }
-      const session = data.session;
-      const user = data.user;
-      if (session === null || session === void 0 ? void 0 : session.access_token) {
-        await this._saveSession(session);
-        await this._notifyAllSubscribers(params.type == "recovery" ? "PASSWORD_RECOVERY" : "SIGNED_IN", session);
-      }
-      return { data: { user, session }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Attempts a single-sign on using an enterprise Identity Provider. A
-   * successful SSO attempt will redirect the current page to the identity
-   * provider authorization page. The redirect URL is implementation and SSO
-   * protocol specific.
-   *
-   * You can use it by providing a SSO domain. Typically you can extract this
-   * domain by asking users for their email address. If this domain is
-   * registered on the Auth instance the redirect will use that organization's
-   * currently active SSO Identity Provider for the login.
-   *
-   * If you have built an organization-specific login page, you can use the
-   * organization's SSO Identity Provider UUID directly instead.
-   */
-  async signInWithSSO(params) {
-    var _a2, _b2, _c;
-    try {
-      await this._removeSession();
-      let codeChallenge = null;
-      let codeChallengeMethod = null;
-      if (this.flowType === "pkce") {
-        ;
-        [codeChallenge, codeChallengeMethod] = await getCodeChallengeAndMethod(this.storage, this.storageKey);
-      }
-      return await _request(this.fetch, "POST", `${this.url}/sso`, {
-        body: Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, "providerId" in params ? { provider_id: params.providerId } : null), "domain" in params ? { domain: params.domain } : null), { redirect_to: (_b2 = (_a2 = params.options) === null || _a2 === void 0 ? void 0 : _a2.redirectTo) !== null && _b2 !== void 0 ? _b2 : void 0 }), ((_c = params === null || params === void 0 ? void 0 : params.options) === null || _c === void 0 ? void 0 : _c.captchaToken) ? { gotrue_meta_security: { captcha_token: params.options.captchaToken } } : null), { skip_http_redirect: true, code_challenge: codeChallenge, code_challenge_method: codeChallengeMethod }),
-        headers: this.headers,
-        xform: _ssoResponse
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Sends a reauthentication OTP to the user's email or phone number.
-   * Requires the user to be signed-in.
-   */
-  async reauthenticate() {
-    await this.initializePromise;
-    return await this._acquireLock(-1, async () => {
-      return await this._reauthenticate();
-    });
-  }
-  async _reauthenticate() {
-    try {
-      return await this._useSession(async (result) => {
-        const { data: { session }, error: sessionError } = result;
-        if (sessionError)
-          throw sessionError;
-        if (!session)
-          throw new AuthSessionMissingError();
-        const { error } = await _request(this.fetch, "GET", `${this.url}/reauthenticate`, {
-          headers: this.headers,
-          jwt: session.access_token
-        });
-        return { data: { user: null, session: null }, error };
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Resends an existing signup confirmation email, email change email, SMS OTP or phone change OTP.
-   */
-  async resend(credentials) {
-    try {
-      if (credentials.type != "email_change" && credentials.type != "phone_change") {
-        await this._removeSession();
-      }
-      const endpoint = `${this.url}/resend`;
-      if ("email" in credentials) {
-        const { email, type, options } = credentials;
-        const { error } = await _request(this.fetch, "POST", endpoint, {
-          headers: this.headers,
-          body: {
-            email,
-            type,
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken }
-          },
-          redirectTo: options === null || options === void 0 ? void 0 : options.emailRedirectTo
-        });
-        return { data: { user: null, session: null }, error };
-      } else if ("phone" in credentials) {
-        const { phone, type, options } = credentials;
-        const { data, error } = await _request(this.fetch, "POST", endpoint, {
-          headers: this.headers,
-          body: {
-            phone,
-            type,
-            gotrue_meta_security: { captcha_token: options === null || options === void 0 ? void 0 : options.captchaToken }
-          }
-        });
-        return { data: { user: null, session: null, messageId: data === null || data === void 0 ? void 0 : data.message_id }, error };
-      }
-      throw new AuthInvalidCredentialsError("You must provide either an email or phone number and a type");
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Returns the session, refreshing it if necessary.
-   *
-   * The session returned can be null if the session is not detected which can happen in the event a user is not signed-in or has logged out.
-   *
-   * **IMPORTANT:** This method loads values directly from the storage attached
-   * to the client. If that storage is based on request cookies for example,
-   * the values in it may not be authentic and therefore it's strongly advised
-   * against using this method and its results in such circumstances. A warning
-   * will be emitted if this is detected. Use {@link #getUser()} instead.
-   */
-  async getSession() {
-    await this.initializePromise;
-    const result = await this._acquireLock(-1, async () => {
-      return this._useSession(async (result2) => {
-        return result2;
-      });
-    });
-    return result;
-  }
-  /**
-   * Acquires a global lock based on the storage key.
-   */
-  async _acquireLock(acquireTimeout, fn) {
-    this._debug("#_acquireLock", "begin", acquireTimeout);
-    try {
-      if (this.lockAcquired) {
-        const last = this.pendingInLock.length ? this.pendingInLock[this.pendingInLock.length - 1] : Promise.resolve();
-        const result = (async () => {
-          await last;
-          return await fn();
-        })();
-        this.pendingInLock.push((async () => {
-          try {
-            await result;
-          } catch (e) {
-          }
-        })());
-        return result;
-      }
-      return await this.lock(`lock:${this.storageKey}`, acquireTimeout, async () => {
-        this._debug("#_acquireLock", "lock acquired for storage key", this.storageKey);
-        try {
-          this.lockAcquired = true;
-          const result = fn();
-          this.pendingInLock.push((async () => {
-            try {
-              await result;
-            } catch (e) {
-            }
-          })());
-          await result;
-          while (this.pendingInLock.length) {
-            const waitOn = [...this.pendingInLock];
-            await Promise.all(waitOn);
-            this.pendingInLock.splice(0, waitOn.length);
-          }
-          return await result;
-        } finally {
-          this._debug("#_acquireLock", "lock released for storage key", this.storageKey);
-          this.lockAcquired = false;
-        }
-      });
-    } finally {
-      this._debug("#_acquireLock", "end");
-    }
-  }
-  /**
-   * Use instead of {@link #getSession} inside the library. It is
-   * semantically usually what you want, as getting a session involves some
-   * processing afterwards that requires only one client operating on the
-   * session at once across multiple tabs or processes.
-   */
-  async _useSession(fn) {
-    this._debug("#_useSession", "begin");
-    try {
-      const result = await this.__loadSession();
-      return await fn(result);
-    } finally {
-      this._debug("#_useSession", "end");
-    }
-  }
-  /**
-   * NEVER USE DIRECTLY!
-   *
-   * Always use {@link #_useSession}.
-   */
-  async __loadSession() {
-    this._debug("#__loadSession()", "begin");
-    if (!this.lockAcquired) {
-      this._debug("#__loadSession()", "used outside of an acquired lock!", new Error().stack);
-    }
-    try {
-      let currentSession = null;
-      const maybeSession = await getItemAsync(this.storage, this.storageKey);
-      this._debug("#getSession()", "session from storage", maybeSession);
-      if (maybeSession !== null) {
-        if (this._isValidSession(maybeSession)) {
-          currentSession = maybeSession;
-        } else {
-          this._debug("#getSession()", "session from storage is not valid");
-          await this._removeSession();
-        }
-      }
-      if (!currentSession) {
-        return { data: { session: null }, error: null };
-      }
-      const hasExpired = currentSession.expires_at ? currentSession.expires_at <= Date.now() / 1e3 : false;
-      this._debug("#__loadSession()", `session has${hasExpired ? "" : " not"} expired`, "expires_at", currentSession.expires_at);
-      if (!hasExpired) {
-        if (this.storage.isServer) {
-          const suppressWarning = this.suppressGetSessionWarning;
-          const proxySession = new Proxy(currentSession, {
-            get(target, prop, receiver) {
-              if (!suppressWarning && prop === "user") {
-                console.warn("Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and many not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.");
-              }
-              return Reflect.get(target, prop, receiver);
-            }
-          });
-          currentSession = proxySession;
-        }
-        return { data: { session: currentSession }, error: null };
-      }
-      const { session, error } = await this._callRefreshToken(currentSession.refresh_token);
-      if (error) {
-        return { data: { session: null }, error };
-      }
-      return { data: { session }, error: null };
-    } finally {
-      this._debug("#__loadSession()", "end");
-    }
-  }
-  /**
-   * Gets the current user details if there is an existing session. This method
-   * performs a network request to the Supabase Auth server, so the returned
-   * value is authentic and can be used to base authorization rules on.
-   *
-   * @param jwt Takes in an optional access token JWT. If no JWT is provided, the JWT from the current session is used.
-   */
-  async getUser(jwt) {
-    if (jwt) {
-      return await this._getUser(jwt);
-    }
-    await this.initializePromise;
-    const result = await this._acquireLock(-1, async () => {
-      return await this._getUser();
-    });
-    return result;
-  }
-  async _getUser(jwt) {
-    try {
-      if (jwt) {
-        return await _request(this.fetch, "GET", `${this.url}/user`, {
-          headers: this.headers,
-          jwt,
-          xform: _userResponse
-        });
-      }
-      return await this._useSession(async (result) => {
-        var _a2, _b2, _c;
-        const { data, error } = result;
-        if (error) {
-          throw error;
-        }
-        if (!((_a2 = data.session) === null || _a2 === void 0 ? void 0 : _a2.access_token) && !this.hasCustomAuthorizationHeader) {
-          return { data: { user: null }, error: new AuthSessionMissingError() };
-        }
-        return await _request(this.fetch, "GET", `${this.url}/user`, {
-          headers: this.headers,
-          jwt: (_c = (_b2 = data.session) === null || _b2 === void 0 ? void 0 : _b2.access_token) !== null && _c !== void 0 ? _c : void 0,
-          xform: _userResponse
-        });
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Updates user data for a logged in user.
-   */
-  async updateUser(attributes, options = {}) {
-    await this.initializePromise;
-    return await this._acquireLock(-1, async () => {
-      return await this._updateUser(attributes, options);
-    });
-  }
-  async _updateUser(attributes, options = {}) {
-    try {
-      return await this._useSession(async (result) => {
-        const { data: sessionData, error: sessionError } = result;
-        if (sessionError) {
-          throw sessionError;
-        }
-        if (!sessionData.session) {
-          throw new AuthSessionMissingError();
-        }
-        const session = sessionData.session;
-        let codeChallenge = null;
-        let codeChallengeMethod = null;
-        if (this.flowType === "pkce" && attributes.email != null) {
-          ;
-          [codeChallenge, codeChallengeMethod] = await getCodeChallengeAndMethod(this.storage, this.storageKey);
-        }
-        const { data, error: userError } = await _request(this.fetch, "PUT", `${this.url}/user`, {
-          headers: this.headers,
-          redirectTo: options === null || options === void 0 ? void 0 : options.emailRedirectTo,
-          body: Object.assign(Object.assign({}, attributes), { code_challenge: codeChallenge, code_challenge_method: codeChallengeMethod }),
-          jwt: session.access_token,
-          xform: _userResponse
-        });
-        if (userError)
-          throw userError;
-        session.user = data.user;
-        await this._saveSession(session);
-        await this._notifyAllSubscribers("USER_UPDATED", session);
-        return { data: { user: session.user }, error: null };
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Decodes a JWT (without performing any validation).
-   */
-  _decodeJWT(jwt) {
-    return decodeJWTPayload(jwt);
-  }
-  /**
-   * Sets the session data from the current session. If the current session is expired, setSession will take care of refreshing it to obtain a new session.
-   * If the refresh token or access token in the current session is invalid, an error will be thrown.
-   * @param currentSession The current session that minimally contains an access token and refresh token.
-   */
-  async setSession(currentSession) {
-    await this.initializePromise;
-    return await this._acquireLock(-1, async () => {
-      return await this._setSession(currentSession);
-    });
-  }
-  async _setSession(currentSession) {
-    try {
-      if (!currentSession.access_token || !currentSession.refresh_token) {
-        throw new AuthSessionMissingError();
-      }
-      const timeNow = Date.now() / 1e3;
-      let expiresAt2 = timeNow;
-      let hasExpired = true;
-      let session = null;
-      const payload = decodeJWTPayload(currentSession.access_token);
-      if (payload.exp) {
-        expiresAt2 = payload.exp;
-        hasExpired = expiresAt2 <= timeNow;
-      }
-      if (hasExpired) {
-        const { session: refreshedSession, error } = await this._callRefreshToken(currentSession.refresh_token);
-        if (error) {
-          return { data: { user: null, session: null }, error };
-        }
-        if (!refreshedSession) {
-          return { data: { user: null, session: null }, error: null };
-        }
-        session = refreshedSession;
-      } else {
-        const { data, error } = await this._getUser(currentSession.access_token);
-        if (error) {
-          throw error;
-        }
-        session = {
-          access_token: currentSession.access_token,
-          refresh_token: currentSession.refresh_token,
-          user: data.user,
-          token_type: "bearer",
-          expires_in: expiresAt2 - timeNow,
-          expires_at: expiresAt2
-        };
-        await this._saveSession(session);
-        await this._notifyAllSubscribers("SIGNED_IN", session);
-      }
-      return { data: { user: session.user, session }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { session: null, user: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Returns a new session, regardless of expiry status.
-   * Takes in an optional current session. If not passed in, then refreshSession() will attempt to retrieve it from getSession().
-   * If the current session's refresh token is invalid, an error will be thrown.
-   * @param currentSession The current session. If passed in, it must contain a refresh token.
-   */
-  async refreshSession(currentSession) {
-    await this.initializePromise;
-    return await this._acquireLock(-1, async () => {
-      return await this._refreshSession(currentSession);
-    });
-  }
-  async _refreshSession(currentSession) {
-    try {
-      return await this._useSession(async (result) => {
-        var _a2;
-        if (!currentSession) {
-          const { data, error: error2 } = result;
-          if (error2) {
-            throw error2;
-          }
-          currentSession = (_a2 = data.session) !== null && _a2 !== void 0 ? _a2 : void 0;
-        }
-        if (!(currentSession === null || currentSession === void 0 ? void 0 : currentSession.refresh_token)) {
-          throw new AuthSessionMissingError();
-        }
-        const { session, error } = await this._callRefreshToken(currentSession.refresh_token);
-        if (error) {
-          return { data: { user: null, session: null }, error };
-        }
-        if (!session) {
-          return { data: { user: null, session: null }, error: null };
-        }
-        return { data: { user: session.user, session }, error: null };
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { user: null, session: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Gets the session data from a URL string
-   */
-  async _getSessionFromURL(isPKCEFlow) {
-    try {
-      if (!isBrowser())
-        throw new AuthImplicitGrantRedirectError("No browser detected.");
-      if (this.flowType === "implicit" && !this._isImplicitGrantFlow()) {
-        throw new AuthImplicitGrantRedirectError("Not a valid implicit grant flow url.");
-      } else if (this.flowType == "pkce" && !isPKCEFlow) {
-        throw new AuthPKCEGrantCodeExchangeError("Not a valid PKCE flow url.");
-      }
-      const params = parseParametersFromURL(window.location.href);
-      if (isPKCEFlow) {
-        if (!params.code)
-          throw new AuthPKCEGrantCodeExchangeError("No code detected.");
-        const { data: data2, error: error2 } = await this._exchangeCodeForSession(params.code);
-        if (error2)
-          throw error2;
-        const url = new URL(window.location.href);
-        url.searchParams.delete("code");
-        window.history.replaceState(window.history.state, "", url.toString());
-        return { data: { session: data2.session, redirectType: null }, error: null };
-      }
-      if (params.error || params.error_description || params.error_code) {
-        throw new AuthImplicitGrantRedirectError(params.error_description || "Error in URL with unspecified error_description", {
-          error: params.error || "unspecified_error",
-          code: params.error_code || "unspecified_code"
-        });
-      }
-      const { provider_token, provider_refresh_token, access_token, refresh_token, expires_in, expires_at, token_type } = params;
-      if (!access_token || !expires_in || !refresh_token || !token_type) {
-        throw new AuthImplicitGrantRedirectError("No session defined in URL");
-      }
-      const timeNow = Math.round(Date.now() / 1e3);
-      const expiresIn = parseInt(expires_in);
-      let expiresAt2 = timeNow + expiresIn;
-      if (expires_at) {
-        expiresAt2 = parseInt(expires_at);
-      }
-      const actuallyExpiresIn = expiresAt2 - timeNow;
-      if (actuallyExpiresIn * 1e3 <= AUTO_REFRESH_TICK_DURATION) {
-        console.warn(`@supabase/gotrue-js: Session as retrieved from URL expires in ${actuallyExpiresIn}s, should have been closer to ${expiresIn}s`);
-      }
-      const issuedAt = expiresAt2 - expiresIn;
-      if (timeNow - issuedAt >= 120) {
-        console.warn("@supabase/gotrue-js: Session as retrieved from URL was issued over 120s ago, URL could be stale", issuedAt, expiresAt2, timeNow);
-      } else if (timeNow - issuedAt < 0) {
-        console.warn("@supabase/gotrue-js: Session as retrieved from URL was issued in the future? Check the device clok for skew", issuedAt, expiresAt2, timeNow);
-      }
-      const { data, error } = await this._getUser(access_token);
-      if (error)
-        throw error;
-      const session = {
-        provider_token,
-        provider_refresh_token,
-        access_token,
-        expires_in: expiresIn,
-        expires_at: expiresAt2,
-        refresh_token,
-        token_type,
-        user: data.user
-      };
-      window.location.hash = "";
-      this._debug("#_getSessionFromURL()", "clearing window.location.hash");
-      return { data: { session, redirectType: params.type }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { session: null, redirectType: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Checks if the current URL contains parameters given by an implicit oauth grant flow (https://www.rfc-editor.org/rfc/rfc6749.html#section-4.2)
-   */
-  _isImplicitGrantFlow() {
-    const params = parseParametersFromURL(window.location.href);
-    return !!(isBrowser() && (params.access_token || params.error_description));
-  }
-  /**
-   * Checks if the current URL and backing storage contain parameters given by a PKCE flow
-   */
-  async _isPKCEFlow() {
-    const params = parseParametersFromURL(window.location.href);
-    const currentStorageContent = await getItemAsync(this.storage, `${this.storageKey}-code-verifier`);
-    return !!(params.code && currentStorageContent);
-  }
-  /**
-   * Inside a browser context, `signOut()` will remove the logged in user from the browser session and log them out - removing all items from localstorage and then trigger a `"SIGNED_OUT"` event.
-   *
-   * For server-side management, you can revoke all refresh tokens for a user by passing a user's JWT through to `auth.api.signOut(JWT: string)`.
-   * There is no way to revoke a user's access token jwt until it expires. It is recommended to set a shorter expiry on the jwt for this reason.
-   *
-   * If using `others` scope, no `SIGNED_OUT` event is fired!
-   */
-  async signOut(options = { scope: "global" }) {
-    await this.initializePromise;
-    return await this._acquireLock(-1, async () => {
-      return await this._signOut(options);
-    });
-  }
-  async _signOut({ scope } = { scope: "global" }) {
-    return await this._useSession(async (result) => {
+};
+var isRefreshToken = (value) => typeof value === "string" && REFRESH_PATTERN.test(value);
+var isAuthCode = (value) => typeof value === "string" && AUTH_CODE_PATTERN.test(value);
+function object(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new PixnoError(502);
+  return value;
+}
+function positiveId(value) {
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0)
+    throw new PixnoError(502);
+  return value;
+}
+function cursor(value, lastId, previous) {
+  if (value === null)
+    return null;
+  const next = positiveId(value);
+  if (next !== lastId || next <= previous)
+    throw new PixnoError(502);
+  return next;
+}
+function notebook(value) {
+  const source = object(value);
+  if (source.title !== null && typeof source.title !== "string")
+    throw new PixnoError(502);
+  const noteOrders = source.note_orders;
+  if (noteOrders !== void 0 && noteOrders !== null && (!Array.isArray(noteOrders) || noteOrders.length > 8e3 || noteOrders.some((id) => !Number.isSafeInteger(id) || id <= 0)))
+    throw new PixnoError(502);
+  return { id: positiveId(source.id), title: source.title, ...Array.isArray(noteOrders) ? { noteOrders } : {} };
+}
+function budget(signal) {
+  return { signal, deadline: Date.now() + OPERATION_TIMEOUT_MS };
+}
+function createPixnoReadClient(request, apiOrigin = pixnoOrigin()) {
+  const origin = pixnoOrigin(apiOrigin);
+  async function send(options, operation) {
+    var _a, _b, _c, _d;
+    if ((_a = operation.signal) == null ? void 0 : _a.aborted)
+      throw new PixnoError(401);
+    const timeoutMs = Math.min(operation.deadline - Date.now(), (_b = operation.requestTimeout) != null ? _b : REQUEST_TIMEOUT_MS);
+    if (timeoutMs <= 0)
+      throw new PixnoError(503);
+    let timer;
+    let onAbort;
+    const stop = new Promise((_, reject) => {
       var _a2;
-      const { data, error: sessionError } = result;
-      if (sessionError) {
-        return { error: sessionError };
-      }
-      const accessToken = (_a2 = data.session) === null || _a2 === void 0 ? void 0 : _a2.access_token;
-      if (accessToken) {
-        const { error } = await this.admin.signOut(accessToken, scope);
-        if (error) {
-          if (!(isAuthApiError(error) && (error.status === 404 || error.status === 401 || error.status === 403))) {
-            return { error };
-          }
-        }
-      }
-      if (scope !== "others") {
-        await this._removeSession();
-        await removeItemAsync(this.storage, `${this.storageKey}-code-verifier`);
-        await this._notifyAllSubscribers("SIGNED_OUT", null);
-      }
-      return { error: null };
+      timer = setTimeout(() => reject(new PixnoError(503)), timeoutMs);
+      onAbort = () => reject(new PixnoError(401));
+      (_a2 = operation.signal) == null ? void 0 : _a2.addEventListener("abort", onAbort, { once: true });
     });
-  }
-  /**
-   * Receive a notification every time an auth event happens.
-   * @param callback A callback function to be invoked when an auth event happens.
-   */
-  onAuthStateChange(callback) {
-    const id = uuid();
-    const subscription = {
-      id,
-      callback,
-      unsubscribe: () => {
-        this._debug("#unsubscribe()", "state change callback with id removed", id);
-        this.stateChangeEmitters.delete(id);
-      }
-    };
-    this._debug("#onAuthStateChange()", "registered callback with id", id);
-    this.stateChangeEmitters.set(id, subscription);
-    (async () => {
-      await this.initializePromise;
-      await this._acquireLock(-1, async () => {
-        this._emitInitialSession(id);
-      });
-    })();
-    return { data: { subscription } };
-  }
-  async _emitInitialSession(id) {
-    return await this._useSession(async (result) => {
-      var _a2, _b2;
-      try {
-        const { data: { session }, error } = result;
-        if (error)
-          throw error;
-        await ((_a2 = this.stateChangeEmitters.get(id)) === null || _a2 === void 0 ? void 0 : _a2.callback("INITIAL_SESSION", session));
-        this._debug("INITIAL_SESSION", "callback id", id, "session", session);
-      } catch (err) {
-        await ((_b2 = this.stateChangeEmitters.get(id)) === null || _b2 === void 0 ? void 0 : _b2.callback("INITIAL_SESSION", null));
-        this._debug("INITIAL_SESSION", "callback id", id, "error", err);
-        console.error(err);
-      }
-    });
-  }
-  /**
-   * Sends a password reset request to an email address. This method supports the PKCE flow.
-   *
-   * @param email The email address of the user.
-   * @param options.redirectTo The URL to send the user to after they click the password reset link.
-   * @param options.captchaToken Verification token received when the user completes the captcha on the site.
-   */
-  async resetPasswordForEmail(email, options = {}) {
-    let codeChallenge = null;
-    let codeChallengeMethod = null;
-    if (this.flowType === "pkce") {
-      ;
-      [codeChallenge, codeChallengeMethod] = await getCodeChallengeAndMethod(
-        this.storage,
-        this.storageKey,
-        true
-        // isPasswordRecovery
-      );
-    }
     try {
-      return await _request(this.fetch, "POST", `${this.url}/recover`, {
-        body: {
-          email,
-          code_challenge: codeChallenge,
-          code_challenge_method: codeChallengeMethod,
-          gotrue_meta_security: { captcha_token: options.captchaToken }
-        },
-        headers: this.headers,
-        redirectTo: options.redirectTo
-      });
+      const response = await Promise.race([request(options), stop]);
+      if ((_c = operation.signal) == null ? void 0 : _c.aborted)
+        throw new PixnoError(401);
+      return response;
     } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Gets all the identities linked to a user.
-   */
-  async getUserIdentities() {
-    var _a2;
-    try {
-      const { data, error } = await this.getUser();
-      if (error)
-        throw error;
-      return { data: { identities: (_a2 = data.user.identities) !== null && _a2 !== void 0 ? _a2 : [] }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Links an oauth identity to an existing user.
-   * This method supports the PKCE flow.
-   */
-  async linkIdentity(credentials) {
-    var _a2;
-    try {
-      const { data, error } = await this._useSession(async (result) => {
-        var _a3, _b2, _c, _d, _e;
-        const { data: data2, error: error2 } = result;
-        if (error2)
-          throw error2;
-        const url = await this._getUrlForProvider(`${this.url}/user/identities/authorize`, credentials.provider, {
-          redirectTo: (_a3 = credentials.options) === null || _a3 === void 0 ? void 0 : _a3.redirectTo,
-          scopes: (_b2 = credentials.options) === null || _b2 === void 0 ? void 0 : _b2.scopes,
-          queryParams: (_c = credentials.options) === null || _c === void 0 ? void 0 : _c.queryParams,
-          skipBrowserRedirect: true
-        });
-        return await _request(this.fetch, "GET", url, {
-          headers: this.headers,
-          jwt: (_e = (_d = data2.session) === null || _d === void 0 ? void 0 : _d.access_token) !== null && _e !== void 0 ? _e : void 0
-        });
-      });
-      if (error)
-        throw error;
-      if (isBrowser() && !((_a2 = credentials.options) === null || _a2 === void 0 ? void 0 : _a2.skipBrowserRedirect)) {
-        window.location.assign(data === null || data === void 0 ? void 0 : data.url);
-      }
-      return { data: { provider: credentials.provider, url: data === null || data === void 0 ? void 0 : data.url }, error: null };
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: { provider: credentials.provider, url: null }, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Unlinks an identity from a user by deleting it. The user will no longer be able to sign in with that identity once it's unlinked.
-   */
-  async unlinkIdentity(identity) {
-    try {
-      return await this._useSession(async (result) => {
-        var _a2, _b2;
-        const { data, error } = result;
-        if (error) {
-          throw error;
-        }
-        return await _request(this.fetch, "DELETE", `${this.url}/user/identities/${identity.identity_id}`, {
-          headers: this.headers,
-          jwt: (_b2 = (_a2 = data.session) === null || _a2 === void 0 ? void 0 : _a2.access_token) !== null && _b2 !== void 0 ? _b2 : void 0
-        });
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * Generates a new JWT.
-   * @param refreshToken A valid refresh token that was returned on login.
-   */
-  async _refreshAccessToken(refreshToken) {
-    const debugName = `#_refreshAccessToken(${refreshToken.substring(0, 5)}...)`;
-    this._debug(debugName, "begin");
-    try {
-      const startedAt = Date.now();
-      return await retryable(async (attempt) => {
-        if (attempt > 0) {
-          await sleep(200 * Math.pow(2, attempt - 1));
-        }
-        this._debug(debugName, "refreshing attempt", attempt);
-        return await _request(this.fetch, "POST", `${this.url}/token?grant_type=refresh_token`, {
-          body: { refresh_token: refreshToken },
-          headers: this.headers,
-          xform: _sessionResponse
-        });
-      }, (attempt, error) => {
-        const nextBackOffInterval = 200 * Math.pow(2, attempt);
-        return error && isAuthRetryableFetchError(error) && // retryable only if the request can be sent before the backoff overflows the tick duration
-        Date.now() + nextBackOffInterval - startedAt < AUTO_REFRESH_TICK_DURATION;
-      });
-    } catch (error) {
-      this._debug(debugName, "error", error);
-      if (isAuthError(error)) {
-        return { data: { session: null, user: null }, error };
-      }
-      throw error;
+      throw error instanceof PixnoError ? error : new PixnoError(503);
     } finally {
-      this._debug(debugName, "end");
+      clearTimeout(timer);
+      if (onAbort)
+        (_d = operation.signal) == null ? void 0 : _d.removeEventListener("abort", onAbort);
     }
   }
-  _isValidSession(maybeSession) {
-    const isValidSession = typeof maybeSession === "object" && maybeSession !== null && "access_token" in maybeSession && "refresh_token" in maybeSession && "expires_at" in maybeSession;
-    return isValidSession;
-  }
-  async _handleProviderSignIn(provider, options) {
-    const url = await this._getUrlForProvider(`${this.url}/authorize`, provider, {
-      redirectTo: options.redirectTo,
-      scopes: options.scopes,
-      queryParams: options.queryParams
-    });
-    this._debug("#_handleProviderSignIn()", "provider", provider, "options", options, "url", url);
-    if (isBrowser() && !options.skipBrowserRedirect) {
-      window.location.assign(url);
-    }
-    return { data: { provider, url }, error: null };
-  }
-  /**
-   * Recovers the session from LocalStorage and refreshes
-   * Note: this method is async to accommodate for AsyncStorage e.g. in React native.
-   */
-  async _recoverAndRefresh() {
-    var _a2;
-    const debugName = "#_recoverAndRefresh()";
-    this._debug(debugName, "begin");
+  function errorResponse(response) {
     try {
-      const currentSession = await getItemAsync(this.storage, this.storageKey);
-      this._debug(debugName, "session from storage", currentSession);
-      if (!this._isValidSession(currentSession)) {
-        this._debug(debugName, "session is not valid");
-        if (currentSession !== null) {
-          await this._removeSession();
-        }
-        return;
-      }
-      const timeNow = Math.round(Date.now() / 1e3);
-      const expiresWithMargin = ((_a2 = currentSession.expires_at) !== null && _a2 !== void 0 ? _a2 : Infinity) < timeNow + EXPIRY_MARGIN;
-      this._debug(debugName, `session has${expiresWithMargin ? "" : " not"} expired with margin of ${EXPIRY_MARGIN}s`);
-      if (expiresWithMargin) {
-        if (this.autoRefreshToken && currentSession.refresh_token) {
-          const { error } = await this._callRefreshToken(currentSession.refresh_token);
-          if (error) {
-            console.error(error);
-            if (!isAuthRetryableFetchError(error)) {
-              this._debug(debugName, "refresh failed with a non-retryable error, removing the session", error);
-              await this._removeSession();
-            }
-          }
-        }
-      } else {
-        await this._notifyAllSubscribers("SIGNED_IN", currentSession);
-      }
-    } catch (err) {
-      this._debug(debugName, "error", err);
-      console.error(err);
-      return;
-    } finally {
-      this._debug(debugName, "end");
-    }
-  }
-  async _callRefreshToken(refreshToken) {
-    var _a2, _b2;
-    if (!refreshToken) {
-      throw new AuthSessionMissingError();
-    }
-    if (this.refreshingDeferred) {
-      return this.refreshingDeferred.promise;
-    }
-    const debugName = `#_callRefreshToken(${refreshToken.substring(0, 5)}...)`;
-    this._debug(debugName, "begin");
-    try {
-      this.refreshingDeferred = new Deferred();
-      const { data, error } = await this._refreshAccessToken(refreshToken);
-      if (error)
-        throw error;
-      if (!data.session)
-        throw new AuthSessionMissingError();
-      await this._saveSession(data.session);
-      await this._notifyAllSubscribers("TOKEN_REFRESHED", data.session);
-      const result = { session: data.session, error: null };
-      this.refreshingDeferred.resolve(result);
-      return result;
-    } catch (error) {
-      this._debug(debugName, "error", error);
-      if (isAuthError(error)) {
-        const result = { session: null, error };
-        if (!isAuthRetryableFetchError(error)) {
-          await this._removeSession();
-          await this._notifyAllSubscribers("SIGNED_OUT", null);
-        }
-        (_a2 = this.refreshingDeferred) === null || _a2 === void 0 ? void 0 : _a2.resolve(result);
-        return result;
-      }
-      (_b2 = this.refreshingDeferred) === null || _b2 === void 0 ? void 0 : _b2.reject(error);
-      throw error;
-    } finally {
-      this.refreshingDeferred = null;
-      this._debug(debugName, "end");
-    }
-  }
-  async _notifyAllSubscribers(event, session, broadcast = true) {
-    const debugName = `#_notifyAllSubscribers(${event})`;
-    this._debug(debugName, "begin", session, `broadcast = ${broadcast}`);
-    try {
-      if (this.broadcastChannel && broadcast) {
-        this.broadcastChannel.postMessage({ event, session });
-      }
-      const errors = [];
-      const promises = Array.from(this.stateChangeEmitters.values()).map(async (x) => {
-        try {
-          await x.callback(event, session);
-        } catch (e) {
-          errors.push(e);
-        }
-      });
-      await Promise.all(promises);
-      if (errors.length > 0) {
-        for (let i = 0; i < errors.length; i += 1) {
-          console.error(errors[i]);
-        }
-        throw errors[0];
-      }
-    } finally {
-      this._debug(debugName, "end");
-    }
-  }
-  /**
-   * set currentSession and currentUser
-   * process to _startAutoRefreshToken if possible
-   */
-  async _saveSession(session) {
-    this._debug("#_saveSession()", session);
-    this.suppressGetSessionWarning = true;
-    await setItemAsync(this.storage, this.storageKey, session);
-  }
-  async _removeSession() {
-    this._debug("#_removeSession()");
-    await removeItemAsync(this.storage, this.storageKey);
-  }
-  /**
-   * Removes any registered visibilitychange callback.
-   *
-   * {@see #startAutoRefresh}
-   * {@see #stopAutoRefresh}
-   */
-  _removeVisibilityChangedCallback() {
-    this._debug("#_removeVisibilityChangedCallback()");
-    const callback = this.visibilityChangedCallback;
-    this.visibilityChangedCallback = null;
-    try {
-      if (callback && isBrowser() && (window === null || window === void 0 ? void 0 : window.removeEventListener)) {
-        window.removeEventListener("visibilitychange", callback);
-      }
+      const value = object(response.json);
+      const code = value.error === "plugin_unavailable" || value.error === "image_permission_required" || value.error === "mobile_permission_required" ? value.error : void 0;
+      return new PixnoError(response.status, code);
     } catch (e) {
-      console.error("removing visibilitychange callback failed", e);
+      return new PixnoError(response.status);
     }
   }
-  /**
-   * This is the private implementation of {@link #startAutoRefresh}. Use this
-   * within the library.
-   */
-  async _startAutoRefresh() {
-    await this._stopAutoRefresh();
-    this._debug("#_startAutoRefresh()");
-    const ticker = setInterval(() => this._autoRefreshTokenTick(), AUTO_REFRESH_TICK_DURATION);
-    this.autoRefreshTicker = ticker;
-    if (ticker && typeof ticker === "object" && typeof ticker.unref === "function") {
-      ticker.unref();
-    } else if (typeof Deno !== "undefined" && typeof Deno.unrefTimer === "function") {
-      Deno.unrefTimer(ticker);
-    }
-    setTimeout(async () => {
-      await this.initializePromise;
-      await this._autoRefreshTokenTick();
-    }, 0);
+  async function get(path, key, operation, params) {
+    if (!isAccessKey(key))
+      throw new PixnoError(401);
+    const url = new URL(`${API_ROOT}${path}`, origin);
+    if (params)
+      url.search = params.toString();
+    const response = await send({ url: url.href, headers: { Authorization: `Bearer ${key}` } }, operation);
+    if (response.status !== 200)
+      throw errorResponse(response);
+    return object(response.json);
   }
-  /**
-   * This is the private implementation of {@link #stopAutoRefresh}. Use this
-   * within the library.
-   */
-  async _stopAutoRefresh() {
-    this._debug("#_stopAutoRefresh()");
-    const ticker = this.autoRefreshTicker;
-    this.autoRefreshTicker = null;
-    if (ticker) {
-      clearInterval(ticker);
-    }
+  function post(path, fields, signal) {
+    return send({
+      url: new URL(`${API_ROOT}${path}`, origin).href,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(fields)
+    }, budget(signal));
   }
-  /**
-   * Starts an auto-refresh process in the background. The session is checked
-   * every few seconds. Close to the time of expiration a process is started to
-   * refresh the session. If refreshing fails it will be retried for as long as
-   * necessary.
-   *
-   * If you set the {@link GoTrueClientOptions#autoRefreshToken} you don't need
-   * to call this function, it will be called for you.
-   *
-   * On browsers the refresh process works only when the tab/window is in the
-   * foreground to conserve resources as well as prevent race conditions and
-   * flooding auth with requests. If you call this method any managed
-   * visibility change callback will be removed and you must manage visibility
-   * changes on your own.
-   *
-   * On non-browser platforms the refresh process works *continuously* in the
-   * background, which may not be desirable. You should hook into your
-   * platform's foreground indication mechanism and call these methods
-   * appropriately to conserve resources.
-   *
-   * {@see #stopAutoRefresh}
-   */
-  async startAutoRefresh() {
-    this._removeVisibilityChangedCallback();
-    await this._startAutoRefresh();
-  }
-  /**
-   * Stops an active auto refresh process running in the background (if any).
-   *
-   * If you call this method any managed visibility change callback will be
-   * removed and you must manage visibility changes on your own.
-   *
-   * See {@link #startAutoRefresh} for more details.
-   */
-  async stopAutoRefresh() {
-    this._removeVisibilityChangedCallback();
-    await this._stopAutoRefresh();
-  }
-  /**
-   * Runs the auto refresh token tick.
-   */
-  async _autoRefreshTokenTick() {
-    this._debug("#_autoRefreshTokenTick()", "begin");
-    try {
-      await this._acquireLock(0, async () => {
-        try {
-          const now = Date.now();
-          try {
-            return await this._useSession(async (result) => {
-              const { data: { session } } = result;
-              if (!session || !session.refresh_token || !session.expires_at) {
-                this._debug("#_autoRefreshTokenTick()", "no session");
-                return;
-              }
-              const expiresInTicks = Math.floor((session.expires_at * 1e3 - now) / AUTO_REFRESH_TICK_DURATION);
-              this._debug("#_autoRefreshTokenTick()", `access token expires in ${expiresInTicks} ticks, a tick lasts ${AUTO_REFRESH_TICK_DURATION}ms, refresh threshold is ${AUTO_REFRESH_TICK_THRESHOLD} ticks`);
-              if (expiresInTicks <= AUTO_REFRESH_TICK_THRESHOLD) {
-                await this._callRefreshToken(session.refresh_token);
-              }
-            });
-          } catch (e) {
-            console.error("Auto refresh tick failed with error. This is likely a transient error.", e);
-          }
-        } finally {
-          this._debug("#_autoRefreshTokenTick()", "end");
-        }
-      });
-    } catch (e) {
-      if (e.isAcquireTimeout || e instanceof LockAcquireTimeoutError) {
-        this._debug("auto refresh token tick lock not available");
-      } else {
-        throw e;
-      }
+  async function token(fields, signal) {
+    const started = Date.now();
+    const response = await post("/token", fields, signal);
+    if (response.status !== 200)
+      throw errorResponse(response);
+    const value = object(response.json);
+    if (typeof value.access_token !== "string" || !isAccessKey(value.access_token) || !isRefreshToken(value.refresh_token) || value.token_type !== "Bearer" || typeof value.expires_in !== "number" || !Number.isSafeInteger(value.expires_in) || value.expires_in < 1 || value.expires_in > 900) {
+      throw new PixnoError(502);
     }
-  }
-  /**
-   * Registers callbacks on the browser / platform, which in-turn run
-   * algorithms when the browser window/tab are in foreground. On non-browser
-   * platforms it assumes always foreground.
-   */
-  async _handleVisibilityChange() {
-    this._debug("#_handleVisibilityChange()");
-    if (!isBrowser() || !(window === null || window === void 0 ? void 0 : window.addEventListener)) {
-      if (this.autoRefreshToken) {
-        this.startAutoRefresh();
-      }
-      return false;
-    }
-    try {
-      this.visibilityChangedCallback = async () => await this._onVisibilityChanged(false);
-      window === null || window === void 0 ? void 0 : window.addEventListener("visibilitychange", this.visibilityChangedCallback);
-      await this._onVisibilityChanged(true);
-    } catch (error) {
-      console.error("_handleVisibilityChange", error);
-    }
-  }
-  /**
-   * Callback registered with `window.addEventListener('visibilitychange')`.
-   */
-  async _onVisibilityChanged(calledFromInitialize) {
-    const methodName = `#_onVisibilityChanged(${calledFromInitialize})`;
-    this._debug(methodName, "visibilityState", document.visibilityState);
-    if (document.visibilityState === "visible") {
-      if (this.autoRefreshToken) {
-        this._startAutoRefresh();
-      }
-      if (!calledFromInitialize) {
-        await this.initializePromise;
-        await this._acquireLock(-1, async () => {
-          if (document.visibilityState !== "visible") {
-            this._debug(methodName, "acquired the lock to recover the session, but the browser visibilityState is no longer visible, aborting");
-            return;
-          }
-          await this._recoverAndRefresh();
-        });
-      }
-    } else if (document.visibilityState === "hidden") {
-      if (this.autoRefreshToken) {
-        this._stopAutoRefresh();
-      }
-    }
-  }
-  /**
-   * Generates the relevant login URL for a third-party provider.
-   * @param options.redirectTo A URL or mobile address to send the user to after they are confirmed.
-   * @param options.scopes A space-separated list of scopes granted to the OAuth application.
-   * @param options.queryParams An object of key-value pairs containing query parameters granted to the OAuth application.
-   */
-  async _getUrlForProvider(url, provider, options) {
-    const urlParams = [`provider=${encodeURIComponent(provider)}`];
-    if (options === null || options === void 0 ? void 0 : options.redirectTo) {
-      urlParams.push(`redirect_to=${encodeURIComponent(options.redirectTo)}`);
-    }
-    if (options === null || options === void 0 ? void 0 : options.scopes) {
-      urlParams.push(`scopes=${encodeURIComponent(options.scopes)}`);
-    }
-    if (this.flowType === "pkce") {
-      const [codeChallenge, codeChallengeMethod] = await getCodeChallengeAndMethod(this.storage, this.storageKey);
-      const flowParams = new URLSearchParams({
-        code_challenge: `${encodeURIComponent(codeChallenge)}`,
-        code_challenge_method: `${encodeURIComponent(codeChallengeMethod)}`
-      });
-      urlParams.push(flowParams.toString());
-    }
-    if (options === null || options === void 0 ? void 0 : options.queryParams) {
-      const query = new URLSearchParams(options.queryParams);
-      urlParams.push(query.toString());
-    }
-    if (options === null || options === void 0 ? void 0 : options.skipBrowserRedirect) {
-      urlParams.push(`skip_http_redirect=${options.skipBrowserRedirect}`);
-    }
-    return `${url}?${urlParams.join("&")}`;
-  }
-  async _unenroll(params) {
-    try {
-      return await this._useSession(async (result) => {
-        var _a2;
-        const { data: sessionData, error: sessionError } = result;
-        if (sessionError) {
-          return { data: null, error: sessionError };
-        }
-        return await _request(this.fetch, "DELETE", `${this.url}/factors/${params.factorId}`, {
-          headers: this.headers,
-          jwt: (_a2 = sessionData === null || sessionData === void 0 ? void 0 : sessionData.session) === null || _a2 === void 0 ? void 0 : _a2.access_token
-        });
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * {@see GoTrueMFAApi#enroll}
-   */
-  async _enroll(params) {
-    try {
-      return await this._useSession(async (result) => {
-        var _a2, _b2;
-        const { data: sessionData, error: sessionError } = result;
-        if (sessionError) {
-          return { data: null, error: sessionError };
-        }
-        const { data, error } = await _request(this.fetch, "POST", `${this.url}/factors`, {
-          body: {
-            friendly_name: params.friendlyName,
-            factor_type: params.factorType,
-            issuer: params.issuer
-          },
-          headers: this.headers,
-          jwt: (_a2 = sessionData === null || sessionData === void 0 ? void 0 : sessionData.session) === null || _a2 === void 0 ? void 0 : _a2.access_token
-        });
-        if (error) {
-          return { data: null, error };
-        }
-        if ((_b2 = data === null || data === void 0 ? void 0 : data.totp) === null || _b2 === void 0 ? void 0 : _b2.qr_code) {
-          data.totp.qr_code = `data:image/svg+xml;utf-8,${data.totp.qr_code}`;
-        }
-        return { data, error: null };
-      });
-    } catch (error) {
-      if (isAuthError(error)) {
-        return { data: null, error };
-      }
-      throw error;
-    }
-  }
-  /**
-   * {@see GoTrueMFAApi#verify}
-   */
-  async _verify(params) {
-    return this._acquireLock(-1, async () => {
-      try {
-        return await this._useSession(async (result) => {
-          var _a2;
-          const { data: sessionData, error: sessionError } = result;
-          if (sessionError) {
-            return { data: null, error: sessionError };
-          }
-          const { data, error } = await _request(this.fetch, "POST", `${this.url}/factors/${params.factorId}/verify`, {
-            body: { code: params.code, challenge_id: params.challengeId },
-            headers: this.headers,
-            jwt: (_a2 = sessionData === null || sessionData === void 0 ? void 0 : sessionData.session) === null || _a2 === void 0 ? void 0 : _a2.access_token
-          });
-          if (error) {
-            return { data: null, error };
-          }
-          await this._saveSession(Object.assign({ expires_at: Math.round(Date.now() / 1e3) + data.expires_in }, data));
-          await this._notifyAllSubscribers("MFA_CHALLENGE_VERIFIED", data);
-          return { data, error };
-        });
-      } catch (error) {
-        if (isAuthError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * {@see GoTrueMFAApi#challenge}
-   */
-  async _challenge(params) {
-    return this._acquireLock(-1, async () => {
-      try {
-        return await this._useSession(async (result) => {
-          var _a2;
-          const { data: sessionData, error: sessionError } = result;
-          if (sessionError) {
-            return { data: null, error: sessionError };
-          }
-          return await _request(this.fetch, "POST", `${this.url}/factors/${params.factorId}/challenge`, {
-            headers: this.headers,
-            jwt: (_a2 = sessionData === null || sessionData === void 0 ? void 0 : sessionData.session) === null || _a2 === void 0 ? void 0 : _a2.access_token
-          });
-        });
-      } catch (error) {
-        if (isAuthError(error)) {
-          return { data: null, error };
-        }
-        throw error;
-      }
-    });
-  }
-  /**
-   * {@see GoTrueMFAApi#challengeAndVerify}
-   */
-  async _challengeAndVerify(params) {
-    const { data: challengeData, error: challengeError } = await this._challenge({
-      factorId: params.factorId
-    });
-    if (challengeError) {
-      return { data: null, error: challengeError };
-    }
-    return await this._verify({
-      factorId: params.factorId,
-      challengeId: challengeData.id,
-      code: params.code
-    });
-  }
-  /**
-   * {@see GoTrueMFAApi#listFactors}
-   */
-  async _listFactors() {
-    const { data: { user }, error: userError } = await this.getUser();
-    if (userError) {
-      return { data: null, error: userError };
-    }
-    const factors = (user === null || user === void 0 ? void 0 : user.factors) || [];
-    const totp = factors.filter((factor) => factor.factor_type === "totp" && factor.status === "verified");
     return {
-      data: {
-        all: factors,
-        totp
-      },
-      error: null
+      accessToken: value.access_token,
+      refreshToken: value.refresh_token,
+      expiresAt: started + value.expires_in * 1e3
     };
   }
-  /**
-   * {@see GoTrueMFAApi#getAuthenticatorAssuranceLevel}
-   */
-  async _getAuthenticatorAssuranceLevel() {
-    return this._acquireLock(-1, async () => {
-      return await this._useSession(async (result) => {
-        var _a2, _b2;
-        const { data: { session }, error: sessionError } = result;
-        if (sessionError) {
-          return { data: null, error: sessionError };
-        }
-        if (!session) {
-          return {
-            data: { currentLevel: null, nextLevel: null, currentAuthenticationMethods: [] },
-            error: null
-          };
-        }
-        const payload = this._decodeJWT(session.access_token);
-        let currentLevel = null;
-        if (payload.aal) {
-          currentLevel = payload.aal;
-        }
-        let nextLevel = currentLevel;
-        const verifiedFactors = (_b2 = (_a2 = session.user.factors) === null || _a2 === void 0 ? void 0 : _a2.filter((factor) => factor.status === "verified")) !== null && _b2 !== void 0 ? _b2 : [];
-        if (verifiedFactors.length > 0) {
-          nextLevel = "aal2";
-        }
-        const currentAuthenticationMethods = payload.amr || [];
-        return { data: { currentLevel, nextLevel, currentAuthenticationMethods }, error: null };
-      });
-    });
-  }
-};
-GoTrueClient.nextInstanceID = 0;
-
-// node_modules/@supabase/auth-js/dist/module/AuthClient.js
-var AuthClient = GoTrueClient;
-var AuthClient_default = AuthClient;
-
-// node_modules/@supabase/supabase-js/dist/module/lib/SupabaseAuthClient.js
-var SupabaseAuthClient = class extends AuthClient_default {
-  constructor(options) {
-    super(options);
-  }
-};
-
-// node_modules/@supabase/supabase-js/dist/module/SupabaseClient.js
-var __awaiter7 = function(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function(resolve) {
-      resolve(value);
-    });
-  }
-  return new (P || (P = Promise))(function(resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
-  });
-};
-var SupabaseClient = class {
-  /**
-   * Create a new client for use in the browser.
-   * @param supabaseUrl The unique Supabase URL which is supplied when you create a new project in your project dashboard.
-   * @param supabaseKey The unique Supabase Key which is supplied when you create a new project in your project dashboard.
-   * @param options.db.schema You can switch in between schemas. The schema needs to be on the list of exposed schemas inside Supabase.
-   * @param options.auth.autoRefreshToken Set to "true" if you want to automatically refresh the token before expiring.
-   * @param options.auth.persistSession Set to "true" if you want to automatically save the user session into local storage.
-   * @param options.auth.detectSessionInUrl Set to "true" if you want to automatically detects OAuth grants in the URL and signs in the user.
-   * @param options.realtime Options passed along to realtime-js constructor.
-   * @param options.global.fetch A custom fetch implementation.
-   * @param options.global.headers Any additional headers to send with each network request.
-   */
-  constructor(supabaseUrl, supabaseKey, options) {
-    var _a2, _b2, _c;
-    this.supabaseUrl = supabaseUrl;
-    this.supabaseKey = supabaseKey;
-    if (!supabaseUrl)
-      throw new Error("supabaseUrl is required.");
-    if (!supabaseKey)
-      throw new Error("supabaseKey is required.");
-    const _supabaseUrl = stripTrailingSlash(supabaseUrl);
-    this.realtimeUrl = `${_supabaseUrl}/realtime/v1`.replace(/^http/i, "ws");
-    this.authUrl = `${_supabaseUrl}/auth/v1`;
-    this.storageUrl = `${_supabaseUrl}/storage/v1`;
-    this.functionsUrl = `${_supabaseUrl}/functions/v1`;
-    const defaultStorageKey = `sb-${new URL(this.authUrl).hostname.split(".")[0]}-auth-token`;
-    const DEFAULTS = {
-      db: DEFAULT_DB_OPTIONS,
-      realtime: DEFAULT_REALTIME_OPTIONS,
-      auth: Object.assign(Object.assign({}, DEFAULT_AUTH_OPTIONS), { storageKey: defaultStorageKey }),
-      global: DEFAULT_GLOBAL_OPTIONS
-    };
-    const settings = applySettingDefaults(options !== null && options !== void 0 ? options : {}, DEFAULTS);
-    this.storageKey = (_a2 = settings.auth.storageKey) !== null && _a2 !== void 0 ? _a2 : "";
-    this.headers = (_b2 = settings.global.headers) !== null && _b2 !== void 0 ? _b2 : {};
-    this.auth = this._initSupabaseAuthClient((_c = settings.auth) !== null && _c !== void 0 ? _c : {}, this.headers, settings.global.fetch);
-    this.fetch = fetchWithAuth(supabaseKey, this._getAccessToken.bind(this), settings.global.fetch);
-    this.realtime = this._initRealtimeClient(Object.assign({ headers: this.headers }, settings.realtime));
-    this.rest = new PostgrestClient(`${_supabaseUrl}/rest/v1`, {
-      headers: this.headers,
-      schema: settings.db.schema,
-      fetch: this.fetch
-    });
-    this._listenForAuthEvents();
-  }
-  /**
-   * Supabase Functions allows you to deploy and invoke edge functions.
-   */
-  get functions() {
-    return new FunctionsClient(this.functionsUrl, {
-      headers: this.headers,
-      customFetch: this.fetch
-    });
-  }
-  /**
-   * Supabase Storage allows you to manage user-generated content, such as photos or videos.
-   */
-  get storage() {
-    return new StorageClient(this.storageUrl, this.headers, this.fetch);
-  }
-  /**
-   * Perform a query on a table or a view.
-   *
-   * @param relation - The table or view name to query
-   */
-  from(relation) {
-    return this.rest.from(relation);
-  }
-  // NOTE: signatures must be kept in sync with PostgrestClient.schema
-  /**
-   * Select a schema to query or perform an function (rpc) call.
-   *
-   * The schema needs to be on the list of exposed schemas inside Supabase.
-   *
-   * @param schema - The schema to query
-   */
-  schema(schema) {
-    return this.rest.schema(schema);
-  }
-  // NOTE: signatures must be kept in sync with PostgrestClient.rpc
-  /**
-   * Perform a function call.
-   *
-   * @param fn - The function name to call
-   * @param args - The arguments to pass to the function call
-   * @param options - Named parameters
-   * @param options.head - When set to `true`, `data` will not be returned.
-   * Useful if you only need the count.
-   * @param options.get - When set to `true`, the function will be called with
-   * read-only access mode.
-   * @param options.count - Count algorithm to use to count rows returned by the
-   * function. Only applicable for [set-returning
-   * functions](https://www.postgresql.org/docs/current/functions-srf.html).
-   *
-   * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-   * hood.
-   *
-   * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-   * statistics under the hood.
-   *
-   * `"estimated"`: Uses exact count for low numbers and planned count for high
-   * numbers.
-   */
-  rpc(fn, args = {}, options = {}) {
-    return this.rest.rpc(fn, args, options);
-  }
-  /**
-   * Creates a Realtime channel with Broadcast, Presence, and Postgres Changes.
-   *
-   * @param {string} name - The name of the Realtime channel.
-   * @param {Object} opts - The options to pass to the Realtime channel.
-   *
-   */
-  channel(name, opts = { config: {} }) {
-    return this.realtime.channel(name, opts);
-  }
-  /**
-   * Returns all Realtime channels.
-   */
-  getChannels() {
-    return this.realtime.getChannels();
-  }
-  /**
-   * Unsubscribes and removes Realtime channel from Realtime client.
-   *
-   * @param {RealtimeChannel} channel - The name of the Realtime channel.
-   *
-   */
-  removeChannel(channel) {
-    return this.realtime.removeChannel(channel);
-  }
-  /**
-   * Unsubscribes and removes all Realtime channels from Realtime client.
-   */
-  removeAllChannels() {
-    return this.realtime.removeAllChannels();
-  }
-  _getAccessToken() {
-    var _a2, _b2;
-    return __awaiter7(this, void 0, void 0, function* () {
-      const { data } = yield this.auth.getSession();
-      return (_b2 = (_a2 = data.session) === null || _a2 === void 0 ? void 0 : _a2.access_token) !== null && _b2 !== void 0 ? _b2 : null;
-    });
-  }
-  _initSupabaseAuthClient({ autoRefreshToken, persistSession, detectSessionInUrl, storage, storageKey, flowType, debug: debug2 }, headers, fetch4) {
-    var _a2;
-    const authHeaders = {
-      Authorization: `Bearer ${this.supabaseKey}`,
-      apikey: `${this.supabaseKey}`
-    };
-    return new SupabaseAuthClient({
-      url: this.authUrl,
-      headers: Object.assign(Object.assign({}, authHeaders), headers),
-      storageKey,
-      autoRefreshToken,
-      persistSession,
-      detectSessionInUrl,
-      storage,
-      flowType,
-      debug: debug2,
-      fetch: fetch4,
-      // auth checks if there is a custom authorizaiton header using this flag
-      // so it knows whether to return an error when getUser is called with no session
-      hasCustomAuthorizationHeader: (_a2 = "Authorization" in this.headers) !== null && _a2 !== void 0 ? _a2 : false
-    });
-  }
-  _initRealtimeClient(options) {
-    return new RealtimeClient(this.realtimeUrl, Object.assign(Object.assign({}, options), { params: Object.assign({ apikey: this.supabaseKey }, options === null || options === void 0 ? void 0 : options.params) }));
-  }
-  _listenForAuthEvents() {
-    let data = this.auth.onAuthStateChange((event, session) => {
-      this._handleTokenChanged(event, "CLIENT", session === null || session === void 0 ? void 0 : session.access_token);
-    });
-    return data;
-  }
-  _handleTokenChanged(event, source, token) {
-    if ((event === "TOKEN_REFRESHED" || event === "SIGNED_IN") && this.changedAccessToken !== token) {
-      this.realtime.setAuth(token !== null && token !== void 0 ? token : null);
-      this.changedAccessToken = token;
-    } else if (event === "SIGNED_OUT") {
-      this.realtime.setAuth(this.supabaseKey);
-      if (source == "STORAGE")
-        this.auth.signOut();
-      this.changedAccessToken = void 0;
-    }
-  }
-};
-
-// node_modules/@supabase/supabase-js/dist/module/index.js
-var createClient = (supabaseUrl, supabaseKey, options) => {
-  return new SupabaseClient(supabaseUrl, supabaseKey, options);
-};
-
-// node_modules/jwt-decode/build/esm/index.js
-var InvalidTokenError = class extends Error {
-};
-InvalidTokenError.prototype.name = "InvalidTokenError";
-function b64DecodeUnicode(str) {
-  return decodeURIComponent(atob(str).replace(/(.)/g, (m, p) => {
-    let code = p.charCodeAt(0).toString(16).toUpperCase();
-    if (code.length < 2) {
-      code = "0" + code;
-    }
-    return "%" + code;
-  }));
-}
-function base64UrlDecode(str) {
-  let output = str.replace(/-/g, "+").replace(/_/g, "/");
-  switch (output.length % 4) {
-    case 0:
-      break;
-    case 2:
-      output += "==";
-      break;
-    case 3:
-      output += "=";
-      break;
-    default:
-      throw new Error("base64 string is not of the correct length");
-  }
-  try {
-    return b64DecodeUnicode(output);
-  } catch (err) {
-    return atob(output);
-  }
-}
-function jwtDecode(token, options) {
-  if (typeof token !== "string") {
-    throw new InvalidTokenError("Invalid token specified: must be a string");
-  }
-  options || (options = {});
-  const pos = options.header === true ? 0 : 1;
-  const part = token.split(".")[pos];
-  if (typeof part !== "string") {
-    throw new InvalidTokenError(`Invalid token specified: missing part #${pos + 1}`);
-  }
-  let decoded;
-  try {
-    decoded = base64UrlDecode(part);
-  } catch (e) {
-    throw new InvalidTokenError(`Invalid token specified: invalid base64 for part #${pos + 1} (${e.message})`);
-  }
-  try {
-    return JSON.parse(decoded);
-  } catch (e) {
-    throw new InvalidTokenError(`Invalid token specified: invalid json for part #${pos + 1} (${e.message})`);
-  }
-}
-
-// src/sync.ts
-var SUPABASE_URL = "https://psdgfelmelrmwkbhjlza.supabase.co";
-var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzZGdmZWxtZWxybXdrYmhqbHphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTYxOTkyOTEsImV4cCI6MjAzMTc3NTI5MX0.K3t0969cHOgxd9KMl7kE-bRf1wIVAcZgxbUO6-1taz4";
-var client = createClient(SUPABASE_URL, SUPABASE_KEY);
-async function listenSync(accessKey, app, plugin) {
-  const token = await getSupabaseToken(accessKey);
-  const decoded = jwtDecode(token);
-  const user_id = decoded.sub;
-  client.realtime.setAuth(token);
-  const reportSync = async (syncTimestamp) => {
-    plugin.settings.lastSyncedTime = Date.now();
-    plugin.settings.syncTimestamp = syncTimestamp;
-    await plugin.saveSettings();
-  };
-  const startRefetch = () => {
-    startSync(
-      accessKey,
-      app,
-      plugin.settings.syncPath || DEFAULT_SYNC_PATH,
-      (x) => {
-        plugin.showSyncStatus(x);
-        plugin.tab.syncingInfo = x;
-        plugin.tab.display();
-      },
-      plugin.settings.syncTimestamp
-    ).then(({ syncTimestamp }) => {
-      plugin.settings.lastSyncedTime = Date.now();
-      plugin.settings.syncTimestamp = syncTimestamp;
-      plugin.tab.syncingInfo = "";
-      plugin.showSyncStatus("");
-      plugin.tab.display();
-      return plugin.saveSettings();
-    });
-  };
-  const updateNotebook = createQueuedProcessor(
-    async ({
-      notebook_id,
-      title = "!",
-      updated_at = Date.now()
-    }) => {
-      const download = downloadAssets(
-        app,
-        accessKey,
-        plugin.settings.syncPath || DEFAULT_SYNC_PATH
-      );
-      download({
-        url: getNotebookDownloadURL(notebook_id),
-        dest: `${plugin.settings.syncPath || DEFAULT_SYNC_PATH}/${title}-${notebook_id}.md`,
-        needAuth: true
-      }).then(() => {
-        reportSync(new Date(updated_at).getTime());
-      });
-    },
-    (x) => x.notebook_id
-  );
-  const realtimeNoteMap = {};
-  const updateNotebookRealtime = createQueuedProcessor(
-    async (data) => {
-      var _a2;
-      if (realtimeNoteMap[data.note_id]) {
-        const item = realtimeNoteMap[data.note_id];
-        const ending = `-${item.notebook_id}.md`;
-        const file = (_a2 = item.file) != null ? _a2 : (() => {
-          var _a3;
-          const fileA = (_a3 = app.vault.getFolderByPath(
-            (0, import_obsidian4.normalizePath)(
-              plugin.settings.syncPath || DEFAULT_SYNC_PATH
-            )
-          )) == null ? void 0 : _a3.children.find((x) => x.name.endsWith(ending));
-          if (fileA) {
-            const file2 = app.vault.getFileByPath(fileA.path);
-            item.file = file2;
-            return file2;
-          }
-          return null;
-        })();
-        if (!file) {
-          return;
-        }
-        if (!item.template) {
-          try {
-            const resp = await (0, import_obsidian4.requestUrl)({
-              url: getNotebookDownloadURL(
-                item.notebook_id,
-                data.note_id
-              ),
-              headers: {
-                "access-key": accessKey
-              }
-            });
-            item.template = resp.text;
-          } catch (e) {
-            console.error(e);
-          }
-        }
-        if (item.template) {
-          const content = item.template.replace(
-            `<!-- place-holder-note-${data.note_id} -->`,
-            noteToMarkdown({
-              content: data.content,
-              image_name: item.image_name,
-              image_path: item.image_path
-            })
-          );
-          await app.vault.modify(file, content);
-        }
-      }
-    },
-    (x) => x.note_id
-  );
-  let lastStatus = "CLOSED";
-  const channel = client.channel(user_id || "plugin").on(
-    "broadcast",
-    {
-      event: "note-content"
-    },
-    async ({ payload }) => {
-      const data = payload;
-      updateNotebookRealtime(data);
-    }
-  ).on(
-    "postgres_changes",
-    { schema: "public", event: "*", table: "notebooks" },
-    (payload) => {
-      var _a2;
-      const item = payload.new;
-      if (((_a2 = item.source) == null ? void 0 : _a2.toLowerCase()) === "obsidian") {
-        return;
-      }
-      switch (payload.eventType) {
-        case "INSERT":
-        case "UPDATE": {
-          if (item.deleted_at) {
-            removeNotebook(
-              app,
-              plugin.settings.syncPath || DEFAULT_SYNC_PATH,
-              item.id
-            );
-            break;
-          }
-          updateNotebook({
-            notebook_id: item.id,
-            title: item.title,
-            updated_at: item.updated_at
-          });
-          break;
-        }
-      }
-    }
-  ).on(
-    "postgres_changes",
-    {
-      event: "*",
-      schema: "public",
-      table: "notes"
-    },
-    async (payload) => {
-      var _a2;
-      const item = payload.new;
-      if (((_a2 = item.source) == null ? void 0 : _a2.toLowerCase()) === "obsidian") {
-        return;
-      }
-      switch (payload.eventType) {
-        case "INSERT": {
-          if (item.image) {
-            const { path } = item.image;
-            const imageURL = client.storage.from("images").getPublicUrl(path);
-            const filename = path.split("/").at(-1);
-            const filePath = `${plugin.settings.syncPath || DEFAULT_SYNC_PATH}/images/${filename}`;
-            const download = downloadAssets(
-              app,
-              accessKey,
-              plugin.settings.syncPath || DEFAULT_SYNC_PATH
-            );
-            await download({
-              url: imageURL.data.publicUrl,
-              dest: filePath
-            });
-            realtimeNoteMap[item.id] = {
-              image_name: item.image.name,
-              image_path: `./images/${filename}`,
-              notebook_id: item.notebook_id
-            };
-            updateNotebookRealtime({
-              content: "",
-              note_id: item.id
-            });
-          }
-          break;
-        }
-        case "UPDATE": {
-          updateNotebook({
-            notebook_id: item.notebook_id,
-            updated_at: item.generated_at
-          });
-          break;
-        }
-      }
-    }
-  ).subscribe((e) => {
-    console.debug("photesio: channel status", e);
-    lastStatus = e;
-    if (e === "SUBSCRIBED" && plugin.settings.syncTimestamp) {
-      startRefetch();
-    }
-  });
   return {
-    stop: () => {
-      channel.unsubscribe();
+    async revision(key, id, signal) {
+      const value = await get("/revision", key, budget(signal), new URLSearchParams({ id: String(positiveId(id)) }));
+      if (typeof value.revision !== "string" || !/^[a-f0-9]{64}$/.test(value.revision))
+        throw new PixnoError(502);
+      return value.revision;
     },
-    startRefetch,
-    getLastStatus: () => lastStatus
+    async mobileStatus(key, loginId, signal) {
+      if (!/^[a-f0-9]{64}$/.test(loginId))
+        throw new PixnoError(400);
+      const value = await get("/mobile/status", key, budget(signal), new URLSearchParams({ login_id: loginId }));
+      if (typeof value.connected !== "boolean")
+        throw new PixnoError(502);
+      return value.connected;
+    },
+    async mobile(key, signal, notebookId) {
+      if (!isAccessKey(key))
+        throw new PixnoError(401);
+      const response = await send({
+        url: new URL(`${API_ROOT}/mobile`, origin).href,
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ notebook_id: notebookId === void 0 ? null : positiveId(notebookId) })
+      }, budget(signal));
+      if (response.status !== 200)
+        throw errorResponse(response);
+      const value = object(response.json);
+      const id = positiveId(value.notebook_id);
+      if (notebookId !== void 0 && id !== notebookId)
+        throw new PixnoError(502);
+      if (typeof value.login_path !== "string" || !value.login_path.startsWith("/auth/quick-login?"))
+        throw new PixnoError(502);
+      const url = new URL(value.login_path, origin);
+      if (url.origin !== origin || url.pathname !== "/auth/quick-login" || !/^#[A-Za-z0-9_-]{43}$/.test(url.hash) || url.searchParams.size !== 1 || url.searchParams.get("next") !== `/workspace/notebook?notebook_id=${id}`)
+        throw new PixnoError(502);
+      return { notebookId: id, loginUrl: url.href };
+    },
+    async exchange(code, verifier, signal) {
+      if (!isAuthCode(code) || !isAuthCode(verifier))
+        throw new PixnoError(400);
+      return token({ grant_type: "authorization_code", code, code_verifier: verifier }, signal);
+    },
+    async refresh(secret, signal) {
+      if (!isRefreshToken(secret))
+        throw new PixnoError(400);
+      return token({ grant_type: "refresh_token", refresh_token: secret }, signal);
+    },
+    async logout(secret) {
+      if (!isRefreshToken(secret))
+        throw new PixnoError(400);
+      const response = await post("/logout", { refresh_token: secret });
+      if (response.status !== 204)
+        throw errorResponse(response);
+    },
+    async image(key, noteId, signal) {
+      const operation = budget(signal);
+      const value = await get("/image", key, operation, new URLSearchParams({ id: String(positiveId(noteId)) }));
+      if (typeof value.url !== "string")
+        throw new PixnoError(502);
+      const url = new URL(value.url);
+      if (url.protocol !== "https:" || url.username || url.password || !url.pathname.includes("/storage/v1/object/sign/images/"))
+        throw new PixnoError(502);
+      const response = await send({ url: url.href, headers: {} }, operation);
+      if (response.status !== 200 || !response.arrayBuffer || response.arrayBuffer.byteLength > 20 * 1024 * 1024)
+        throw new PixnoError(502);
+      return response.arrayBuffer;
+    },
+    async generate(key, body, contentType, signal) {
+      if (!isAccessKey(key) || body.byteLength > 3 * 1024 * 1024)
+        throw new PixnoError(413);
+      const response = await send({
+        url: new URL(`${API_ROOT}/generate`, origin).href,
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": contentType },
+        body
+      }, { signal, deadline: Date.now() + 19e4, requestTimeout: 19e4 });
+      if (response.status !== 200)
+        throw errorResponse(response);
+      const value = object(response.json);
+      if (typeof value.content !== "string" || !value.content.trim() || value.content.length > 4e5)
+        throw new PixnoError(502);
+      return { content: value.content, notebookId: positiveId(value.notebook_id) };
+    },
+    async info(key, signal) {
+      const value = await get("/info", key, budget(signal));
+      if (value.plugin !== "obsidian" || value.access !== "read" || typeof value.expires_at !== "string") {
+        throw new PixnoError(502);
+      }
+      const expiry = Date.parse(value.expires_at);
+      if (!Number.isFinite(expiry))
+        throw new PixnoError(502);
+      if (expiry <= Date.now())
+        throw new PixnoError(401);
+      return expiry;
+    },
+    async list(key, signal) {
+      const operation = budget(signal);
+      const notebooks = [];
+      let after = 0;
+      for (let page = 0; page < MAX_PAGES; page++) {
+        const params = after ? new URLSearchParams({ after: String(after) }) : void 0;
+        const result = await get("/list", key, operation, params);
+        if (!Array.isArray(result.notebooks) || result.notebooks.length > 50)
+          throw new PixnoError(502);
+        let lastId = after;
+        for (const item of result.notebooks) {
+          const entry = notebook(item);
+          if (entry.id <= lastId)
+            throw new PixnoError(502);
+          lastId = entry.id;
+          notebooks.push(entry);
+        }
+        const next = cursor(result.next_after, lastId, after);
+        if (next === null)
+          return notebooks;
+        after = next;
+      }
+      throw new PixnoError(413);
+    },
+    async download(key, notebookId, signal) {
+      var _a;
+      positiveId(notebookId);
+      const operation = budget(signal);
+      let after = 0;
+      let limit = 10;
+      let title = null;
+      let characters = 0;
+      const notes = [];
+      const noteIds = [];
+      let noteOrders = [];
+      const imageNoteIds = [];
+      for (let page = 0; page < MAX_PAGES; page++) {
+        const params = new URLSearchParams({ id: String(notebookId), limit: String(limit) });
+        if (after)
+          params.set("after", String(after));
+        let result;
+        try {
+          result = await get("/download", key, operation, params);
+        } catch (error) {
+          if (!(error instanceof PixnoError) || error.status !== 413 || limit === 1)
+            throw error;
+          limit = Math.max(1, Math.floor(limit / 2));
+          continue;
+        }
+        const entry = notebook(result.notebook);
+        if (entry.id !== notebookId || !Array.isArray(result.notes) || result.notes.length > limit) {
+          throw new PixnoError(502);
+        }
+        title = entry.title;
+        if (after === 0)
+          noteOrders = (_a = entry.noteOrders) != null ? _a : [];
+        let lastId = after;
+        for (const item of result.notes) {
+          const note = object(item);
+          const id = positiveId(note.id);
+          const content = note.content;
+          if (id <= lastId || typeof content !== "string")
+            throw new PixnoError(502);
+          lastId = id;
+          characters += content.length + 2;
+          if (characters > MAX_NOTEBOOK_CHARS)
+            throw new PixnoError(413);
+          notes.push(content);
+          noteIds.push(id);
+          if (note.has_image === true)
+            imageNoteIds.push(id);
+        }
+        const next = cursor(result.next_after, lastId, after);
+        if (next === null) {
+          const ranks = new Map(noteOrders.map((id, rank) => [id, rank]));
+          const ordered = noteIds.map((id, index) => ({ id, content: notes[index] })).sort((a, b) => {
+            var _a2, _b;
+            return ((_a2 = ranks.get(a.id)) != null ? _a2 : Infinity) - ((_b = ranks.get(b.id)) != null ? _b : Infinity) || a.id - b.id;
+          });
+          return { id: notebookId, title, notes: ordered.map((note) => note.content), noteIds: ordered.map((note) => note.id), imageNoteIds };
+        }
+        after = next;
+      }
+      throw new PixnoError(413);
+    }
   };
 }
+function notebookMarkdown(value, images = /* @__PURE__ */ new Map()) {
+  var _a;
+  const title = ((_a = value.title) != null ? _a : "").replace(/[\r\n\u0000-\u001f]+/g, " ").trim();
+  const notes = value.notes.map((content, index) => {
+    var _a2, _b;
+    const image = images.get((_b = (_a2 = value.noteIds) == null ? void 0 : _a2[index]) != null ? _b : -1);
+    if (!image)
+      return content;
+    const heading = content.match(/^(\s*#{1,6}[^\n]+)(?:\n|$)/);
+    return heading ? `${heading[1]}
+
+![[${image}]]
+
+${content.slice(heading[0].length).replace(/^\n+/, "")}` : `![[${image}]]
+
+${content}`;
+  });
+  return [`# ${title || `Pixno notebook ${value.id}`}`, ...notes].join("\n\n") + "\n";
+}
+
+// src/authorization.ts
+var LOGIN_TTL_MS = 5 * 6e4;
+var REFRESH_EARLY_MS = 3e4;
+var OBSIDIAN_CALLBACK_ACTION = "pixno-auth";
+function base64url(bytes) {
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+var PixnoAuthorization = class {
+  constructor(client, storage, rotationPending, origin) {
+    this.client = client;
+    this.storage = storage;
+    this.origin = origin;
+    this.lifetime = new AbortController();
+    this.exchanging = false;
+    this.signingOut = false;
+    this.rotationPending = rotationPending;
+  }
+  get signal() {
+    return this.lifetime.signal;
+  }
+  get waiting() {
+    return this.exchanging || Boolean(this.pending && Date.now() < this.pending.deadline);
+  }
+  get hasSession() {
+    return isRefreshToken(this.storage.readSecret());
+  }
+  get needsLogin() {
+    return this.rotationPending && !this.refreshing;
+  }
+  resetMemory() {
+    this.lifetime.abort();
+    this.lifetime = new AbortController();
+    this.pending = void 0;
+    this.memory = void 0;
+    this.refreshing = void 0;
+    this.exchanging = false;
+  }
+  beginLogin() {
+    if (this.signingOut)
+      throw new PixnoError(409);
+    this.resetMemory();
+    const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+    const state = base64url(crypto.getRandomValues(new Uint8Array(32)));
+    this.pending = { state, verifier, deadline: Date.now() + LOGIN_TTL_MS };
+    const url = new URL("/plugin/obsidian/authorize", this.origin);
+    url.search = new URLSearchParams({
+      state,
+      code_challenge: base64url(sha2562(new TextEncoder().encode(verifier))),
+      code_challenge_method: "S256",
+      scope: "images-mobile"
+    }).toString();
+    return url.href;
+  }
+  async completeLogin(params) {
+    const pending = this.pending;
+    if (!pending || Date.now() >= pending.deadline || params.action !== OBSIDIAN_CALLBACK_ACTION || Object.keys(params).some((key) => key !== "action" && key !== "state" && key !== "code") || params.state !== pending.state || !isAuthCode(params.code))
+      return false;
+    this.pending = void 0;
+    this.exchanging = true;
+    const signal = this.signal;
+    try {
+      const previous = this.storage.readSecret();
+      const tokens = await this.client.exchange(params.code, pending.verifier, signal);
+      if (signal.aborted) {
+        void this.client.logout(tokens.refreshToken).catch(() => {
+        });
+        return false;
+      }
+      await this.save(tokens, signal);
+      if (isRefreshToken(previous) && previous !== tokens.refreshToken) {
+        void this.client.logout(previous).catch(() => {
+        });
+      }
+      return !signal.aborted;
+    } finally {
+      if (!signal.aborted)
+        this.exchanging = false;
+    }
+  }
+  async access() {
+    if (this.signingOut || this.waiting)
+      throw new PixnoError(401);
+    if (this.memory && Date.now() < this.memory.refreshAt) {
+      return this.memory.accessToken;
+    }
+    if (this.refreshing)
+      return this.refreshing;
+    const secret = this.storage.readSecret();
+    if (!isRefreshToken(secret) || this.rotationPending)
+      throw new PixnoError(401);
+    const operation = this.rotate(secret, this.signal);
+    this.refreshing = operation;
+    try {
+      return await operation;
+    } finally {
+      if (this.refreshing === operation)
+        this.refreshing = void 0;
+    }
+  }
+  async save(tokens, signal) {
+    if (signal.aborted)
+      throw new PixnoError(401);
+    try {
+      this.storage.writeSecret(tokens.refreshToken);
+      await this.storage.writeRotationPending(false);
+    } catch (e) {
+      await this.discardFailedSave(tokens.refreshToken, signal);
+      throw new PixnoError(503);
+    }
+    if (signal.aborted)
+      throw new PixnoError(401);
+    this.rotationPending = false;
+    const lead = Math.min(REFRESH_EARLY_MS, Math.max(0, (tokens.expiresAt - Date.now()) / 2));
+    this.memory = { accessToken: tokens.accessToken, refreshAt: tokens.expiresAt - lead };
+  }
+  async discardFailedSave(secret, signal) {
+    const revoke = this.client.logout(secret).catch(() => {
+    });
+    if (!signal.aborted)
+      this.memory = void 0;
+    try {
+      if (this.storage.readSecret() === secret) {
+        this.storage.writeSecret("");
+        if (!signal.aborted) {
+          this.rotationPending = false;
+          await this.storage.writeRotationPending(false);
+        }
+      }
+    } catch (e) {
+    }
+    await revoke;
+  }
+  async rotate(secret, signal) {
+    this.rotationPending = true;
+    await this.storage.writeRotationPending(true);
+    if (signal.aborted)
+      throw new PixnoError(401);
+    try {
+      const tokens = await this.client.refresh(secret, signal);
+      await this.save(tokens, signal);
+      return tokens.accessToken;
+    } catch (error) {
+      if (!signal.aborted && error instanceof PixnoError) {
+        if (error.status === 401) {
+          this.storage.writeSecret("");
+          this.memory = void 0;
+          this.rotationPending = false;
+          await this.storage.writeRotationPending(false);
+        } else if (error.status === 429 || error.code === "plugin_unavailable") {
+          this.rotationPending = false;
+          await this.storage.writeRotationPending(false);
+        }
+      }
+      throw error;
+    }
+  }
+  invalidateAccess(accessToken) {
+    var _a;
+    if (((_a = this.memory) == null ? void 0 : _a.accessToken) === accessToken)
+      this.memory = void 0;
+  }
+  stop() {
+    this.resetMemory();
+  }
+  async logout() {
+    if (this.signingOut)
+      return;
+    this.signingOut = true;
+    try {
+      const secret = this.storage.readSecret();
+      this.resetMemory();
+      const revoke = isRefreshToken(secret) ? this.client.logout(secret) : Promise.resolve();
+      const clear = async () => {
+        this.storage.writeSecret("");
+        this.rotationPending = false;
+        await this.storage.writeRotationPending(false);
+      };
+      const outcomes = await Promise.allSettled([revoke, clear()]);
+      for (const outcome of outcomes) {
+        if (outcome.status === "rejected")
+          throw outcome.reason;
+      }
+    } finally {
+      this.signingOut = false;
+    }
+  }
+};
 
 // src/settings.ts
-var PhotesSettingsTab = class extends import_obsidian5.PluginSettingTab {
+var import_obsidian = require("obsidian");
+function message(error) {
+  switch (error instanceof PixnoError ? error.status : 0) {
+    case 401:
+      return "Your Pixno session has expired. Log in again.";
+    case 404:
+      return "This notebook is no longer available.";
+    case 409:
+      return "An import already exists at this path. Move it before importing another copy.";
+    case 415:
+      return "A source image has an unsupported format.";
+    case 413:
+      return "This notebook or list is too large for the plugin to import.";
+    case 429:
+      return "Pixno is limiting requests. Wait a minute and try again.";
+    case 503:
+      return "Pixno plugin access is temporarily unavailable.";
+    default:
+      return "Pixno could not complete the request. Try again.";
+  }
+}
+var PixnoSettingsTab = class extends import_obsidian.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
-    if (this.plugin.settings.accessToken) {
-      this.fetchInfo();
+    this.notebooks = [];
+    this.status = "";
+    this.busy = false;
+  }
+  async run(action) {
+    if (this.busy)
+      return;
+    this.busy = true;
+    this.status = "Working\u2026";
+    this.display();
+    try {
+      await action();
+    } catch (error) {
+      if (error instanceof PixnoError && error.status === 401) {
+        this.notebooks = [];
+        this.selection = void 0;
+      }
+      this.status = message(error);
+    } finally {
+      this.busy = false;
+      this.display();
     }
+  }
+  authorizationChanged(status) {
+    var _a;
+    this.status = status;
+    if ((_a = this.containerEl) == null ? void 0 : _a.isConnected)
+      this.display();
   }
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    if (this.plugin.settings.accessToken) {
-      new import_obsidian5.Setting(containerEl).setName("Logout").setDesc(
-        "Logout from your photes account. This operation will also remove the sync info."
-      ).addButton((button) => {
-        button.setButtonText("Logout");
-        button.onClick(async () => {
-          var _a2;
-          this.plugin.settings.accessToken = "";
-          this.plugin.settings.lastSyncedTime = 0;
-          this.plugin.settings.syncTimestamp = 0;
-          this.plugin.settings.autoSync = false;
-          (_a2 = this.plugin.syncInstance) == null ? void 0 : _a2.stop();
-          this.plugin.syncInstance = null;
-          await this.plugin.saveSettings();
-          this.display();
-        });
-      });
-      new import_obsidian5.Setting(containerEl).setName("User info").setHeading();
-      if (!this.info) {
-        if (this.error) {
-          new import_obsidian5.Setting(containerEl).setName("An error occurred").setDesc(this.error).addButton((button) => {
-            button.setButtonText("Retry");
-            button.onClick(async () => {
-              await this.fetchInfo();
-            });
-          });
-        } else {
-          containerEl.createEl("p", { text: "Loading..." });
+    if (!this.plugin.hasSession || this.plugin.needsLogin || this.plugin.waiting) {
+      new import_obsidian.Setting(containerEl).setName("Pixno").setDesc(this.plugin.waiting ? "Continue in your browser." : "").addButton((button) => button.setButtonText(this.plugin.waiting ? "Start a new login" : "Log in to Pixno").setDisabled(this.busy).onClick(() => {
+        try {
+          this.plugin.beginLogin();
+          this.notebooks = [];
+          this.selection = void 0;
+          this.status = "Continue in your browser.";
+        } catch (error) {
+          this.status = message(error);
         }
-      } else {
-        const { usage, email, subscription } = this.info;
-        new import_obsidian5.Setting(containerEl).setName("Reload").setDesc("Reload the user info").addButton((button) => {
-          button.setButtonText("Reload");
-          button.onClick(async () => {
-            await this.fetchInfo();
-          });
-        });
-        const subscriptionName = subscription == null ? void 0 : subscription.prices.products.name;
-        const infoEl = containerEl.createEl("div", {
-          cls: "photes-info"
-        });
-        infoEl.createEl("p", { text: `Email: ${email}` });
-        if (subscriptionName) {
-          infoEl.createEl("p", {
-            text: `Subscription: ${subscriptionName}`
-          });
-        } else {
-          infoEl.createEl("p", {
-            text: `Subscription: Free`
-          });
-        }
-        infoEl.createEl("p", {
-          text: `Usage: ${usage[0]} / ${usage[1]}`
-        });
-      }
-      new import_obsidian5.Setting(containerEl).setHeading().setName("Sync");
-      new import_obsidian5.Setting(containerEl).setName("Enable auto sync").setDesc("Automatically sync notes.").addToggle((toggle) => {
-        toggle.setValue(this.plugin.settings.autoSync);
-        toggle.onChange(async (value) => {
-          var _a2;
-          if (value) {
-            this.plugin.settings.autoSync = true;
-            this.plugin.saveSettings();
-            this.plugin.syncInstance = await listenSync(
-              this.plugin.settings.accessToken,
-              this.app,
-              this.plugin
-            );
-          } else {
-            (_a2 = this.plugin.syncInstance) == null ? void 0 : _a2.stop();
-            this.plugin.syncInstance = null;
-            this.plugin.settings.autoSync = false;
-            await this.plugin.saveSettings();
-          }
-        });
-      });
-      new import_obsidian5.Setting(containerEl).setName("Sync").setDesc(
-        this.syncingInfo ? this.syncingInfo : this.plugin.settings.lastSyncedTime ? `Last synced time: ${new Date(
-          this.plugin.settings.lastSyncedTime
-        ).toLocaleString()}` : "Not synced yet"
-      ).addButton((button) => {
-        button.setButtonText("Sync all notes");
-        button.setDisabled(!!this.syncingInfo);
-        button.onClick(async () => {
-          const { lastSyncedTime, syncTimestamp } = await startSync(
-            this.plugin.settings.accessToken,
-            this.app,
-            this.plugin.settings.syncPath || DEFAULT_SYNC_PATH,
-            (x) => {
-              this.plugin.showSyncStatus(x);
-              this.syncingInfo = x;
-              this.display();
-            },
-            0
-          );
-          this.plugin.settings.lastSyncedTime = lastSyncedTime;
-          this.plugin.settings.syncTimestamp = syncTimestamp;
-          new import_obsidian5.Notice("Sync completed");
-          this.plugin.showSyncStatus("");
-          this.syncingInfo = "";
-          this.display();
-          await this.plugin.saveSettings();
-        });
-      }).addButton((button) => {
-        button.setButtonText("Sync");
-        button.setDisabled(!!this.syncingInfo);
-        button.onClick(async () => {
-          const { lastSyncedTime, syncTimestamp } = await startSync(
-            this.plugin.settings.accessToken,
-            this.app,
-            this.plugin.settings.syncPath || DEFAULT_SYNC_PATH,
-            (x) => {
-              this.plugin.showSyncStatus(x);
-              this.syncingInfo = x;
-              this.display();
-            },
-            this.plugin.settings.syncTimestamp
-          );
-          this.plugin.settings.lastSyncedTime = lastSyncedTime;
-          this.plugin.settings.syncTimestamp = syncTimestamp;
-          new import_obsidian5.Notice("Sync completed");
-          this.plugin.showSyncStatus("");
-          this.syncingInfo = "";
-          this.display();
-          await this.plugin.saveSettings();
-        });
-      });
+        this.display();
+      }));
     } else {
-      new import_obsidian5.Setting(containerEl).setName("Login").setDesc("Login to your photes account to use the feature").addButton((button) => {
-        button.setButtonText("Login");
-        button.onClick(async () => {
-          login();
-        });
-      });
+      new import_obsidian.Setting(containerEl).setName("Pixno notebooks").addButton((button) => button.setButtonText("Load notebooks").setDisabled(this.busy).onClick(() => this.run(async () => {
+        var _a;
+        this.notebooks = await this.plugin.listNotebooks();
+        this.selection = (_a = this.notebooks[0]) == null ? void 0 : _a.id;
+        this.status = this.notebooks.length ? "Choose a notebook to import." : "No Pixno notebooks found.";
+      })));
+      if (this.selection !== void 0) {
+        new import_obsidian.Setting(containerEl).setName("Notebook to import").addDropdown((dropdown) => {
+          for (const notebook2 of this.notebooks) {
+            dropdown.addOption(String(notebook2.id), notebook2.title || `Notebook ${notebook2.id}`);
+          }
+          dropdown.setValue(String(this.selection)).setDisabled(this.busy).onChange((value) => {
+            this.selection = Number(value);
+          });
+        }).addButton((button) => button.setButtonText("Import notes and images").setDisabled(this.busy).onClick(() => this.run(async () => {
+          if (this.selection === void 0)
+            return;
+          const path = await this.plugin.importNotebook(this.selection);
+          this.status = `Imported ${path}.`;
+        })));
+      }
     }
-    new import_obsidian5.Setting(containerEl).setName("Path").setHeading();
-    new import_obsidian5.Setting(containerEl).setName("Sync path").setDesc(
-      "The path to save synced notes. Edit it will only affect new files."
-    ).addText((text) => {
-      text.setPlaceholder("/photes");
-      text.setValue(this.plugin.settings.syncPath);
-      text.onChange(async (value) => {
-        this.plugin.settings.syncPath = value;
-        await this.plugin.saveSettings();
+    new import_obsidian.Setting(containerEl).setName("Image folder").addText((text) => text.setValue(this.plugin.preferences.imagePath).onChange((value) => {
+      void this.plugin.savePreferences({ imagePath: value }).catch(() => {
+        this.status = "Use a valid folder inside this vault.";
       });
-    });
-    new import_obsidian5.Setting(containerEl).setName("Image path").setDesc("The path to save the image added with ribbon action.").addText((text) => {
-      text.setPlaceholder("/assets");
-      text.setValue(this.plugin.settings.imagePath);
-      text.onChange(async (value) => {
-        this.plugin.settings.imagePath = value;
-        await this.plugin.saveSettings();
+    }));
+    new import_obsidian.Setting(containerEl).setName("Notebook folder").addText((text) => text.setValue(this.plugin.preferences.syncPath).onChange((value) => {
+      void this.plugin.savePreferences({ syncPath: value }).catch(() => {
+        this.status = "Use a valid folder inside this vault.";
       });
-    });
-  }
-  async fetchInfo() {
-    this.info = null;
-    this.error = null;
-    this.display();
-    try {
-      const resp = await getInfo(this.plugin.settings.accessToken);
-      this.info = resp;
-    } catch (e) {
-      this.error = `${e}`;
+    }));
+    new import_obsidian.Setting(containerEl).setName("Automatically sync Pixno notes").setDesc("Every minute. Skips locally edited files.").addToggle((toggle) => toggle.setValue(this.plugin.preferences.autoSync).onChange((value) => this.plugin.savePreferences({ autoSync: value }))).addButton((button) => button.setButtonText("Sync notes now").onClick(() => this.plugin.syncNotes(true)));
+    if (this.plugin.hasSession) {
+      new import_obsidian.Setting(containerEl).setName("Note settings").setDesc("Model, language and note style.").addButton((button) => button.setButtonText("Open settings").onClick(() => window.open(`${this.plugin.integrationsUrl.replace(/\/account\/integrations$/, "")}/account/note`, "_blank", "noopener,noreferrer")));
+      new import_obsidian.Setting(containerEl).setName("Pixno session").addButton((button) => button.setButtonText("Log out").setDisabled(this.busy).onClick(() => this.run(async () => {
+        this.notebooks = [];
+        this.selection = void 0;
+        try {
+          await this.plugin.logout();
+          this.status = "Logged out of Pixno.";
+        } catch (e) {
+          this.status = this.plugin.hasSession ? "Could not confirm logout. Review your session in Pixno Integrations." : "Local session cleared. Review Pixno Integrations to revoke the server session.";
+        }
+      })));
     }
-    this.display();
+    containerEl.createEl("a", {
+      text: "Manage Pixno integrations",
+      href: this.plugin.integrationsUrl,
+      attr: { target: "_blank", rel: "noopener noreferrer" }
+    });
+    containerEl.createEl("p", { text: this.status, attr: { role: "status" } });
   }
 };
 
-// src/main.ts
-var import_obsidian8 = require("obsidian");
+// src/images.ts
+function imageExtension(bytes) {
+  const b = new Uint8Array(bytes);
+  if (b[0] === 137 && b[1] === 80 && b[2] === 78 && b[3] === 71)
+    return "png";
+  if (b[0] === 255 && b[1] === 216 && b[2] === 255)
+    return "jpg";
+  const start = String.fromCharCode(...b.slice(0, 12));
+  if (start.startsWith("GIF87a") || start.startsWith("GIF89a"))
+    return "gif";
+  if (start.startsWith("RIFF") && start.slice(8) === "WEBP")
+    return "webp";
+  throw new PixnoError(415);
+}
+async function prepareUpload(file) {
+  if (file.size > 20 * 1024 * 1024 || !file.size)
+    throw new PixnoError(413);
+  const bytes = await file.arrayBuffer();
+  const ext = imageExtension(bytes);
+  if (file.size <= 3 * 1024 * 1024)
+    return { bytes, contentType: ext === "jpg" ? "image/jpeg" : `image/${ext}` };
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  try {
+    const ratio = Math.min(1, 4e3 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+    canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+    const context = canvas.getContext("2d");
+    if (!context)
+      throw new PixnoError(415);
+    context.fillStyle = "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+    if (!blob || blob.size > 3 * 1024 * 1024)
+      throw new PixnoError(413);
+    return { bytes: await blob.arrayBuffer(), contentType: "image/jpeg" };
+  } finally {
+    bitmap.close();
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
 
-// src/qr.ts
-var import_obsidian6 = require("obsidian");
-var import_qrcode = __toESM(require_browser2());
-var PhotesQRModal = class extends import_obsidian6.Modal {
-  constructor(app, plugin) {
+// src/image-actions.ts
+var import_view = require("@codemirror/view");
+var import_language = require("@codemirror/language");
+var import_obsidian2 = require("obsidian");
+function imageEmbeds(text) {
+  var _a, _b, _c, _d;
+  const result = [];
+  const pattern = /!\[\[([^\]\n]+)\]\]|!\[[^\]\n]*\]\((<[^>\n]+>|[^\s)]+)(?:\s+"[^"\n]*")?\)/g;
+  let fence = "";
+  let offset = 0;
+  for (const line of text.split("\n")) {
+    const marker = line.match(/^\s*(`{3,}|~{3,})/);
+    if (marker) {
+      if (!fence)
+        fence = marker[1][0];
+      else if (marker[1][0] === fence)
+        fence = "";
+      offset += line.length + 1;
+      continue;
+    }
+    if (!fence) {
+      pattern.lastIndex = 0;
+      let match;
+      while (match = pattern.exec(line)) {
+        if (((_b = (_a = line.slice(0, match.index).match(/`/g)) == null ? void 0 : _a.length) != null ? _b : 0) % 2)
+          continue;
+        const raw = ((_d = (_c = match[1]) == null ? void 0 : _c.split("|")[0]) != null ? _d : match[2]).replace(/^<|>$/g, "");
+        let source;
+        try {
+          source = /^https:\/\//i.test(raw) ? raw : decodeURIComponent(raw);
+        } catch (e) {
+          source = raw;
+        }
+        result.push({ markup: match[0], source, from: offset + match.index, to: offset + match.index + match[0].length });
+      }
+    }
+    offset += line.length + 1;
+  }
+  return result;
+}
+function captureAnchor(original, offset) {
+  if (offset < 0 || offset > original.length)
+    throw new Error("Image position is unavailable");
+  return { original, offset, before: original.slice(Math.max(0, offset - 160), offset), after: original.slice(offset, offset + 160) };
+}
+function insertAtAnchor(current, anchor, addition) {
+  let at = anchor.offset;
+  if (current !== anchor.original) {
+    const context = anchor.before + anchor.after;
+    const start = context ? current.indexOf(context) : -1;
+    if (start < 0 || current.indexOf(context, start + 1) >= 0)
+      throw new Error("The image position changed. The generated note remains in Pixno.");
+    at = start + anchor.before.length;
+  }
+  return current.slice(0, at) + addition + current.slice(at);
+}
+var ImageButton = class extends import_view.WidgetType {
+  constructor(image, generate) {
+    super();
+    this.image = image;
+    this.generate = generate;
+  }
+  toDOM(view) {
+    const button = document.createElement("button");
+    button.className = "photes-button";
+    button.type = "button";
+    button.title = "Generate note from this image";
+    button.setAttribute("aria-label", button.title);
+    (0, import_obsidian2.setIcon)(button, "sparkles");
+    button.addEventListener("mousedown", (event) => event.preventDefault());
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (button.disabled)
+        return;
+      button.disabled = true;
+      void this.generate(view, this.image).finally(() => {
+        button.disabled = false;
+      });
+    });
+    return button;
+  }
+  ignoreEvent() {
+    return true;
+  }
+};
+function imageActionExtension(generate) {
+  return import_view.ViewPlugin.fromClass(class {
+    constructor(view) {
+      this.decorations = this.build(view);
+    }
+    update(update) {
+      if (update.docChanged || update.viewportChanged)
+        this.decorations = this.build(update.view);
+    }
+    build(view) {
+      const decorations = [];
+      const seen = /* @__PURE__ */ new Set();
+      for (const range of view.visibleRanges) {
+        for (let position = range.from; position <= range.to; ) {
+          const line = view.state.doc.lineAt(position);
+          for (const image of imageEmbeds(line.text)) {
+            const from = line.from + image.from;
+            if (seen.has(from))
+              continue;
+            let node = (0, import_language.syntaxTree)(view.state).resolveInner(from, 1);
+            let code = false;
+            for (; ; ) {
+              if (/code|math/i.test(node.name)) {
+                code = true;
+                break;
+              }
+              if (!node.parent)
+                break;
+              node = node.parent;
+            }
+            if (!code) {
+              seen.add(from);
+              decorations.push(import_view.Decoration.widget({ widget: new ImageButton({ ...image, from, to: line.from + image.to }, generate), side: -1 }).range(from));
+            }
+          }
+          if (line.to >= range.to)
+            break;
+          position = line.to + 1;
+        }
+      }
+      return import_view.Decoration.set(decorations, true);
+    }
+  }, { decorations: (plugin) => plugin.decorations });
+}
+
+// src/sync-state.ts
+var defaults = { autoSync: false, imagePath: "assets", syncPath: "Pixno Imports" };
+function vaultFolder(value) {
+  const path = value.trim().replace(/^\/+|\/+$/g, "");
+  if (!path || path.length > 200 || path.split("/").some((part) => !part || part === "." || part === ".." || part.startsWith(".")) || /[\\:*?"<>|\[\]#^\u0000-\u001f]/.test(path))
+    throw new Error("Choose a folder inside this vault, without special characters.");
+  return path;
+}
+var digest = (value) => bytesToHex(sha2562(new TextEncoder().encode(value)));
+function replaceSyncedContent(current, record, next) {
+  if (!record.block) {
+    if (digest(current) !== record.digest)
+      throw new Error("Local edits need review before syncing.");
+    return next;
+  }
+  const start = `<!-- pixno:${record.block}:start -->`;
+  const end = `<!-- pixno:${record.block}:end -->`;
+  const from = current.indexOf(start), to = current.indexOf(end);
+  if (from < 0 || to < from || current.indexOf(start, from + 1) >= 0 || current.indexOf(end, to + 1) >= 0)
+    throw new Error("The mobile upload section moved.");
+  if (digest(current.slice(from + start.length, to)) !== record.digest)
+    throw new Error("Local edits need review before syncing.");
+  return current.slice(0, from + start.length) + next + current.slice(to);
+}
+
+// src/mobile.ts
+var import_obsidian3 = require("obsidian");
+var import_qrcode = __toESM(require_browser());
+var MobileUploadModal = class extends import_obsidian3.Modal {
+  constructor(app, url, refresh) {
     super(app);
-    this.plugin = plugin;
+    this.url = url;
+    this.refresh = refresh;
+    this.closed = false;
+    this.connected = false;
+    this.received = [];
+  }
+  showConnected() {
+    if (this.closed)
+      return;
+    this.connected = true;
+    this.url = "";
+    window.clearTimeout(this.expiry);
+    this.renderConnected();
+  }
+  showReceived(notes) {
+    if (this.closed)
+      return;
+    this.received = notes;
+    this.showConnected();
+  }
+  renderConnected() {
+    this.contentEl.empty();
+    this.contentEl.createEl("h2", { text: "Phone connected" });
+    this.contentEl.createEl("p", { text: this.received.length ? "Received" : "Waiting for images and notes\u2026", attr: { role: "status" } });
+    if (this.received.length) {
+      const list = this.contentEl.createEl("ul");
+      for (const note of this.received)
+        list.createEl("li", { text: note.title });
+    }
   }
   onOpen() {
-    const accessKey = this.plugin.settings.accessToken;
-    if (!accessKey) {
-      new import_obsidian6.Notice("Please login to use this feature.");
-      this.close();
-      return;
-    }
-    const { contentEl } = this;
-    contentEl.empty();
-    contentEl.createEl("h2", { text: "Photes QR" });
-    contentEl.createEl("p", {
-      text: "Scan this QR code to upload images from your phone and create notes."
-    });
-    const qr = contentEl.createDiv("photes-qr");
-    let img;
-    const setQR = () => {
-      getQRCodeURL(accessKey).then((x) => (0, import_qrcode.toDataURL)(x)).then((url) => {
-        if (img) {
-          img.src = url;
-        } else {
-          img = qr.createEl("img", {
-            attr: {
-              src: url
-            }
-          });
-        }
-      }).catch((e) => {
-        new import_obsidian6.Notice(
-          "Failed to get QR code. Please try again later."
-        );
-        console.error(e);
-      });
+    this.contentEl.createEl("h2", { text: "Upload images from your phone" });
+    this.contentEl.createEl("p", { text: "Scan to sign your phone into this Pixno account." });
+    const canvas = this.contentEl.createEl("canvas");
+    const status = this.contentEl.createEl("p", { text: "Waiting for phone\u2026", attr: { role: "status" } });
+    const button = this.contentEl.createEl("button", { text: "Refresh QR" });
+    const render = async () => {
+      await (0, import_qrcode.toCanvas)(canvas, this.url, { width: 260, margin: 2 });
+      if (this.closed || this.connected)
+        return;
+      window.clearTimeout(this.expiry);
+      this.expiry = window.setTimeout(() => {
+        this.url = "";
+        canvas.width = 0;
+        canvas.height = 0;
+        if (!this.closed)
+          status.setText("QR expired. Refresh to try again.");
+      }, 18e4);
     };
-    setQR();
-    new import_obsidian6.Setting(contentEl).addButton((button) => {
-      button.setButtonText("Refresh QR code");
-      button.onClick(() => {
-        setQR();
-      });
+    void render().catch(() => status.setText("Could not display QR. Try refreshing."));
+    button.addEventListener("click", async () => {
+      if (button.disabled)
+        return;
+      button.disabled = true;
+      try {
+        const url = await this.refresh();
+        if (this.closed || this.connected)
+          return;
+        this.url = url;
+        await render();
+        status.setText("Waiting for phone\u2026");
+      } catch (e) {
+        if (!this.closed)
+          status.setText("Could not refresh QR. Wait a moment and retry.");
+      } finally {
+        button.disabled = false;
+      }
     });
+  }
+  onClose() {
+    this.closed = true;
+    this.url = "";
+    window.clearTimeout(this.expiry);
+    this.contentEl.empty();
   }
 };
 
 // src/main.ts
-var DEFAULT_SETTINGS = {
-  accessToken: "",
-  imagePath: "",
-  syncPath: "",
-  autoSync: false,
-  lastSyncedTime: 0,
-  syncTimestamp: 0
-};
-var PhotesIOPlugin = class extends import_obsidian7.Plugin {
+var PixnoPlugin = class extends import_obsidian4.Plugin {
   constructor() {
     super(...arguments);
-    this.shouldOpenModal = false;
-    this.processing = false;
-    this.uploading = false;
-    this.statusBarItem = null;
-    this.modalButtonItem = null;
-    this.syncInstance = null;
-    this.editorExtension = [];
+    this.client = createPixnoReadClient(async (options) => {
+      const response = await (0, import_obsidian4.requestUrl)({ ...options, throw: false });
+      let json;
+      try {
+        json = response.json;
+      } catch (e) {
+        json = null;
+      }
+      return { status: response.status, json, arrayBuffer: response.arrayBuffer };
+    });
+    this.preferences = { ...defaults };
+    this.syncRecords = {};
+    this.syncing = false;
+    this.syncOffset = 0;
+    this.pendingMobileLogins = /* @__PURE__ */ new Map();
+    this.mobileSyncing = false;
+    this.stopped = false;
+    this.mobileOffset = 0;
+    this.mobileFailures = /* @__PURE__ */ new Set();
+    this.originKey = "";
+    this.importing = false;
+    this.generating = false;
+    this.settingsWrite = Promise.resolve();
+    this.pendingRotations = /* @__PURE__ */ new Set();
+    this.integrationsUrl = `${pixnoOrigin()}/account/integrations`;
   }
   async onload() {
-    (0, import_obsidian7.addIcon)(
-      "photes",
-      `<g clip-path="url(#clip0_1_14)"><path x="19.569" y="19.569" width="260.66" height="260.66" rx="30.431" stroke="currentColor" stroke-width="13.046" d="M16.667 6.523H83.266A10.144 10.144 0 0 1 93.41 16.667V83.266A10.144 10.144 0 0 1 83.266 93.41H16.667A10.144 10.144 0 0 1 6.523 83.266V16.667A10.144 10.144 0 0 1 16.667 6.523z"/><path d="M50.05 87.413V36.989h18.909q5.811 0 9.75 2.167 3.964 2.167 5.983 5.958 2.043 3.767 2.044 8.568 0 4.85 -2.044 8.617 -2.043 3.767 -6.032 5.934 -3.989 2.142 -9.824 2.142H56.303v-7.509h11.301q3.398 0 5.564 -1.182t3.201 -3.25q1.059 -2.069 1.059 -4.752 0 -2.684 -1.059 -4.727 -1.034 -2.043 -3.225 -3.176 -2.167 -1.157 -5.589 -1.157h-8.371v42.792z" fill="currentColor"/></g><defs><clipPath id="clip0_1_14"><path d="M0 0h100v100H0z"/></clipPath></defs>`
-    );
-    await this.loadSettings();
-    this.registerDocument(document);
-    this.app.workspace.on("window-open", (_workspaceWindow, window2) => {
-      this.registerDocument(window2.document);
-    });
-    this.updateEditorExtension();
-    this.registerEditorExtension(this.editorExtension);
-    this.addRibbonIcon(
-      "camera",
-      import_obsidian8.Platform.isMobile ? "Generate notes from photos" : "Generate notes",
-      async (evt) => {
-        if (!this.settings.accessToken) {
-          this.openSetting();
-          return;
-        }
-        const pickFile = async (inject) => {
-          let view = this.app.workspace.getActiveViewOfType(import_obsidian7.MarkdownView);
-          if (!view) {
-            const file = this.app.workspace.getActiveFile();
-            if (!file) {
-              new import_obsidian7.Notice(
-                "Please open a markdown file to add image"
-              );
-              return;
-            }
-            const leaf = this.app.workspace.getLeaf(false);
-            await leaf.openFile(file);
-            view = this.app.workspace.getActiveViewOfType(
-              import_obsidian7.MarkdownView
-            );
-            if (!view) {
-              new import_obsidian7.Notice(
-                "Please open a markdown file to add image"
-              );
-              return;
-            }
-          }
-          const filePicker = createEl("input", {});
-          filePicker.accept = "image/*";
-          filePicker.type = "file";
-          inject == null ? void 0 : inject(filePicker);
-          filePicker.onchange = () => {
-            var _a2;
-            if (!((_a2 = filePicker.files) == null ? void 0 : _a2.length))
-              return;
-            const selectedFile = filePicker.files[0];
-            this.addImage(selectedFile, view);
-          };
-          filePicker.click();
-        };
-        if (import_obsidian8.Platform.isAndroidApp) {
-          const menu = new import_obsidian7.Menu();
-          menu.addItem(
-            (item) => item.setTitle("From camera").setIcon("camera").onClick(() => {
-              pickFile((filePicker) => {
-                filePicker.capture = "camera";
-              });
-            })
-          );
-          menu.addItem(
-            (item) => item.setTitle("From gallery").setIcon("book-image").onClick(() => {
-              pickFile();
-            })
-          );
-          menu.showAtMouseEvent(evt);
-        } else if (import_obsidian8.Platform.isMobile) {
-          pickFile();
-        } else {
-          const menu = new import_obsidian7.Menu();
-          menu.addItem(
-            (item) => item.setTitle("Generate note from smartphone").setIcon("monitor-smartphone").onClick(() => {
-              new PhotesQRModal(this.app, this).open();
-            })
-          );
-          menu.addItem(
-            (item) => item.setTitle("Generate note from image").setIcon("book-image").onClick(() => {
-              pickFile();
-            })
-          );
-          menu.showAtMouseEvent(evt);
+    var _a, _b;
+    this.stopped = false;
+    const previous = await this.loadData();
+    const origin = pixnoOrigin();
+    const originKey = bytesToHex(sha2562(origin).subarray(0, 16));
+    this.originKey = originKey;
+    if ((previous == null ? void 0 : previous.preferences) || (previous == null ? void 0 : previous.imagePath) || (previous == null ? void 0 : previous.syncPath)) {
+      const storedPreferences = (_a = previous.preferences) != null ? _a : previous;
+      this.preferences.autoSync = ((_b = previous.preferences) == null ? void 0 : _b.autoSync) === true;
+      for (const field of ["imagePath", "syncPath"]) {
+        try {
+          this.preferences[field] = vaultFolder(storedPreferences[field]);
+        } catch (e) {
         }
       }
-    );
-    this.tab = new PhotesSettingsTab(this.app, this);
-    this.addSettingTab(this.tab);
-    this.addCommand({
-      id: "sync-notes",
-      name: "Sync notes",
-      callback: () => {
-        if (!this.settings.accessToken) {
-          new import_obsidian7.Notice("Please login to use this feature");
-          this.openSetting();
-          return;
+    }
+    if ((previous == null ? void 0 : previous.syncOrigin) === originKey && (previous == null ? void 0 : previous.syncRecords) && typeof previous.syncRecords === "object") {
+      for (const [id, value] of Object.entries(previous.syncRecords)) {
+        const record = value;
+        if (!/^[1-9]\d*$/.test(id) || !record || typeof record.path !== "string" || !/^[a-f0-9]{64}$/.test(record.digest) || typeof record.revision !== "string")
+          continue;
+        try {
+          vaultFolder(record.path);
+        } catch (e) {
+          continue;
         }
-        startSync(
-          this.settings.accessToken,
-          this.app,
-          this.settings.syncPath || DEFAULT_SETTINGS.syncPath,
-          (x) => {
-            this.showSyncStatus(x);
-            this.tab.syncingInfo = x;
-            this.tab.display();
-          },
-          this.settings.syncTimestamp
-        ).then(({ lastSyncedTime, syncTimestamp }) => {
-          this.settings.lastSyncedTime = lastSyncedTime;
-          this.settings.syncTimestamp = syncTimestamp;
-          new import_obsidian7.Notice("Sync completed");
-          this.showSyncStatus("");
-          this.tab.syncingInfo = "";
-          this.tab.display();
-          this.saveSettings();
-        });
-      }
-    });
-    this.addCommand({
-      id: "upload-from-mobile",
-      name: "Upload image from mobile",
-      callback: () => {
-        new PhotesQRModal(this.app, this).open();
-      }
-    });
-    this.registerObsidianProtocolHandler("photes-login", async (params) => {
-      var _a2;
-      const { token } = params;
-      this.settings.accessToken = token;
-      this.settings.autoSync = true;
-      this.settings.lastSyncedTime = Date.now();
-      this.settings.syncTimestamp = Date.now();
-      (_a2 = this.syncInstance) == null ? void 0 : _a2.stop();
-      this.syncInstance = await listenSync(
-        this.settings.accessToken,
-        this.app,
-        this
-      );
-      await this.saveSettings();
-      this.tab.fetchInfo();
-      this.tab.display();
-    });
-    if (this.settings.autoSync && this.settings.accessToken) {
-      this.syncInstance = await listenSync(
-        this.settings.accessToken,
-        this.app,
-        this
-      );
-    }
-    this.registerInterval(
-      window.setInterval(async () => {
-        if (this.syncInstance) {
-          if (this.syncInstance.getLastStatus() !== "SUBSCRIBED") {
-            this.syncInstance.stop();
-            this.syncInstance = await listenSync(
-              this.settings.accessToken,
-              this.app,
-              this
-            );
-            return;
-          }
-          this.syncInstance.startRefetch();
-        }
-      }, 1e3 * 60 * 30)
-    );
-  }
-  onunload() {
-    var _a2;
-    (_a2 = this.syncInstance) == null ? void 0 : _a2.stop();
-    this.syncInstance = null;
-  }
-  updateUIItems() {
-    if (this.processing) {
-      if (!this.statusBarItem) {
-        this.statusBarItem = this.addStatusBarItem();
-        this.statusBarItem.className = "photes-status-bar-item";
-      }
-      this.statusBarItem.show();
-      if (this.uploading) {
-        this.statusBarItem.setText(`Photes: Uploading image...`);
-      } else {
-        this.statusBarItem.setText("Photes: Generating note...");
-      }
-      if (this.modalButtonItem) {
-        this.modalButtonItem.setDisabled(true);
-        if (this.uploading) {
-          this.modalButtonItem.setButtonText("Uploading image...");
-        } else {
-          this.modalButtonItem.setButtonText("Generating note...");
-        }
-      } else if (import_obsidian8.Platform.isMobile) {
-        if (this.uploading) {
-          new import_obsidian7.Notice("Photes: Uploading image...");
-        } else {
-          new import_obsidian7.Notice("Photes: Generating note...");
-        }
-      }
-    } else {
-      if (this.statusBarItem) {
-        this.statusBarItem.hide();
-      }
-      if (this.modalButtonItem) {
-        this.modalButtonItem.setDisabled(false);
-        this.modalButtonItem.setButtonText("Generate note");
+        if (record.block !== void 0 && record.block !== id)
+          continue;
+        this.syncRecords[id] = record;
       }
     }
-  }
-  showSyncStatus(info) {
-    if (info) {
-      if (!this.statusBarItem) {
-        this.statusBarItem = this.addStatusBarItem();
-        this.statusBarItem.className = "photes-status-bar-item";
-      }
-      this.statusBarItem.show();
-      this.statusBarItem.setText(info);
-    } else {
-      if (this.statusBarItem) {
-        this.statusBarItem.hide();
-      }
+    const secretId = `pixno-refresh-${originKey}`;
+    if (Array.isArray(previous == null ? void 0 : previous.pendingRotations)) {
+      this.pendingRotations = new Set(previous.pendingRotations.filter((key) => typeof key === "string" && /^[a-f0-9]{32}$/.test(key)));
     }
-  }
-  updateEditorExtension() {
-    this.editorExtension.length = 0;
-    const myNewExtension = this.createEditorExtension();
-    this.editorExtension.push(myNewExtension);
-    this.app.workspace.updateOptions();
-  }
-  createEditorExtension() {
-    if (this.processing) {
-      return import_view4.ViewPlugin.fromClass(DummyPhotesPlugin, {
-        decorations: (p) => p.decorations
-      });
-    }
-    return import_view4.ViewPlugin.fromClass(PhotesPlugin, {
-      decorations: (p) => p.decorations,
-      eventHandlers: {
-        click: (e, view) => {
-          let target = e.target;
-          const check = () => {
-            while (target && target != view.dom) {
-              if (target.classList.contains("photes-button")) {
-                return true;
-              }
-              target = target.parentElement;
-            }
-            return false;
-          };
-          if (check()) {
-            const src = target.getAttribute("data-src");
-            const currentLine = view.state.doc.lineAt(
-              view.posAtDOM(target)
-            );
-            if (!src) {
-              new import_obsidian7.Notice(
-                "There's something wrong when getting the image. You can try right-click on the image to resolve this. Please report this problem to photes.io."
-              );
-              return;
-            }
-            if (src.startsWith("http")) {
-              this.addNote(src, currentLine.to, view);
-              return;
-            }
-            const imageDOM = view.dom.querySelector(
-              `div[src='${src}'] img`
-            );
-            if (imageDOM) {
-              this.addNote(
-                imageDOM.currentSrc,
-                currentLine.to,
-                view
-              );
-            } else {
-              new import_obsidian7.Notice(
-                "There's something wrong when getting the image. You can try right-click on the image to resolve this. Please report this problem to photes.io."
-              );
-            }
-          }
-        }
+    this.authorization = new PixnoAuthorization(this.client, {
+      readSecret: () => this.app.secretStorage.getSecret(secretId),
+      writeSecret: (value) => this.app.secretStorage.setSecret(secretId, value),
+      writeRotationPending: (value) => {
+        if (value)
+          this.pendingRotations.add(originKey);
+        else
+          this.pendingRotations.delete(originKey);
+        return this.writeSettings();
       }
-    });
-  }
-  registerDocument(document2) {
-    if (import_obsidian8.Platform.isDesktop) {
-      this.register(
-        onElement(
-          document2,
-          "contextmenu",
-          "img",
-          this.onImageContextMenu.bind(this)
-        )
-      );
-    } else {
-      this.register(
-        onElement(
-          document2,
-          "touchstart",
-          "img",
-          this.startWaitingForLongTap.bind(this)
-        )
-      );
-      this.register(
-        onElement(
-          document2,
-          "touchend",
-          "img",
-          this.stopWaitingForLongTap.bind(this, true)
-        )
-      );
-      this.register(
-        onElement(
-          document2,
-          "touchmove",
-          "img",
-          this.stopWaitingForLongTap.bind(this)
-        )
-      );
+    }, this.pendingRotations.has(originKey), origin);
+    if (previous && typeof previous === "object" && ("accessToken" in previous || "autoSync" in previous)) {
+      await this.writeSettings();
     }
-  }
-  startWaitingForLongTap(event, img) {
-    if (this.longTapTimeoutId) {
-      clearTimeout(this.longTapTimeoutId);
-      this.longTapTimeoutId = void 0;
-    } else {
-      if (event.targetTouches.length == 1) {
-        this.longTapTimeoutId = window.setTimeout(
-          this.processLongTap.bind(this, event),
-          500
-        );
-        this.shouldOpenModal = false;
-        this.openModal = () => {
-          const activeView = this.app.workspace.getActiveViewOfType(import_obsidian7.MarkdownView);
-          if (activeView == null ? void 0 : activeView.editor) {
-            const view = activeView.editor.cm;
-            const self2 = this;
-            let pos;
-            try {
-              pos = view.posAtDOM(img);
-            } catch (e) {
-              console.log("get pos failed", e);
-              return;
-            }
-            const modal = new class extends import_obsidian7.Modal {
-              constructor(app) {
-                super(app);
-              }
-              onOpen() {
-                let { contentEl } = this;
-                if (!self2.settings.accessToken) {
-                  new import_obsidian7.Setting(contentEl).addButton((btn) => {
-                    btn.setButtonText(
-                      "Login to generate notes"
-                    ).setCta().onClick(() => {
-                      self2.openSetting();
-                      this.close();
-                    });
-                  });
-                } else {
-                  new import_obsidian7.Setting(contentEl).addButton((btn) => {
-                    btn.setButtonText("Generate note").setCta().onClick(async () => {
-                      if (!self2.settings.accessToken) {
-                        new import_obsidian7.Notice(
-                          "Please login to use this feature"
-                        );
-                        self2.openSetting();
-                        return;
-                      }
-                      await self2.addNote(
-                        img.currentSrc,
-                        pos,
-                        view
-                      );
-                      this.close();
-                    });
-                    self2.modalButtonItem = btn;
-                  });
-                }
-              }
-              onClose() {
-                let { contentEl } = this;
-                contentEl.empty();
-                self2.modalButtonItem = null;
-              }
-            }(this.app);
-            modal.open();
-          }
-        };
-      }
-    }
-  }
-  // mobile
-  stopWaitingForLongTap(checkOpenModal = false) {
-    if (this.longTapTimeoutId) {
-      clearTimeout(this.longTapTimeoutId);
-      this.longTapTimeoutId = void 0;
-    }
-    if (this.shouldOpenModal && this.openModal && checkOpenModal) {
-      this.openModal();
-      this.shouldOpenModal = false;
-      this.openModal = void 0;
-    }
-  }
-  // mobile
-  async processLongTap(event) {
-    event.stopPropagation();
-    event.preventDefault();
-    this.longTapTimeoutId = void 0;
-    this.shouldOpenModal = true;
-  }
-  async openSetting() {
-    await this.app.setting.open();
-    this.app.setting.openTabById("image-notes-photes-io");
-  }
-  async onImageContextMenu(event, img) {
-    const activeView = this.app.workspace.getActiveViewOfType(import_obsidian7.MarkdownView);
-    if (activeView == null ? void 0 : activeView.editor) {
-      if (!this.settings.accessToken) {
-        const menu2 = new import_obsidian7.Menu();
-        menu2.addItem((item) => {
-          item.setTitle("Login to generate notes");
-          item.setIcon("lock");
-          item.onClick(() => {
-            this.openSetting();
-          });
-        });
-        menu2.showAtMouseEvent(event);
-        return;
-      }
-      if (this.processing) {
-        const menu2 = new import_obsidian7.Menu();
-        menu2.addItem((item) => {
-          item.setTitle("Generating note...");
-          item.setIcon("sync");
-          item.setDisabled(true);
-        });
-        menu2.showAtMouseEvent(event);
-        return;
-      }
-      const view = activeView.editor.cm;
-      const menu = new import_obsidian7.Menu();
-      menu.addItem((item) => {
-        item.setIcon("sticky-note");
-        item.setTitle("Generate note");
-        item.onClick(async () => {
-          if (!this.settings.accessToken) {
-            new import_obsidian7.Notice("Please login to use this feature");
-            this.openSetting();
-            return;
-          }
-          const pos = view.posAtDOM(img);
-          this.addNote(img.currentSrc, pos, view);
-        });
-      });
+    this.authTab = new PixnoSettingsTab(this.app, this);
+    this.addSettingTab(this.authTab);
+    this.addRibbonIcon("camera", "Generate Pixno note from image", (event) => {
+      const menu = new import_obsidian4.Menu();
+      menu.addItem((item) => item.setTitle("Choose image").setIcon("image").onClick(() => this.pickImage()));
+      menu.addItem((item) => item.setTitle("Upload from phone").setIcon("qr-code").onClick(() => {
+        void this.uploadFromPhone();
+      }));
       menu.showAtMouseEvent(event);
-    }
-  }
-  async addImage(file, view) {
-    const path = (this.settings.imagePath || "/assets").replace(
-      /[\/]$/,
-      ""
-    );
-    const filename = file.name ? file.name : `${(new Date() + "").slice(4, 28).split(" ").join("_").split(":").join("-")}.${file.type.split("/")[1]}`;
-    const filePath = (0, import_obsidian7.normalizePath)(`${path}/${filename}`);
-    const folderExists = this.app.vault.getAbstractFileByPath(
-      (0, import_obsidian7.normalizePath)(path)
-    );
-    if (!folderExists) {
-      await this.app.vault.createFolder(path);
-    }
-    const fileExists = this.app.vault.getAbstractFileByPath(filePath);
-    if (!fileExists) {
-      await this.app.vault.createBinary(
-        filePath,
-        await file.arrayBuffer()
-      );
-    }
-    const editorView = view.editor.cm;
-    const cursor = editorView.state.selection.main.to;
-    const imageText = `
-![[${filePath}]]
-`;
-    editorView.dispatch({
-      changes: {
-        from: cursor,
-        to: cursor,
-        insert: imageText
+    });
+    this.addCommand({ id: "generate-image-note", name: "Generate note from image", callback: () => this.pickImage() });
+    this.addCommand({ id: "sync-notes", name: "Sync notes", callback: () => {
+      void this.syncNotes(true);
+    } });
+    this.addCommand({ id: "upload-image-from-mobile", name: "Upload image from mobile", callback: () => {
+      void this.uploadFromPhone();
+    } });
+    this.registerInterval(window.setInterval(() => {
+      void this.syncMobileNotes();
+    }, 1e4));
+    this.registerInterval(window.setInterval(() => {
+      if (this.preferences.autoSync)
+        void this.syncNotes();
+    }, 6e4));
+    this.registerEditorExtension(imageActionExtension((view, image) => this.generateEditorImage(view, image)));
+    this.registerMarkdownPostProcessor((element, context) => {
+      var _a2, _b2;
+      const file = this.app.vault.getAbstractFileByPath(context.sourcePath);
+      if (!(file instanceof import_obsidian4.TFile))
+        return;
+      for (const img of Array.from(element.querySelectorAll("img"))) {
+        const section = context.getSectionInfo(img);
+        if (!section)
+          continue;
+        const candidates = imageEmbeds(section.text).filter((image2) => {
+          const line = section.text.slice(0, image2.from).split("\n").length - 1;
+          return line >= section.lineStart && line <= section.lineEnd;
+        });
+        const source = (_b2 = (_a2 = img.closest(".internal-embed")) == null ? void 0 : _a2.getAttribute("src")) != null ? _b2 : img.getAttribute("src");
+        const matches = candidates.filter((image2) => image2.source === source || image2.markup.includes(source != null ? source : "\0"));
+        const image = matches.length === 1 ? matches[0] : candidates.length === 1 ? candidates[0] : null;
+        if (!image)
+          continue;
+        const button = document.createElement("button");
+        button.className = "photes-button";
+        button.title = "Generate note from this image";
+        button.setAttribute("aria-label", button.title);
+        (0, import_obsidian4.setIcon)(button, "sparkles");
+        button.addEventListener("click", () => {
+          void this.generateEmbeddedImage(file, image, captureAnchor(section.text, image.to));
+        });
+        img.insertAdjacentElement("afterend", button);
+        img.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+          const menu = new import_obsidian4.Menu();
+          menu.addItem((item) => item.setTitle("Generate note").setIcon("sparkles").setDisabled(this.generating).onClick(() => {
+            void this.generateEmbeddedImage(file, image, captureAnchor(section.text, image.to));
+          }));
+          menu.showAtMouseEvent(event);
+        });
       }
     });
-    this.addNote(file, cursor + imageText.length, editorView);
-  }
-  async addNote(image, pos, view) {
-    if (!this.settings.accessToken) {
-      new import_obsidian7.Notice("Please login to use this feature");
-      this.openSetting();
-      return;
-    }
-    if (this.processing) {
-      return;
-    }
-    this.processing = true;
-    this.uploading = true;
-    this.updateEditorExtension();
-    this.updateUIItems();
-    let cursor = pos;
-    try {
-      await getNote(
-        image,
-        this.settings.accessToken,
-        (text) => {
-          const change = {
-            from: cursor,
-            to: cursor,
-            insert: text
-          };
-          view.dispatch({ changes: change });
-          cursor += text.length;
+    this.registerEvent(this.app.workspace.on("editor-menu", (menu, editor, view) => {
+      if (!(view instanceof import_obsidian4.MarkdownView) || !view.file)
+        return;
+      const text = editor.getValue();
+      const offset = editor.posToOffset(editor.getCursor());
+      const line = editor.getCursor().line;
+      const image = imageEmbeds(text).find((image2) => offset >= image2.from && offset <= image2.to || text.slice(0, image2.from).split("\n").length - 1 === line);
+      if (!image)
+        return;
+      const file = view.file;
+      menu.addItem((item) => item.setTitle("Generate note from image").setIcon("sparkles").setDisabled(this.generating).onClick(() => {
+        void this.generateEmbeddedImage(file, image, captureAnchor(text, image.to));
+      }));
+    }));
+    this.registerObsidianProtocolHandler(OBSIDIAN_CALLBACK_ACTION, async (params) => {
+      const signal = this.authorization.signal;
+      try {
+        if (await this.authorization.completeLogin(params))
+          this.authTab.authorizationChanged("Connected to Pixno.");
+      } catch (error) {
+        if (signal.aborted)
+          return;
+        this.authTab.authorizationChanged(error instanceof PixnoError && error.status === 409 ? "Revoke an existing Obsidian session in Pixno Integrations before connecting." : "Pixno login could not be completed. Start a new login.");
+      }
+    });
+    if (this.authorization.hasSession && !this.authorization.needsLogin) {
+      const signal = this.authorization.signal;
+      void this.authorization.access().then(
+        () => {
+          if (!signal.aborted)
+            this.authTab.authorizationChanged("Connected to Pixno.");
         },
         () => {
-          this.uploading = false;
-          this.updateUIItems();
+          if (!signal.aborted)
+            this.authTab.authorizationChanged("Could not restore the Pixno session.");
         }
       );
-    } catch (e) {
-      new import_obsidian7.Notice(`Generate notes failed. ${e}`);
-    } finally {
-      this.processing = false;
-      this.updateEditorExtension();
-      this.updateUIItems();
     }
   }
-  async loadSettings() {
-    this.settings = Object.assign(
-      {},
-      DEFAULT_SETTINGS,
-      await this.loadData()
-    );
+  writeSettings() {
+    const pendingRotations = [...this.pendingRotations];
+    const snapshot = { version: 4, pendingRotations, preferences: { ...this.preferences }, syncOrigin: this.originKey, syncRecords: { ...this.syncRecords } };
+    const stored = this.settingsWrite.then(() => this.saveData(snapshot));
+    this.settingsWrite = stored.catch(() => {
+    });
+    return stored;
   }
-  async saveSettings() {
-    await this.saveData(this.settings);
+  onunload() {
+    var _a, _b;
+    this.stopped = true;
+    this.pendingMobileLogins.clear();
+    (_a = this.mobileModal) == null ? void 0 : _a.close();
+    (_b = this.authorization) == null ? void 0 : _b.stop();
+  }
+  get waiting() {
+    return this.authorization.waiting;
+  }
+  get hasSession() {
+    return this.authorization.hasSession;
+  }
+  get needsLogin() {
+    return this.authorization.needsLogin;
+  }
+  beginLogin() {
+    var _a;
+    this.pendingMobileLogins.clear();
+    (_a = this.mobileModal) == null ? void 0 : _a.close();
+    this.preferences.autoSync = false;
+    this.syncRecords = {};
+    window.open(this.authorization.beginLogin(), "_blank", "noopener,noreferrer");
+  }
+  async logout() {
+    var _a, _b;
+    (_a = this.mobileModal) == null ? void 0 : _a.close();
+    this.pendingMobileLogins.clear();
+    (_b = this.mobileModal) == null ? void 0 : _b.close();
+    this.preferences.autoSync = false;
+    this.syncRecords = {};
+    try {
+      await this.authorization.logout();
+    } finally {
+      await this.writeSettings();
+    }
+  }
+  async savePreferences(change) {
+    const next = { ...this.preferences, ...change };
+    next.imagePath = vaultFolder(next.imagePath);
+    next.syncPath = vaultFolder(next.syncPath);
+    this.preferences = next;
+    await this.writeSettings();
+    if (next.autoSync)
+      void this.syncNotes();
+  }
+  async read(operation) {
+    const signal = this.authorization.signal;
+    const key = await this.authorization.access();
+    if (signal.aborted)
+      throw new PixnoError(401);
+    try {
+      return await operation(key, signal);
+    } catch (error) {
+      if (!(error instanceof PixnoError) || error.status !== 401 || signal.aborted)
+        throw error;
+      this.authorization.invalidateAccess(key);
+      const newKey = await this.authorization.access();
+      if (signal.aborted)
+        throw new PixnoError(401);
+      return operation(newKey, signal);
+    }
+  }
+  async listNotebooks() {
+    return this.read((key, signal) => this.client.list(key, signal));
+  }
+  async importNotebook(id) {
+    if (this.importing)
+      throw new PixnoError(409);
+    this.importing = true;
+    try {
+      return await this.importWithImages(id);
+    } finally {
+      this.importing = false;
+    }
+  }
+  async ensureFolder(path) {
+    const entry = this.app.vault.getAbstractFileByPath(path);
+    if (entry && !(entry instanceof import_obsidian4.TFolder))
+      throw new PixnoError(409);
+    if (!entry) {
+      const parent = path.split("/").slice(0, -1).join("/");
+      if (parent)
+        await this.ensureFolder(parent);
+      await this.app.vault.createFolder(path);
+    }
+  }
+  generationError(error) {
+    return error instanceof PixnoError && error.code === "image_permission_required" ? "Image generation needs permission. Log out and log in again to approve it." : error instanceof PixnoError && error.status === 402 ? "Not enough Pixno AI credits." : error instanceof PixnoError && error.status === 415 ? "Choose a PNG, JPEG, WebP or GIF image." : error instanceof PixnoError && error.status === 413 ? "Image is too large. Choose a smaller image." : "Could not confirm generation or insert it at the original image. Check Pixno notebooks before trying again.";
+  }
+  async generateAt(prepare) {
+    if (this.generating)
+      return;
+    if (!this.hasSession || this.needsLogin) {
+      new import_obsidian4.Notice("Log in to Pixno in plugin settings first.");
+      return;
+    }
+    this.generating = true;
+    const signal = this.authorization.signal;
+    const notice = new import_obsidian4.Notice("Generating\u2026 Uses Pixno AI credits.", 0);
+    try {
+      const { upload, target, anchor } = await prepare();
+      if (signal.aborted)
+        throw new PixnoError(401);
+      const key = await this.authorization.access();
+      const result = await this.client.generate(key, upload.bytes, upload.contentType, signal);
+      if (signal.aborted)
+        throw new PixnoError(401);
+      await this.app.vault.process(target, (text) => {
+        if (signal.aborted)
+          throw new PixnoError(401);
+        return insertAtAnchor(text, anchor, `
+
+${result.content}
+`);
+      });
+      new import_obsidian4.Notice("Note generated.");
+    } catch (error) {
+      new import_obsidian4.Notice(this.generationError(error));
+    } finally {
+      notice.hide();
+      this.generating = false;
+    }
+  }
+  async generateEditorImage(view, image) {
+    const active = this.app.workspace.getActiveViewOfType(import_obsidian4.MarkdownView);
+    if (!(active == null ? void 0 : active.file) || active.editor.cm !== view)
+      return;
+    try {
+      await this.generateEmbeddedImage(active.file, image, captureAnchor(view.state.doc.toString(), image.to));
+    } catch (e) {
+      new import_obsidian4.Notice("The image position changed. Select the image again.");
+    }
+  }
+  async generateEmbeddedImage(target, image, anchor) {
+    return this.generateAt(async () => {
+      let bytes;
+      const local = this.app.metadataCache.getFirstLinkpathDest(image.source.split("#")[0], target.path);
+      if (local)
+        bytes = await this.app.vault.readBinary(local);
+      else {
+        const url = new URL(image.source);
+        if (url.protocol !== "https:" || url.username || url.password)
+          throw new PixnoError(415);
+        const response = await (0, import_obsidian4.requestUrl)({ url: url.href, throw: false });
+        if (response.status !== 200)
+          throw new PixnoError(502);
+        bytes = response.arrayBuffer;
+      }
+      if (bytes.byteLength > 20 * 1024 * 1024)
+        throw new PixnoError(413);
+      const extension = imageExtension(bytes);
+      const file = new File([bytes], `image.${extension}`, { type: extension === "jpg" ? "image/jpeg" : `image/${extension}` });
+      return { upload: await prepareUpload(file), target, anchor };
+    });
+  }
+  pickImage() {
+    if (this.generating)
+      return;
+    if (!this.hasSession || this.needsLogin) {
+      new import_obsidian4.Notice("Log in to Pixno in plugin settings first.");
+      return;
+    }
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian4.MarkdownView);
+    if (!(view == null ? void 0 : view.file)) {
+      new import_obsidian4.Notice("Open a Markdown note before adding an image.");
+      return;
+    }
+    const target = view.file;
+    const cursor2 = captureAnchor(view.editor.getValue(), view.editor.posToOffset(view.editor.getCursor()));
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/png,image/jpeg,image/webp,image/gif";
+    input.onchange = () => {
+      var _a;
+      const file = (_a = input.files) == null ? void 0 : _a[0];
+      if (!file)
+        return;
+      void this.generateAt(async () => {
+        const upload = await prepareUpload(file);
+        await this.ensureFolder(this.preferences.imagePath);
+        const asset = `${this.preferences.imagePath}/image-${crypto.randomUUID()}.${imageExtension(upload.bytes)}`;
+        await this.app.vault.createBinary(asset, upload.bytes);
+        const embed = `
+![[${asset}]]`;
+        let anchor;
+        await this.app.vault.process(target, (text) => {
+          const next = insertAtAnchor(text, cursor2, embed);
+          anchor = captureAnchor(next, next.indexOf(embed) + embed.length);
+          return next;
+        });
+        return { upload, target, anchor };
+      });
+    };
+    input.click();
+  }
+  async importWithImages(id, record, revision = "") {
+    var _a, _b;
+    const signal = this.authorization.signal;
+    const data = await this.read((key, current) => this.client.download(key, id, current));
+    if (signal.aborted)
+      throw new PixnoError(401);
+    const vault = this.app.vault;
+    const path = (_a = record == null ? void 0 : record.path) != null ? _a : (0, import_obsidian4.normalizePath)(`${this.preferences.syncPath}/notebook-${id}.md`);
+    if (!record && vault.getAbstractFileByPath(path))
+      throw new PixnoError(409);
+    await this.ensureFolder(this.preferences.syncPath);
+    if (signal.aborted)
+      throw new PixnoError(401);
+    if (!record && vault.getAbstractFileByPath(path))
+      throw new PixnoError(409);
+    const imageLinks = /* @__PURE__ */ new Map();
+    const assets = [];
+    let totalBytes = 0;
+    if (data.imageNoteIds.length > 50)
+      throw new PixnoError(413);
+    const assetFolder = `${this.preferences.imagePath}/notebook-${id}-images`;
+    for (const noteId of data.imageNoteIds) {
+      const bytes = await this.read((key, current) => this.client.image(key, noteId, current));
+      if (signal.aborted)
+        throw new PixnoError(401);
+      totalBytes += bytes.byteLength;
+      if (totalBytes > 50 * 1024 * 1024)
+        throw new PixnoError(413);
+      const asset = `${assetFolder}/note-${noteId}-${bytesToHex(sha2562(new Uint8Array(bytes)))}.${imageExtension(bytes)}`;
+      assets.push({ path: asset, bytes });
+      imageLinks.set(noteId, asset);
+    }
+    let markdownWritten = false;
+    const created = [];
+    try {
+      if (assets.length)
+        await this.ensureFolder(assetFolder);
+      for (const asset of assets) {
+        if (signal.aborted)
+          throw new PixnoError(401);
+        const expected = bytesToHex(sha2562(new Uint8Array(asset.bytes)));
+        const existing = vault.getAbstractFileByPath(asset.path);
+        if (existing) {
+          if (!(existing instanceof import_obsidian4.TFile) || bytesToHex(sha2562(new Uint8Array(await vault.readBinary(existing)))) !== expected)
+            throw new PixnoError(409);
+        } else {
+          const file = await vault.createBinary(asset.path, asset.bytes);
+          created.push({ file, digest: expected });
+        }
+      }
+      if (signal.aborted)
+        throw new PixnoError(401);
+      const markdown = notebookMarkdown(data, imageLinks);
+      if (record) {
+        const file = vault.getAbstractFileByPath(path);
+        if (!(file instanceof import_obsidian4.TFile))
+          throw new PixnoError(409);
+        await vault.process(file, (text) => {
+          if (signal.aborted)
+            throw new PixnoError(401);
+          return replaceSyncedContent(text, record, markdown);
+        });
+      } else
+        await vault.create(path, markdown);
+      markdownWritten = true;
+      if (signal.aborted)
+        throw new PixnoError(401);
+      this.syncRecords[String(id)] = { path, digest: digest(markdown), revision, ...(record == null ? void 0 : record.block) ? { block: record.block } : {} };
+      await this.writeSettings();
+      if ((record == null ? void 0 : record.block) && this.mobileNotebookId === id && data.notes.some((note) => note.trim())) {
+        (_b = this.mobileModal) == null ? void 0 : _b.showReceived(data.notes.flatMap((content, index) => {
+          var _a2;
+          if (!content.trim())
+            return [];
+          const heading = (_a2 = content.match(/^\s*#{1,6}\s+(.+)$/m)) == null ? void 0 : _a2[1];
+          const title = (heading != null ? heading : "Untitled note").replace(/\s+#+\s*$/, "").trim();
+          return [{ id: data.noteIds[index], title }];
+        }));
+      }
+      if ((record == null ? void 0 : record.block) && record.digest !== digest(markdown) && data.notes.some((note) => note.trim())) {
+        new import_obsidian4.Notice("Photos and notes received from your phone.");
+      }
+    } catch (error) {
+      for (const { file, digest: digest2 } of markdownWritten ? [] : created) {
+        try {
+          const current = await vault.readBinary(file);
+          if (bytesToHex(sha2562(new Uint8Array(current))) === digest2)
+            await vault.delete(file);
+        } catch (e) {
+        }
+      }
+      throw error;
+    }
+    return path;
+  }
+  async syncNotes(manual = false) {
+    if (this.syncing || this.importing || !this.hasSession || this.needsLogin)
+      return;
+    this.syncing = true;
+    const signal = this.authorization.signal;
+    try {
+      const notebooks = await this.listNotebooks();
+      const count = manual ? notebooks.length : Math.min(15, notebooks.length);
+      let conflicts = 0;
+      for (let i = 0; i < count; i++) {
+        if (signal.aborted)
+          throw new PixnoError(401);
+        const notebook2 = notebooks[this.syncOffset % notebooks.length];
+        try {
+          await this.syncNotebook(notebook2.id);
+        } catch (error) {
+          if (error instanceof PixnoError && [401, 429, 503].includes(error.status))
+            throw error;
+          conflicts++;
+        }
+        this.syncOffset = (this.syncOffset + 1) % notebooks.length;
+      }
+      if (manual)
+        new import_obsidian4.Notice(conflicts ? `Sync completed with ${conflicts} files needing review. Local files were preserved.` : "Sync completed.");
+    } catch (error) {
+      if (manual)
+        new import_obsidian4.Notice(error instanceof PixnoError && error.status === 429 ? "Sync paused by the request limit. Try again in a minute." : "Sync paused. Local edits are preserved; move an edited copy out of the sync path before importing again.");
+    } finally {
+      this.syncing = false;
+    }
+  }
+  async syncNotebook(id) {
+    if (this.importing)
+      return;
+    this.importing = true;
+    const lifetime = this.authorization.signal;
+    try {
+      const revision = await this.read((key, signal) => this.client.revision(key, id, signal));
+      if (lifetime.aborted)
+        throw new PixnoError(401);
+      const record = this.syncRecords[String(id)];
+      if ((record == null ? void 0 : record.revision) === revision)
+        return;
+      await this.importWithImages(id, record, revision);
+    } finally {
+      this.importing = false;
+    }
+  }
+  trackMobileLogin(id, url, modal) {
+    const token = new URL(url).hash.slice(1);
+    this.pendingMobileLogins.set(id, { hash: digest(token), until: Date.now() + 24e4, modal });
+  }
+  async syncMobileNotes() {
+    if (this.stopped || this.mobileSyncing || !this.hasSession || this.needsLogin)
+      return;
+    this.mobileSyncing = true;
+    const signal = this.authorization.signal;
+    try {
+      for (const [id, pending] of this.pendingMobileLogins) {
+        if (signal.aborted)
+          return;
+        if (Date.now() > pending.until) {
+          this.pendingMobileLogins.delete(id);
+          continue;
+        }
+        try {
+          const connected = await this.read((key, current) => this.client.mobileStatus(key, pending.hash, current));
+          if (signal.aborted)
+            return;
+          if (connected && this.pendingMobileLogins.get(id) === pending) {
+            this.pendingMobileLogins.delete(id);
+            pending.modal.showConnected();
+          }
+        } catch (e) {
+        }
+      }
+      const ids = Object.entries(this.syncRecords).filter(([, record]) => record.block).map(([id]) => Number(id));
+      for (let i = 0; i < Math.min(3, ids.length); i++) {
+        if (signal.aborted)
+          return;
+        const id = ids[this.mobileOffset % ids.length];
+        this.mobileOffset = (this.mobileOffset + 1) % ids.length;
+        try {
+          await this.syncNotebook(id);
+          this.mobileFailures.delete(id);
+        } catch (e) {
+          if (!signal.aborted && !this.mobileFailures.has(id)) {
+            this.mobileFailures.add(id);
+            new import_obsidian4.Notice("Phone sync paused. Check your connection and local edits.");
+          }
+        }
+      }
+    } finally {
+      this.mobileSyncing = false;
+    }
+  }
+  async uploadFromPhone() {
+    var _a;
+    if (!this.hasSession || this.needsLogin) {
+      new import_obsidian4.Notice("Log in to Pixno in plugin settings first.");
+      return;
+    }
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian4.MarkdownView);
+    if (!(view == null ? void 0 : view.file)) {
+      new import_obsidian4.Notice("Open a Markdown note before uploading from your phone.");
+      return;
+    }
+    const target = view.file;
+    const anchor = captureAnchor(view.editor.getValue(), view.editor.posToOffset(view.editor.getCursor()));
+    const signal = this.authorization.signal;
+    try {
+      const key = await this.authorization.access();
+      const mobile = await this.client.mobile(key, signal);
+      const id = mobile.notebookId;
+      if (signal.aborted)
+        throw new PixnoError(401);
+      const initial = "\nWaiting for images from your phone\u2026\n";
+      await this.app.vault.process(target, (text) => {
+        if (signal.aborted)
+          throw new PixnoError(401);
+        return insertAtAnchor(text, anchor, `
+<!-- pixno:${id}:start -->${initial}<!-- pixno:${id}:end -->
+`);
+      });
+      if (signal.aborted)
+        throw new PixnoError(401);
+      this.syncRecords[String(id)] = { path: target.path, digest: digest(initial), revision: "", block: String(id) };
+      await this.writeSettings();
+      (_a = this.mobileModal) == null ? void 0 : _a.close();
+      const modal = new MobileUploadModal(this.app, mobile.loginUrl, async () => {
+        if (signal.aborted)
+          throw new PixnoError(401);
+        const access = await this.authorization.access();
+        const next = await this.client.mobile(access, signal, id);
+        this.trackMobileLogin(id, next.loginUrl, modal);
+        return next.loginUrl;
+      });
+      this.mobileModal = modal;
+      this.mobileNotebookId = id;
+      this.trackMobileLogin(id, mobile.loginUrl, modal);
+      modal.open();
+      void this.syncMobileNotes();
+    } catch (error) {
+      new import_obsidian4.Notice(error instanceof PixnoError && error.code === "mobile_permission_required" ? "Log out and log in again to allow phone sign-in." : "Could not create the login QR. Wait a moment and try again.");
+    }
   }
 };
 
 // main.ts
-var main_default = PhotesIOPlugin;
+var main_default = PixnoPlugin;
 /*! Bundled license information:
 
-bytes/index.js:
-  (*!
-   * bytes
-   * Copyright(c) 2012-2014 TJ Holowaychuk
-   * Copyright(c) 2015 Jed Watson
-   * MIT Licensed
-   *)
-
-is-buffer/index.js:
-  (*!
-   * Determine if an object is a Buffer
-   *
-   * @author   Feross Aboukhadijeh <https://feross.org>
-   * @license  MIT
-   *)
+@noble/hashes/esm/utils.js:
+  (*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
 */
 
 /* nosourcemap */

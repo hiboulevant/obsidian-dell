@@ -1,7 +1,11 @@
 {
   "debug": true,
+  "tagStyleEnabled": false,
   "targetPath": ".",
   "fileFormat": "DD-MM-YYYY",
+  "author": "",
+  "noteTemplate": "",
+  "recordIndexPath": "",
   "previewLimits": 5,
   "previewTags": [],
   "localGraph": {
@@ -12,11 +16,7 @@
     "showAttach": true,
     "showNeighbor": true,
     "collapse": false,
-    "autoColors": false,
-    "resizeStyle": {
-      "width": 550,
-      "height": 500
-    }
+    "autoColors": false
   },
   "enableGraphColors": true,
   "colorGroups": [
@@ -28,40 +28,50 @@
       }
     }
   ],
-  "enableMetadataUpdating": false,
-  "metadatas": [
-    {
-      "key": "modify",
-      "value": "YYYY-MM-DD HH:mm:ss",
-      "t": "moment"
-    }
-  ],
-  "metadataExcludePath": [],
-  "isEnabledMetadataUpdating": false,
-  "cachePluginRepo": {
-    "personal-assistant": "edonyzpc/personal-assistant"
-  },
-  "cacheThemeRepo": {
-    "Minimal": "kepano/obsidian-minimal"
-  },
   "statisticsType": "overview",
   "statsPath": ".obsidian/stats.json",
+  "statisticsVaultId": "082306c5-8cce-487b-b62c-a85332b991c0",
+  "statisticsSyncEnabled": false,
   "displaySectionCounts": false,
   "countComments": false,
   "animation": true,
   "aiProvider": "qwen",
-  "apiToken": "sk-xxx",
   "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "chatModelName": "qwen-plus",
+  "policyModelName": "",
   "embeddingModelName": "text-embedding-v4",
   "embeddingV4MigrationNoticeDismissed": false,
   "memoryEnabled": true,
-  "memoryAutoCheckBeforeChat": true,
   "memoryApprovalPolicy": "always",
   "showAdvancedMemoryControls": false,
-  "modelName": "qwen-plus",
+  "qwenThinkingEnabled": false,
+  "webSearchEnabled": false,
+  "licenseTier": "paid",
   "featuredImagePath": "9.src",
+  "featuredImageModel": "wan2.7-image",
   "numFeaturedImages": 2,
+  "imageGenerationConnectionMode": "inherit-chat",
+  "imageGenerationBaseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "imageGenerationConnectionRevision": 0,
+  "imageGenerationFirstUseNoticeShown": false,
+  "ghostPublishing": {
+    "siteUrl": "",
+    "defaultVisibility": "public",
+    "profile": {}
+  },
+  "featuredImageTextPreparationNoticeShown": false,
+  "memoryExtractionEnabled": true,
+  "learningPreferences": {
+    "version": 1,
+    "memoryExtraction": "default",
+    "habitLearning": "default"
+  },
+  "memoryExtractionNoticeDismissed": true,
+  "memoryExtractionIncludeVaultInsights": false,
+  "memoryExtractionConsent": {
+    "state": "unconfirmed",
+    "version": 1
+  },
   "vssCacheExcludePath": [
     ".obsidian",
     "8.template",
@@ -69,6 +79,97 @@
     "a.subjects",
     "b.notion"
   ],
+  "operationsProactiveSaveSuggestionsEnabled": true,
+  "quickCapture": {
+    "enabled": true,
+    "destination": "daily",
+    "inboxPath": "Inbox/Quick Capture.md",
+    "postProcessingEnabled": false,
+    "postProcessingDisclosureAccepted": false
+  },
+  "dataBoundary": {
+    "excludedFolders": [
+      ".obsidian"
+    ],
+    "excludedTags": [],
+    "generatedNotePolicy": "exclude-generated",
+    "providerDisclosureReasons": [
+      "first_use",
+      "broad_scope",
+      "sensitive_scope",
+      "costly_run",
+      "memory_preparation",
+      "broad_pagelet_review",
+      "weekly_scan",
+      "maintenance_scan",
+      "excluded_override"
+    ],
+    "cleanupGroups": [
+      "cache",
+      "queue",
+      "replay",
+      "candidates",
+      "confirmed_memory",
+      "tombstones"
+    ]
+  },
+  "reviewQueue": {
+    "items": []
+  },
+  "contextPager": {
+    "enabled": true
+  },
+  "savedInsights": {
+    "items": []
+  },
+  "maintenanceReview": {
+    "actionLog": []
+  },
+  "focusMode": false,
+  "retrievalHabitProfile": {
+    "enabled": true,
+    "state": {
+      "aggregates": []
+    }
+  },
+  "pagelet": {
+    "enabled": true,
+    "petVisible": true,
+    "reviewsFolder": ".pagelet",
+    "outputLanguage": "auto",
+    "temperature": 0.2,
+    "maxInputTokens": 8000,
+    "maxOutputTokens": 2000,
+    "petCorner": "bottom-right",
+    "proactiveHints": false,
+    "proactiveHintsCooldown": 30,
+    "backgroundDiscoveryEnabled": true,
+    "scopeRecapNudgeSuppressions": [],
+    "scopeRecapLastAttempt": null,
+    "quietRecallLastDiagnostics": null,
+    "quietRecallLastAcceptedCount": 0,
+    "excludedFolders": [],
+    "excludedTags": [],
+    "excludedPatterns": [],
+    "proactiveHintsQuietHours": {
+      "enabled": false,
+      "start": "22:00",
+      "end": "08:00"
+    },
+    "foregroundPerHourCap": 10,
+    "foregroundPerDayCap": 100,
+    "onboardingShown": true,
+    "maintenanceScanSuggested": false,
+    "quickCaptureExplained": false,
+    "pageletProviderFirstUseNotified": false
+  },
+  "cachePluginRepo": {
+    "personal-assistant": "edonyzpc/personal-assistant"
+  },
+  "cacheThemeRepo": {
+    "Minimal": "kepano/obsidian-minimal"
+  },
+  "apiToken": "sk-xxx",
   "memos": {
     "resizeStyle": {
       "width": 550,

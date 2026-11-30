@@ -1,8 +1,8 @@
 {
 	"id": "vault-name",
 	"name": "Vault Name",
-	"version": "0.1.4",
-	"minAppVersion": "1.6.0",
+	"version": "0.1.10",
+	"minAppVersion": "1.13.0",
 	"description": "Display and customize the vault name (title) in the side navigation file explorer.",
 	"author": "@gapmiss",
 	"authorUrl": "https://github.com/gapmiss",

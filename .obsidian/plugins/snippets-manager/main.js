@@ -39,7 +39,7 @@ var SnippetSuggestModal = class extends import_obsidian.FuzzySuggestModal {
     this.items = {};
     this.plugin = plugin;
     this.editor = editor;
-    this.refreshSnippets();
+    this.refreshSnippets().catch(console.error);
     this.scope.register(["Mod"], "Enter", (evt) => {
       if (evt.isComposing) {
         return;
@@ -59,37 +59,40 @@ var SnippetSuggestModal = class extends import_obsidian.FuzzySuggestModal {
   getItemText(item) {
     return item;
   }
-  async onChooseItem(item, evt) {
-    let value = this.plugin.snippets[item];
-    if (value.includes("<%")) {
-      const templater = this.app.plugins.getPlugin("templater-obsidian");
-      if (templater) {
-        const activeFile = this.app.workspace.getActiveFile();
-        if (activeFile) {
-          value = await templater.templater.parse_template({ target_file: activeFile, run_mode: 4 }, value);
+  onChooseItem(item, evt) {
+    const processSelection = async () => {
+      let value = this.plugin.snippets[item];
+      if (value.includes("<%")) {
+        const templater = this.app.plugins.getPlugin("templater-obsidian");
+        if (templater) {
+          const activeFile = this.app.workspace.getActiveFile();
+          if (activeFile) {
+            value = await templater.templater.parse_template({ target_file: activeFile, run_mode: 4 }, value);
+          }
         }
       }
-    }
-    navigator.clipboard.writeText(value).then(() => {
-      new import_obsidian.Notice(`Copied snippet: ${item}`);
-    });
-    if (!this.editor) {
-      return;
-    }
-    if (this.plugin.settings.useEnterToInsert) {
-      this.insertSnippetAtCursor(value);
-      return;
-    }
-    if (evt.metaKey || evt.ctrlKey) {
-      this.insertSnippetAtCursor(value);
-    }
+      navigator.clipboard.writeText(value).then(() => {
+        new import_obsidian.Notice(`Copied snippet: ${item}`);
+      }).catch(console.error);
+      if (!this.editor) {
+        return;
+      }
+      if (this.plugin.settings.useEnterToInsert) {
+        this.insertSnippetAtCursor(value);
+        return;
+      }
+      if (evt.metaKey || evt.ctrlKey) {
+        this.insertSnippetAtCursor(value);
+      }
+    };
+    processSelection().catch(console.error);
   }
   insertSnippetAtCursor(value) {
     var _a;
     (_a = this.editor) == null ? void 0 : _a.replaceSelection(value);
   }
   onOpen() {
-    super.onOpen();
+    void super.onOpen();
     this.displayInstructions();
   }
   displayInstructions() {
@@ -141,7 +144,7 @@ var SnippetManagerSettingTab = class extends import_obsidian2.PluginSettingTab {
         this.plugin.settings.showFullPathAsPrefix = value;
         await this.plugin.saveSettings();
         this.plugin.clearSnippets();
-        this.plugin.loadSnippets();
+        this.plugin.loadSnippets().catch(console.error);
       })
     );
     new import_obsidian2.Setting(containerEl).setName("Enable Alfred Support").setDesc(
@@ -163,9 +166,8 @@ var SnippetManagerSettingTab = class extends import_obsidian2.PluginSettingTab {
         fragment.append(createEl("br"));
         fragment.appendText("Add the following file in the Alfred workflow configuration. (Just double click and copy the path)");
         fragment.append(createEl("br"));
-        const fullPath = `${this.plugin.app.vault.adapter.basePath}/${this.plugin.manifest.dir}/alfred-snippets.json`;
-        const pathSpan = createEl("span", { text: fullPath });
-        pathSpan.style.userSelect = "text";
+        const fullPath = `${this.plugin.app.vault.adapter.getBasePath()}/${this.plugin.manifest.dir}/alfred-snippets.json`;
+        const pathSpan = createSpan({ text: fullPath, cls: "obsidian-snippets-manager-selectable" });
         fragment.append(pathSpan);
       })
     ).addToggle(
@@ -174,7 +176,7 @@ var SnippetManagerSettingTab = class extends import_obsidian2.PluginSettingTab {
         await this.plugin.saveSettings();
         if (value) {
           this.plugin.clearSnippets();
-          this.plugin.loadSnippets();
+          this.plugin.loadSnippets().catch(console.error);
         }
       })
     );
@@ -192,7 +194,7 @@ var SnippetManagerSettingTab = class extends import_obsidian2.PluginSettingTab {
         this.plugin.settings.stripCodeBlockFormatting = value;
         await this.plugin.saveSettings();
         this.plugin.clearSnippets();
-        this.plugin.loadSnippets();
+        this.plugin.loadSnippets().catch(console.error);
       })
     );
   }
@@ -231,7 +233,7 @@ var SnippetManagerPlugin = class extends import_obsidian3.Plugin {
       }
     });
     this.app.workspace.onLayoutReady(() => {
-      this.loadSnippets();
+      this.loadSnippets().catch(console.error);
     });
   }
   clearSnippets() {

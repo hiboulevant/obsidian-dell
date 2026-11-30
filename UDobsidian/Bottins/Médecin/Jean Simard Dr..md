@@ -1,8 +1,6 @@
 ---
 sticker: emoji//1fa7a
 "#médecin":
-feature: Jointes/85c764430e7d05afe936e6bdff79244df1fe4b85199b93e9b62a78d9f4b55ad45ee02ab12f9d58077745db4a662103e3f7911cae51a6202381f8d64375a1755c.png
-thumbnail: thumbnails/resized/6771034e47051e24a9f20d34d06a3dfb_86cf658e.webp
 ---
 # Jean Simard Dr.
 Dr Jean SIMARD

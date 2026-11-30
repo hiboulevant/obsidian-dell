@@ -4,8 +4,6 @@ tags:
   - "#Hors-doeuvres"
   - "#Croustlles"
   - Tortillas
-feature: Jointes/e5c3a57e03f930dd2dcb4eb0c45f1496750d21d58100e2ad4d25f046e7096fd57fe46cc8eb17b5852b158ac9cd827bebb5fc4485008612475b98d684d0695c89.jpg
-thumbnail: thumbnails/resized/f52e3d11b999128c3dbe6509f794c121_86cf658e.webp
 ---
 # Croustilles de tortillas à la friteuse à air chaud
 

@@ -50,7 +50,7 @@ var VaultNamePlugin = class extends import_obsidian.Plugin {
   async onload() {
     await this.loadSettings();
     this.addSettingTab(new VaultNameSettingTab(this.app, this));
-    this.app.workspace.onLayoutReady(this.onLayoutReady.bind(this));
+    this.app.workspace.onLayoutReady(() => this.onLayoutReady());
     this.registerEvent(
       this.app.vault.on("create", () => {
         this.deactivateVaultName();
@@ -63,7 +63,6 @@ var VaultNamePlugin = class extends import_obsidian.Plugin {
         this.activateVaultName();
       })
     );
-    console.log("Vault name plugin loaded");
   }
   onLayoutReady() {
     this.deactivateVaultName();
@@ -71,14 +70,11 @@ var VaultNamePlugin = class extends import_obsidian.Plugin {
   }
   onunload() {
     this.deactivateVaultName();
-    console.log("Vault name plugin unloaded");
   }
   activateVaultName() {
-    const navContainer = window.activeDocument.querySelector(".nav-files-container");
+    const mainDoc = this.app.workspace.containerEl.ownerDocument;
+    const navContainer = mainDoc.querySelector(".nav-files-container");
     const vaultNameWrapper = createDiv("nav-vault-name", (el) => {
-      let ariaLabel = this.getBasePath() + "\n\n" + this.getFileCount() + ", " + this.getFolderCount();
-      el.setAttribute("aria-label", ariaLabel);
-      el.setAttribute("data-tooltip-position", "right");
       let wrapperStyles = "";
       if (this.settings.alignment !== "") {
         wrapperStyles += "--vault-name-alignment: " + this.settings.alignment + "; ";
@@ -91,7 +87,8 @@ var VaultNamePlugin = class extends import_obsidian.Plugin {
         wrapperStyles += " --vault-name-padding: " + DEFAULT_SETTINGS.padding + "; ";
       }
       if (this.settings.sticky) {
-        wrapperStyles += "--vault-name-position: sticky; --vault-name-top: -4px; --vault-name-z-index: 9; ";
+        el.addClass("is-sticky");
+        wrapperStyles += "--vault-name-position: sticky; --vault-name-top: 0px; --vault-name-z-index: 9; ";
       } else {
         wrapperStyles += "--vault-name-position: relative; --vault-name-top: auto; --vault-name-z-index: inherit; ";
       }
@@ -179,35 +176,8 @@ var VaultNamePlugin = class extends import_obsidian.Plugin {
   }
   deactivateVaultName() {
     var _a;
-    (_a = window.activeDocument.querySelector(".nav-vault-name")) == null ? void 0 : _a.remove();
-  }
-  getBasePath() {
-    const adapter = this.app.vault.adapter;
-    if (adapter instanceof import_obsidian.FileSystemAdapter) {
-      return adapter.getBasePath();
-    }
-  }
-  getFileCount() {
-    let fileCount = this.app.vault.getFiles().length;
-    let plural = "";
-    if (fileCount > 1) {
-      plural = "s";
-    }
-    return fileCount.toLocaleString() + " file" + plural;
-  }
-  getFolderCount() {
-    let allLoadedFile = this.app.vault.getAllLoadedFiles();
-    let folderCount = 0;
-    allLoadedFile.forEach((f) => {
-      if (f instanceof import_obsidian.TFolder) {
-        folderCount++;
-      }
-    });
-    let plural = "";
-    if (folderCount - 1 > 1) {
-      plural = "s";
-    }
-    return (folderCount - 1).toLocaleString() + " folder" + plural;
+    const mainDoc = this.app.workspace.containerEl.ownerDocument;
+    (_a = mainDoc.querySelector(".nav-vault-name")) == null ? void 0 : _a.remove();
   }
   async loadSettings() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
@@ -223,261 +193,337 @@ var VaultNameSettingTab = class extends import_obsidian.PluginSettingTab {
     super(app, plugin);
     this.plugin = plugin;
   }
-  display() {
-    const { containerEl } = this;
-    containerEl.empty();
-    containerEl.addClass("vault-name-settings");
-    new import_obsidian.Setting(containerEl).setName("General styles").setHeading();
-    new import_obsidian.Setting(containerEl).setName("Sticky").setDesc('Enable to "pin" the vault name to the top of the file explorer. Default: disabled').addToggle((toggle) => {
-      toggle.setValue(this.plugin.settings.sticky).onChange(async (newValue) => {
-        this.plugin.settings.sticky = newValue;
-        await this.plugin.saveSettings();
-      });
-    });
-    new import_obsidian.Setting(containerEl).setName("Alignment").setDesc("CSS justify-content value. Default: flex-start").addDropdown((dropdown) => {
-      dropdown.addOptions({
-        "flex-start": "flex-start",
-        "center": "center",
-        "flex-end": "flex-end"
-      }).setValue(this.plugin.settings.alignment !== "" ? this.plugin.settings.alignment : "flex-start").onChange(async (newValue) => {
-        this.plugin.settings.alignment = newValue;
-        await this.plugin.saveSettings();
-      });
-    });
-    let descPadding = document.createDocumentFragment();
-    descPadding.append(
-      "CSS padding value. For available variables, see ",
-      descPadding.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Spacing",
-        text: "Spacing",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Spacing", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--size-2-2)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Padding").setDesc(descPadding).addText(
-      (text) => text.setPlaceholder("var(--size-2-2)").setValue(this.plugin.settings.padding).onChange(async (newValue) => {
-        this.plugin.settings.padding = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descBackground = document.createDocumentFragment();
-    descBackground.append(
-      "CSS background-color value. For available variables, see ",
-      descBackground.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors",
-        text: "Colors",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--background-secondary)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Background color").setDesc(descBackground).addText(
-      (text) => text.setPlaceholder("var(--background-secondary)").setValue(this.plugin.settings.background).onChange(async (newValue) => {
-        this.plugin.settings.background = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descBorder = document.createDocumentFragment();
-    descBorder.append(
-      "CSS border value. For help with border, see ",
-      descBorder.createEl("a", {
-        href: "https://developer.mozilla.org/en-US/docs/Web/CSS/border",
-        text: "MDN: border",
-        attr: { "aria-label": "https://developer.mozilla.org/en-US/docs/Web/CSS/border", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: none"
-    );
-    new import_obsidian.Setting(containerEl).setName("Border").setDesc(descBorder).addText(
-      (text) => text.setPlaceholder("none").setValue(this.plugin.settings.border).onChange(async (newValue) => {
-        this.plugin.settings.border = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descBorderRadius = document.createDocumentFragment();
-    descBorderRadius.append(
-      "CSS border-radius value. For available variables, see ",
-      descBorderRadius.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Radiuses",
-        text: "Radiuses",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Radiuses", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--radius-m)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Border radius").setDesc(descBorderRadius).addText(
-      (text) => text.setPlaceholder("var(--radius-m)").setValue(this.plugin.settings.borderRadius).onChange(async (newValue) => {
-        this.plugin.settings.borderRadius = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    new import_obsidian.Setting(containerEl).setName("Icon styles").setHeading();
-    new import_obsidian.Setting(containerEl).setName("Show icon").setDesc("Default: disabled").addToggle((toggle) => {
-      toggle.setValue(this.plugin.settings.showIcon).onChange(async (newValue) => {
-        this.plugin.settings.showIcon = newValue;
-        await this.plugin.saveSettings();
-      });
-    });
-    new import_obsidian.Setting(containerEl).setName("Icon").setDesc("To select an icon, click the button. Default: vault").addButton((cb) => {
-      cb.setIcon(this.plugin.settings.icon).setTooltip("Select icon").onClick(async (e) => {
-        e.preventDefault();
-        const modal = new IconSuggestModal(this.plugin);
-        modal.open();
-      });
-      cb.buttonEl.setAttribute("data-note-toolbar-no-icon", !this.plugin.settings.icon ? "true" : "false");
-      cb.buttonEl.setAttribute("tabindex", "0");
-      this.plugin.registerDomEvent(
-        cb.buttonEl,
-        "keydown",
-        (e) => {
-          switch (e.key) {
-            case "Enter":
-            case " ":
-              e.preventDefault();
-              const modal = new IconSuggestModal(this.plugin);
-              modal.open();
+  getSettingDefinitions() {
+    return [
+      {
+        type: "group",
+        heading: "Wrapper styles",
+        items: [
+          {
+            name: "Sticky",
+            desc: "Pin the vault name to the top of the file explorer. Default: disabled",
+            render: (setting) => {
+              setting.addToggle((toggle) => {
+                toggle.setValue(this.plugin.settings.sticky).onChange(async (value) => {
+                  this.plugin.settings.sticky = value;
+                  await this.plugin.saveSettings();
+                });
+              });
+            }
+          },
+          {
+            name: "Alignment",
+            desc: "CSS justify-content value. Default: flex-start",
+            render: (setting) => {
+              setting.addDropdown((dropdown) => {
+                dropdown.addOptions({
+                  "flex-start": "flex-start",
+                  "center": "center",
+                  "flex-end": "flex-end"
+                }).setValue(this.plugin.settings.alignment !== "" ? this.plugin.settings.alignment : "flex-start").onChange(async (value) => {
+                  this.plugin.settings.alignment = value;
+                  await this.plugin.saveSettings();
+                });
+              });
+            }
+          },
+          {
+            name: "Padding",
+            desc: this.linkDesc(
+              "CSS padding value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Spacing",
+              "Spacing",
+              ". Default: var(--size-2-2)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--size-2-2)").setValue(this.plugin.settings.padding).onChange(async (value) => {
+                  this.plugin.settings.padding = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Background color",
+            desc: this.linkDesc(
+              "CSS background-color value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors",
+              "Colors",
+              ". Default: var(--background-secondary)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--background-secondary)").setValue(this.plugin.settings.background).onChange(async (value) => {
+                  this.plugin.settings.background = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Border",
+            desc: this.linkDesc(
+              "CSS border value. For help with border, see ",
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/border",
+              "MDN: border",
+              ". Default: none"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("none").setValue(this.plugin.settings.border).onChange(async (value) => {
+                  this.plugin.settings.border = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Border radius",
+            desc: this.linkDesc(
+              "CSS border-radius value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Radiuses",
+              "Radiuses",
+              ". Default: var(--radius-m)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--radius-m)").setValue(this.plugin.settings.borderRadius).onChange(async (value) => {
+                  this.plugin.settings.borderRadius = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
           }
-        }
-      );
-    });
-    let descIconSize = document.createDocumentFragment();
-    descIconSize.append(
-      "CSS width/height value. For available variables, see ",
-      descIconSize.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Icons#Icon+sizes",
-        text: "Icon sizes",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Icons#Icon+sizes", "data-tooltip-position": "top", "tabindex": "0" }
+        ]
+      },
+      {
+        type: "group",
+        heading: "Icon styles",
+        items: [
+          {
+            name: "Show icon",
+            desc: "Default: disabled",
+            render: (setting) => {
+              setting.addToggle((toggle) => {
+                toggle.setValue(this.plugin.settings.showIcon).onChange(async (value) => {
+                  this.plugin.settings.showIcon = value;
+                  await this.plugin.saveSettings();
+                });
+              });
+            }
+          },
+          {
+            name: "Icon",
+            desc: "To select an icon, click the button. Default: vault",
+            render: (setting) => {
+              setting.addButton((cb) => {
+                cb.setIcon(this.plugin.settings.icon).setTooltip("Select icon").onClick(async (e) => {
+                  e.preventDefault();
+                  const modal = new IconSuggestModal(this.plugin);
+                  modal.open();
+                });
+                cb.buttonEl.setAttribute("data-note-toolbar-no-icon", !this.plugin.settings.icon ? "true" : "false");
+                cb.buttonEl.setAttribute("tabindex", "0");
+                this.plugin.registerDomEvent(
+                  cb.buttonEl,
+                  "keydown",
+                  (e) => {
+                    switch (e.key) {
+                      case "Enter":
+                      case " ": {
+                        e.preventDefault();
+                        const modal = new IconSuggestModal(this.plugin);
+                        modal.open();
+                        break;
+                      }
+                    }
+                  }
+                );
+              });
+            }
+          },
+          {
+            name: "Icon size",
+            desc: this.linkDesc(
+              "CSS width/height value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Icons#Icon+sizes",
+              "Icon sizes",
+              ". Default: var(--icon-m)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--icon-m)").setValue(this.plugin.settings.iconSize).onChange(async (value) => {
+                  this.plugin.settings.iconSize = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Icon color",
+            desc: this.dualLinkDesc(
+              "CSS color value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors",
+              "Colors",
+              "https://docs.obsidian.md/Reference/CSS+variables/Components/Navigation#CSS+variables",
+              "Navigation",
+              ". Default: var(--nav-item-color)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--nav-item-color)").setValue(this.plugin.settings.iconColor).onChange(async (value) => {
+                  this.plugin.settings.iconColor = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Rotate",
+            desc: this.linkDesc(
+              "CSS transform: rotate() value. For help with rotate, see ",
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate",
+              "MDN: rotate",
+              ". Default: 0deg"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("0deg").setValue(this.plugin.settings.iconRotate).onChange(async (value) => {
+                  this.plugin.settings.iconRotate = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: "Title styles",
+        items: [
+          {
+            name: "Color",
+            desc: this.dualLinkDesc(
+              "CSS color value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors",
+              "Colors",
+              "https://docs.obsidian.md/Reference/CSS+variables/Components/Navigation#CSS+variables",
+              "Navigation",
+              ". Default: var(--nav-item-color)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--nav-item-color)").setValue(this.plugin.settings.titleColor).onChange(async (value) => {
+                  this.plugin.settings.titleColor = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Font",
+            desc: this.linkDesc(
+              "CSS font-family value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Fonts",
+              "Typography",
+              ". Default: var(--font-interface)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--font-interface)").setValue(this.plugin.settings.titleFont).onChange(async (value) => {
+                  this.plugin.settings.titleFont = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Font size",
+            desc: this.linkDesc(
+              "CSS font-size value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Font+size",
+              "Typography",
+              ". Default: var(--font-ui-medium)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--font-ui-medium)").setValue(this.plugin.settings.titleFontSize).onChange(async (value) => {
+                  this.plugin.settings.titleFontSize = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Font weight",
+            desc: this.linkDesc(
+              "CSS font-weight value. For available variables, see ",
+              "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Font+weight",
+              "Typography",
+              ". Default: var(--font-normal)"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("var(--font-normal)").setValue(this.plugin.settings.titleWeight).onChange(async (value) => {
+                  this.plugin.settings.titleWeight = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Letter spacing",
+            desc: this.linkDesc(
+              "CSS letter-spacing value. For help with letter-spacing, see ",
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing",
+              "MDN: letter-spacing",
+              ". Default: normal"
+            ),
+            render: (setting) => {
+              setting.addText(
+                (text) => text.setPlaceholder("normal").setValue(this.plugin.settings.titleLetterSpacing).onChange(async (value) => {
+                  this.plugin.settings.titleLetterSpacing = value;
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          }
+        ]
+      }
+    ];
+  }
+  linkDesc(before, href, text, after) {
+    const frag = createFragment();
+    frag.append(
+      before,
+      frag.createEl("a", {
+        href,
+        text,
+        attr: { "aria-label": href, "data-tooltip-position": "top", "tabindex": "0" }
       }),
-      ". Default: var(--icon-m)"
+      after
     );
-    new import_obsidian.Setting(containerEl).setName("Icon size").setDesc(descIconSize).addText(
-      (text) => text.setPlaceholder("var(--icon-m)").setValue(this.plugin.settings.iconSize).onChange(async (newValue) => {
-        this.plugin.settings.iconSize = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descIconColor = document.createDocumentFragment();
-    descIconColor.append(
-      "CSS color value. For available variables, see ",
-      descIconColor.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors",
-        text: "Colors",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors", "data-tooltip-position": "top", "tabindex": "0" }
+    return frag;
+  }
+  dualLinkDesc(before, href1, text1, href2, text2, after) {
+    const frag = createFragment();
+    frag.append(
+      before,
+      frag.createEl("a", {
+        href: href1,
+        text: text1,
+        attr: { "aria-label": href1, "data-tooltip-position": "top", "tabindex": "0" }
       }),
       " and ",
-      descIconColor.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Components/Navigation#CSS+variables",
-        text: "Navigation",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Components/Navigation#CSS+variables", "data-tooltip-position": "top", "tabindex": "0" }
+      frag.createEl("a", {
+        href: href2,
+        text: text2,
+        attr: { "aria-label": href2, "data-tooltip-position": "top", "tabindex": "0" }
       }),
-      ". Default: var(--nav-item-color)"
+      after
     );
-    new import_obsidian.Setting(containerEl).setName("Icon color").setDesc(descIconColor).addText(
-      (text) => text.setPlaceholder("var(--nav-item-color)").setValue(this.plugin.settings.iconColor).onChange(async (newValue) => {
-        this.plugin.settings.iconColor = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descIconRotate = document.createDocumentFragment();
-    descIconRotate.append(
-      "CSS transform: rotate() value. For help with rotate, see ",
-      descIconRotate.createEl("a", {
-        href: "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate",
-        text: "MDN: rotate",
-        attr: { "aria-label": "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: 0deg"
-    );
-    new import_obsidian.Setting(containerEl).setName("Rotate").setDesc(descIconRotate).addText(
-      (text) => text.setPlaceholder("0deg").setValue(this.plugin.settings.iconRotate).onChange(async (newValue) => {
-        this.plugin.settings.iconRotate = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    new import_obsidian.Setting(containerEl).setName("Title styles").setHeading();
-    let descTitleColor = document.createDocumentFragment();
-    descTitleColor.append(
-      "CSS color value. For available variables, see ",
-      descIconColor.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors",
-        text: "Colors",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Colors", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      " and ",
-      descTitleColor.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Components/Navigation#CSS+variables",
-        text: "Navigation",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Components/Navigation#CSS+variables", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--nav-item-color)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Color").setDesc(descTitleColor).addText(
-      (text) => text.setPlaceholder("var(--nav-item-color)").setValue(this.plugin.settings.titleColor).onChange(async (newValue) => {
-        this.plugin.settings.titleColor = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descFont = document.createDocumentFragment();
-    descFont.append(
-      "CSS font-family value. For available variables, see ",
-      descFont.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Fonts",
-        text: "Typography",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Fonts", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--font-interface)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Font").setDesc(descFont).addText(
-      (text) => text.setPlaceholder("var(--font-interface)").setValue(this.plugin.settings.titleFont).onChange(async (newValue) => {
-        this.plugin.settings.titleFont = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descFontSize = document.createDocumentFragment();
-    descFontSize.append(
-      "CSS font-size value. For available variables, see ",
-      descFontSize.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Font+size",
-        text: "Typography",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Font+size", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--font-ui-medium)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Font size").setDesc(descFontSize).addText(
-      (text) => text.setPlaceholder("var(--font-ui-medium)").setValue(this.plugin.settings.titleFontSize).onChange(async (newValue) => {
-        this.plugin.settings.titleFontSize = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descFontWeight = document.createDocumentFragment();
-    descFontWeight.append(
-      "CSS font-weight value. For available variables, see ",
-      descFontWeight.createEl("a", {
-        href: "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Font+weight",
-        text: "Typography",
-        attr: { "aria-label": "https://docs.obsidian.md/Reference/CSS+variables/Foundations/Typography#Font+weight", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: var(--font-normal)"
-    );
-    new import_obsidian.Setting(containerEl).setName("Font weight").setDesc(descFontWeight).addText(
-      (text) => text.setPlaceholder("var(--font-normal)").setValue(this.plugin.settings.titleWeight).onChange(async (newValue) => {
-        this.plugin.settings.titleWeight = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
-    let descLetterSpacing = document.createDocumentFragment();
-    descLetterSpacing.append(
-      "CSS letter-spacing value. For help with letter-spacing, see ",
-      descLetterSpacing.createEl("a", {
-        href: "https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing",
-        text: "MDN: letter-spacing",
-        attr: { "aria-label": "https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing", "data-tooltip-position": "top", "tabindex": "0" }
-      }),
-      ". Default: normal"
-    );
-    new import_obsidian.Setting(containerEl).setName("Letter spacing").setDesc(descLetterSpacing).addText(
-      (text) => text.setPlaceholder("normal").setValue(this.plugin.settings.titleLetterSpacing).onChange(async (newValue) => {
-        this.plugin.settings.titleLetterSpacing = newValue;
-        await this.plugin.saveSettings();
-      })
-    );
+    return frag;
   }
 };
 var IconSuggestModal = class extends import_obsidian.SuggestModal {
@@ -519,9 +565,9 @@ var IconSuggestModal = class extends import_obsidian.SuggestModal {
    * Saves the selected icon to settings, closes the modal, refreshes the parent.
    * @param selectedIcon Icon to save.
    */
-  onChooseSuggestion(item, evt) {
+  onChooseSuggestion(item, _evt) {
     this.plugin.settings.icon = item;
-    this.plugin.saveSettings();
+    void this.plugin.saveSettings();
     (0, import_obsidian.setIcon)(activeDocument.querySelector("[data-note-toolbar-no-icon]"), item);
     this.close();
   }

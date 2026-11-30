@@ -6,6 +6,7 @@ cssclasses:
   - cards-cols-4
   - cards-cover
 ---
+# New Author
 ```dataviewjs
 await dv.view("Simple Systems/Code/bookstats");
 ```

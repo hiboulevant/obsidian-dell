@@ -26,3 +26,9 @@ Mise à jour: 2025-11-16 14:21:27
 ![[https://www.carrefourintervocationnel.ca/sn_uploads/Nouvelles_2024/Livre_Luc-Forestier_Diaconat-promesses_Mediapaul.jpg?maxw=2000]]
 
 
+
+
+## Reading Journey
+
+- 2026-11-22: Started
+- 2026-11-22: 4

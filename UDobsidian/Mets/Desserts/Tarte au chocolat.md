@@ -1,7 +1,3 @@
----
-feature: Jointes/4190c41addf4370cd75c3a119edfe2eaf3f511a6bf036b4d49e9348b4b4f7fb79ea47a66d5d84fc88a6fa8d351756f791d20727fa70f8aef5ecd8e3d7975d870.png
-thumbnail: thumbnails/resized/a8ee9c4bd584b47b12b808feb6a1e9ee_86cf658e.webp
----
 # Tarte au chocolat
 
 ## samedi 17 juin 2017

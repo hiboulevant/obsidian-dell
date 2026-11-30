@@ -1,54 +1,44 @@
 {
   "userId": "6d349d05-a333-44a0-89e3-2cb714515281",
+  "isPaidUser": false,
   "isPlusUser": false,
+  "entitlementToken": "",
+  "entitlementExpiresAt": 0,
   "plusLicenseKey": "",
   "openAIApiKey": "",
   "openAIOrgId": "",
   "huggingfaceApiKey": "",
   "cohereApiKey": "",
   "anthropicApiKey": "",
-  "azureOpenAIApiKey": "",
-  "azureOpenAIApiInstanceName": "",
-  "azureOpenAIApiDeploymentName": "",
-  "azureOpenAIApiVersion": "",
-  "azureOpenAIApiEmbeddingDeploymentName": "",
   "googleApiKey": "",
   "openRouterAiApiKey": "",
   "xaiApiKey": "",
   "mistralApiKey": "",
-  "deepseekApiKey": "sk-dc01b73c185a4d33ae838ad1a7504aea",
-  "amazonBedrockApiKey": "",
-  "amazonBedrockRegion": "",
+  "deepseekApiKey": "",
   "siliconflowApiKey": "",
-  "githubCopilotAccessToken": "ghu_Va9kIEfA3Y9Ms1aqpMoQa0DRbZ0j3c2NQnAA",
-  "githubCopilotToken": "tid=30885befc81222a2976af14ad7f3751e;exp=1774137401;sku=free_limited_copilot;proxy-ep=proxy.individual.githubcopilot.com;st=dotcom;chat=1;cit=1;malfil=1;editor_preview_features=1;agent_mode=1;agent_mode_auto_approval=1;mcp=1;rt=1;8kp=1;ip=96.22.0.114;asn=AS5769;cq=2365;rd=1775347200:2a2c62a1d724b794aebb229d6658c078d23e099e38e1fbe57c6653ed1337f1fb",
-  "githubCopilotTokenExpiresAt": 1774137401000,
   "defaultChainType": "llm_chain",
   "defaultModelKey": "deepseek-chat|3rd party (openai-format)",
-  "embeddingModelKey": "gemini-embedding-001|google",
-  "temperature": 0.1,
-  "maxTokens": 6000,
   "contextTurns": 15,
   "userSystemPrompt": "",
   "openAIProxyBaseUrl": "",
-  "openAIEmbeddingProxyBaseUrl": "",
   "stream": true,
+  "copilotFolder": "copilot",
+  "copilotRootHistory": [
+    "copilot"
+  ],
+  "upgradedToV8FromLegacy": false,
   "defaultSaveFolder": "copilot/copilot-conversations",
   "defaultConversationTag": "copilot-conversation",
   "autosaveChat": false,
-  "generateAIChatTitleOnSave": false,
-  "autoAddActiveContentToContext": false,
+  "autoAttachActiveNote": true,
   "defaultOpenArea": "view",
   "defaultSendShortcut": "enter",
   "customPromptsFolder": "copilot/copilot-custom-prompts",
-  "indexVaultToVectorStore": "ON STARTUP",
   "qaExclusions": "copilot",
   "qaInclusions": "",
   "chatNoteContextPath": "",
   "chatNoteContextTags": [],
-  "enableIndexSync": true,
   "debug": false,
-  "enableEncryption": false,
   "maxSourceChunks": 30,
   "enableInlineCitations": true,
   "groqApiKey": "",
@@ -63,7 +53,8 @@
       "projectEnabled": false,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "google/gemini-2.5-flash",
@@ -74,7 +65,30 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
+    },
+    {
+      "name": "gpt-5.5",
+      "provider": "openai",
+      "enabled": true,
+      "isBuiltIn": true,
+      "core": true,
+      "capabilities": [
+        "vision"
+      ],
+      "apiKey": ""
+    },
+    {
+      "name": "gpt-5.4-mini",
+      "provider": "openai",
+      "enabled": true,
+      "isBuiltIn": true,
+      "core": true,
+      "capabilities": [
+        "vision"
+      ],
+      "apiKey": ""
     },
     {
       "name": "gpt-5.4",
@@ -84,7 +98,8 @@
       "core": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gpt-5-mini",
@@ -94,7 +109,8 @@
       "core": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "claude-sonnet-4-6",
@@ -104,7 +120,8 @@
       "capabilities": [
         "reasoning",
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gemini-3.1-flash-lite-preview",
@@ -114,7 +131,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gemini-2.5-flash",
@@ -124,7 +142,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "google/gemini-3-flash-preview",
@@ -134,7 +153,8 @@
       "capabilities": [
         "reasoning",
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "google/gemini-3.1-pro-preview",
@@ -144,7 +164,8 @@
       "capabilities": [
         "reasoning",
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "google/gemini-2.5-pro",
@@ -155,7 +176,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "openai/gpt-5.4",
@@ -166,7 +188,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "openai/gpt-5-mini",
@@ -177,7 +200,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "grok-4-1-fast",
@@ -188,7 +212,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "x-ai/grok-4.1-fast",
@@ -199,7 +224,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gpt-4.1",
@@ -210,7 +236,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gpt-4.1-mini",
@@ -221,7 +248,8 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "claude-opus-4-6",
@@ -231,7 +259,8 @@
       "capabilities": [
         "reasoning",
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gemini-3-flash-preview",
@@ -241,7 +270,8 @@
       "capabilities": [
         "reasoning",
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gemini-3.1-pro-preview",
@@ -251,7 +281,8 @@
       "capabilities": [
         "reasoning",
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "gemini-2.5-pro",
@@ -261,13 +292,15 @@
       "projectEnabled": true,
       "capabilities": [
         "vision"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "deepseek-chat",
       "provider": "deepseek",
       "enabled": false,
-      "isBuiltIn": true
+      "isBuiltIn": true,
+      "apiKey": ""
     },
     {
       "name": "deepseek-reasoner",
@@ -276,14 +309,16 @@
       "isBuiltIn": true,
       "capabilities": [
         "reasoning"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "deepseek-ai/DeepSeek-V3",
       "provider": "siliconflow",
       "enabled": false,
       "isBuiltIn": false,
-      "baseUrl": "https://api.siliconflow.com/v1"
+      "baseUrl": "https://api.siliconflow.com/v1",
+      "apiKey": ""
     },
     {
       "name": "deepseek-ai/DeepSeek-R1",
@@ -293,7 +328,8 @@
       "baseUrl": "https://api.siliconflow.com/v1",
       "capabilities": [
         "reasoning"
-      ]
+      ],
+      "apiKey": ""
     },
     {
       "name": "nomic-embed-text",
@@ -310,13 +346,15 @@
       "name": "llama3.2:latest",
       "provider": "ollama",
       "baseUrl": "http://localhost:11434",
-      "enabled": false
+      "enabled": false,
+      "apiKey": ""
     },
     {
       "name": "phi3:latest",
       "provider": "ollama",
       "baseUrl": "http://localhost:11434",
-      "enabled": false
+      "enabled": false,
+      "apiKey": ""
     },
     {
       "name": "deepseek-chat",
@@ -324,7 +362,7 @@
       "enabled": true,
       "isBuiltIn": false,
       "baseUrl": "https://api.deepseek.com",
-      "apiKey": "sk-dc01b73c185a4d33ae838ad1a7504aea",
+      "apiKey": "",
       "isEmbeddingModel": false,
       "capabilities": [],
       "stream": true,
@@ -332,151 +370,37 @@
       "enableCors": true
     }
   ],
-  "activeEmbeddingModels": [
-    {
-      "name": "copilot-plus-small",
-      "provider": "copilot-plus",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true,
-      "plusExclusive": true
-    },
-    {
-      "name": "copilot-plus-large",
-      "provider": "copilot-plus-jina",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true,
-      "plusExclusive": true,
-      "believerExclusive": true,
-      "dimensions": 1024
-    },
-    {
-      "name": "copilot-plus-multilingual",
-      "provider": "copilot-plus-jina",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true,
-      "plusExclusive": true,
-      "dimensions": 512
-    },
-    {
-      "name": "openai/text-embedding-3-small",
-      "provider": "openrouterai",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true
-    },
-    {
-      "name": "text-embedding-3-small",
-      "provider": "openai",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true
-    },
-    {
-      "name": "gemini-embedding-001",
-      "provider": "google",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true
-    },
-    {
-      "name": "gemini-embedding-2-preview",
-      "provider": "google",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true
-    },
-    {
-      "name": "Qwen/Qwen3-Embedding-0.6B",
-      "provider": "siliconflow",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true,
-      "core": true,
-      "baseUrl": "https://api.siliconflow.com/v1",
-      "enableCors": false
-    },
-    {
-      "name": "text-embedding-3-large",
-      "provider": "openai",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true
-    },
-    {
-      "name": "embed-multilingual-light-v3.0",
-      "provider": "cohereai",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true
-    },
-    {
-      "name": "text-embedding-004",
-      "provider": "google",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true
-    },
-    {
-      "name": "azure-openai",
-      "provider": "azure openai",
-      "enabled": true,
-      "isBuiltIn": true,
-      "isEmbeddingModel": true
-    },
-    {
-      "name": "phi3:latest",
-      "provider": "ollama",
-      "enabled": true,
-      "isBuiltIn": false,
-      "baseUrl": "",
-      "apiKey": "",
-      "isEmbeddingModel": true,
-      "capabilities": [],
-      "enableCors": false
-    }
-  ],
-  "embeddingRequestsPerMin": 60,
-  "embeddingBatchSize": 16,
-  "disableIndexOnMobile": true,
-  "showSuggestedPrompts": false,
-  "showRelevantNotes": false,
-  "numPartitions": 1,
   "lexicalSearchRamLimit": 100,
   "promptUsageTimestamps": {},
   "promptSortStrategy": "timestamp",
   "chatHistorySortStrategy": "recent",
-  "projectListSortStrategy": "recent",
+  "projectsFolder": "copilot/projects",
   "defaultConversationNoteName": "{$topic}@{$date}_{$time}",
   "inlineEditCommands": [],
   "projectList": [],
-  "lastDismissedVersion": "3.2.4",
+  "lastDismissedVersion": "4.1.0",
+  "lastShownStartupVersion": null,
   "passMarkdownImages": false,
   "enableAutonomousAgent": false,
   "enableCustomPromptTemplating": true,
-  "enableSemanticSearchV3": true,
   "enableSelfHostMode": false,
   "enableMiyo": false,
-  "selfHostModeValidatedAt": null,
-  "selfHostValidationCount": 0,
-  "selfHostUrl": "",
-  "selfHostApiKey": "",
+  "enableMiyoSearchSkill": true,
+  "miyoSearchAll": false,
+  "miyoExtraSearchFolders": [],
+  "miyoSearchMaxResults": 20,
+  "miyoSearchMaxVariants": 2,
+  "relevantNotesLiveUpdate": true,
+  "miyoServerUrl": "",
   "selfHostSearchProvider": "firecrawl",
   "firecrawlApiKey": "",
   "perplexityApiKey": "",
+  "parallelApiKey": "",
+  "exaApiKey": "",
   "supadataApiKey": "",
+  "enableMiyoDocumentProcessing": true,
   "enableLexicalBoosts": true,
   "suggestedDefaultCommands": false,
-  "autonomousAgentMaxIterations": 4,
   "autonomousAgentEnabledToolIds": [
     "localSearch",
     "readNote",
@@ -495,14 +419,370 @@
   "enableSavedMemory": true,
   "quickCommandModelKey": "deepseek-reasoner|deepseek",
   "quickCommandIncludeNoteContext": true,
-  "autoIncludeTextSelection": false,
-  "autoAddSelectionToContext": false,
   "autoAcceptEdits": false,
   "diffViewMode": "split",
   "userSystemPromptsFolder": "copilot/system-prompts",
   "defaultSystemPromptTitle": "",
   "autoCompactThreshold": 128000,
   "convertedDocOutputFolder": "",
-  "miyoSearchAll": false,
-  "miyoServerUrl": ""
+  "agentMode": {
+    "byok": {},
+    "activeBackend": "opencode",
+    "backends": {},
+    "debugFullFrames": true,
+    "offerFeedbackCards": true,
+    "notificationSound": true,
+    "notificationSoundId": "piano",
+    "skills": {
+      "folder": "copilot/skills",
+      "builtinPreferences": {
+        "copilot-web-search": {
+          "disabled": true
+        },
+        "copilot-web-fetch": {
+          "disabled": true
+        },
+        "obsidian-bases": {
+          "disabledAgents": [
+            "claude"
+          ]
+        },
+        "json-canvas": {
+          "disabledAgents": [
+            "claude",
+            "codex"
+          ]
+        }
+      }
+    },
+    "deviceProfiles": {
+      "db9f71e7-d027-44bb-ab34-5f365cac07fa": {
+        "opencode": {
+          "binaryPath": "/home/mario-brisson/.obsidian-copilot/opencode/2.2.7/bin/opencode",
+          "binaryVersion": "2.2.7",
+          "binarySource": "managed",
+          "probeSessionId": "ses_dd56ed1c8ffexBM2g61omBYa5i"
+        }
+      }
+    }
+  },
+  "providers": {
+    "dab0275a-4682-430c-93c3-371e81561ad3": {
+      "providerType": "openai-compatible",
+      "displayName": "OpenAI Format",
+      "baseUrl": "https://api.deepseek.com",
+      "enableCors": true,
+      "requiresApiKey": false,
+      "origin": {
+        "kind": "byok"
+      },
+      "providerId": "dab0275a-4682-430c-93c3-371e81561ad3",
+      "addedAt": 1796009954577,
+      "apiKeyKeychainId": null
+    },
+    "af84af29-02e1-4ca4-834e-92dd1c774446": {
+      "providerType": "openai-compatible",
+      "displayName": "OpenCode",
+      "origin": {
+        "kind": "agent",
+        "agentType": "opencode"
+      },
+      "requiresApiKey": false,
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "addedAt": 1796010487441,
+      "apiKeyKeychainId": null
+    }
+  },
+  "configuredModels": [
+    {
+      "configuredModelId": "bad6c80d-445f-49e1-9e95-86b87ab6db04",
+      "providerId": "dab0275a-4682-430c-93c3-371e81561ad3",
+      "info": {
+        "id": "deepseek-chat",
+        "displayName": "Deepseek"
+      },
+      "configuredAt": 1796009954579
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/beam-free",
+        "displayName": "opencode/Beam Free"
+      },
+      "configuredModelId": "367c94e9-b970-416d-8648-b6a50035d999",
+      "configuredAt": 1796010488390
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/big-pickle",
+        "displayName": "opencode/Big Pickle"
+      },
+      "configuredModelId": "15794a98-acb1-4fe9-829b-259ea21c6529",
+      "configuredAt": 1796010488392
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/deepseek-v4.1-flash-free",
+        "displayName": "opencode/DeepSeek V4.1 Flash Free"
+      },
+      "configuredModelId": "e390581f-953d-4dd8-8b0f-63a302d01dc7",
+      "configuredAt": 1796010488395
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/flint-40b-free",
+        "displayName": "opencode/Flint 40B Free"
+      },
+      "configuredModelId": "a77c955f-7842-4276-838d-f0271533dc67",
+      "configuredAt": 1796010488397
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/hy4-flash-free",
+        "displayName": "opencode/Hy4 flash Free"
+      },
+      "configuredModelId": "8d4597c1-30a1-4d6c-8c3c-492a7350193f",
+      "configuredAt": 1796010488398
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/iceman-free",
+        "displayName": "opencode/Iceman Free"
+      },
+      "configuredModelId": "fe0b063f-ca2d-48a9-b766-7b3ac88409d6",
+      "configuredAt": 1796010488399
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/mimo-v2.6-flash-free",
+        "displayName": "opencode/MiMo-V2.6-Flash Free"
+      },
+      "configuredModelId": "762c4aed-64b3-48eb-8797-52395e30feb6",
+      "configuredAt": 1796010488400
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/nemotron-3.5-lightning-free",
+        "displayName": "opencode/Nemotron 3.5 Lightning Free"
+      },
+      "configuredModelId": "a431eb13-3f55-4596-bbdb-ea5f4b7a8cd0",
+      "configuredAt": 1796010488400
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/nemotron-3.5-super-vl-free",
+        "displayName": "opencode/Nemotron 3.5 Super VL Free"
+      },
+      "configuredModelId": "dd482209-3d39-4449-bf5e-8f42b3b10dea",
+      "configuredAt": 1796010488401
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/seaglass-alpha-free",
+        "displayName": "opencode/Seaglass Alpha Free"
+      },
+      "configuredModelId": "a094ba20-fefd-4b89-b3eb-cbddd11dd3a9",
+      "configuredAt": 1796010488402
+    },
+    {
+      "providerId": "af84af29-02e1-4ca4-834e-92dd1c774446",
+      "info": {
+        "id": "opencode/tidepool-alpha-free",
+        "displayName": "opencode/Tidepool Alpha Free"
+      },
+      "configuredModelId": "8555c824-00fd-4217-80b1-cb68cf0f9948",
+      "configuredAt": 1796010488403
+    }
+  ],
+  "backends": {
+    "chat": {
+      "enabledModels": [
+        "bad6c80d-445f-49e1-9e95-86b87ab6db04"
+      ]
+    },
+    "opencode": {
+      "enabledModels": [
+        "bad6c80d-445f-49e1-9e95-86b87ab6db04",
+        "367c94e9-b970-416d-8648-b6a50035d999",
+        "15794a98-acb1-4fe9-829b-259ea21c6529",
+        "e390581f-953d-4dd8-8b0f-63a302d01dc7"
+      ]
+    }
+  },
+  "copilotPlusCatalog": {
+    "models": [
+      {
+        "id": "copilot-plus-flash",
+        "displayName": "Copilot Plus Flash",
+        "description": "The default model: fastest responses and the most quota.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "glm-5.2",
+        "displayName": "GLM-5.2",
+        "description": "A frontier open-weight model.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "glm-5.3-flash",
+        "displayName": "GLM-5.3-Flash",
+        "description": "Fast, cost-efficient coding and long-horizon agent tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "deepseek-v4-pro",
+        "displayName": "DeepSeek V4 Pro",
+        "description": "A top-tier model for the hardest reasoning and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "deepseek-v4.1-flash",
+        "displayName": "DeepSeek V4.1 Flash",
+        "description": "Fast multimodal reasoning for coding and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "mimo-v2.6-flash",
+        "displayName": "MiMo V2.6 Flash",
+        "description": "Cost-effective model for everyday use.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "minimax-m3",
+        "displayName": "MiniMax M3",
+        "description": "Long-context model for coding and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 524288
+        }
+      }
+    ],
+    "defaultEnabledIds": [
+      "copilot-plus-flash",
+      "glm-5.2",
+      "glm-5.3-flash",
+      "deepseek-v4-pro",
+      "deepseek-v4.1-flash",
+      "minimax-m3"
+    ]
+  },
+  "connectors": [],
+  "customConnectors": [],
+  "temperature": 0.1,
+  "generateAIChatTitleOnSave": false,
+  "autoAddActiveContentToContext": false,
+  "showSuggestedPrompts": false,
+  "showRelevantNotes": false,
+  "projectListSortStrategy": "recent",
+  "selfHostModeValidatedAt": null,
+  "selfHostValidationCount": 0,
+  "selfHostUrl": "",
+  "selfHostApiKey": "",
+  "autonomousAgentMaxIterations": 4,
+  "autoIncludeTextSelection": false,
+  "autoAddSelectionToContext": false,
+  "_keychainVaultId": "78e526c6",
+  "miyoConnectionMode": "local",
+  "settingsVersion": 16
 }

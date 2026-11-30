@@ -428,14 +428,6 @@
       "key": "F1"
     }
   ],
-  "obsidian-book-search-plugin:open-book-search-modal-to-insert": [
-    {
-      "modifiers": [
-        "Alt"
-      ],
-      "key": "CapsLock"
-    }
-  ],
   "obsidian-book-search-plugin:open-book-search-modal": [
     {
       "modifiers": [
@@ -582,6 +574,60 @@
         "Shift"
       ],
       "key": "/"
+    }
+  ],
+  "workspace:goto-tab-5": [],
+  "sourcedown:open-converter": [
+    {
+      "modifiers": [
+        "Alt",
+        "Shift"
+      ],
+      "key": "F12"
+    }
+  ],
+  "easy-typing-obsidian:easy-typing-toggle-comment": [],
+  "obsidian-markdown-export-plugin:export-to-Markdown": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "F12"
+    }
+  ],
+  "webviewer:toggle-reader-mode": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "L"
+    }
+  ],
+  "canvas-mindmap-helper:new-node": [],
+  "kr-book-info-plugin:add-book-info": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "E"
+    }
+  ],
+  "obsidian-book-search-plugin:open-book-search-modal-to-insert": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "E"
+    }
+  ],
+  "google-photos:insert-google-photo": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "CapsLock"
     }
   ]
 }

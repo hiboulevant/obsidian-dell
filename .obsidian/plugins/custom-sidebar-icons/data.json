@@ -1,6 +1,7 @@
 {
   "communityPlugins": {
     "enable": false,
+    "enableSearchResults": false,
     "default": {
       "id": "",
       "icon": "puzzle",
@@ -9,7 +10,60 @@
     },
     "data": {}
   },
+  "ribbon": {
+    "enable": false,
+    "data": {}
+  },
+  "fileExplorer": {
+    "enable": false,
+    "folderDefault": {
+      "id": "",
+      "icon": "",
+      "type": "lucide",
+      "color": ""
+    },
+    "folders": {},
+    "fileDefault": {
+      "id": "",
+      "icon": "",
+      "type": "lucide",
+      "color": ""
+    },
+    "extensions": {},
+    "files": {},
+    "inherit": {
+      "subfolder": false,
+      "file": false
+    }
+  },
+  "tabHeader": {
+    "enable": false,
+    "data": {},
+    "tabs": {},
+    "inheritFromFileExplorer": false
+  },
+  "bookmarks": {
+    "enable": false,
+    "items": {},
+    "types": {}
+  },
+  "internalLinks": {
+    "enable": false,
+    "resolve": "explicit"
+  },
+  "experimental": {
+    "keepPluginFirst": false
+  },
   "customIconLib": {
-    "svg": []
+    "svg": [],
+    "packs": {},
+    "recent": [],
+    "favorites": [],
+    "ui": {
+      "density": "normal",
+      "lastTab": "all",
+      "svgSort": "name-asc",
+      "svgGroup": ""
+    }
   }
 }

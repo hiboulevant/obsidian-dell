@@ -16,8 +16,6 @@ previewLink: http://books.google.ca/books?id=qrv5ReR1ihkC&printsec=frontcover&dq
 isbn13: 9782738185631
 isbn10: 2738185630
 localCoverImage: /title.jpg
-feature: Jointes/De chair et d'Âme/image/50359f32b6d85aa70e505ab9241e3d6739cda896d5cc873188fc8755f61625714f08cf14818b05f0a3ae4815359044b48de29ed77e28a88f000fdc17b59a2233.jpg
-thumbnail: thumbnails/resized/74147893244dc34d6c02c6f64549313f_86cf658e.webp
 ---
 # De chair et d'Âme
 #Boris/Cyrulnik #bonheur

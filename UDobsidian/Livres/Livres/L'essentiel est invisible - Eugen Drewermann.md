@@ -1,7 +1,7 @@
 # L'essentiel est invisible - Eugen Drewermann
 
 ---
-Tags: 📚Book #psychanalise #Drewermann#métaphysique
+Tags: #livre #psychanalise #Drewermann #m étaphysique
 
 Titre: " L'essentiel est invisible "
 Auteur: [ Eugen Drewermann ]
@@ -16,3 +16,7 @@ Couverture local:
 Status: lu   
 Publié: 2025-11-19 14:41:14  
 Mise à jour: 2025-11-19 14:41:14
+
+## Reading Journey
+
+- 2026-11-22: 12

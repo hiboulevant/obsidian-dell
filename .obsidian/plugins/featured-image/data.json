@@ -13,7 +13,6 @@
   "resizedHorizontalAlign": "center",
   "frontmatterImageSourceProperties": [],
   "mediaLinkFormat": "plain",
-  "useMediaLinks": false,
   "onlyUpdateExisting": false,
   "keepEmptyProperty": false,
   "preserveTemplateImages": false,
@@ -22,5 +21,6 @@
   "downloadYoutubeThumbnails": true,
   "debugMode": false,
   "dryRun": false,
-  "lastShownVersion": "1.2.6"
+  "lastShownVersion": "1.2.8",
+  "useMediaLinks": false
 }

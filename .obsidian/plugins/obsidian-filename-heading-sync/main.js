@@ -45,7 +45,17 @@ function isKanban(app, f) {
     const fileCache = app.metadataCache.getFileCache(f);
     return !!(fileCache === null || fileCache === void 0 ? void 0 : fileCache.frontmatter) && !!fileCache.frontmatter['kanban-plugin'];
 }
+/**
+ * Files opened with "Open file from outside the vault" are TFiles without a
+ * parent folder. Renaming one would move it into the vault root.
+ */
+function isOutsideVault(f) {
+    return f.parent === null;
+}
 function isExcluded(app, f) {
+    if (isOutsideVault(f)) {
+        return true;
+    }
     if (isExcalidraw(app, f)) {
         return true;
     }
@@ -59,7 +69,49 @@ const stockIllegalSymbols = /[\\/:|#^[\]]/g;
 function regExpEscape(str) {
     return String(str).replace(/[\\^$*+?.()|[\]{}]/g, '\\$&');
 }
+const ellipsis = '…';
+const extensionBytes = '.md'.length;
+const encoder = new TextEncoder();
+function byteLength(text) {
+    return encoder.encode(text).length;
+}
+/** The truncation marker, or none when the user made "…" illegal. */
+function truncationMarker(settings) {
+    return settings.userIllegalSymbols.includes(ellipsis) ? '' : ellipsis;
+}
+/**
+ * Shorten the filename so that it plus ".md" fits into maxBytes. The cut is
+ * made at a word boundary where possible, never inside a character, and is
+ * marked with the marker.
+ */
+function truncateFilename(text, maxBytes, separator, marker = ellipsis) {
+    if (!maxBytes || byteLength(text) + extensionBytes <= maxBytes) {
+        return text;
+    }
+    const budget = maxBytes - extensionBytes - byteLength(marker);
+    let cut = '';
+    let used = 0;
+    // Iterating a string yields whole code points, so no character is split.
+    for (const char of text) {
+        used += byteLength(char);
+        if (used > budget) {
+            break;
+        }
+        cut += char;
+    }
+    // Prefer to end at a word boundary, unless that would drop the whole name.
+    // Search the full text, so that a separator cut in half also counts.
+    const boundary = text.lastIndexOf(separator, cut.length);
+    if (boundary > 0) {
+        cut = text.slice(0, boundary);
+    }
+    while (separator && cut.endsWith(separator)) {
+        cut = cut.slice(0, -separator.length);
+    }
+    return cut.trimEnd() + marker;
+}
 function generateFilenameFromHeading(heading, settings) {
+    var _a;
     // Strip stock illegal symbols
     let text = heading.replace(stockIllegalSymbols, '');
     // Strip user-defined illegal symbols
@@ -72,7 +124,7 @@ function generateFilenameFromHeading(heading, settings) {
     if (settings.spaceReplacementCharacter) {
         text = text.replace(/ /g, settings.spaceReplacementCharacter);
     }
-    return text.trim();
+    return truncateFilename(text.trim(), (_a = settings.maxFilenameBytes) !== null && _a !== void 0 ? _a : 0, settings.spaceReplacementCharacter || ' ', truncationMarker(settings));
 }
 function generateHeadingFromFilename(filename, settings) {
     let text = filename;
@@ -81,6 +133,26 @@ function generateHeadingFromFilename(filename, settings) {
         text = text.replace(new RegExp(escaped, 'g'), ' ');
     }
     return text.trim();
+}
+/**
+ * Whether the heading already corresponds to the filename. Headings may keep
+ * characters that are stripped when generating filenames. A filename that was
+ * shortened under an earlier length limit also matches, so that changing the
+ * limit never replaces a full heading with an old shortened filename.
+ */
+function headingMatchesFilename(heading, filename, settings) {
+    if (generateFilenameFromHeading(heading, settings) ===
+        generateFilenameFromHeading(filename, settings)) {
+        return true;
+    }
+    const marker = truncationMarker(settings);
+    if (!marker || !filename.endsWith(marker)) {
+        return false;
+    }
+    const unlimited = Object.assign(Object.assign({}, settings), { maxFilenameBytes: 0 });
+    const full = generateFilenameFromHeading(heading, unlimited);
+    const stem = generateFilenameFromHeading(filename.slice(0, -marker.length), unlimited);
+    return stem !== '' && full.length > stem.length && full.startsWith(stem);
 }
 
 // Must be Strings unless settings dialog is updated.
@@ -101,11 +173,18 @@ const DEFAULT_SETTINGS = {
     renameDebounceTimeout: 1000,
     insertHeadingIfMissing: true,
     spaceReplacementCharacter: '',
+    limitFilenameLength: false,
 };
+/**
+ * Android and most Linux file systems allow 255 bytes per filename. The rest
+ * leaves room for sync-conflict copies, e.g. Syncthing adds 38 bytes.
+ */
+const maxFilenameBytes = 200;
 class FilenameHeadingSyncPlugin extends obsidian.Plugin {
     constructor() {
         super(...arguments);
-        this.isRenameInProgress = false;
+        this.renamingFiles = new Set();
+        this.headingSyncs = new Map();
         this.renameDebounceTimer = null;
     }
     waitForTemplater() {
@@ -148,11 +227,7 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
         return __awaiter(this, void 0, void 0, function* () {
             yield this.loadSettings();
             this.registerEvent(this.app.vault.on('rename', (file, oldPath) => {
-                if (this.settings.useFileSaveHook) {
-                    this.waitForTemplater().then(() => {
-                        return this.handleSyncFilenameToHeading(file, oldPath);
-                    });
-                }
+                this.handleFileRename(file, oldPath);
             }));
             this.registerEvent(this.app.vault.on('modify', (file) => {
                 if (this.settings.useFileSaveHook) {
@@ -197,6 +272,15 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
                 name: 'Sync Heading to Filename',
                 editorCallback: (editor, view) => this.forceSyncHeadingToFilename(view.file),
             });
+        });
+    }
+    handleFileRename(file, oldPath) {
+        // Suppress our own event before the async wait can outlive the rename.
+        if (this.renamingFiles.has(file) || !this.settings.useFileSaveHook) {
+            return;
+        }
+        this.waitForTemplater().then(() => {
+            return this.handleSyncFilenameToHeading(file, oldPath);
         });
     }
     fileIsIgnored(activeFile, path) {
@@ -262,35 +346,73 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
             }
         });
     }
+    getOpenMarkdownView(file) {
+        for (const leaf of this.app.workspace.getLeavesOfType('markdown')) {
+            if (leaf.view instanceof obsidian.MarkdownView && leaf.view.file === file) {
+                return leaf.view;
+            }
+        }
+        return null;
+    }
+    loadCurrentFileContent(file) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const view = this.getOpenMarkdownView(file);
+            if (view === null || view === void 0 ? void 0 : view.editor) {
+                return view.editor.getValue();
+            }
+            return this.app.vault.read(file);
+        });
+    }
     forceSyncHeadingToFilename(file) {
         return __awaiter(this, void 0, void 0, function* () {
-            if (file === null) {
+            var _a;
+            if (file === null || isOutsideVault(file)) {
                 return;
             }
-            yield this.ensureFileSaved(file);
-            this.app.vault.read(file).then((data) => __awaiter(this, void 0, void 0, function* () {
-                var _a;
-                const lines = data.split('\n');
-                const start = this.findNoteStart(lines);
-                const heading = this.findHeading(lines, start);
-                if (heading === null)
-                    return; // no heading found, nothing to do here
-                const sanitizedHeading = this.sanitizeHeading(heading.text);
-                if (sanitizedHeading.length > 0 &&
-                    this.sanitizeHeading(file.basename) !== sanitizedHeading) {
-                    const newPath = `${(_a = file.parent) === null || _a === void 0 ? void 0 : _a.path}/${sanitizedHeading}.md`;
-                    this.isRenameInProgress = true;
-                    try {
-                        yield this.app.fileManager.renameFile(file, newPath);
-                    }
-                    catch (error) {
-                        // Rename failed, but we still need to reset the flag
-                    }
-                    finally {
-                        this.isRenameInProgress = false;
-                    }
+            // Manual commands and debounce callbacks share a queue for this file only.
+            const previous = (_a = this.headingSyncs.get(file)) !== null && _a !== void 0 ? _a : Promise.resolve();
+            const sync = previous
+                // A failed request must not prevent later requests from running.
+                .catch(() => { })
+                .then(() => this.syncHeadingToFilename(file))
+                .finally(() => {
+                // An older request must not remove a newer request's queue entry.
+                if (this.headingSyncs.get(file) === sync) {
+                    this.headingSyncs.delete(file);
                 }
-            }));
+            });
+            this.headingSyncs.set(file, sync);
+            return sync;
+        });
+    }
+    syncHeadingToFilename(file) {
+        return __awaiter(this, void 0, void 0, function* () {
+            var _a, _b;
+            // Read when queued work starts so edits made while waiting are included.
+            const data = yield this.loadCurrentFileContent(file);
+            const lines = data.split('\n');
+            const start = this.findNoteStart(lines);
+            const heading = this.findHeading(lines, start);
+            if (heading === null)
+                return;
+            const sanitizedHeading = this.sanitizeHeading(heading.text);
+            if (sanitizedHeading.length > 0 && file.basename !== sanitizedHeading) {
+                const parentPath = (_b = (_a = file.parent) === null || _a === void 0 ? void 0 : _a.path) !== null && _b !== void 0 ? _b : '';
+                const newPath = parentPath
+                    ? `${parentPath}/${sanitizedHeading}.md`
+                    : `${sanitizedHeading}.md`;
+                // Keep suppression scoped to this file while Obsidian emits rename events.
+                this.renamingFiles.add(file);
+                try {
+                    yield this.app.fileManager.renameFile(file, newPath);
+                }
+                catch (error) {
+                    // A filename conflict leaves the note unchanged; allow future attempts.
+                }
+                finally {
+                    this.renamingFiles.delete(file);
+                }
+            }
         });
     }
     /**
@@ -301,7 +423,7 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
      * @param      {string}         oldPath  The old path
      */
     handleSyncFilenameToHeading(file, oldPath) {
-        if (this.isRenameInProgress) {
+        if (this.renamingFiles.has(file)) {
             return;
         }
         if (!(file instanceof obsidian.TFile)) {
@@ -330,7 +452,7 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
     }
     forceSyncFilenameToHeading(file) {
         return __awaiter(this, void 0, void 0, function* () {
-            if (file === null) {
+            if (file === null || isOutsideVault(file)) {
                 return;
             }
             yield this.ensureFileSaved(file);
@@ -340,7 +462,7 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
                 const start = this.findNoteStart(lines);
                 const heading = this.findHeading(lines, start);
                 if (heading !== null) {
-                    if (heading.text !== newHeading) {
+                    if (!headingMatchesFilename(heading.text, file.basename, this.headingSettings())) {
                         this.replaceHeading(file, lines, heading.lineNumber, heading.style, newHeading);
                     }
                 }
@@ -424,7 +546,12 @@ class FilenameHeadingSyncPlugin extends obsidian.Plugin {
         return null; // no valid heading found outside code blocks
     }
     sanitizeHeading(text) {
-        return generateFilenameFromHeading(text, this.settings);
+        return generateFilenameFromHeading(text, this.headingSettings());
+    }
+    headingSettings() {
+        return Object.assign(Object.assign({}, this.settings), { maxFilenameBytes: this.settings.limitFilenameLength
+                ? maxFilenameBytes
+                : 0 });
     }
     /**
      * Insert the `heading` at `lineNumber` in `file`.
@@ -721,6 +848,15 @@ class FilenameHeadingSyncSettingTab extends obsidian.PluginSettingTab {
                 this.plugin.settings.renameDebounceTimeout = numValue;
                 yield this.plugin.saveSettings();
             }
+        })));
+        new obsidian.Setting(containerEl)
+            .setName('Limit Filename Length')
+            .setDesc('Keep filenames short enough for Android/Linux (255 bytes), with room for sync-conflict copies. Filenames are limited to 200 bytes; longer headings give a shortened filename, cut at a word boundary and marked with "…". The heading stays complete.')
+            .addToggle((toggle) => toggle
+            .setValue(this.plugin.settings.limitFilenameLength)
+            .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+            this.plugin.settings.limitFilenameLength = value;
+            yield this.plugin.saveSettings();
         })));
         containerEl.createEl('h2', { text: 'Ignored Files By Regex' });
         containerEl.createEl('p', {
